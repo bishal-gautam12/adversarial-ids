@@ -130,6 +130,7 @@ adversarial-ids/
 │   ├── 03_evaluate_clean.py      # stage 5
 │   ├── run_all.py                # stages 1-5 in one command
 │   ├── build_eval_artifacts.py   # bounds, novelty, families, clean_per_family (+ checks)
+│   ├── export_dashboard_summary.py  # experiment JSONs -> results/<dataset>/summary.json
 │   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
@@ -199,6 +200,7 @@ python experiments/run_control.py          # -> models_adv/*_control.joblib, con
 python experiments/eval_hardened.py        # -> hardened_budget_sweep.json
 python experiments/run_defense_svm_mlp.py  # -> models_adv/{MLP,SVM}*, processed/adv_train_*.npy, defense_svm_mlp_summary.json
 python experiments/run_svm_control.py      # -> svm_control_summary.json
+python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above)
 streamlit run dashboard/app.py             # Stage 10
 ```
 

@@ -1,0 +1,274 @@
+"""Export recorded experiment results into the dashboard's summary.json.
+
+    python scripts/export_dashboard_summary.py            # results/cicids2017/summary.json
+
+The dashboard (dashboard/app.py) reads ONE file per dataset,
+results/<dataset>/summary.json. The experiments write several files in their own
+formats. This script only REFORMATS numbers already recorded by those files; it
+computes nothing new except the derived quantities named below, and every row
+carries a `source` field naming the file and key it came from.
+
+Sections written (the keys dashboard/app.py reads):
+
+  clean_metrics     clean_summary.json, unchanged.
+  attack_results    one row per attack scenario:
+                      white-box FGSM/PGD/JSMA on the MLP   attack_summary.json
+                      transfer + HopSkipJump + ZOO          blackbox_summary.json
+                      random search in the feasible box     hardened_budget_sweep.json,
+                                                            defense_svm_mlp_summary.json
+                    valid_attack_success = the recorded ASR (evaded / detected before
+                    the attack, invalid samples counted as failures).
+                    raw_attack_success = evasion before the validity filter, where the
+                    experiment recorded it (white-box only).
+  robustness_table  undefended vs adversarially trained model on the SAME evaluation
+                    sample of n attack flows. All three accuracies are malicious-flow
+                    detection rates on that sample (src.metrics.accuracy_on_malicious):
+                      clean      = detected_before / n          (undefended model)
+                      attacked   = (detected_before - evaded) / n
+                    DRR = (def_attacked - undef_attacked) / (clean - undef_attacked).
+                    DRR is left empty (null) when the attack evaded fewer than
+                    MIN_EVADED flows on the undefended model: the denominator is then
+                    a handful of flows and DRR swings to values like -67 that mean
+                    nothing. DRR can exceed 1 when the hardened model detects more
+                    attack flows than the original even before the attack.
+                    Using one population for all three is deliberate: mixing full-test
+                    accuracy with attack-sample accuracy distorts DRR.
+                    clean_accuracy_cost_of_defense = full-test accuracy drop.
+
+Budgets: the experiments bound perturbations by a relative multiplier k (each
+attacker-controlled feature within [x/k, x*k]), not an L-inf epsilon. k is put in
+the attack name and in `budget_k`; the dashboard's "Epsilon" column is left empty
+rather than show k under the wrong name.
+"""
+import _bootstrap  # noqa: F401
+
+import argparse
+import json
+import math
+import os
+from datetime import datetime, timezone
+
+from src.config import load_config, results_dir
+
+KS = (1.5, 5.0, 20.0)
+MIN_EVADED = 10     # below this many undefended evasions, DRR is not reported
+
+
+def _load(rdir, name):
+    path = os.path.join(rdir, name)
+    if not os.path.exists(path):
+        raise SystemExit(f"missing {path}; run the experiment that writes it first")
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def _k(k):
+    return "none" if k is None else f"{k:g}"
+
+
+def _num(x):
+    return x if isinstance(x, (int, float)) and math.isfinite(x) else None
+
+
+# --------------------------------------------------------------------------- #
+def attack_rows(rdir):
+    rows = []
+
+    # White-box on the MLP: FGSM / PGD / JSMA x naive / consistent x budget.
+    a = _load(rdir, "attack_summary.json")
+    n = a["config"]["n_samples"]
+    for key, v in a["results"].items():
+        atk, mode, kpart = key.split("_")          # e.g. PGD, consistent, k1.5
+        k = None if kpart == "kNone" else float(kpart[1:])
+        rows.append({
+            "model": "MLP", "attack": f"{atk.lower()}_{mode} (k={_k(k)})",
+            "threat_model": "white-box (direct gradient)",
+            "budget_k": k, "perturbation_budget": None,
+            "n_attacked": n, "n_valid": round(v["valid_fraction"] * n),
+            "raw_attack_success": _num(v.get("raw_evasion")),
+            "valid_attack_success": _num(v["overall"]["asr"]),
+            "source": f"attack_summary.json:results.{key}",
+        })
+
+    # Black-box: transfer of the MLP's PGD samples, and query-based attacks.
+    b = _load(rdir, "blackbox_summary.json")
+    bc = b["config"]
+    for key, v in b["transfer"].items():
+        model, mode, kpart = key.split("_")
+        k = float(kpart[1:])
+        rows.append({
+            "model": model, "attack": f"pgd_transfer_{mode} (k={_k(k)})",
+            "threat_model": "black-box (transfer from MLP surrogate)",
+            "budget_k": k, "perturbation_budget": None,
+            "n_attacked": bc["n_transfer"], "n_valid": None,
+            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+            "source": f"blackbox_summary.json:transfer.{key}",
+        })
+    for key, v in b["query_based"].items():
+        parts = key.split("_")                     # HopSkipJump_RF_seeded | ZOO_RF
+        algo, model, variant = parts[0], parts[1], (parts[2] if len(parts) > 2 else "")
+        name = algo.lower() + (f"_{variant}" if variant else "")
+        threat = ("black-box (decision-based queries)" if algo == "HopSkipJump"
+                  else "black-box (score-based queries)")
+        vf = _num(v.get("valid_fraction"))
+        rows.append({
+            "model": model, "attack": f"{name}_consistent (k={_k(bc['k_main'])})",
+            "threat_model": threat, "budget_k": bc["k_main"], "perturbation_budget": None,
+            "n_attacked": bc["n_query"],
+            "n_valid": round(vf * bc["n_query"]) if vf is not None else None,
+            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+            "source": f"blackbox_summary.json:query_based.{key}",
+        })
+
+    # Random search inside the feasible box, against the UNDEFENDED models.
+    sweep = _load(rdir, "hardened_budget_sweep.json")
+    for model in ("RandomForest", "XGBoost"):
+        for k in KS:
+            key = f"{model}_undefended_k{k}_s42"
+            if key in sweep["results"]:
+                rows.append(_random_row(model, k, sweep["results"][key],
+                                        sweep["config"]["n_eval"],
+                                        f"hardened_budget_sweep.json:results.{key}"))
+    dsm = _load(rdir, "defense_svm_mlp_summary.json")
+    for model in ("MLP", "SVM"):
+        for k in KS:
+            key = f"random_k{k}"
+            v = dsm["results"][model]["original"].get(key)
+            if v is not None:
+                rows.append(_random_row(model, k, v, dsm["config"]["n_eval"],
+                                        f"defense_svm_mlp_summary.json:results.{model}.original.{key}"))
+    return rows
+
+
+def _random_row(model, k, v, n, source):
+    return {
+        "model": model, "attack": f"random_search_consistent (k={_k(k)})",
+        "threat_model": "black-box (label queries, random search in feasible box)",
+        "budget_k": k, "perturbation_budget": None, "n_attacked": n, "n_valid": None,
+        "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+        "source": source,
+    }
+
+
+# --------------------------------------------------------------------------- #
+def _defense_row(model, attack, k, und, dfd, n, clean_cost, source, threat):
+    """und / dfd: recorded {asr, evaded, denominator} for undefended / defended."""
+    clean = und["denominator"] / n
+    ua = (und["denominator"] - und["evaded"]) / n
+    da = (dfd["denominator"] - dfd["evaded"]) / n
+    drr = (da - ua) / (clean - ua) if und["evaded"] >= MIN_EVADED else None
+    return {
+        "model": model, "attack": f"{attack} (k={_k(k)})", "threat_model": threat,
+        "budget_k": k, "perturbation_budget": None, "n_attacked": n,
+        "clean_metric_accuracy": clean,
+        "undefended_attacked_accuracy": ua,
+        "defended_attacked_accuracy": da,
+        "undefended_asr": _num(und["asr"]), "defended_asr": _num(dfd["asr"]),
+        "defense_recovery_rate": drr,
+        "clean_accuracy_cost_of_defense": clean_cost,
+        "defense": "adversarial training",
+        "source": source,
+    }
+
+
+def robustness_rows(rdir):
+    rows = []
+
+    # Trees: hardened on random-search evasions (run_defense.py).
+    ds = _load(rdir, "defense_summary.json")
+    sweep = _load(rdir, "hardened_budget_sweep.json")
+    n_tree = ds["config"]["n_eval"]
+    for model in ("RandomForest", "XGBoost"):
+        r = ds["results"].get(model)
+        if not r or "defended" not in r:
+            continue
+        cost = r["undefended"]["clean_accuracy"] - r["defended"]["clean_accuracy"]
+        for k in KS:
+            u = sweep["results"].get(f"{model}_undefended_k{k}_s42")
+            h = sweep["results"].get(f"{model}_hardened_k{k}_s42")
+            if u and h:
+                rows.append(_defense_row(
+                    model, "random_search_consistent", k, u, h, sweep["config"]["n_eval"], cost,
+                    f"hardened_budget_sweep.json:results.{model}_{{undefended,hardened}}_k{k}_s42",
+                    "black-box (random search in feasible box) -- attack used to train the defence"))
+        rows.append(_defense_row(
+            model, "pgd_transfer_consistent", ds["config"]["k"],
+            r["undefended"]["asr_unseen"], r["defended"]["asr_unseen"], n_tree, cost,
+            f"defense_summary.json:results.{model}.{{undefended,defended}}.asr_unseen",
+            "black-box (transfer from MLP surrogate) -- not seen in training"))
+
+    # MLP + SVM: hardened on their own PGD (run_defense_svm_mlp.py).
+    dsm = _load(rdir, "defense_svm_mlp_summary.json")
+    n = dsm["config"]["n_eval"]
+    for model in ("MLP", "SVM"):
+        r = dsm["results"].get(model)
+        if not r:
+            continue
+        cost = r["original"]["clean"]["accuracy"] - r["hardened"]["clean"]["accuracy"]
+        for atk, label, threat in (
+                ("pgd", "pgd_consistent", "white-box (gradient) -- attack used to train the defence"),
+                ("jsma", "jsma_consistent", "white-box (sparse gradient) -- not seen in training"),
+                ("random", "random_search_consistent", "black-box (random search) -- not seen in training")):
+            for k in KS:
+                key = f"{atk}_k{k}"
+                if key in r["original"] and key in r["hardened"]:
+                    rows.append(_defense_row(
+                        model, label, k, r["original"][key], r["hardened"][key], n, cost,
+                        f"defense_svm_mlp_summary.json:results.{model}.{{original,hardened}}.{key}",
+                        threat))
+    return rows
+
+
+# --------------------------------------------------------------------------- #
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", default="cicids2017")
+    args = ap.parse_args()
+
+    cfg = load_config()
+    rdir = results_dir(cfg, args.dataset)
+    clean = _load(rdir, "clean_summary.json")
+
+    out_path = os.path.join(rdir, "summary.json")
+    # Keep anything the pipeline (stage_clean_eval) or other tools wrote that
+    # this exporter does not own.
+    summary = {}
+    if os.path.exists(out_path):
+        with open(out_path) as fh:
+            summary = json.load(fh)
+
+    summary.update({
+        "dataset": args.dataset,
+        "status": "recorded",
+        "seed": cfg["seed"],
+        "split": clean.get("split"),
+        "clean_metrics": clean["clean"],
+        "attack_results": attack_rows(rdir),
+        "robustness_table": robustness_rows(rdir),
+        "provenance": {
+            "generated_by": "scripts/export_dashboard_summary.py",
+            "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "rule": ("Every number is copied from the experiment output named in its "
+                     "row's `source`; DRR and the detection-rate accuracies in "
+                     "robustness_table are derived from recorded counts as documented "
+                     "in the exporter's docstring. No value is simulated or estimated."),
+            "budget": ("k = relative multiplier: each attacker-controlled feature is "
+                       "kept within [x/k, x*k] of its original value."),
+            "drr_rule": (f"defense_recovery_rate is null when the undefended model was "
+                         f"evaded on fewer than {MIN_EVADED} flows (DRR undefined in practice)."),
+        },
+    })
+    # The pipeline's own "clean" key would shadow nothing (the dashboard reads
+    # clean_metrics first) but would duplicate it; drop it to keep one source.
+    summary.pop("clean", None)
+
+    with open(out_path, "w") as fh:
+        json.dump(summary, fh, indent=2)
+    print(f"wrote {out_path}: {len(summary['clean_metrics'])} models, "
+          f"{len(summary['attack_results'])} attack rows, "
+          f"{len(summary['robustness_table'])} defence rows")
+
+
+if __name__ == "__main__":
+    main()
