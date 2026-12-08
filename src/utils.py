@@ -6,6 +6,27 @@ import random
 
 import numpy as np
 
+# --------------------------------------------------------------------------- #
+# Reserved pipeline columns.
+#
+# These carry a row's identity and split assignment through preprocessing. They
+# are NOT features and must never reach a model: preprocess() drops every column
+# whose name starts with KEY_PREFIX before featurising, and asserts none survived.
+# The prefix is what makes that guarantee structural rather than a list to
+# maintain -- this pipeline has already been bitten once by an identifier column
+# ('id') silently becoming a feature.
+#
+# (KEY_FILE, KEY_ROW) is the join key for the session-split assignment. It is a
+# COMPOSITE key because CICIDS2017's per-file 'id' restarts at 1 in every CSV,
+# so 'id' alone is not unique across the concatenated frame. Joining on this
+# instead of a positional index means a row-order desync raises instead of
+# silently scrambling the split.
+# --------------------------------------------------------------------------- #
+KEY_PREFIX = "__"
+KEY_FILE = "__src_file"   # basename of the CSV a row came from
+KEY_ROW = "__row_id"      # row identifier, unique WITHIN that file
+KEY_SPLIT = "__split"     # 'train' / 'test', from the session-split assignment
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)-7s | %(name)s | %(message)s",

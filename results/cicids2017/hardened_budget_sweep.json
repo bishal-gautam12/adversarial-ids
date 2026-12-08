@@ -1,0 +1,98 @@
+{
+  "config": {
+    "k_eval": [
+      1.5,
+      5.0,
+      20.0
+    ],
+    "seeds": [
+      42,
+      7
+    ],
+    "n_eval": 1000,
+    "n_draws": 1500,
+    "trained_at_k": 5.0
+  },
+  "results": {
+    "RandomForest_undefended_k1.5_s42": {
+      "asr": 0.053061224489795916,
+      "evaded": 52,
+      "denominator": 980
+    },
+    "RandomForest_hardened_k1.5_s42": {
+      "asr": 0.010351966873706004,
+      "evaded": 10,
+      "denominator": 966
+    },
+    "RandomForest_undefended_k1.5_s7": {
+      "asr": 0.05482233502538071,
+      "evaded": 54,
+      "denominator": 985
+    },
+    "RandomForest_hardened_k1.5_s7": {
+      "asr": 0.007253886010362694,
+      "evaded": 7,
+      "denominator": 965
+    },
+    "RandomForest_undefended_k5.0_s42": {
+      "asr": 0.21224489795918366,
+      "evaded": 208,
+      "denominator": 980
+    },
+    "RandomForest_hardened_k5.0_s42": {
+      "asr": 0.011387163561076604,
+      "evaded": 11,
+      "denominator": 966
+    },
+    "RandomForest_undefended_k20.0_s42": {
+      "asr": 0.3816326530612245,
+      "evaded": 374,
+      "denominator": 980
+    },
+    "RandomForest_hardened_k20.0_s42": {
+      "asr": 0.011387163561076604,
+      "evaded": 11,
+      "denominator": 966
+    },
+    "XGBoost_undefended_k1.5_s42": {
+      "asr": 0.2755825734549139,
+      "evaded": 272,
+      "denominator": 987
+    },
+    "XGBoost_hardened_k1.5_s42": {
+      "asr": 0.0020387359836901123,
+      "evaded": 2,
+      "denominator": 981
+    },
+    "XGBoost_undefended_k1.5_s7": {
+      "asr": 0.2823886639676113,
+      "evaded": 279,
+      "denominator": 988
+    },
+    "XGBoost_hardened_k1.5_s7": {
+      "asr": 0.002036659877800407,
+      "evaded": 2,
+      "denominator": 982
+    },
+    "XGBoost_undefended_k5.0_s42": {
+      "asr": 0.2988855116514691,
+      "evaded": 295,
+      "denominator": 987
+    },
+    "XGBoost_hardened_k5.0_s42": {
+      "asr": 0.027522935779816515,
+      "evaded": 27,
+      "denominator": 981
+    },
+    "XGBoost_undefended_k20.0_s42": {
+      "asr": 0.3049645390070922,
+      "evaded": 301,
+      "denominator": 987
+    },
+    "XGBoost_hardened_k20.0_s42": {
+      "asr": 0.029561671763506627,
+      "evaded": 29,
+      "denominator": 981
+    }
+  }
+}

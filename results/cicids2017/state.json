@@ -1,0 +1,24 @@
+{
+  "dataset": "cicids2017",
+  "split": "session_aware_stratified",
+  "models": {
+    "RandomForest": {
+      "trees_done": 200,
+      "target": 200,
+      "done": true
+    },
+    "XGBoost": {
+      "rounds_done": 300,
+      "target": 300,
+      "done": true
+    },
+    "SVM": {
+      "done": true
+    },
+    "MLP": {
+      "epoch_done": 20,
+      "target": 20,
+      "done": true
+    }
+  }
+}

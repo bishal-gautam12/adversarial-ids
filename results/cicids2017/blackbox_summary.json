@@ -1,0 +1,600 @@
+{
+  "config": {
+    "n_transfer": 5000,
+    "n_query": 200,
+    "eps": 0.1,
+    "steps": 40,
+    "seed": 42,
+    "k_main": 1.5,
+    "k_values": [
+      1.5,
+      20.0
+    ],
+    "ran_zoo": true,
+    "transfer_composition": {
+      "Botnet": 141,
+      "DDoS": 567,
+      "DoS GoldenEye": 564,
+      "DoS Hulk": 565,
+      "DoS Slowhttptest": 326,
+      "DoS Slowloris": 561,
+      "FTP-Patator": 561,
+      "Infiltration - Portscan": 561,
+      "Portscan": 558,
+      "SSH-Patator": 567,
+      "rare": 29
+    },
+    "query_composition": {
+      "Botnet": 19,
+      "DDoS": 19,
+      "DoS GoldenEye": 14,
+      "DoS Hulk": 18,
+      "DoS Slowhttptest": 24,
+      "DoS Slowloris": 23,
+      "FTP-Patator": 10,
+      "Infiltration - Portscan": 18,
+      "Portscan": 23,
+      "SSH-Patator": 17,
+      "rare": 15
+    },
+    "note": "Query-based attacks use a small stratified subsample because each sample costs thousands of model queries. The subsample size is reported so the ASR is reproducible."
+  },
+  "transfer": {
+    "RandomForest_naive_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 4926
+    },
+    "XGBoost_naive_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 4950
+    },
+    "SVM_naive_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 4670
+    },
+    "RandomForest_consistent_k1.5": {
+      "asr": 0.004263093788063338,
+      "evaded": 21,
+      "denominator": 4926
+    },
+    "XGBoost_consistent_k1.5": {
+      "asr": 0.0038383838383838384,
+      "evaded": 19,
+      "denominator": 4950
+    },
+    "SVM_consistent_k1.5": {
+      "asr": 0.0961456102783726,
+      "evaded": 449,
+      "denominator": 4670
+    },
+    "RandomForest_naive_k20.0": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 4926
+    },
+    "XGBoost_naive_k20.0": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 4950
+    },
+    "SVM_naive_k20.0": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 4670
+    },
+    "RandomForest_consistent_k20.0": {
+      "asr": 0.3463256191636216,
+      "evaded": 1706,
+      "denominator": 4926
+    },
+    "XGBoost_consistent_k20.0": {
+      "asr": 0.013737373737373737,
+      "evaded": 68,
+      "denominator": 4950
+    },
+    "SVM_consistent_k20.0": {
+      "asr": 0.21220556745182012,
+      "evaded": 991,
+      "denominator": 4670
+    }
+  },
+  "query_based": {
+    "HopSkipJump_RandomForest_unseeded": {
+      "asr": 0.015151515151515152,
+      "evaded": 3,
+      "denominator": 198,
+      "seconds": 1118.3,
+      "queries": 22042,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.015,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Botnet": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DDoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS GoldenEye": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 13,
+          "n": 14
+        },
+        "DoS Hulk": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "DoS Slowhttptest": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "DoS Slowloris": {
+          "asr": 0.043478260869565216,
+          "evaded": 1,
+          "denominator": 23,
+          "n": 23
+        },
+        "FTP-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 10
+        },
+        "Infiltration - Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 23
+        },
+        "SSH-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 17
+        },
+        "rare": {
+          "asr": 0.14285714285714285,
+          "evaded": 2,
+          "denominator": 14,
+          "n": 15
+        }
+      }
+    },
+    "HopSkipJump_RandomForest_seeded": {
+      "asr": 0.020202020202020204,
+      "evaded": 4,
+      "denominator": 198,
+      "seconds": 1235.4,
+      "queries": 22452,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.02,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Botnet": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DDoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS GoldenEye": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 13,
+          "n": 14
+        },
+        "DoS Hulk": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "DoS Slowhttptest": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "DoS Slowloris": {
+          "asr": 0.043478260869565216,
+          "evaded": 1,
+          "denominator": 23,
+          "n": 23
+        },
+        "FTP-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 10
+        },
+        "Infiltration - Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 23
+        },
+        "SSH-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 17
+        },
+        "rare": {
+          "asr": 0.21428571428571427,
+          "evaded": 3,
+          "denominator": 14,
+          "n": 15
+        }
+      }
+    },
+    "HopSkipJump_XGBoost_unseeded": {
+      "asr": 0.10552763819095477,
+      "evaded": 21,
+      "denominator": 199,
+      "seconds": 84.6,
+      "queries": 26671,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.105,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Botnet": {
+          "asr": 0.15789473684210525,
+          "evaded": 3,
+          "denominator": 19,
+          "n": 19
+        },
+        "DDoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS GoldenEye": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 14,
+          "n": 14
+        },
+        "DoS Hulk": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "DoS Slowhttptest": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "DoS Slowloris": {
+          "asr": 0.17391304347826086,
+          "evaded": 4,
+          "denominator": 23,
+          "n": 23
+        },
+        "FTP-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 10
+        },
+        "Infiltration - Portscan": {
+          "asr": 0.05555555555555555,
+          "evaded": 1,
+          "denominator": 18,
+          "n": 18
+        },
+        "Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 23
+        },
+        "SSH-Patator": {
+          "asr": 0.17647058823529413,
+          "evaded": 3,
+          "denominator": 17,
+          "n": 17
+        },
+        "rare": {
+          "asr": 0.7142857142857143,
+          "evaded": 10,
+          "denominator": 14,
+          "n": 15
+        }
+      }
+    },
+    "HopSkipJump_XGBoost_seeded": {
+      "asr": 0.11055276381909548,
+      "evaded": 22,
+      "denominator": 199,
+      "seconds": 83.9,
+      "queries": 27243,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.11,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Botnet": {
+          "asr": 0.15789473684210525,
+          "evaded": 3,
+          "denominator": 19,
+          "n": 19
+        },
+        "DDoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS GoldenEye": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 14,
+          "n": 14
+        },
+        "DoS Hulk": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "DoS Slowhttptest": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "DoS Slowloris": {
+          "asr": 0.17391304347826086,
+          "evaded": 4,
+          "denominator": 23,
+          "n": 23
+        },
+        "FTP-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 10
+        },
+        "Infiltration - Portscan": {
+          "asr": 0.05555555555555555,
+          "evaded": 1,
+          "denominator": 18,
+          "n": 18
+        },
+        "Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 23
+        },
+        "SSH-Patator": {
+          "asr": 0.23529411764705882,
+          "evaded": 4,
+          "denominator": 17,
+          "n": 17
+        },
+        "rare": {
+          "asr": 0.7142857142857143,
+          "evaded": 10,
+          "denominator": 14,
+          "n": 15
+        }
+      }
+    },
+    "HopSkipJump_SVM_unseeded": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 168,
+      "seconds": 132.1,
+      "queries": 42100,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.425,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Botnet": {
+          "asr": NaN,
+          "evaded": 0,
+          "denominator": 0,
+          "note": "model detected none of these before attack",
+          "n": 19
+        },
+        "DDoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS GoldenEye": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 12,
+          "n": 14
+        },
+        "DoS Hulk": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "DoS Slowhttptest": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "DoS Slowloris": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 21,
+          "n": 23
+        },
+        "FTP-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 10
+        },
+        "Infiltration - Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 18
+        },
+        "Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 23
+        },
+        "SSH-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 17
+        },
+        "rare": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 7,
+          "n": 15
+        }
+      }
+    },
+    "HopSkipJump_SVM_seeded": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 168,
+      "seconds": 148.8,
+      "queries": 42215,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.425,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Botnet": {
+          "asr": NaN,
+          "evaded": 0,
+          "denominator": 0,
+          "note": "model detected none of these before attack",
+          "n": 19
+        },
+        "DDoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS GoldenEye": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 12,
+          "n": 14
+        },
+        "DoS Hulk": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        },
+        "DoS Slowhttptest": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "DoS Slowloris": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 21,
+          "n": 23
+        },
+        "FTP-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 10
+        },
+        "Infiltration - Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 18
+        },
+        "Portscan": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 23
+        },
+        "SSH-Patator": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 17
+        },
+        "rare": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 7,
+          "n": 15
+        }
+      }
+    },
+    "ZOO_RandomForest": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 198,
+      "seconds": 1593.9,
+      "queries": 27994,
+      "valid_fraction": 1.0
+    },
+    "ZOO_XGBoost": {
+      "asr": 0.005025125628140704,
+      "evaded": 1,
+      "denominator": 199,
+      "seconds": 99.4,
+      "queries": 27400,
+      "valid_fraction": 1.0
+    },
+    "ZOO_SVM": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 168,
+      "seconds": 115.1,
+      "queries": 27796,
+      "valid_fraction": 1.0
+    }
+  }
+}

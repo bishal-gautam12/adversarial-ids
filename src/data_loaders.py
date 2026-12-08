@@ -15,7 +15,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from .utils import get_logger
+from .utils import KEY_FILE, KEY_ROW, get_logger
 
 log = get_logger("data_loaders")
 
@@ -62,7 +62,19 @@ def load_cicids2017(path: str) -> pd.DataFrame:
     """
     files = _csv_files(path)
     log.info("CICIDS2017: reading %d file(s)", len(files))
-    frames = [pd.read_csv(f, low_memory=False) for f in files]
+
+    # Attach the composite identity key PER FILE, before concat. 'id' restarts
+    # at 1 in every CSV, so (source file, id) -- not id alone -- is what makes a
+    # row addressable for the session-split join. Column names are stripped per
+    # frame so 'id' is found regardless of stray whitespace in a given file.
+    frames = []
+    for f in files:
+        fr = pd.read_csv(f, low_memory=False)
+        fr.columns = [c.strip() for c in fr.columns]
+        fr[KEY_FILE] = os.path.basename(f)
+        fr[KEY_ROW] = (fr["id"].to_numpy() if "id" in fr.columns
+                       else np.arange(1, len(fr) + 1))
+        frames.append(fr)
     df = pd.concat(frames, ignore_index=True)
 
     df.columns = [c.strip() for c in df.columns]

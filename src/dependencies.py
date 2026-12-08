@@ -31,9 +31,35 @@ total / count do not survive independent per-feature MinMax scaling —
 `recompute()` unscales, applies the formula, and rescales.
 """
 from dataclasses import dataclass, field
-from typing import Callable, List
+from typing import Callable, List, Optional
 
 import numpy as np
+
+from .utils import get_logger
+
+log = get_logger("dependencies")
+
+# Column-name spelling variants across CICIDS2017 releases: classic
+# CICFlowMeter uses plural ("...Packets"), the Engelen/"improved" 2021 release
+# uses singular ("...Packet"). The registry below is written with the classic
+# (plural) names; `_resolve` maps them to whichever spelling is actually present
+# so the SAME dependency map works on either release instead of silently
+# skipping every derived feature (which would collapse the naive-vs-consistent
+# contrast into a null result).
+_NAME_ALIASES = {
+    "Total Fwd Packets": ["Total Fwd Packets", "Total Fwd Packet"],
+    "Total Length of Fwd Packets": ["Total Length of Fwd Packets", "Total Length of Fwd Packet"],
+}
+
+
+def _resolve(name: str, name_to_idx: dict) -> Optional[str]:
+    """Return the actual column name present for `name` (itself or an alias), or None."""
+    if name in name_to_idx:
+        return name
+    for alt in _NAME_ALIASES.get(name, ()):
+        if alt in name_to_idx:
+            return alt
+    return None
 
 # --------------------------------------------------------------------------- #
 # CICIDS2017: base = totals/counts/duration an attacker chooses directly.
@@ -167,15 +193,37 @@ def build_dependency_spec(feature_names: List[str], dataset: str) -> DependencyS
     name_to_idx = {name: i for i, name in enumerate(feature_names)}
     spec = DependencySpec(feature_names=list(feature_names))
 
-    for d in _REGISTRY[key]:
-        if d.name not in name_to_idx:
+    registry = _REGISTRY[key]
+    for d in registry:
+        d_name = _resolve(d.name, name_to_idx)
+        if d_name is None:
             continue
-        if not all(b in name_to_idx for b in d.bases):
+        resolved_bases = [_resolve(b, name_to_idx) for b in d.bases]
+        if any(b is None for b in resolved_bases):
             continue
-        spec.derived_idx.append(name_to_idx[d.name])
-        spec.derived_names.append(d.name)
-        spec.base_idx.append([name_to_idx[b] for b in d.bases])
+        spec.derived_idx.append(name_to_idx[d_name])
+        spec.derived_names.append(d_name)
+        spec.base_idx.append([name_to_idx[b] for b in resolved_bases])
         spec.formulas.append(d.raw_formula)
+
+    # Guard: if this dataset defines derived features but none resolved, the
+    # naive and consistency-preserving attacks become identical and the core
+    # contrast silently degenerates. Fail loudly rather than return a null result.
+    if registry and not spec.derived_idx:
+        raise ValueError(
+            f"No derived features resolved for dataset '{dataset}' though "
+            f"{len(registry)} are defined. The dependency map is out of sync "
+            f"with the actual column names (check spelling variants). "
+            f"Expected e.g. {[d.name for d in registry][:3]}"
+        )
+    if registry and len(spec.derived_idx) < len(registry):
+        skipped = [d.name for d in registry
+                   if _resolve(d.name, name_to_idx) is None
+                   or any(_resolve(b, name_to_idx) is None for b in d.bases)]
+        log.warning("Dependency map for '%s': %d/%d derived features resolved; "
+                    "skipped %s", dataset, len(spec.derived_idx), len(registry), skipped)
+    log.info("Dependency spec for '%s': %d derived feature(s) -> %s",
+             dataset, len(spec.derived_names), spec.derived_names)
 
     return spec
 
