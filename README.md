@@ -104,126 +104,122 @@ See `data/README.md` for details. Then point `config.yaml` at them and set
 
 ```
 adversarial-ids/
-├── config.yaml              # ALL tunable settings live here (seeds, models, attacks, defenses)
+├── config.yaml              # tunable settings for stages 1-5 (seed, split, models)
 ├── requirements.txt
-├── README.md
+├── kaggle_train.py          # stages 1-5 on Kaggle (the full data needs >8 GB RAM)
 │
-├── data/
-│   └── README.md            # how/where to download the datasets
+├── data/README.md           # how/where to download the datasets
 │
 ├── src/                     # the library — importable, no side effects on import
-│   ├── config.py            # loads config.yaml; resolves result/processed paths
-│   ├── utils.py             # seeding (reproducibility), logging, JSON IO
-│   ├── constraints.py       # *** the realistic-attacker constraint model (core) ***
-│   ├── dependencies.py      # *** base/derived feature model — naive-vs-consistent contrast (core) ***
-│   ├── data_loaders.py      # CICIDS2017 / UNSW-NB15 / synthetic loaders
-│   ├── preprocess.py        # clean, encode, MinMax-scale, (optional SMOTE), split
+│   ├── config.py            # loads config.yaml; resolves results/<dataset>/... paths
+│   ├── utils.py             # seeding, logging, JSON IO, reserved key-column names
+│   ├── schema.py            # *** three-tier constraint model: Tier A/B/C, formulas, inequalities ***
+│   ├── constraints.py       # *** projections (naive / consistent), sanitize, validate, budgets ***
+│   ├── attacks.py           # hand-rolled constrained PGD/FGSM/JSMA, ART black-box wrappers, ASR
+│   ├── data_loaders.py      # CICIDS2017 / synthetic loaders (UNSW-NB15 loader: see Status)
+│   ├── preprocess.py        # clean, session split, MinMax-scale, families; (optional SMOTE)
 │   ├── models_classical.py  # Random Forest, XGBoost, SVM
-│   ├── models_neural.py     # MLP + ART PyTorchClassifier wrapper (white-box target/surrogate)
-│   ├── attacks.py           # constrained FGSM/PGD/JSMA (white-box) + HopSkipJump/ZOO/transfer (black-box)
-│   ├── defenses.py          # adversarial training + input sanitization
+│   ├── models_neural.py     # MLP (white-box target and transfer surrogate)
 │   ├── metrics.py           # clean metrics, ASR (3.1), Robustness Score (3.2), DRR (3.3)
-│   └── pipeline.py          # chains the stages; writes results/<dataset>/summary.json
+│   └── pipeline.py          # stages 1-5 only: preprocess, train, clean eval
 │
-├── scripts/                 # thin command-line wrappers — run these
-│   ├── _bootstrap.py        # puts repo root on sys.path
-│   ├── 01_preprocess.py
-│   ├── 02_train_baseline.py
-│   ├── 03_evaluate_clean.py
-│   ├── 04_generate_attacks.py
-│   ├── 05_apply_defenses.py
-│   ├── 06_reevaluate.py
-│   ├── 07_cross_dataset.py  # repeats the full pipeline on the second dataset
-│   └── run_all.py           # one command: everything, both datasets
+├── scripts/
+│   ├── 00_make_session_split.py  # an ALTERNATIVE split generator (not the saved split; see below)
+│   ├── 01_preprocess.py          # stage 1-2
+│   ├── 02_train_baseline.py      # stage 3-4
+│   ├── 03_evaluate_clean.py      # stage 5
+│   ├── run_all.py                # stages 1-5 in one command
+│   ├── build_eval_artifacts.py   # bounds, novelty, families, clean_per_family (+ checks)
+│   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
+│   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
-├── dashboard/
-│   └── app.py               # Streamlit dashboard (offline replay; reads summary.json)
+├── experiments/             # stages 6-8: every attack/defence number comes from here
+│   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep
+│   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM
+│   ├── check_eps_vs_k.py         # oracle validity + is eps or k the binding budget?
+│   ├── run_defense.py            # adversarial training: RandomForest, XGBoost
+│   ├── run_control.py            # control: same data, no adversarial rows (trees)
+│   ├── eval_hardened.py          # hardened trees at larger budgets, second seed
+│   ├── run_defense_svm_mlp.py    # adversarial training: MLP, SVM (+ MLP control)
+│   ├── run_svm_control.py        # control for the hardened SVM
+│   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? (prints only)
+│   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
-├── tests/
-│   └── smoke_test.py        # fast synthetic end-to-end check
+├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
+├── notebooks/               # scratch notebooks
+├── tests/smoke_test.py      # stages 1-5 on synthetic data + metric formula checks
 │
-└── results/                 # created at runtime: models, processed arrays, summary.json
+└── results/<dataset>/       # *.json and figures/*.png are tracked in git;
+                             # models/, models_adv/, processed/ and the split parquet are not
 ```
 
 ---
 
 ## Execution sequence (how to run it)
 
-All commands are run from the repository root, with the venv active.
+All commands are run from the repository root with the venv active
+(experiment drivers also work from any directory).
 
-**Fast path — run the whole study (both datasets):**
-
-```bash
-python scripts/run_all.py
-streamlit run dashboard/app.py
-```
-
-**Step-by-step path — run one stage at a time** (recommended while developing;
-each stage saves its output, so you can stop and inspect between steps):
+**Stages 1-5 — data and baseline models.** On a machine with enough RAM:
 
 ```bash
-python scripts/01_preprocess.py        # Stage 1-2: load, clean, scale, split
-python scripts/02_train_baseline.py    # Stage 4:   train RF, XGBoost, SVM, MLP
-python scripts/03_evaluate_clean.py    # Stage 5:   clean metrics (the "true" accuracy)
-python scripts/04_generate_attacks.py  # Stage 6:   constrained attacks (naive + consistent) -> BEFORE numbers
-python scripts/05_apply_defenses.py    # Stage 7:   adversarial training + sanitization
-python scripts/06_reevaluate.py        # Stage 8:   re-attack hardened models; naive-vs-consistent sanitization contrast -> AFTER numbers
-python scripts/07_cross_dataset.py     # Stage 9:   repeat the full pipeline on UNSW-NB15
-streamlit run dashboard/app.py         # Stage 10:  visualize detections / attack impact / defense effect
+python tests/smoke_test.py              # synthetic, ~1 min: proves the install works
+python scripts/01_preprocess.py         # Stage 1-2: load, clean, session split, scale
+python scripts/02_train_baseline.py     # Stage 3-4: train RF, XGBoost, SVM, MLP
+python scripts/03_evaluate_clean.py     # Stage 5:   clean metrics -> summary.json
 ```
 
-Which dataset each script uses is controlled by `dataset:` (and
-`cross_dataset:`) in `config.yaml`. To run the real experiment, set
-`dataset: cicids2017` and re-run from step 01.
+The full CICIDS2017 frame needs well over 8 GB of RAM, so in practice stages
+1-5 run on Kaggle with `kaggle_train.py` (see `KAGGLE_SETUP.md`); copy its
+`run/<dataset>/{processed,models}` into `results/<dataset>/`.
 
-Every run writes/updates `results/<dataset>/summary.json`. The dashboard reads
-that file — run the pipeline before launching the dashboard.
+Preprocessing uses the session split in
+`results/<dataset>/split_assignment.parquet` when that file exists. **The saved
+file for CICIDS2017 is the split every reported number uses.** It was made by
+code that is not in this repository (key `(Src IP, Dst IP, Dst Port, Protocol)`
+with a 30 s window, 'Attempted' rows dropped, families under 200 rows grouped as
+`rare`; see `split_report.json`). `scripts/00_make_session_split.py` makes a
+*different* split and refuses to overwrite the saved one.
 
----
+**Evaluation artifacts.** Then build (or check) what the experiments read:
 
-## Implementation / build sequence (the order it was built, and how to extend it)
+```bash
+python scripts/build_eval_artifacts.py            # compare rebuilt vs saved; writes nothing
+python scripts/build_eval_artifacts.py --write    # write only the ones that are missing
+```
 
-Build and extend bottom-up. Each layer has a **verification gate** — do not move
-on until it passes, or you will debug ten things at once.
+**Stages 6-8 — attacks and defences**, in dependency order:
 
-1. **Config + utils** (`config.py`, `utils.py`). Fix the seed everywhere.
-   *Gate:* config loads; `set_seed` makes two runs identical.
-2. **Constraint model** (`constraints.py`). This is the contribution; build it
-   early. *Gate:* projection freezes immutable features, clips to range, and
-   enforces increase-only (the smoke test's constraint check).
-3. **Data + preprocessing** (`data_loaders.py`, `preprocess.py`). MinMax-scale to
-   `[0,1]` so attack budgets are interpretable; class weighting by default.
-   *Gate:* processed arrays in `[0,1]`, label split sane, no leaked columns.
-4. **Models** (`models_classical.py`, `models_neural.py`). The MLP exists to be a
-   differentiable white-box target/surrogate; tree models have no usable
-   gradient. *Gate:* all four train and score on clean data.
-5. **Metrics** (`metrics.py`). *Gate:* ASR/R/DRR match hand-worked examples
-   (the smoke test's metric check).
-6. **Attacks** (`attacks.py`, `dependencies.py`). White-box on the MLP with an
-   ART feature mask during search; black-box (HopSkipJump/ZOO) and transfer on
-   the tree models. Each white-box call runs twice per Stage 6 — once
-   *naive* (full mutable set, `attacks_before`) and once *consistency-
-   preserving* (base features only, derived features recomputed via
-   `dependencies.build_consistent_constraint_spec`, `attacks_before_consistent`).
-   *Gate:* generated samples are constraint-valid after projection; the
-   consistent spec perturbs strictly fewer features than the naive one
-   (smoke test's dependency check).
-7. **Defenses** (`defenses.py`). Adversarial training + sanitization, where
-   sanitization now also recomputes derived features from base features. This
-   is the naive-vs-consistent contrast (proposal's core finding): the same
-   `sanitize()` call defeats the naive attack samples but not the consistent
-   ones (`sanitization_MLP_naive` vs `sanitization_MLP_consistent` in
-   `summary.json`; dashboard section "3.5"). *Gate:* hardened model still
-   classifies clean traffic; AFTER >= BEFORE under attack.
-8. **Pipeline** (`pipeline.py`) ties stages 3–7 into one run and writes
-   `summary.json`. *Gate:* `tests/smoke_test.py` passes end-to-end.
-9. **Cross-dataset** is just the pipeline re-run on UNSW-NB15 (`07_*`). The two
-   feature spaces do not overlap, so this **retrains from scratch** — it does
-   not transfer attacks across datasets. Scope your generalization claims to
-   that fact.
-10. **Dashboard** (`dashboard/app.py`) reads `summary.json` and replays recorded
-    test traffic offline. It is the last thing to build because it only
-    visualizes results that already exist.
+```bash
+python experiments/run_attacks.py          # -> attack_summary.json
+python experiments/run_blackbox.py         # -> blackbox_summary.json
+python experiments/check_eps_vs_k.py       # -> eps_vs_k_check.json
+python experiments/run_defense.py          # -> models_adv/{RandomForest,XGBoost}.joblib, defense_summary.json
+python experiments/run_control.py          # -> models_adv/*_control.joblib, control_ablation.json
+python experiments/eval_hardened.py        # -> hardened_budget_sweep.json
+python experiments/run_defense_svm_mlp.py  # -> models_adv/{MLP,SVM}*, processed/adv_train_*.npy, defense_svm_mlp_summary.json
+python experiments/run_svm_control.py      # -> svm_control_summary.json
+streamlit run dashboard/app.py             # Stage 10
+```
+
+The experiment drivers read their settings from constants at the top of each
+file, not from `config.yaml`.
+
+### Status: what is and is not reproducible from this repository
+
+- Reproducible: stages 1-5 (given the raw CSVs and the saved split), the
+  evaluation artifacts (checked by `build_eval_artifacts.py`), and every
+  `experiments/` output listed above.
+- **No producer in the repository** (made by code that was not kept):
+  `feasible_box_oracle.json`, `constraint_validation.json`, and the figures
+  `novelty.png`, `per_family_detection.png`, `split_composition.png`,
+  `feature_importance_tiers.png`. `constraint_validation.json` also predates
+  the current schema (it lists 3 Tier A / 12 Tier B features; `schema.py` now
+  has 11 / 13).
+- Cross-dataset validation (UNSW-NB15) is not supported yet: the raw UNSW CSVs
+  have no header row and `schema.py` is CICIDS2017-specific.
+- `scripts/infer.py` does not scale its input and expects a 77-feature layout;
+  do not report its predictions yet.
 
 ---
 
@@ -247,16 +243,11 @@ on until it passes, or you will debug ten things at once.
 - **Kernel SVM is subsampled** (`models.svm.train_subsample`) because an RBF SVM
   cannot train on millions of rows. RF and XGBoost use the full data. Report the
   subsample size.
-- **Dependent-feature recomputation (`src/dependencies.py`) is a defensible
-  simplification, not a byte-for-byte CICFlowMeter/Argus reimplementation.**
-  A handful of statistics (per-packet means, header length, load, inter-packet
-  time) are recomputed from base totals/counts/duration; e.g.
-  `Fwd Packet Length Mean = Total Length of Fwd Packets / Total Fwd Packets`.
-  This is what the naive-vs-consistent contrast in `pipeline.stage_attacks` /
-  `stage_reeval` and the dashboard's "3.5" section actually run: a naive
-  attack perturbs a derived feature directly (inconsistent with its base),
-  a consistent attack only perturbs base features and gets derived ones via
-  `DependencySpec.recompute`. Defend the specific formulas, not the mechanism.
+- **Derived-feature recomputation (`src/schema.py`, `DERIVED`) uses only
+  formulas verified against real CICIDS2017 rows**; anything unverified stays
+  Tier C (immutable). A consistent attack writes Tier A only and recomputes
+  Tier B after every step; a naive attack writes Tier A and Tier B directly.
+  Defend the specific formulas, not the mechanism.
 
 ---
 
@@ -269,7 +260,8 @@ on until it passes, or you will debug ten things at once.
   pytorch.org.
 - **SVM training never finishes.** Lower `models.svm.train_subsample` in
   `config.yaml`.
-- **Black-box attacks are too slow.** Lower `attacks.blackbox.n_samples` and the
-  HopSkipJump iteration budget; keep ZOO disabled except for a small final run.
+- **Black-box attacks are too slow.** Lower the sample count and HopSkipJump
+  budget in the constants at the top of `experiments/run_blackbox.py` (the
+  `attacks:` block in `config.yaml` is not read by the experiment drivers).
 - **Dashboard shows nothing.** Run the pipeline first — it reads
   `results/<dataset>/summary.json`.

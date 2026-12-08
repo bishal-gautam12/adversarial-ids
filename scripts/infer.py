@@ -16,14 +16,14 @@ Handles two input dialects:
 Usage
 -----
   # audit only, no models needed -- run this FIRST on any new capture
-  python infer.py --csv out.csv --audit-only
+  python scripts/infer.py --csv out.csv --audit-only
 
   # full inference
-  python infer.py --csv out.csv --models-dir run/cicids2017/models \
+  python scripts/infer.py --csv out.csv --models-dir run/cicids2017/models \
                   --out preds.csv --json infer_report.json
 
   # degraded input (pip cicflowmeter): must be explicit
-  python infer.py --csv out.csv --models-dir models --allow-degraded
+  python scripts/infer.py --csv out.csv --models-dir models --allow-degraded
 
 Exit codes: 0 ok | 2 schema gate failed | 3 provenance gate failed | 4 model load failed
 """

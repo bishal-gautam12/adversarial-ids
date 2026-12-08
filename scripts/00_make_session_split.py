@@ -235,6 +235,8 @@ def main() -> None:
                     help="flowid = 5-tuple connection (default, recommended); "
                          "hostpair = (Src IP, Dst IP) conversation (far coarser)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite an existing assignment file")
     args = ap.parse_args()
 
     from src.config import load_config
@@ -242,8 +244,17 @@ def main() -> None:
     data = args.data or cfg["datasets"][args.dataset]["path"]
     test_size = args.test_size if args.test_size is not None else cfg["split"]["test_size"]
     seed = args.seed if args.seed is not None else cfg["seed"]
-    out = args.out or os.path.join("results", "_processed", args.dataset,
+    out = args.out or os.path.join("results", args.dataset,
                                    "split_assignment.parquet")
+    # The saved results/cicids2017/split_assignment.parquet was NOT made by this
+    # script (it uses a (Src IP, Dst IP, Dst Port, Protocol) key with a 30s window
+    # and groups rare families -- see split_report.json). Every reported number
+    # depends on it. Overwriting it silently would invalidate all of them.
+    if os.path.exists(out) and not args.force:
+        raise SystemExit(
+            f"Refusing to overwrite {out}: every saved result was computed on that "
+            f"split. Pass --out <new path> to write elsewhere, or --force to replace it."
+        )
 
     if args.session_key == "hostpair":
         log.warning("session-key=hostpair: on CICIDS2017 each attack campaign is "

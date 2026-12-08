@@ -1,3 +1,4 @@
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import numpy as np, json, joblib, torch
 from src.schema import Schema
 from src import constraints as C, attacks as A

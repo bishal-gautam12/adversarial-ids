@@ -5,21 +5,23 @@
 
 seed: 42
 
-# Which dataset the numbered scripts use, and the second dataset for the
-# cross-dataset validation stage (Stage 9). Options: synthetic, cicids2017,
-# unsw_nb15.  Start with 'synthetic' to verify your install end-to-end.
+# Which dataset the numbered scripts use. Options: synthetic, cicids2017.
+# Start with 'synthetic' to verify your install end-to-end.
+# Cross-dataset validation (UNSW-NB15, Stage 9) is NOT supported yet: the
+# loader cannot read the headerless raw UNSW CSVs and src/schema.py is
+# CICIDS2017-specific.
 dataset: synthetic
-cross_dataset: unsw_nb15
 
 paths:
-  results: results
-  processed: results/_processed
+  results: results          # per-dataset outputs: results/<dataset>/{processed,models,...}
 
 datasets:
   synthetic:
     path: null            # generated in memory; no download needed
   cicids2017:
     path: data/raw/cicids2017     # directory of CSVs (use the corrected release)
+    attempted: drop               # Engelen '<attack> - Attempted' rows: drop | keep.
+                                  # The saved session split was built with 'drop'.
   unsw_nb15:
     path: data/raw/unsw_nb15      # directory of CSVs
 

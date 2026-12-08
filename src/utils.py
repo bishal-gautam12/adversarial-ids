@@ -26,6 +26,12 @@ KEY_PREFIX = "__"
 KEY_FILE = "__src_file"   # basename of the CSV a row came from
 KEY_ROW = "__row_id"      # row identifier, unique WITHIN that file
 KEY_SPLIT = "__split"     # 'train' / 'test', from the session-split assignment
+KEY_GROW = "__global_row" # 0-based position across ALL raw CSVs, sorted by name,
+                          # counted BEFORE any row is dropped. This is the
+                          # `row_key` index of results/<ds>/split_assignment.parquet.
+KEY_FAMILY = "__family"   # attack family used for per-family reporting (e.g.
+                          # tiny families grouped as 'rare'); carried to
+                          # attack_type_test.npy, never a feature.
 
 logging.basicConfig(
     level=logging.INFO,

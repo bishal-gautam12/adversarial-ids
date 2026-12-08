@@ -1,3 +1,4 @@
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import pandas as pd, numpy as np
 df = pd.read_csv("data/raw/unsw_nb15/cleaned.csv", low_memory=False)
 print("rows:", len(df))

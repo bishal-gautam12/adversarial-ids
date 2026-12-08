@@ -15,7 +15,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from .utils import KEY_FILE, KEY_ROW, get_logger
+from .utils import KEY_FILE, KEY_GROW, KEY_ROW, get_logger
 
 log = get_logger("data_loaders")
 
@@ -53,27 +53,43 @@ def load_synthetic(n_samples: int = 20000, n_features: int = 30, seed: int = 42)
     return df
 
 
-def load_cicids2017(path: str) -> pd.DataFrame:
+ATTEMPTED_POLICIES = ("drop", "keep")
+
+
+def load_cicids2017(path: str, attempted: str = "drop") -> pd.DataFrame:
     """Load CICIDS2017 from a directory of CSVs (or a single CSV).
 
     Handles the well-known quirks: leading/trailing spaces in column names,
     Infinity values in the rate columns, and the duplicate header column.
     Use the corrected/improved release (Engelen et al. 2021) if you have it.
+
+    attempted: what to do with the Engelen release's "<attack> - Attempted"
+    rows -- attack traffic that failed to carry out the attack, so its label is
+    ambiguous. "drop" (default) removes them; this is the policy the saved
+    session split (split_report.json: attempted_policy=drop) was built with.
+    "keep" leaves them in, labelled malicious.
     """
+    if attempted not in ATTEMPTED_POLICIES:
+        raise ValueError(f"attempted={attempted!r}; expected one of {ATTEMPTED_POLICIES}")
     files = _csv_files(path)
     log.info("CICIDS2017: reading %d file(s)", len(files))
 
-    # Attach the composite identity key PER FILE, before concat. 'id' restarts
-    # at 1 in every CSV, so (source file, id) -- not id alone -- is what makes a
-    # row addressable for the session-split join. Column names are stripped per
-    # frame so 'id' is found regardless of stray whitespace in a given file.
+    # Attach the identity keys PER FILE, before concat and before any row is
+    # dropped. 'id' restarts at 1 in every CSV, so (source file, id) -- not id
+    # alone -- is what makes a row addressable. KEY_GROW is the 0-based position
+    # across all files in sorted-name order, which is how the saved
+    # split_assignment.parquet indexes rows. Column names are stripped per frame
+    # so 'id' is found regardless of stray whitespace in a given file.
     frames = []
+    offset = 0
     for f in files:
         fr = pd.read_csv(f, low_memory=False)
         fr.columns = [c.strip() for c in fr.columns]
         fr[KEY_FILE] = os.path.basename(f)
         fr[KEY_ROW] = (fr["id"].to_numpy() if "id" in fr.columns
                        else np.arange(1, len(fr) + 1))
+        fr[KEY_GROW] = np.arange(offset, offset + len(fr))
+        offset += len(fr)
         frames.append(fr)
     df = pd.concat(frames, ignore_index=True)
 
@@ -85,6 +101,11 @@ def load_cicids2017(path: str) -> pd.DataFrame:
         raise ValueError("CICIDS2017: no 'Label' column found after stripping names.")
 
     df["attack_cat"] = df[label_col].astype(str).str.strip()
+    if attempted == "drop":
+        is_attempted = df["attack_cat"].str.contains("Attempted", case=False)
+        if is_attempted.any():
+            log.info("Dropping %d 'Attempted' rows (attempted=drop).", int(is_attempted.sum()))
+            df = df.loc[~is_attempted].reset_index(drop=True)
     df["Label"] = (df["attack_cat"].str.upper() != "BENIGN").astype(int)
     if label_col != "Label":
         df = df.drop(columns=[label_col])
@@ -120,7 +141,8 @@ def load_unsw_nb15(path: str) -> pd.DataFrame:
     return df
 
 
-def load_dataset(name: str, path: Optional[str], seed: int = 42) -> pd.DataFrame:
+def load_dataset(name: str, path: Optional[str], seed: int = 42,
+                 attempted: str = "drop") -> pd.DataFrame:
     name = name.lower()
     if name == "synthetic":
         return load_synthetic(seed=seed)
@@ -131,7 +153,7 @@ def load_dataset(name: str, path: Optional[str], seed: int = 42) -> pd.DataFrame
             f"or use dataset: synthetic to test the pipeline."
         )
     if name == "cicids2017":
-        return load_cicids2017(path)
+        return load_cicids2017(path, attempted=attempted)
     if name == "unsw_nb15":
         return load_unsw_nb15(path)
     raise ValueError(f"Unknown dataset '{name}'.")

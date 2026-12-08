@@ -23,6 +23,7 @@ attack it identically. Three-way comparison:
                        reported DRR is really "less training data"
   control ~ original   adversarial training is doing the work; DRR stands
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import time
 

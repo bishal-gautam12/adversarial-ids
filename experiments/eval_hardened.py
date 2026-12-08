@@ -11,6 +11,7 @@ second look before they go in a thesis.
 
 Loads the saved hardened models — does not retrain anything.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import numpy as np
 import joblib

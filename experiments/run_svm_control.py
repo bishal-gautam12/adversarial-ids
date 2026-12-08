@@ -1,7 +1,7 @@
 """
 run_svm_control.py — the control the hardened SVM does not yet have.
 
-Run from the repo root:   python run_svm_control.py
+Run from the repo root:   python experiments/run_svm_control.py
 
 WHY THIS EXISTS
 ---------------
@@ -47,6 +47,7 @@ Requires: results/cicids2017/models_adv/SVM.joblib (hardened) and
           results/cicids2017/processed/adv_train_SVM.npy (pool).
 Do not delete either.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import os
 import time

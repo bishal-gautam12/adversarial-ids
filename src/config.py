@@ -40,6 +40,14 @@ def results_dir(cfg: Config, dataset: str) -> str:
 
 
 def processed_dir(cfg: Config, dataset: str) -> str:
-    out = os.path.join(REPO_ROOT, cfg["paths"]["processed"], dataset)
+    """results/<dataset>/processed -- the layout kaggle_train.py writes and every
+    experiment in experiments/ reads."""
+    out = os.path.join(results_dir(cfg, dataset), "processed")
     os.makedirs(out, exist_ok=True)
     return out
+
+
+def split_assignment_path(cfg: Config, dataset: str) -> str:
+    """results/<dataset>/split_assignment.parquet (may not exist)."""
+    return os.path.join(REPO_ROOT, cfg["paths"]["results"], dataset,
+                        "split_assignment.parquet")
