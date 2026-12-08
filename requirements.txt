@@ -1,7 +1,7 @@
 # Core ML + data
 numpy>=1.24,<2.0          # pinned <2.0 for ART/ecosystem compatibility
 pandas>=2.0,<2.3
-scikit-learn>=1.3,<1.6
+scikit-learn>=1.6.1
 xgboost>=2.0,<2.2
 pyarrow>=14.0
 joblib>=1.3
@@ -24,3 +24,5 @@ streamlit>=1.30
 # Misc
 pyyaml>=6.0
 tqdm>=4.66
+
+dill>=0.4.1

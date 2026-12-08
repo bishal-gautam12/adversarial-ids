@@ -1,0 +1,41 @@
+{
+  "n_rows_checked": 200000,
+  "sample": "random across all 5 CSVs, seed 42",
+  "identities_verified": 12,
+  "inequalities_verified": 8,
+  "all_passed": true,
+  "duration_unit": "microseconds",
+  "tier_a_base": [
+    "Total Fwd Packet",
+    "Total Length of Fwd Packet",
+    "Flow Duration"
+  ],
+  "tier_b_derived": [
+    "Packet Length Variance",
+    "Fwd Segment Size Avg",
+    "Bwd Segment Size Avg",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Mean",
+    "Average Packet Size",
+    "Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Down/Up Ratio"
+  ],
+  "not_recomputable": [
+    "Subflow Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Subflow Bwd Packets",
+    "Subflow Bwd Bytes"
+  ],
+  "constant_features": [
+    "Fwd URG Flags",
+    "Subflow Bwd Packets"
+  ],
+  "zero_denominator_rows": {
+    "fwd_packets_zero": 3,
+    "bwd_packets_zero": 5192
+  }
+}

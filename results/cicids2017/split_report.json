@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "test_frac": 0.2,
+  "attempted_policy": "drop",
+  "session_cols": [
+    "Src IP",
+    "Dst IP",
+    "Dst Port",
+    "Protocol"
+  ],
+  "session_window": "30s",
+  "rare_max": 200,
+  "row_split_families": [],
+  "checks_passed": true,
+  "counts": {
+    "train": {
+      "BENIGN": 1266009,
+      "Botnet": 589,
+      "DDoS": 75201,
+      "DoS GoldenEye": 6106,
+      "DoS Hulk": 125558,
+      "DoS Slowhttptest": 1390,
+      "DoS Slowloris": 3044,
+      "FTP-Patator": 3183,
+      "Infiltration - Portscan": 57414,
+      "Portscan": 127249,
+      "SSH-Patator": 2362,
+      "rare": 120
+    },
+    "test": {
+      "BENIGN": 316557,
+      "Botnet": 147,
+      "DDoS": 19943,
+      "DoS GoldenEye": 1461,
+      "DoS Hulk": 32910,
+      "DoS Slowhttptest": 350,
+      "DoS Slowloris": 815,
+      "FTP-Patator": 789,
+      "Infiltration - Portscan": 14353,
+      "Portscan": 31817,
+      "SSH-Patator": 599,
+      "rare": 31
+    },
+    "test_frac": {
+      "BENIGN": 0.20002767657083495,
+      "Botnet": 0.19972826086956522,
+      "DDoS": 0.20960859329017067,
+      "DoS GoldenEye": 0.19307519492533368,
+      "DoS Hulk": 0.2076759976777646,
+      "DoS Slowhttptest": 0.20114942528735633,
+      "DoS Slowloris": 0.21119461000259135,
+      "FTP-Patator": 0.1986404833836858,
+      "Infiltration - Portscan": 0.19999442640768042,
+      "Portscan": 0.20002388945469177,
+      "SSH-Patator": 0.20229652144545762,
+      "rare": 0.2052980132450331
+    }
+  }
+}

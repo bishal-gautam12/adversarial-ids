@@ -13,6 +13,7 @@ import os
 
 import joblib
 import numpy as np
+import pandas as pd
 import torch
 
 from . import metrics as M
@@ -37,13 +38,28 @@ def stage_preprocess(cfg, dataset):
     set_seed(cfg["seed"])
     ds_cfg = cfg["datasets"][dataset]
     df = load_dataset(dataset, ds_cfg.get("path"), seed=cfg["seed"])
+
+    # Use the session-aware split when scripts/00_make_session_split.py has been
+    # run for this dataset; otherwise fall back to preprocess()'s time-aware /
+    # stratified split. Opt-in by presence of the file, so nothing breaks for a
+    # dataset that has no assignment (e.g. synthetic).
+    out = processed_dir(cfg, dataset)
+    split_path = os.path.join(out, "split_assignment.parquet")
+    assignment = None
+    if os.path.exists(split_path):
+        assignment = pd.read_parquet(split_path)
+        log.info("Using session-aware split from %s (%d rows).", split_path, len(assignment))
+    else:
+        log.info("No split_assignment.parquet in %s; using the default split. "
+                 "Run scripts/00_make_session_split.py for a session-aware split.", out)
+
     pre = preprocess(
         df,
         test_size=cfg["split"]["test_size"],
         use_smote=cfg["preprocess"]["use_smote"],
         seed=cfg["seed"],
+        split_assignment=assignment,
     )
-    out = processed_dir(cfg, dataset)
     np.save(os.path.join(out, "x_train.npy"), pre.x_train)
     np.save(os.path.join(out, "x_test.npy"), pre.x_test)
     np.save(os.path.join(out, "y_train.npy"), pre.y_train)

@@ -1,0 +1,43 @@
+# Datasets — too large for GitHub (CICIDS2017/UNSW-NB15 CSVs run into the
+# hundreds of MB, well past GitHub's 100MB hard file-size limit). Download
+# them yourself per data/README.md; only the README under data/ is tracked.
+data/raw/
+data/**/*.csv
+
+# Runtime outputs. Binary artifacts (models, processed arrays, split parquet)
+# are too large / too version-sensitive for git and are archived separately.
+# The small result summaries and figures ARE tracked: they are the thesis
+# evidence and must not exist only on one disk.
+results/*
+!results/.gitkeep
+!results/*/
+results/*/*
+!results/*/*.json
+!results/*/figures/
+!results/*/figures/*.png
+
+# Local backups, captures and inference outputs. out.csv is a real capture
+# containing LAN/public IP addresses — never publish it.
+*.zip
+out.csv
+infer_report.json
+predictions.csv
+
+# Python
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/

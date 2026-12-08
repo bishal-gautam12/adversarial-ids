@@ -1,0 +1,140 @@
+{
+  "RandomForest": {
+    "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+    },
+    "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+    },
+    "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9840490797546012
+    },
+    "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9971428571428571
+    },
+    "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 1.0
+    },
+    "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.997946611909651
+    },
+    "rare": {
+      "n": 31,
+      "detection_rate": 0.8709677419354839
+    },
+    "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.8925969845841097
+    },
+    "Botnet": {
+      "n": 147,
+      "detection_rate": 1.0
+    },
+    "Portscan": {
+      "n": 16694,
+      "detection_rate": 0.9997603929555529
+    },
+    "DDoS": {
+      "n": 19943,
+      "detection_rate": 1.0
+    }
+  },
+  "XGBoost": {
+    "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+    },
+    "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+    },
+    "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 1.0
+    },
+    "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9971428571428571
+    },
+    "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 1.0
+    },
+    "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 1.0
+    },
+    "rare": {
+      "n": 31,
+      "detection_rate": 0.8709677419354839
+    },
+    "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.9147890902930713
+    },
+    "Botnet": {
+      "n": 147,
+      "detection_rate": 1.0
+    },
+    "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+    },
+    "DDoS": {
+      "n": 19943,
+      "detection_rate": 1.0
+    }
+  },
+  "SVM": {
+    "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+    },
+    "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+    },
+    "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.905521472392638
+    },
+    "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9914285714285714
+    },
+    "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.9997265268915223
+    },
+    "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.9247091033538672
+    },
+    "rare": {
+      "n": 31,
+      "detection_rate": 0.4838709677419355
+    },
+    "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.8675249872945959
+    },
+    "Botnet": {
+      "n": 147,
+      "detection_rate": 0.0
+    },
+    "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+    },
+    "DDoS": {
+      "n": 19943,
+      "detection_rate": 0.9999498570927142
+    }
+  }
+}

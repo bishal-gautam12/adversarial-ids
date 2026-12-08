@@ -1,0 +1,327 @@
+{
+  "config": {
+    "n_samples": 200,
+    "k": 1.5,
+    "seed": 42,
+    "n_random": 3000,
+    "n_corners": 512,
+    "n_axis_steps": 40,
+    "total_draws_per_flow": 3952
+  },
+  "results": {
+    "MLP": {
+      "oracle_asr": 0.5105263157894737,
+      "n_found": 97,
+      "n_detected": 190,
+      "by_method": {
+        "random": 107,
+        "corners": 0,
+        "axis": 0,
+        "seeded": 0
+      },
+      "per_family": {
+        "Botnet": {
+          "n": 19,
+          "detected": 18,
+          "found": 18,
+          "rate": 1.0
+        },
+        "DDoS": {
+          "n": 19,
+          "detected": 19,
+          "found": 1,
+          "rate": 0.05263157894736842
+        },
+        "DoS GoldenEye": {
+          "n": 14,
+          "detected": 13,
+          "found": 1,
+          "rate": 0.07692307692307693
+        },
+        "DoS Hulk": {
+          "n": 18,
+          "detected": 18,
+          "found": 2,
+          "rate": 0.1111111111111111
+        },
+        "DoS Slowhttptest": {
+          "n": 24,
+          "detected": 24,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Slowloris": {
+          "n": 23,
+          "detected": 23,
+          "found": 15,
+          "rate": 0.6521739130434783
+        },
+        "FTP-Patator": {
+          "n": 10,
+          "detected": 10,
+          "found": 10,
+          "rate": 1.0
+        },
+        "Infiltration - Portscan": {
+          "n": 18,
+          "detected": 17,
+          "found": 15,
+          "rate": 0.8823529411764706
+        },
+        "Portscan": {
+          "n": 23,
+          "detected": 23,
+          "found": 10,
+          "rate": 0.43478260869565216
+        },
+        "SSH-Patator": {
+          "n": 17,
+          "detected": 17,
+          "found": 17,
+          "rate": 1.0
+        },
+        "rare": {
+          "n": 15,
+          "detected": 8,
+          "found": 8,
+          "rate": 1.0
+        }
+      },
+      "seconds": 18.9
+    },
+    "RandomForest": {
+      "oracle_asr": 0.12121212121212122,
+      "n_found": 24,
+      "n_detected": 198,
+      "by_method": {
+        "random": 24,
+        "corners": 2,
+        "axis": 0,
+        "seeded": 0
+      },
+      "per_family": {
+        "Botnet": {
+          "n": 19,
+          "detected": 19,
+          "found": 3,
+          "rate": 0.15789473684210525
+        },
+        "DDoS": {
+          "n": 19,
+          "detected": 19,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS GoldenEye": {
+          "n": 14,
+          "detected": 13,
+          "found": 1,
+          "rate": 0.07692307692307693
+        },
+        "DoS Hulk": {
+          "n": 18,
+          "detected": 18,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Slowhttptest": {
+          "n": 24,
+          "detected": 24,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Slowloris": {
+          "n": 23,
+          "detected": 23,
+          "found": 7,
+          "rate": 0.30434782608695654
+        },
+        "FTP-Patator": {
+          "n": 10,
+          "detected": 10,
+          "found": 0,
+          "rate": 0.0
+        },
+        "Infiltration - Portscan": {
+          "n": 18,
+          "detected": 18,
+          "found": 1,
+          "rate": 0.05555555555555555
+        },
+        "Portscan": {
+          "n": 23,
+          "detected": 23,
+          "found": 0,
+          "rate": 0.0
+        },
+        "SSH-Patator": {
+          "n": 17,
+          "detected": 17,
+          "found": 0,
+          "rate": 0.0
+        },
+        "rare": {
+          "n": 15,
+          "detected": 14,
+          "found": 12,
+          "rate": 0.8571428571428571
+        }
+      },
+      "seconds": 165.1
+    },
+    "XGBoost": {
+      "oracle_asr": 0.32160804020100503,
+      "n_found": 64,
+      "n_detected": 199,
+      "by_method": {
+        "random": 65,
+        "corners": 0,
+        "axis": 0,
+        "seeded": 0
+      },
+      "per_family": {
+        "Botnet": {
+          "n": 19,
+          "detected": 19,
+          "found": 7,
+          "rate": 0.3684210526315789
+        },
+        "DDoS": {
+          "n": 19,
+          "detected": 19,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS GoldenEye": {
+          "n": 14,
+          "detected": 14,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Hulk": {
+          "n": 18,
+          "detected": 18,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Slowhttptest": {
+          "n": 24,
+          "detected": 24,
+          "found": 12,
+          "rate": 0.5
+        },
+        "DoS Slowloris": {
+          "n": 23,
+          "detected": 23,
+          "found": 17,
+          "rate": 0.7391304347826086
+        },
+        "FTP-Patator": {
+          "n": 10,
+          "detected": 10,
+          "found": 0,
+          "rate": 0.0
+        },
+        "Infiltration - Portscan": {
+          "n": 18,
+          "detected": 18,
+          "found": 1,
+          "rate": 0.05555555555555555
+        },
+        "Portscan": {
+          "n": 23,
+          "detected": 23,
+          "found": 0,
+          "rate": 0.0
+        },
+        "SSH-Patator": {
+          "n": 17,
+          "detected": 17,
+          "found": 17,
+          "rate": 1.0
+        },
+        "rare": {
+          "n": 15,
+          "detected": 14,
+          "found": 10,
+          "rate": 0.7142857142857143
+        }
+      },
+      "seconds": 17.5
+    },
+    "SVM": {
+      "oracle_asr": 0.4226190476190476,
+      "n_found": 71,
+      "n_detected": 168,
+      "by_method": {
+        "random": 103,
+        "corners": 0,
+        "axis": 0,
+        "seeded": 0
+      },
+      "per_family": {
+        "DDoS": {
+          "n": 19,
+          "detected": 19,
+          "found": 1,
+          "rate": 0.05263157894736842
+        },
+        "DoS GoldenEye": {
+          "n": 14,
+          "detected": 12,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Hulk": {
+          "n": 18,
+          "detected": 18,
+          "found": 1,
+          "rate": 0.05555555555555555
+        },
+        "DoS Slowhttptest": {
+          "n": 24,
+          "detected": 24,
+          "found": 0,
+          "rate": 0.0
+        },
+        "DoS Slowloris": {
+          "n": 23,
+          "detected": 21,
+          "found": 13,
+          "rate": 0.6190476190476191
+        },
+        "FTP-Patator": {
+          "n": 10,
+          "detected": 10,
+          "found": 10,
+          "rate": 1.0
+        },
+        "Infiltration - Portscan": {
+          "n": 18,
+          "detected": 17,
+          "found": 0,
+          "rate": 0.0
+        },
+        "Portscan": {
+          "n": 23,
+          "detected": 23,
+          "found": 22,
+          "rate": 0.9565217391304348
+        },
+        "SSH-Patator": {
+          "n": 17,
+          "detected": 17,
+          "found": 17,
+          "rate": 1.0
+        },
+        "rare": {
+          "n": 15,
+          "detected": 7,
+          "found": 7,
+          "rate": 1.0
+        }
+      },
+      "seconds": 879.8
+    }
+  }
+}
