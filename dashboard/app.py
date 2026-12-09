@@ -483,8 +483,11 @@ with defense_tab:
     if defense_df.empty:
         st.info("No defense records were found.")
     else:
-        plot = defense_df.melt(id_vars="Model", value_vars=["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy"], var_name="Condition", value_name="Accuracy")
-        fig = px.bar(plot, x="Model", y="Accuracy", color="Condition", barmode="group", text_auto=".1%", color_discrete_map={"Clean Accuracy": "#60A5FA", "Undefended Accuracy": "#FB7185", "Defended Accuracy": "#2DD4BF"})
+        # One bar group per (model, evaluation attack): grouping by model alone
+        # overlays several attacks' bars on the same x position.
+        defense_plot_df = defense_df.assign(Scenario=defense_df["Model"] + " · " + defense_df["Evaluation Attack"])
+        plot = defense_plot_df.melt(id_vars="Scenario", value_vars=["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy"], var_name="Condition", value_name="Accuracy")
+        fig = px.bar(plot, x="Scenario", y="Accuracy", color="Condition", barmode="group", text_auto=".1%", color_discrete_map={"Clean Accuracy": "#60A5FA", "Undefended Accuracy": "#FB7185", "Defended Accuracy": "#2DD4BF"})
         fig.update_yaxes(tickformat=".0%", range=[0, 1.08])
         st.plotly_chart(chart_layout(fig), use_container_width=True, config={"displayModeBar": False})
         styled_table(defense_df, ["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy", "Robustness Before", "Robustness After", "DRR", "Clean Cost"])

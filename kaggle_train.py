@@ -73,6 +73,11 @@ DATA_PATH = "/kaggle/input/cicids2017/cicids2017"  # folder of CSVs; ignored for
 
 WORKING   = "/kaggle/working"     # do not change on Kaggle
 MAX_ROWS  = None                  # cap rows (memory/debug). None = use all rows.
+# Session split. "auto" = REPO_DIR/results/<DATASET>/split_assignment.parquet --
+# the split every reported number uses (results/ is git-ignored, so upload the
+# repo folder itself, not a git clone). None = no session split (time-aware
+# split instead), which produces DIFFERENT train/test sets.
+SPLIT_PATH = "auto"
 
 # Checkpoint granularity (how often progress is saved -> how finely you resume).
 RF_TREES_PER_CKPT  = 50           # RandomForest: trees added per checkpoint
@@ -199,7 +204,21 @@ def get_data(cfg):
 
     print(f"[data] loading dataset '{DATASET}' from {DATA_PATH} ...")
     path = None if DATASET == "synthetic" else DATA_PATH
-    df = load_dataset(DATASET, path, seed=cfg["seed"])
+    attempted = cfg["datasets"].get(DATASET, {}).get("attempted", "drop")
+    df = load_dataset(DATASET, path, seed=cfg["seed"], attempted=attempted)
+
+    assignment = None
+    split_path = (os.path.join(REPO_DIR, "results", DATASET, "split_assignment.parquet")
+                  if SPLIT_PATH == "auto" else SPLIT_PATH)
+    if split_path is not None and DATASET != "synthetic":
+        if not os.path.exists(split_path):
+            raise SystemExit(
+                f"[data] session split not found at {split_path}. Upload it with the "
+                f"repo, point SPLIT_PATH at it, or set SPLIT_PATH = None to knowingly "
+                f"use a different (time-aware) split.")
+        import pandas as pd
+        assignment = pd.read_parquet(split_path)
+        print(f"[data] session split: {split_path} ({len(assignment):,} rows)")
 
     if MAX_ROWS and len(df) > MAX_ROWS:
         print(f"[data] capping {len(df)} -> {MAX_ROWS} rows (MAX_ROWS set; for debug only).")
@@ -210,6 +229,7 @@ def get_data(cfg):
         test_size=cfg["split"]["test_size"],
         use_smote=cfg["preprocess"]["use_smote"],
         seed=cfg["seed"],
+        split_assignment=assignment,
     )
     os.makedirs(PROC_DIR, exist_ok=True)
     np.save(os.path.join(PROC_DIR, "x_train.npy"), pre.x_train)
@@ -218,6 +238,10 @@ def get_data(cfg):
     np.save(os.path.join(PROC_DIR, "y_test.npy"), pre.y_test)
     json.dump(pre.feature_names, open(os.path.join(PROC_DIR, "feature_names.json"), "w"))
     joblib.dump(pre.scaler, os.path.join(PROC_DIR, "scaler.joblib"))
+    if pre.fam_test is not None:
+        # Per-family reporting reads this; aligned row-for-row with x_test.
+        np.save(os.path.join(PROC_DIR, "attack_type_test.npy"),
+                pre.fam_test.astype(object), allow_pickle=True)
     print(f"[data] features={len(pre.feature_names)} train={len(pre.x_train)} test={len(pre.x_test)}")
     return {
         "x_train": pre.x_train, "x_test": pre.x_test,
@@ -482,8 +506,8 @@ def main():
     print("    latest version. This script will detect it and skip finished work.")
     print("\nTO USE THE MODELS LOCALLY:")
     print("  Download the output, copy run/<dataset>/models -> results/<dataset>/models")
-    print("  and run/<dataset>/processed -> results/_processed/<dataset> in your repo,")
-    print("  then run scripts/04_generate_attacks.py onward.")
+    print("  and run/<dataset>/processed -> results/<dataset>/processed in your repo,")
+    print("  then run scripts/build_eval_artifacts.py and the experiments/ drivers.")
 
 
 if __name__ == "__main__":

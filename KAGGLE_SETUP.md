@@ -45,7 +45,8 @@ From the repo root, run:
 ```powershell
 cd "d:\major project\adversarial-ids"
 python -c "import zipfile, os
-files = ['config.yaml','requirements.txt','kaggle_train.py']
+files = ['config.yaml','requirements.txt','kaggle_train.py',
+         'results/cicids2017/split_assignment.parquet']
 dirs = ['src','scripts']
 out = os.path.join(os.environ['TEMP'], 'adversarial-ids-code.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
@@ -63,6 +64,10 @@ print('wrote', out)"
 This produces `%TEMP%\adversarial-ids-code.zip` with `src/`, `config.yaml`, `scripts/`,
 `requirements.txt`, and `kaggle_train.py` at the top level, using forward-slash paths
 Kaggle accepts.
+
+It also includes `results/cicids2017/split_assignment.parquet` (~30 MB), the session
+split every reported number uses. `kaggle_train.py` reads it (`SPLIT_PATH = "auto"`)
+and stops if it is missing, rather than silently falling back to a different split.
 
 ## Step 2 — Create two Kaggle Datasets
 
@@ -110,7 +115,7 @@ DATASET   = "cicids2017"                                  # cicids2017 | unsw_nb
 DATA_PATH = "/kaggle/input/<data-slug>"                  # dir holding the 5 CSVs
 ```
 
-Leave `WORKING = "/kaggle/working"` and `MAX_ROWS = None` as-is
+Leave `WORKING = "/kaggle/working"`, `MAX_ROWS = None` and `SPLIT_PATH = "auto"` as-is
 (set `MAX_ROWS` to e.g. `100000` only for a quick debug run).
 
 ## Step 6 — Dependencies
@@ -144,14 +149,14 @@ Download the notebook **Output**, then in your local repo copy:
 
 ```
 run/cicids2017/models      ->  results/cicids2017/models
-run/cicids2017/processed   ->  results/_processed/cicids2017
+run/cicids2017/processed   ->  results/cicids2017/processed
 ```
 
 Then continue locally:
 
 ```powershell
-python scripts/04_generate_attacks.py
-# ...and the remaining 05..07 scripts
+python scripts/build_eval_artifacts.py --write
+# ...then the experiments/ drivers, in the order given in README.md
 ```
 
 ---

@@ -13,6 +13,7 @@ Two checks that affect numbers already in the results.
    obeys only k. If so, eps was the binding constraint and the budget sweep
    needs a footnote.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import time
 import numpy as np

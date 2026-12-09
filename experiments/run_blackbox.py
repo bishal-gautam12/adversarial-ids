@@ -1,7 +1,7 @@
 """
 run_blackbox.py — black-box attack driver.
 
-Run from the repo root:   python run_blackbox.py
+Run from the repo root:   python experiments/run_blackbox.py
 
 The realistic attacker cannot see inside the deployed model. Three settings,
 cheapest first:
@@ -22,6 +22,7 @@ Cost warning: SVM prediction is single-threaded LIBSVM over ~4,600 support
 vectors. Query-based attacks against it are slow. N_QUERY starts small on
 purpose; scale it only after seeing the timing Stage 3 prints.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import time
 

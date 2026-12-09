@@ -1,7 +1,7 @@
 """
 run_defense_svm_mlp.py — adversarial training for the MLP and the SVM.
 
-Run from the repo root:   python run_defense_svm_mlp.py
+Run from the repo root:   python experiments/run_defense_svm_mlp.py
 
 Companion to run_defense.py, which hardened RandomForest and XGBoost. The
 design differs because these two models differ from the trees in the one way
@@ -55,6 +55,7 @@ The only slow step left is the refit itself (~1 hour, not resumable). The
 adversarial pool is saved before the fit and an existing hardened model is
 reloaded rather than refitted, so an interruption does not cost the pool.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import os
 import time

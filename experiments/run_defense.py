@@ -1,7 +1,7 @@
 """
 run_defense.py — adversarial training on the tree models.
 
-Run from the repo root:   python run_defense.py
+Run from the repo root:   python experiments/run_defense.py
 
 SCOPE, AND WHY
 --------------
@@ -45,6 +45,7 @@ METRICS
          and ruins clean accuracy is not deployable, so this is always
          reported next to the gain.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import time
 

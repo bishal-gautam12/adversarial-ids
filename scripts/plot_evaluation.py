@@ -9,7 +9,7 @@ Reads the artifacts that kaggle_train.py / the local pipeline already write:
 
 Works in two environments (auto-detected, or pass --run-dir):
   * Kaggle:  /kaggle/working/run/<dataset>
-  * Local :  results/<dataset>            (models)  +  results/_processed/<dataset>
+  * Local :  results/<dataset>/models  +  results/<dataset>/processed
 
 Usage:
   python scripts/plot_evaluation.py                      # auto-detect, dataset from config
@@ -57,7 +57,7 @@ def resolve_paths(args):
             # Kaggle working dir written by kaggle_train.py
             (f"/kaggle/working/run/{ds}/processed", f"/kaggle/working/run/{ds}/models"),
             # local repo layout after copying artifacts back
-            (f"results/_processed/{ds}", f"results/{ds}/models"),
+            (f"results/{ds}/processed", f"results/{ds}/models"),
         ]
         proc = models = None
         for p, m in candidates:

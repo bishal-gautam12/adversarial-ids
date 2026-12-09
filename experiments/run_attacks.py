@@ -1,7 +1,7 @@
 """
 run_attacks.py — white-box attack driver.
 
-Run from the repo root:   python run_attacks.py
+Run from the repo root:   python experiments/run_attacks.py
 
 Stages, each gated on the one before:
   0  load and self-check
@@ -13,6 +13,7 @@ Stages, each gated on the one before:
 
 Set SLICE to None in stage 4 to use every test attack flow.
 """
+import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
 import os
 import time
