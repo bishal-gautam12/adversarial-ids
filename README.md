@@ -146,7 +146,7 @@ adversarial-ids/
 │   ├── eval_hardened.py          # hardened trees at larger budgets, second seed
 │   ├── run_defense_svm_mlp.py    # adversarial training: MLP, SVM (+ MLP control)
 │   ├── run_svm_control.py        # control for the hardened SVM
-│   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? (prints only)
+│   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -200,6 +200,7 @@ python scripts/validate_constraints.py     # -> constraint_validation.json (need
 python experiments/run_blackbox.py         # -> blackbox_summary.json
 python experiments/run_oracle.py           # -> feasible_box_oracle.json
 python experiments/check_eps_vs_k.py       # -> eps_vs_k_check.json (reads the oracle file)
+python experiments/check_increase_only.py  # -> increase_only_check.json
 python experiments/run_defense.py          # -> models_adv/{RandomForest,XGBoost}.joblib, defense_summary.json
 python experiments/run_control.py          # -> models_adv/*_control.joblib, control_ablation.json
 python experiments/eval_hardened.py        # -> hardened_budget_sweep.json
@@ -243,10 +244,15 @@ file, not from `config.yaml`.
 - **Class weighting on by default; SMOTE off.** SMOTE interpolates new "flows"
   that may be physically invalid and, done wrong, leaks across the split. It is
   available (`preprocess.use_smote: true`) but train-split only — use with care.
-- **Constraint map goes beyond the proposal:** timing and length features are
-  **increase-only** (an attacker can add delay or padding, not make a flow
-  shorter than what the attack already sends). This is more realistic than free
-  perturbation. Be ready to defend it.
+- **The relative budget is two-sided** (each Tier A feature may move within
+  [x/k, x·k]), so it lets an attacker shrink a flow. `check_increase_only.py`
+  tests stricter attacker models on the white-box attacks against the MLP. With
+  **add-only** (totals and maxima may only grow; minima may move either way,
+  since injected packets or gaps can lower them), PGD ASR changes by at most
+  3 points (44.6% -> 43.7% at k=1.5). With **increase-only** (every Tier A
+  feature may only grow) it falls to 31.7% at k=1.5 and 56.8% at k=20. So
+  evasion does not depend on removing traffic, but part of it relies on
+  lowering per-packet minima.
 - **Black-box constraint handling is post-hoc projection + honest
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make
