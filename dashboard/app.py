@@ -232,6 +232,38 @@ def defense_frame(summary: dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+SIM_ORDER = ["both directions", "add-only", "increase-only"]
+SIM_COLORS = {"both directions": "#64748B", "add-only": "#F97316", "increase-only": "#2DD4BF"}
+
+
+def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rows and per-family rows of the recorded attacker-model simulation."""
+    sim = summary.get("attacker_simulation") or {}
+    rows, fam_rows = [], []
+    for item in sim.get("rows", []) if isinstance(sim, dict) else []:
+        ci = item.get("asr_ci95") or [None, None]
+        base = {
+            "Attack": str(item.get("attack", "")).upper(),
+            "Attacker Model": item.get("attacker_model", "Not recorded"),
+            "Budget k": finite(item.get("budget_k")),
+        }
+        rows.append({
+            **base,
+            "Valid ASR": finite(item.get("asr")),
+            "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
+            "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
+            "Novel-Flow ASR": finite(item.get("asr_novel")),
+            "Memorised-Flow ASR": finite(item.get("asr_memorised")),
+            "Validity Rate": finite(item.get("valid_fraction")),
+            "Direction Rule Held": finite(item.get("direction_ok_fraction")),
+            "Source": item.get("source", ""),
+        })
+        for fam, values in (item.get("per_family") or {}).items():
+            fam_rows.append({**base, "Family": fam, "Valid ASR": finite(values.get("asr")),
+                             "Evaded": values.get("evaded"), "Detected Before": values.get("detected")})
+    return pd.DataFrame(rows), pd.DataFrame(fam_rows)
+
+
 def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
     fig.update_layout(
         height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -384,6 +416,7 @@ except (OSError, json.JSONDecodeError, ValueError) as exc:
 clean_df = clean_frame(summary)
 attack_df = attack_frame(summary)
 defense_df = defense_frame(summary)
+sim_df, sim_family_df = simulation_frames(summary)
 dataset_name = str(summary.get("dataset") or selected.parent.name).upper()
 status = str(summary.get("status", "recorded")).title()
 
@@ -401,8 +434,8 @@ k2.metric("Highest Valid ASR", percent(worst_attack["Valid ASR"] if worst_attack
 k3.metric("Best Defense Recovery", percent(best_defense["DRR"] if best_defense is not None else None), best_defense["Model"] if best_defense is not None else "No defense metrics")
 k4.metric("Mean Attack Validity", percent(validity), "Constraint-compliant samples")
 
-overview_tab, baseline_tab, attack_tab, defense_tab, matrix_tab, operations_tab = st.tabs([
-    "Executive Overview", "Baseline Models", "Attack Evaluation", "Defense Evaluation", "Evaluation Matrix", "NIDS Operations"
+overview_tab, baseline_tab, attack_tab, simulation_tab, defense_tab, matrix_tab, operations_tab = st.tabs([
+    "Executive Overview", "Baseline Models", "Attack Evaluation", "Attack Simulation", "Defense Evaluation", "Evaluation Matrix", "NIDS Operations"
 ])
 
 with overview_tab:
@@ -476,6 +509,91 @@ with attack_tab:
                 st.plotly_chart(chart_layout(fig, max(390, 54 * len(filtered))), use_container_width=True, config={"displayModeBar": False})
         display_attack = filtered.copy()
         styled_table(display_attack, ["Validity Rate", "Raw ASR", "Valid ASR"], height=420)
+
+with simulation_tab:
+    st.subheader("Attacker-Model Simulation")
+    sim_meta = summary.get("attacker_simulation") or {}
+    st.caption(sim_meta.get("description", "How much does evasion depend on which way the attacker may change each feature?"))
+    if sim_df.empty:
+        st.info("No simulation records were found. Run `experiments/check_increase_only.py`, then `scripts/export_dashboard_summary.py`.")
+    else:
+        models_present = [m for m in SIM_ORDER if m in set(sim_df["Attacker Model"])]
+        k_values = sorted(sim_df["Budget k"].dropna().unique())
+        controls, explain = st.columns([1, 2])
+        with controls:
+            sim_attack = st.radio("Attack", sorted(sim_df["Attack"].unique(), reverse=True), horizontal=True)
+            sim_k = st.select_slider("Attacker budget k", options=k_values, value=k_values[0],
+                                     format_func=lambda v: f"k = {v:g}",
+                                     help="Each attacker-controlled feature stays within [x/k, x·k] of its original value.")
+        with explain:
+            descriptions = sim_meta.get("attacker_models", {})
+            st.markdown("".join(f"<p class='definition'><b>{m}</b> — {descriptions.get(m, '')}</p>" for m in models_present), unsafe_allow_html=True)
+
+        view = sim_df[sim_df["Attack"] == sim_attack]
+        at_k = view[view["Budget k"] == sim_k].set_index("Attacker Model")
+        standard = at_k["Valid ASR"].get("both directions") if "both directions" in at_k.index else None
+        cards = st.columns(len(models_present))
+        for card, model in zip(cards, models_present):
+            if model not in at_k.index:
+                continue
+            row = at_k.loc[model]
+            delta = None if standard is None or model == "both directions" else f"{(row['Valid ASR'] - standard) * 100:+.1f} pts vs standard"
+            card.metric(f"{model.title()} · {sim_attack} · k={sim_k:g}", percent(row["Valid ASR"]), delta,
+                        delta_color="inverse",
+                        help=f"{row['Evaded']} of {row['Detected Before']} detected attack flows evaded "
+                             f"(95% CI {percent(row['CI Low'])}–{percent(row['CI High'])}).")
+
+        left, right = st.columns(2)
+        with left:
+            fig = go.Figure()
+            for model in models_present:
+                part = view[view["Attacker Model"] == model].sort_values("Budget k")
+                fig.add_trace(go.Scatter(
+                    x=part["Budget k"], y=part["Valid ASR"], mode="lines+markers", name=model,
+                    line=dict(color=SIM_COLORS.get(model), width=3),
+                    error_y=dict(type="data", symmetric=False, array=part["CI High"] - part["Valid ASR"],
+                                 arrayminus=part["Valid ASR"] - part["CI Low"], thickness=1),
+                    hovertemplate="k=%{x:g}<br>ASR %{y:.1%}<extra>" + model + "</extra>"))
+            fig.add_vline(x=sim_k, line_dash="dot", line_color="#94A3B8")
+            fig.update_xaxes(type="log", tickvals=k_values, ticktext=[f"{v:g}" for v in k_values], title="Attacker budget k (log scale)")
+            fig.update_yaxes(tickformat=".0%", range=[0, 1], title="Valid attack success rate")
+            fig.update_layout(title=f"{sim_attack}: evasion vs budget")
+            st.plotly_chart(chart_layout(fig, 400), use_container_width=True, config={"displayModeBar": False})
+        with right:
+            fam = sim_family_df[(sim_family_df["Attack"] == sim_attack) & (sim_family_df["Budget k"] == sim_k)]
+            if fam.empty:
+                st.info("No per-family records for this selection.")
+            else:
+                order = fam[fam["Attacker Model"] == "both directions"].sort_values("Valid ASR")["Family"].tolist()
+                fig = px.bar(fam, x="Valid ASR", y="Family", color="Attacker Model", barmode="group", orientation="h",
+                             category_orders={"Attacker Model": models_present, "Family": order},
+                             color_discrete_map=SIM_COLORS, hover_data=["Evaded", "Detected Before"])
+                fig.update_xaxes(tickformat=".0%", range=[0, 1], title="Valid attack success rate")
+                fig.update_layout(title=f"Per attack family at k = {sim_k:g}")
+                st.plotly_chart(chart_layout(fig, 400), use_container_width=True, config={"displayModeBar": False})
+
+        if standard is not None and {"add-only", "increase-only"} <= set(at_k.index):
+            add_gap = (at_k.loc["add-only", "Valid ASR"] - standard) * 100
+            inc_gap = (at_k.loc["increase-only", "Valid ASR"] - standard) * 100
+            add_text = ("so evasion does not depend on removing packets, bytes or time"
+                        if abs(add_gap) < 5 else "so removing traffic does matter at this setting")
+            st.markdown(
+                f'<div class="note"><b>Reading this selection:</b> limiting the attacker to adding traffic changes {sim_attack} '
+                f'success by {add_gap:+.1f} points at k = {sim_k:g}, {add_text}. '
+                f'Also forbidding minima from falling (increase-only) changes it by {inc_gap:+.1f} points: the part lost comes '
+                f'from lowering per-packet minima, which an attacker can do by injecting small packets or short gaps.</div>',
+                unsafe_allow_html=True)
+
+        table = view.sort_values(["Budget k", "Attacker Model"]).drop(columns=["Source"])
+        st.dataframe(table, hide_index=True, use_container_width=True, column_config={
+            c: st.column_config.NumberColumn(c, format="percent") for c in
+            ["Valid ASR", "CI Low", "CI High", "Novel-Flow ASR", "Memorised-Flow ASR", "Validity Rate", "Direction Rule Held"]})
+        settings = sim_meta.get("settings", {})
+        st.caption(f"Recorded results, not estimates · {settings.get('n_samples', '?')} attack flows, eps={settings.get('eps')}, "
+                   f"{settings.get('steps')} steps, seed {settings.get('seed')} · standard-budget rows reproduce the white-box results: "
+                   f"{'yes' if settings.get('reproduces_attack_summary') else 'no'} · source: increase_only_check.json")
+        st.download_button("Download Simulation Results", sim_df.to_csv(index=False).encode("utf-8"),
+                           file_name=f"{dataset_name.lower()}_attacker_simulation.csv", mime="text/csv")
 
 with defense_tab:
     st.subheader("Defense Recovery & Robustness")

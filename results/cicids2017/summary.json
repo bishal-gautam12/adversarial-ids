@@ -1277,9 +1277,1857 @@
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-09T13:28:46Z",
+    "generated_utc": "2026-12-09T15:02:13Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."
+  },
+  "attacker_simulation": {
+    "title": "Attacker-model simulation (white-box, MLP)",
+    "description": "The white-box PGD and FGSM attacks on the MLP were re-run with the attacker restricted in which direction it may change each feature. A sample counts as an evasion only if the final flow is valid and obeys the direction rule.",
+    "attacker_models": {
+      "both directions": "Standard budget: each attacker-controlled feature may move anywhere in [x/k, x*k].",
+      "add-only": "The attacker only adds traffic: totals and maxima may only grow; minima may move either way (an injected small packet or short gap lowers a minimum).",
+      "increase-only": "Strictest: every attacker-controlled feature may only grow."
+    },
+    "settings": {
+      "eps": 1,
+      "steps": 40,
+      "seed": 42,
+      "n_samples": 5000,
+      "k_values": [
+        1.5,
+        2.0,
+        5.0,
+        20.0
+      ],
+      "reproduces_attack_summary": true
+    },
+    "rows": [
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2167,
+        "asr": 0.4462520593080725,
+        "asr_ci95": [
+          0.43231821418355226,
+          0.4602708776090691
+        ],
+        "asr_memorised": 0.552113855169527,
+        "asr_novel": 0.34373733279286584,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.9844961240310077,
+            "evaded": 127,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.056838365896980464,
+            "evaded": 32,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.01592920353982301,
+            "evaded": 9,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.6666666666666666,
+            "evaded": 366,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.5733041575492341,
+            "evaded": 262,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.4050179211469534,
+            "evaded": 226,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_both_directions_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only",
+        "budget_k": 1.5,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2122,
+        "asr": 0.4369851729818781,
+        "asr_ci95": [
+          0.42308926130555463,
+          0.45098070838234633
+        ],
+        "asr_memorised": 0.5479280033486814,
+        "asr_novel": 0.32955006080259425,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.9844961240310077,
+            "evaded": 127,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.05328596802841918,
+            "evaded": 30,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.01415929203539823,
+            "evaded": 8,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.5774134790528234,
+            "evaded": 317,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.5886214442013129,
+            "evaded": 269,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.4050179211469534,
+            "evaded": 226,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_add-only_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "increase-only",
+        "budget_k": 1.5,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 1541,
+        "asr": 0.31733937397034595,
+        "asr_ci95": [
+          0.30439689119095276,
+          0.33057063532266856
+        ],
+        "asr_memorised": 0.3830054416073671,
+        "asr_novel": 0.25374949331171465,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.49612403100775193,
+            "evaded": 64,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.007104795737122558,
+            "evaded": 4,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.39526411657559196,
+            "evaded": 217,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 0.9964349376114082,
+            "evaded": 559,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.21444201312910285,
+            "evaded": 98,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.02867383512544803,
+            "evaded": 16,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.9375,
+            "evaded": 15,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_increase-only_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 2.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2710,
+        "asr": 0.5580724876441515,
+        "asr_ci95": [
+          0.5440639217981713,
+          0.57198924339141
+        ],
+        "asr_memorised": 0.7057346169945584,
+        "asr_novel": 0.4150790433725172,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0017667844522968198,
+            "evaded": 1,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.16873889875666073,
+            "evaded": 95,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.0920353982300885,
+            "evaded": 52,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.05846153846153846,
+            "evaded": 19,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.8324225865209471,
+            "evaded": 457,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8161925601750547,
+            "evaded": 373,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.7885304659498208,
+            "evaded": 440,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_both_directions_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only",
+        "budget_k": 2.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2677,
+        "asr": 0.5512767710049423,
+        "asr_ci95": [
+          0.5372525744291902,
+          0.5652199012169296
+        ],
+        "asr_memorised": 0.6998744244453746,
+        "asr_novel": 0.40737738143494123,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.9922480620155039,
+            "evaded": 128,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0017667844522968198,
+            "evaded": 1,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.15097690941385436,
+            "evaded": 85,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.08495575221238938,
+            "evaded": 48,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.046153846153846156,
+            "evaded": 15,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.7959927140255009,
+            "evaded": 437,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8293216630196937,
+            "evaded": 379,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.7885304659498208,
+            "evaded": 440,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_add-only_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "increase-only",
+        "budget_k": 2.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 1806,
+        "asr": 0.37191103789126856,
+        "asr_ci95": [
+          0.3584232992799725,
+          0.38560127962811375
+        ],
+        "asr_memorised": 0.46211804102134785,
+        "asr_novel": 0.28455614106201865,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.6046511627906976,
+            "evaded": 78,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0017667844522968198,
+            "evaded": 1,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.012433392539964476,
+            "evaded": 7,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.5664845173041895,
+            "evaded": 311,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.45295404814004375,
+            "evaded": 207,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.1111111111111111,
+            "evaded": 62,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.6875,
+            "evaded": 11,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_increase-only_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 3546,
+        "asr": 0.7302306425041186,
+        "asr_ci95": [
+          0.717568565483016,
+          0.7425287348075944
+        ],
+        "asr_memorised": 0.833821682712432,
+        "asr_novel": 0.6299148763680583,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.18021201413427562,
+            "evaded": 102,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.39431616341030196,
+            "evaded": 222,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.5380530973451327,
+            "evaded": 304,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.8923076923076924,
+            "evaded": 290,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9344262295081968,
+            "evaded": 513,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8205689277899344,
+            "evaded": 375,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.8369175627240143,
+            "evaded": 467,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_both_directions_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only",
+        "budget_k": 5.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 3420,
+        "asr": 0.7042833607907742,
+        "asr_ci95": [
+          0.6912899781848642,
+          0.7169537802125289
+        ],
+        "asr_memorised": 0.8158225198827962,
+        "asr_novel": 0.5962707742197001,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.1625441696113074,
+            "evaded": 92,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.3463587921847247,
+            "evaded": 195,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.5026548672566372,
+            "evaded": 284,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.7846153846153846,
+            "evaded": 255,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.8615664845173042,
+            "evaded": 473,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8336980306345733,
+            "evaded": 381,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.8369175627240143,
+            "evaded": 467,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_add-only_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "increase-only",
+        "budget_k": 5.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2020,
+        "asr": 0.4159802306425041,
+        "asr_ci95": [
+          0.40218866034335954,
+          0.4299046325738417
+        ],
+        "asr_memorised": 0.4989535370447886,
+        "asr_novel": 0.33563032022699635,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.6201550387596899,
+            "evaded": 80,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.024734982332155476,
+            "evaded": 14,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.17939609236234458,
+            "evaded": 101,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.08141592920353982,
+            "evaded": 46,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.6302367941712204,
+            "evaded": 346,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.5667396061269147,
+            "evaded": 259,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.21505376344086022,
+            "evaded": 120,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.855379188712522,
+            "evaded": 485,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.4375,
+            "evaded": 7,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_increase-only_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 4150,
+        "asr": 0.8546128500823723,
+        "asr_ci95": [
+          0.844418137363532,
+          0.8642469351771038
+        ],
+        "asr_memorised": 0.8794474675596484,
+        "asr_novel": 0.8305634373733279,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.6219081272084805,
+            "evaded": 352,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.7619893428063943,
+            "evaded": 429,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.8460176991150442,
+            "evaded": 478,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.8738461538461538,
+            "evaded": 284,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9344262295081968,
+            "evaded": 513,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8205689277899344,
+            "evaded": 375,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.7992831541218638,
+            "evaded": 446,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_both_directions_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only",
+        "budget_k": 20.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 4017,
+        "asr": 0.8272240527182867,
+        "asr_ci95": [
+          0.816333099723303,
+          0.8375976785967146
+        ],
+        "asr_memorised": 0.8635412306404353,
+        "asr_novel": 0.792055127685448,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.598939929328622,
+            "evaded": 339,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.6962699822380106,
+            "evaded": 392,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.8265486725663717,
+            "evaded": 467,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.7507692307692307,
+            "evaded": 244,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.8670309653916212,
+            "evaded": 476,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8315098468271335,
+            "evaded": 380,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.7992831541218638,
+            "evaded": 446,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_add-only_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "increase-only",
+        "budget_k": 20.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2759,
+        "asr": 0.568163097199341,
+        "asr_ci95": [
+          0.5541826301660351,
+          0.582035801315353
+        ],
+        "asr_memorised": 0.6052741732942654,
+        "asr_novel": 0.5322253749493312,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.6201550387596899,
+            "evaded": 80,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.4081272084805654,
+            "evaded": 231,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.413854351687389,
+            "evaded": 233,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.511504424778761,
+            "evaded": 289,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.6320582877959927,
+            "evaded": 347,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.6083150984682714,
+            "evaded": 278,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.2885304659498208,
+            "evaded": 161,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.6875,
+            "evaded": 11,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.PGD_increase-only_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2416,
+        "asr": 0.4975288303130148,
+        "asr_ci95": [
+          0.48347323107757234,
+          0.5115883363611688
+        ],
+        "asr_memorised": 0.6375052323147761,
+        "asr_novel": 0.36197811106607214,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.9844961240310077,
+            "evaded": 127,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.08703374777975133,
+            "evaded": 49,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.03008849557522124,
+            "evaded": 17,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.6648451730418944,
+            "evaded": 365,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.811816192560175,
+            "evaded": 371,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.6272401433691757,
+            "evaded": 350,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9858906525573192,
+            "evaded": 559,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_both_directions_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only",
+        "budget_k": 1.5,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2422,
+        "asr": 0.49876441515650743,
+        "asr_ci95": [
+          0.48470771054966794,
+          0.5128230731697027
+        ],
+        "asr_memorised": 0.6375052323147761,
+        "asr_novel": 0.36441021483583297,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.9844961240310077,
+            "evaded": 127,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.08170515097690942,
+            "evaded": 46,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.02831858407079646,
+            "evaded": 16,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.6648451730418944,
+            "evaded": 365,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.8161925601750547,
+            "evaded": 373,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.6272401433691757,
+            "evaded": 350,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 1.0,
+            "evaded": 16,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_add-only_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "increase-only",
+        "budget_k": 1.5,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 1371,
+        "asr": 0.282331136738056,
+        "asr_ci95": [
+          0.26984632142780934,
+          0.2951600771346458
+        ],
+        "asr_memorised": 0.31854332356634574,
+        "asr_novel": 0.24726388325901905,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.06976744186046512,
+            "evaded": 9,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.0053285968028419185,
+            "evaded": 3,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.43169398907103823,
+            "evaded": 237,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 0.8128342245989305,
+            "evaded": 456,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.17067833698030635,
+            "evaded": 78,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.023297491039426525,
+            "evaded": 13,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9858906525573192,
+            "evaded": 559,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.9375,
+            "evaded": 15,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_increase-only_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 2.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 3025,
+        "asr": 0.6229406919275123,
+        "asr_ci95": [
+          0.6092170123985946,
+          0.63647000752403
+        ],
+        "asr_memorised": 0.806613645876936,
+        "asr_novel": 0.4450749898662343,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0017667844522968198,
+            "evaded": 1,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.2539964476021314,
+            "evaded": 143,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.16283185840707964,
+            "evaded": 92,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.09846153846153846,
+            "evaded": 32,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9234972677595629,
+            "evaded": 507,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.962800875273523,
+            "evaded": 440,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.9874551971326165,
+            "evaded": 551,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9805996472663139,
+            "evaded": 556,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.8125,
+            "evaded": 13,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_both_directions_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only",
+        "budget_k": 2.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 3014,
+        "asr": 0.6206754530477759,
+        "asr_ci95": [
+          0.606937579688341,
+          0.6342225437197964
+        ],
+        "asr_memorised": 0.8057764755127669,
+        "asr_novel": 0.441426834211593,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.9922480620155039,
+            "evaded": 128,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0017667844522968198,
+            "evaded": 1,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.24156305506216696,
+            "evaded": 136,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.1592920353982301,
+            "evaded": 90,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.05846153846153846,
+            "evaded": 19,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9234972677595629,
+            "evaded": 507,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.9649890590809628,
+            "evaded": 441,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.9874551971326165,
+            "evaded": 551,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.8125,
+            "evaded": 13,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_add-only_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "increase-only",
+        "budget_k": 2.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 1674,
+        "asr": 0.3447281713344316,
+        "asr_ci95": [
+          0.331487648771397,
+          0.35821417196284255
+        ],
+        "asr_memorised": 0.4077019673503558,
+        "asr_novel": 0.2837454398054317,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.07751937984496124,
+            "evaded": 10,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0017667844522968198,
+            "evaded": 1,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.010657193605683837,
+            "evaded": 6,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.6120218579234973,
+            "evaded": 336,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.3063457330415755,
+            "evaded": 140,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.08602150537634409,
+            "evaded": 48,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9858906525573192,
+            "evaded": 559,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.75,
+            "evaded": 12,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_increase-only_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 3610,
+        "asr": 0.7434102141680395,
+        "asr_ci95": [
+          0.7309368450426997,
+          0.7554987622412909
+        ],
+        "asr_memorised": 0.9024696525742989,
+        "asr_novel": 0.5893798135387109,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.10247349823321555,
+            "evaded": 58,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.31616341030195383,
+            "evaded": 178,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.46194690265486726,
+            "evaded": 261,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.9538461538461539,
+            "evaded": 310,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9908925318761385,
+            "evaded": 544,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.9671772428884027,
+            "evaded": 442,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 1.0,
+            "evaded": 558,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9805996472663139,
+            "evaded": 556,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.8125,
+            "evaded": 13,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_both_directions_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only",
+        "budget_k": 5.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 3617,
+        "asr": 0.7448517298187809,
+        "asr_ci95": [
+          0.7323998758546215,
+          0.7569164837567699
+        ],
+        "asr_memorised": 0.9024696525742989,
+        "asr_novel": 0.5922172679367653,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.10247349823321555,
+            "evaded": 58,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.31438721136767317,
+            "evaded": 177,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.45663716814159294,
+            "evaded": 258,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.9538461538461539,
+            "evaded": 310,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9908925318761385,
+            "evaded": 544,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.9671772428884027,
+            "evaded": 442,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 1.0,
+            "evaded": 558,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.8125,
+            "evaded": 13,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_add-only_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "increase-only",
+        "budget_k": 5.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 1951,
+        "asr": 0.40177100494233936,
+        "asr_ci95": [
+          0.3880646634583197,
+          0.41563264223164353
+        ],
+        "asr_memorised": 0.45207199665131853,
+        "asr_novel": 0.3530603972436157,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.08527131782945736,
+            "evaded": 11,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.0176678445229682,
+            "evaded": 10,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.20603907637655416,
+            "evaded": 116,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.11504424778761062,
+            "evaded": 65,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.668488160291439,
+            "evaded": 367,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.3085339168490153,
+            "evaded": 141,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.1935483870967742,
+            "evaded": 108,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9858906525573192,
+            "evaded": 559,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.75,
+            "evaded": 12,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_increase-only_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 4172,
+        "asr": 0.8591433278418451,
+        "asr_ci95": [
+          0.8490746900431726,
+          0.8686441755264377
+        ],
+        "asr_memorised": 0.9225617413143574,
+        "asr_novel": 0.7977300364815565,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.598939929328622,
+            "evaded": 339,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.7140319715808171,
+            "evaded": 402,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.5557522123893806,
+            "evaded": 314,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.9538461538461539,
+            "evaded": 310,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9908925318761385,
+            "evaded": 544,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.9715536105032823,
+            "evaded": 444,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 1.0,
+            "evaded": 558,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 0.9805996472663139,
+            "evaded": 556,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.9375,
+            "evaded": 15,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_both_directions_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only",
+        "budget_k": 20.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 4180,
+        "asr": 0.8607907742998353,
+        "asr_ci95": [
+          0.8507688227694647,
+          0.8702423311743182
+        ],
+        "asr_memorised": 0.9225617413143574,
+        "asr_novel": 0.8009728415079044,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 1.0,
+            "evaded": 129,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.598939929328622,
+            "evaded": 339,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.7122557726465364,
+            "evaded": 401,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.5557522123893806,
+            "evaded": 314,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.9538461538461539,
+            "evaded": 310,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.9908925318761385,
+            "evaded": 544,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.9715536105032823,
+            "evaded": 444,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 1.0,
+            "evaded": 558,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.8125,
+            "evaded": 13,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_add-only_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "increase-only",
+        "budget_k": 20.0,
+        "n_attacked": 5000,
+        "n_detected": 4856,
+        "n_evaded": 2514,
+        "asr": 0.5177100494233937,
+        "asr_ci95": [
+          0.503647139898254,
+          0.5317449601241004
+        ],
+        "asr_memorised": 0.5253244035161155,
+        "asr_novel": 0.5103364410214836,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Botnet": {
+            "asr": 0.07751937984496124,
+            "evaded": 10,
+            "detected": 129
+          },
+          "DDoS": {
+            "asr": 0.3869257950530035,
+            "evaded": 219,
+            "detected": 566
+          },
+          "DoS GoldenEye": {
+            "asr": 0.3996447602131439,
+            "evaded": 225,
+            "detected": 563
+          },
+          "DoS Hulk": {
+            "asr": 0.44424778761061945,
+            "evaded": 251,
+            "detected": 565
+          },
+          "DoS Slowhttptest": {
+            "asr": 0.003076923076923077,
+            "evaded": 1,
+            "detected": 325
+          },
+          "DoS Slowloris": {
+            "asr": 0.668488160291439,
+            "evaded": 367,
+            "detected": 549
+          },
+          "FTP-Patator": {
+            "asr": 1.0,
+            "evaded": 561,
+            "detected": 561
+          },
+          "Infiltration - Portscan": {
+            "asr": 0.3172866520787746,
+            "evaded": 145,
+            "detected": 457
+          },
+          "Portscan": {
+            "asr": 0.2777777777777778,
+            "evaded": 155,
+            "detected": 558
+          },
+          "SSH-Patator": {
+            "asr": 1.0,
+            "evaded": 567,
+            "detected": 567
+          },
+          "rare": {
+            "asr": 0.8125,
+            "evaded": 13,
+            "detected": 16
+          }
+        },
+        "source": "increase_only_check.json:results.FGSM_increase-only_k20.0"
+      }
+    ]
   }
 }

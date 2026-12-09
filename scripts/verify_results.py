@@ -122,7 +122,7 @@ def _expand(source):
 
 
 def level3(summary, rdir):
-    print("\n[3] traceability of attack and defence rows")
+    print("\n[3] traceability of attack, defence and simulation rows")
     bad = 0
     for r in summary["attack_results"]:
         rec = _get(rdir, r["source"])
@@ -157,6 +157,40 @@ def level3(summary, rdir):
             print(f"        mismatch: {r['model']} {r['attack']} <- {r['source']}")
     check(bad == 0, f"{len(summary['robustness_table'])} defence rows recompute from recorded counts",
           f"{bad} mismatches" if bad else "")
+
+    sim = summary.get("attacker_simulation")
+    if sim:
+        bad = 0
+        for r in sim["rows"]:
+            rec = _get(rdir, r["source"])
+            o = rec["overall"]
+            ok = (close(o["asr"], r["asr"]) and o["evaded"] == r["n_evaded"]
+                  and o["denominator"] == r["n_detected"]
+                  and close(o["asr"], o["evaded"] / o["denominator"])
+                  and close(rec["novel"]["asr"], r["asr_novel"])
+                  and close(rec["memorised"]["asr"], r["asr_memorised"])
+                  and rec["attacker_model"] == r["attacker_model"] and rec["k"] == r["budget_k"])
+            lo, hi = r["asr_ci95"]
+            ok &= lo <= r["asr"] <= hi
+            for f, pf in r["per_family"].items():
+                ok &= close(rec["per_family"][f]["asr"], pf["asr"])
+            if not ok:
+                bad += 1
+                print(f"        mismatch: {r['attack']} {r['attacker_model']} k={r['budget_k']} <- {r['source']}")
+        check(bad == 0, f"{len(sim['rows'])} simulation rows equal their sources",
+              f"{bad} mismatches" if bad else "")
+        # the standard attacker model must agree with the main white-box rows
+        main = {r["source"].split("results.")[1]: r["valid_attack_success"]
+                for r in summary["attack_results"] if r["source"].startswith("attack_summary.json")}
+        bad = 0
+        for r in sim["rows"]:
+            if r["attacker_model"] == "both directions":
+                ref = main.get(f"{r['attack']}_consistent_k{r['budget_k']}")
+                if ref is None or not close(ref, r["asr"]):
+                    bad += 1
+        n_std = sum(r["attacker_model"] == "both directions" for r in sim["rows"])
+        check(bad == 0, f"{n_std} standard-budget simulation rows equal the white-box attack rows",
+              f"{bad} mismatches" if bad else "")
 
 
 # --------------------------------------------------------------------------- #

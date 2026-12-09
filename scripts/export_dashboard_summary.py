@@ -35,6 +35,16 @@ Sections written (the keys dashboard/app.py reads):
                     accuracy with attack-sample accuracy distorts DRR.
                     clean_accuracy_cost_of_defense = full-test accuracy drop.
 
+  attacker_simulation
+                    white-box attacks on the MLP replayed under three attacker models
+                    (increase_only_check.json): "both directions" (the standard budget),
+                    "add-only" (totals and maxima may only grow) and "increase-only"
+                    (every attacker-controlled feature may only grow). One row per
+                    attack x attacker model x budget k, with the per-family and
+                    memorised/novel splits. asr_ci95 is a Wilson 95% interval derived
+                    from the recorded evaded/denominator counts. These are recorded
+                    results of simulated attacks, not estimates.
+
 Budgets: the experiments bound perturbations by a relative multiplier k (each
 attacker-controlled feature within [x/k, x*k]), not an L-inf epsilon. k is put in
 the attack name and in `budget_k`; the dashboard's "Epsilon" column is left empty
@@ -220,6 +230,64 @@ def robustness_rows(rdir):
 
 
 # --------------------------------------------------------------------------- #
+ATTACKER_MODELS = {
+    "both directions": "Standard budget: each attacker-controlled feature may move "
+                       "anywhere in [x/k, x*k].",
+    "add-only": "The attacker only adds traffic: totals and maxima may only grow; "
+                "minima may move either way (an injected small packet or short gap "
+                "lowers a minimum).",
+    "increase-only": "Strictest: every attacker-controlled feature may only grow.",
+}
+
+
+def wilson(evaded, n, z=1.96):
+    if not n:
+        return None
+    p = evaded / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [max(0.0, c - h), min(1.0, c + h)]
+
+
+def simulation_section(rdir):
+    path = os.path.join(rdir, "increase_only_check.json")
+    if not os.path.exists(path):
+        return None                     # optional: the check may not have been run
+    d = _load(rdir, "increase_only_check.json")
+    cfg = d["config"]
+    rows = []
+    for key, v in d["results"].items():
+        o = v["overall"]
+        rows.append({
+            "model": "MLP", "attack": v["attack"], "attacker_model": v["attacker_model"],
+            "budget_k": v["k"], "n_attacked": cfg["n_samples"],
+            "n_detected": o["denominator"], "n_evaded": o["evaded"],
+            "asr": _num(o["asr"]), "asr_ci95": wilson(o["evaded"], o["denominator"]),
+            "asr_memorised": _num(v["memorised"]["asr"]),
+            "asr_novel": _num(v["novel"]["asr"]),
+            "valid_fraction": _num(v["valid_fraction"]),
+            "direction_ok_fraction": _num(v["direction_ok_fraction"]),
+            "per_family": {f: {"asr": _num(r["asr"]), "evaded": r["evaded"],
+                               "detected": r["denominator"]}
+                           for f, r in v["per_family"].items()},
+            "source": f"increase_only_check.json:results.{key}",
+        })
+    return {
+        "title": "Attacker-model simulation (white-box, MLP)",
+        "description": ("The white-box PGD and FGSM attacks on the MLP were re-run with "
+                        "the attacker restricted in which direction it may change each "
+                        "feature. A sample counts as an evasion only if the final flow is "
+                        "valid and obeys the direction rule."),
+        "attacker_models": ATTACKER_MODELS,
+        "settings": {"eps": cfg["eps"], "steps": cfg["steps"], "seed": cfg["seed"],
+                     "n_samples": cfg["n_samples"], "k_values": cfg["k_values"],
+                     "reproduces_attack_summary": cfg["reproduces_attack_summary"]},
+        "rows": rows,
+    }
+
+
+# --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -246,6 +314,7 @@ def main():
         "clean_metrics": clean["clean"],
         "attack_results": attack_rows(rdir),
         "robustness_table": robustness_rows(rdir),
+        "attacker_simulation": simulation_section(rdir),
         "provenance": {
             "generated_by": "scripts/export_dashboard_summary.py",
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -265,9 +334,11 @@ def main():
 
     with open(out_path, "w") as fh:
         json.dump(summary, fh, indent=2)
+    sim = summary["attacker_simulation"]
     print(f"wrote {out_path}: {len(summary['clean_metrics'])} models, "
           f"{len(summary['attack_results'])} attack rows, "
-          f"{len(summary['robustness_table'])} defence rows")
+          f"{len(summary['robustness_table'])} defence rows, "
+          f"{len(sim['rows']) if sim else 0} simulation rows")
 
 
 if __name__ == "__main__":
