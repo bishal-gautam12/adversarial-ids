@@ -132,12 +132,14 @@ adversarial-ids/
 │   ├── build_eval_artifacts.py   # bounds, novelty, families, clean_per_family (+ checks)
 │   ├── export_dashboard_summary.py  # experiment JSONs -> results/<dataset>/summary.json
 │   ├── verify_results.py         # re-derives every dashboard number; exits non-zero on mismatch
+│   ├── validate_constraints.py   # checks every formula/inequality on raw CSV rows
 │   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
 ├── experiments/             # stages 6-8: every attack/defence number comes from here
 │   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep
 │   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM
+│   ├── run_oracle.py             # feasible-box random-search oracle, all four models
 │   ├── check_eps_vs_k.py         # oracle validity + is eps or k the binding budget?
 │   ├── run_defense.py            # adversarial training: RandomForest, XGBoost
 │   ├── run_control.py            # control: same data, no adversarial rows (trees)
@@ -194,8 +196,10 @@ python scripts/build_eval_artifacts.py --write    # write only the ones that are
 
 ```bash
 python experiments/run_attacks.py          # -> attack_summary.json
+python scripts/validate_constraints.py     # -> constraint_validation.json (needs the raw CSVs)
 python experiments/run_blackbox.py         # -> blackbox_summary.json
-python experiments/check_eps_vs_k.py       # -> eps_vs_k_check.json
+python experiments/run_oracle.py           # -> feasible_box_oracle.json
+python experiments/check_eps_vs_k.py       # -> eps_vs_k_check.json (reads the oracle file)
 python experiments/run_defense.py          # -> models_adv/{RandomForest,XGBoost}.joblib, defense_summary.json
 python experiments/run_control.py          # -> models_adv/*_control.joblib, control_ablation.json
 python experiments/eval_hardened.py        # -> hardened_budget_sweep.json
@@ -214,12 +218,15 @@ file, not from `config.yaml`.
 - Reproducible: stages 1-5 (given the raw CSVs and the saved split), the
   evaluation artifacts (checked by `build_eval_artifacts.py`), and every
   `experiments/` output listed above.
-- **No producer in the repository** (made by code that was not kept):
-  `feasible_box_oracle.json`, `constraint_validation.json`, and the figures
-  `novelty.png`, `per_family_detection.png`, `split_composition.png`,
-  `feature_importance_tiers.png`. `constraint_validation.json` also predates
-  the current schema (it lists 3 Tier A / 12 Tier B features; `schema.py` now
-  has 11 / 13).
+- `feasible_box_oracle.json` is produced by `experiments/run_oracle.py` and
+  `constraint_validation.json` by `scripts/validate_constraints.py` (both
+  rewritten after the original scripts were lost, and re-run under the current
+  constraint model: 11 Tier A / 14 Tier B features, 11 inequalities).
+  `experiments/check_eps_vs_k.py` reads the oracle's MLP value from
+  `feasible_box_oracle.json`, so run the oracle first.
+- **No producer in the repository** (made by code that was not kept): the
+  figures `novelty.png`, `per_family_detection.png`, `split_composition.png`,
+  `feature_importance_tiers.png`.
 - Cross-dataset validation (UNSW-NB15) is not supported yet: the raw UNSW CSVs
   have no header row and `schema.py` is CICIDS2017-specific.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;

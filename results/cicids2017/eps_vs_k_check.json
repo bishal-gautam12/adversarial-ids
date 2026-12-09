@@ -9,5 +9,6 @@
     "1.0": 0.42105263157894735,
     "2.0": 0.4263157894736842
   },
-  "oracle_asr": 0.5105
+  "oracle_asr": 0.531578947368421,
+  "oracle_source": "feasible_box_oracle.json"
 }

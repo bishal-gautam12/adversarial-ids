@@ -27,6 +27,10 @@ from src.models_neural import MLP
 
 R, K_MAIN, STEPS, SEED, N = "results/cicids2017", 1.5, 40, 42, 200
 
+# The oracle's MLP result, read from its own file (experiments/run_oracle.py)
+# rather than hard-coded, so this check follows the current constraint model.
+ORACLE_ASR = json.load(open(f"{R}/feasible_box_oracle.json"))["results"]["MLP"]["oracle_asr"]
+
 names = json.load(open(f"{R}/processed/feature_names.json"))
 sc    = joblib.load(f"{R}/processed/scaler.joblib")
 B     = joblib.load(f"{R}/processed/bounds.joblib")
@@ -110,7 +114,7 @@ for eps in (0.05, 0.1, 0.3, 0.5, 1.0, 2.0):
     print(f"  {eps:>6.2f} {r['overall']['asr']:>9.4f} "
           f"{r['valid_fraction']:>8.4f} {r['raw_evasion']:>11.4f} {l2:>10.6f}")
 
-print(f"\n  oracle (random search, no eps limit, same k): 0.5105")
+print(f"\n  oracle (random search, no eps limit, same k): {ORACLE_ASR:.4f}")
 
 hi = results[max(results)]
 if hi > 0.45:
@@ -129,7 +133,8 @@ else:
 json.dump({"validity_found": float(valid[found].mean()),
            "n_found": int(found.sum()),
            "pgd_asr_by_eps": {str(k): float(v) for k, v in results.items()},
-           "oracle_asr": 0.5105},
+           "oracle_asr": ORACLE_ASR,
+           "oracle_source": "feasible_box_oracle.json"},
           open(f"{R}/eps_vs_k_check.json", "w"), indent=2)
 print(f"\nwrote {R}/eps_vs_k_check.json")
 
