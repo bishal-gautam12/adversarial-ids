@@ -20,6 +20,9 @@ Sections written (the keys dashboard/app.py reads):
                     the attack, invalid samples counted as failures).
                     raw_attack_success = evasion before the validity filter, where the
                     experiment recorded it (white-box only).
+                    n_detected / n_evaded are the recorded counts behind the ASR, and
+                    asr_ci95 is a Wilson 95% interval derived from them (also in
+                    robustness_table as undefended_/defended_asr_ci95).
   robustness_table  undefended vs adversarially trained model on the SAME evaluation
                     sample of n attack flows. All three accuracies are malicious-flow
                     detection rates on that sample (src.metrics.accuracy_on_malicious):
@@ -80,6 +83,25 @@ def _num(x):
     return x if isinstance(x, (int, float)) and math.isfinite(x) else None
 
 
+def wilson(evaded, n, z=1.96):
+    """Wilson 95% interval for evaded / n (derived from recorded counts)."""
+    if not n:
+        return None
+    p = evaded / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [max(0.0, c - h), min(1.0, c + h)]
+
+
+def _counts(rec):
+    """n_detected / n_evaded / asr_ci95 from a recorded {asr, evaded, denominator}."""
+    if not isinstance(rec, dict) or "denominator" not in rec:
+        return {"n_detected": None, "n_evaded": None, "asr_ci95": None}
+    return {"n_detected": rec["denominator"], "n_evaded": rec["evaded"],
+            "asr_ci95": wilson(rec["evaded"], rec["denominator"])}
+
+
 # --------------------------------------------------------------------------- #
 def attack_rows(rdir):
     rows = []
@@ -96,7 +118,7 @@ def attack_rows(rdir):
             "budget_k": k, "perturbation_budget": None,
             "n_attacked": n, "n_valid": round(v["valid_fraction"] * n),
             "raw_attack_success": _num(v.get("raw_evasion")),
-            "valid_attack_success": _num(v["overall"]["asr"]),
+            "valid_attack_success": _num(v["overall"]["asr"]), **_counts(v["overall"]),
             "source": f"attack_summary.json:results.{key}",
         })
 
@@ -111,7 +133,7 @@ def attack_rows(rdir):
             "threat_model": "black-box (transfer from MLP surrogate)",
             "budget_k": k, "perturbation_budget": None,
             "n_attacked": bc["n_transfer"], "n_valid": None,
-            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
             "source": f"blackbox_summary.json:transfer.{key}",
         })
     for key, v in b["query_based"].items():
@@ -126,7 +148,7 @@ def attack_rows(rdir):
             "threat_model": threat, "budget_k": bc["k_main"], "perturbation_budget": None,
             "n_attacked": bc["n_query"],
             "n_valid": round(vf * bc["n_query"]) if vf is not None else None,
-            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
             "source": f"blackbox_summary.json:query_based.{key}",
         })
 
@@ -155,7 +177,7 @@ def _random_row(model, k, v, n, source):
         "model": model, "attack": f"random_search_consistent (k={_k(k)})",
         "threat_model": "black-box (label queries, random search in feasible box)",
         "budget_k": k, "perturbation_budget": None, "n_attacked": n, "n_valid": None,
-        "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+        "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
         "source": source,
     }
 
@@ -174,6 +196,8 @@ def _defense_row(model, attack, k, und, dfd, n, clean_cost, source, threat):
         "undefended_attacked_accuracy": ua,
         "defended_attacked_accuracy": da,
         "undefended_asr": _num(und["asr"]), "defended_asr": _num(dfd["asr"]),
+        "undefended_asr_ci95": wilson(und["evaded"], und["denominator"]),
+        "defended_asr_ci95": wilson(dfd["evaded"], dfd["denominator"]),
         "defense_recovery_rate": drr,
         "clean_accuracy_cost_of_defense": clean_cost,
         "defense": "adversarial training",
@@ -238,16 +262,6 @@ ATTACKER_MODELS = {
                 "lowers a minimum).",
     "increase-only": "Strictest: every attacker-controlled feature may only grow.",
 }
-
-
-def wilson(evaded, n, z=1.96):
-    if not n:
-        return None
-    p = evaded / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return [max(0.0, c - h), min(1.0, c + h)]
 
 
 def simulation_section(rdir):

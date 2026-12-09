@@ -84,6 +84,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.997,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.FGSM_naive_kNone"
     },
     {
@@ -96,6 +102,12 @@
       "n_valid": 4998,
       "raw_attack_success": 0.803,
       "valid_attack_success": 0.7990115321252059,
+      "n_detected": 4856,
+      "n_evaded": 3880,
+      "asr_ci95": [
+        0.7875057217695423,
+        0.810044618142771
+      ],
       "source": "attack_summary.json:results.FGSM_consistent_kNone"
     },
     {
@@ -108,6 +120,12 @@
       "n_valid": 0,
       "raw_attack_success": 1.0,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.PGD_naive_kNone"
     },
     {
@@ -120,6 +138,12 @@
       "n_valid": 4998,
       "raw_attack_success": 0.6168,
       "valid_attack_success": 0.609349258649094,
+      "n_detected": 4856,
+      "n_evaded": 2959,
+      "asr_ci95": [
+        0.5955451265620257,
+        0.6229805142736757
+      ],
       "source": "attack_summary.json:results.PGD_consistent_kNone"
     },
     {
@@ -132,6 +156,12 @@
       "n_valid": 281,
       "raw_attack_success": 0.4404,
       "valid_attack_success": 0.03459637561779242,
+      "n_detected": 4856,
+      "n_evaded": 168,
+      "asr_ci95": [
+        0.029812869062295643,
+        0.04011566523396619
+      ],
       "source": "attack_summary.json:results.JSMA_naive_kNone"
     },
     {
@@ -144,6 +174,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.4572,
       "valid_attack_success": 0.4411037891268534,
+      "n_detected": 4856,
+      "n_evaded": 2142,
+      "asr_ci95": [
+        0.42719040998732205,
+        0.4551102806360102
+      ],
       "source": "attack_summary.json:results.JSMA_consistent_kNone"
     },
     {
@@ -156,6 +192,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.9126,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.FGSM_naive_k1.5"
     },
     {
@@ -168,6 +210,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.512,
       "valid_attack_success": 0.4975288303130148,
+      "n_detected": 4856,
+      "n_evaded": 2416,
+      "asr_ci95": [
+        0.48347323107757234,
+        0.5115883363611688
+      ],
       "source": "attack_summary.json:results.FGSM_consistent_k1.5"
     },
     {
@@ -180,6 +228,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.9932,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.PGD_naive_k1.5"
     },
     {
@@ -192,6 +246,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.4618,
       "valid_attack_success": 0.4462520593080725,
+      "n_detected": 4856,
+      "n_evaded": 2167,
+      "asr_ci95": [
+        0.43231821418355226,
+        0.4602708776090691
+      ],
       "source": "attack_summary.json:results.PGD_consistent_k1.5"
     },
     {
@@ -204,6 +264,12 @@
       "n_valid": 143,
       "raw_attack_success": 0.039,
       "valid_attack_success": 0.006177924217462933,
+      "n_detected": 4856,
+      "n_evaded": 30,
+      "asr_ci95": [
+        0.004330932501833982,
+        0.00880562733995181
+      ],
       "source": "attack_summary.json:results.JSMA_naive_k1.5"
     },
     {
@@ -216,6 +282,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.2616,
       "valid_attack_success": 0.2397034596375618,
+      "n_detected": 4856,
+      "n_evaded": 1164,
+      "asr_ci95": [
+        0.2279049008077688,
+        0.2519135360729724
+      ],
       "source": "attack_summary.json:results.JSMA_consistent_k1.5"
     },
     {
@@ -228,6 +300,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.9208,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.FGSM_naive_k2.0"
     },
     {
@@ -240,6 +318,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.6334,
       "valid_attack_success": 0.6229406919275123,
+      "n_detected": 4856,
+      "n_evaded": 3025,
+      "asr_ci95": [
+        0.6092170123985946,
+        0.63647000752403
+      ],
       "source": "attack_summary.json:results.FGSM_consistent_k2.0"
     },
     {
@@ -252,6 +336,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.9994,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.PGD_naive_k2.0"
     },
     {
@@ -264,6 +354,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.5696,
       "valid_attack_success": 0.5580724876441515,
+      "n_detected": 4856,
+      "n_evaded": 2710,
+      "asr_ci95": [
+        0.5440639217981713,
+        0.57198924339141
+      ],
       "source": "attack_summary.json:results.PGD_consistent_k2.0"
     },
     {
@@ -276,6 +372,12 @@
       "n_valid": 116,
       "raw_attack_success": 0.0534,
       "valid_attack_success": 0.0006177924217462932,
+      "n_detected": 4856,
+      "n_evaded": 3,
+      "asr_ci95": [
+        0.00021012311487490852,
+        0.0018149634640786112
+      ],
       "source": "attack_summary.json:results.JSMA_naive_k2.0"
     },
     {
@@ -288,6 +390,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.328,
       "valid_attack_success": 0.30807248764415157,
+      "n_detected": 4856,
+      "n_evaded": 1496,
+      "asr_ci95": [
+        0.2952425062897717,
+        0.3212058981191292
+      ],
       "source": "attack_summary.json:results.JSMA_consistent_k2.0"
     },
     {
@@ -300,6 +408,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.962,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.FGSM_naive_k5.0"
     },
     {
@@ -312,6 +426,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.7506,
       "valid_attack_success": 0.7434102141680395,
+      "n_detected": 4856,
+      "n_evaded": 3610,
+      "asr_ci95": [
+        0.7309368450426997,
+        0.7554987622412909
+      ],
       "source": "attack_summary.json:results.FGSM_consistent_k5.0"
     },
     {
@@ -324,6 +444,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.9998,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.PGD_naive_k5.0"
     },
     {
@@ -336,6 +462,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.7378,
       "valid_attack_success": 0.7302306425041186,
+      "n_detected": 4856,
+      "n_evaded": 3546,
+      "asr_ci95": [
+        0.717568565483016,
+        0.7425287348075944
+      ],
       "source": "attack_summary.json:results.PGD_consistent_k5.0"
     },
     {
@@ -348,6 +480,12 @@
       "n_valid": 125,
       "raw_attack_success": 0.2712,
       "valid_attack_success": 0.002471169686985173,
+      "n_detected": 4856,
+      "n_evaded": 12,
+      "asr_ci95": [
+        0.001414195906674095,
+        0.004314715093223514
+      ],
       "source": "attack_summary.json:results.JSMA_naive_k5.0"
     },
     {
@@ -360,6 +498,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.3724,
       "valid_attack_success": 0.35378912685337727,
+      "n_detected": 4856,
+      "n_evaded": 1718,
+      "asr_ci95": [
+        0.3404609531614678,
+        0.3673484536307206
+      ],
       "source": "attack_summary.json:results.JSMA_consistent_k5.0"
     },
     {
@@ -372,6 +516,12 @@
       "n_valid": 0,
       "raw_attack_success": 0.9708,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.FGSM_naive_k20.0"
     },
     {
@@ -384,6 +534,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.863,
       "valid_attack_success": 0.8591433278418451,
+      "n_detected": 4856,
+      "n_evaded": 4172,
+      "asr_ci95": [
+        0.8490746900431726,
+        0.8686441755264377
+      ],
       "source": "attack_summary.json:results.FGSM_consistent_k20.0"
     },
     {
@@ -396,6 +552,12 @@
       "n_valid": 0,
       "raw_attack_success": 1.0,
       "valid_attack_success": 0.0,
+      "n_detected": 4856,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000790478438638823
+      ],
       "source": "attack_summary.json:results.PGD_naive_k20.0"
     },
     {
@@ -408,6 +570,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.8588,
       "valid_attack_success": 0.8546128500823723,
+      "n_detected": 4856,
+      "n_evaded": 4150,
+      "asr_ci95": [
+        0.844418137363532,
+        0.8642469351771038
+      ],
       "source": "attack_summary.json:results.PGD_consistent_k20.0"
     },
     {
@@ -420,6 +588,12 @@
       "n_valid": 118,
       "raw_attack_success": 0.3026,
       "valid_attack_success": 0.001029654036243822,
+      "n_detected": 4856,
+      "n_evaded": 5,
+      "asr_ci95": [
+        0.0004398778442335808,
+        0.0024082808282630697
+      ],
       "source": "attack_summary.json:results.JSMA_naive_k20.0"
     },
     {
@@ -432,6 +606,12 @@
       "n_valid": 5000,
       "raw_attack_success": 0.4242,
       "valid_attack_success": 0.40712520593080725,
+      "n_detected": 4856,
+      "n_evaded": 1977,
+      "asr_ci95": [
+        0.3933853471130026,
+        0.4210118957930213
+      ],
       "source": "attack_summary.json:results.JSMA_consistent_k20.0"
     },
     {
@@ -444,6 +624,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 4926,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000779254246221623
+      ],
       "source": "blackbox_summary.json:transfer.RandomForest_naive_k1.5"
     },
     {
@@ -456,6 +642,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 4950,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0007754789737322243
+      ],
       "source": "blackbox_summary.json:transfer.XGBoost_naive_k1.5"
     },
     {
@@ -468,6 +660,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 4670,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0008219362847042142
+      ],
       "source": "blackbox_summary.json:transfer.SVM_naive_k1.5"
     },
     {
@@ -480,6 +678,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.004466098254161592,
+      "n_detected": 4926,
+      "n_evaded": 22,
+      "asr_ci95": [
+        0.002951247407075179,
+        0.006753242895412432
+      ],
       "source": "blackbox_summary.json:transfer.RandomForest_consistent_k1.5"
     },
     {
@@ -492,6 +696,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0038383838383838384,
+      "n_detected": 4950,
+      "n_evaded": 19,
+      "asr_ci95": [
+        0.002458719588554689,
+        0.005987573890025652
+      ],
       "source": "blackbox_summary.json:transfer.XGBoost_consistent_k1.5"
     },
     {
@@ -504,6 +714,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.09314775160599571,
+      "n_detected": 4670,
+      "n_evaded": 435,
+      "asr_ci95": [
+        0.0851429849200688,
+        0.10182133154285969
+      ],
       "source": "blackbox_summary.json:transfer.SVM_consistent_k1.5"
     },
     {
@@ -516,6 +732,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 4926,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.000779254246221623
+      ],
       "source": "blackbox_summary.json:transfer.RandomForest_naive_k20.0"
     },
     {
@@ -528,6 +750,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 4950,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0007754789737322243
+      ],
       "source": "blackbox_summary.json:transfer.XGBoost_naive_k20.0"
     },
     {
@@ -540,6 +768,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 4670,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0008219362847042142
+      ],
       "source": "blackbox_summary.json:transfer.SVM_naive_k20.0"
     },
     {
@@ -552,6 +786,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.3865205034510759,
+      "n_detected": 4926,
+      "n_evaded": 1904,
+      "asr_ci95": [
+        0.37301531448083286,
+        0.40020255118040865
+      ],
       "source": "blackbox_summary.json:transfer.RandomForest_consistent_k20.0"
     },
     {
@@ -564,6 +804,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.013535353535353536,
+      "n_detected": 4950,
+      "n_evaded": 67,
+      "asr_ci95": [
+        0.010672747540783204,
+        0.0171524457395187
+      ],
       "source": "blackbox_summary.json:transfer.XGBoost_consistent_k20.0"
     },
     {
@@ -576,6 +822,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.2462526766595289,
+      "n_detected": 4670,
+      "n_evaded": 1150,
+      "asr_ci95": [
+        0.23410790197654677,
+        0.25881457960691134
+      ],
       "source": "blackbox_summary.json:transfer.SVM_consistent_k20.0"
     },
     {
@@ -588,6 +840,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.020202020202020204,
+      "n_detected": 198,
+      "n_evaded": 4,
+      "asr_ci95": [
+        0.007883407186424475,
+        0.05078437983072165
+      ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_unseeded"
     },
     {
@@ -600,6 +858,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.020202020202020204,
+      "n_detected": 198,
+      "n_evaded": 4,
+      "asr_ci95": [
+        0.007883407186424475,
+        0.05078437983072165
+      ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_seeded"
     },
     {
@@ -612,6 +876,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.10050251256281408,
+      "n_detected": 199,
+      "n_evaded": 20,
+      "asr_ci95": [
+        0.06600484373320106,
+        0.15013228001261839
+      ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_unseeded"
     },
     {
@@ -624,6 +894,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.11557788944723618,
+      "n_detected": 199,
+      "n_evaded": 23,
+      "asr_ci95": [
+        0.07826094530558433,
+        0.1674559096196381
+      ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_seeded"
     },
     {
@@ -636,6 +912,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 168,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.02235547155054422
+      ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_SVM_unseeded"
     },
     {
@@ -648,6 +930,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 168,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.02235547155054422
+      ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_SVM_seeded"
     },
     {
@@ -660,6 +948,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 198,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.01903274647049964
+      ],
       "source": "blackbox_summary.json:query_based.ZOO_RandomForest"
     },
     {
@@ -672,6 +966,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.005025125628140704,
+      "n_detected": 199,
+      "n_evaded": 1,
+      "asr_ci95": [
+        0.0008875866694877336,
+        0.02791123960677907
+      ],
       "source": "blackbox_summary.json:query_based.ZOO_XGBoost"
     },
     {
@@ -684,6 +984,12 @@
       "n_valid": 200,
       "raw_attack_success": null,
       "valid_attack_success": 0.0,
+      "n_detected": 168,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.02235547155054422
+      ],
       "source": "blackbox_summary.json:query_based.ZOO_SVM"
     },
     {
@@ -696,6 +1002,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.053061224489795916,
+      "n_detected": 980,
+      "n_evaded": 52,
+      "asr_ci95": [
+        0.0406911518369531,
+        0.06892161509626055
+      ],
       "source": "hardened_budget_sweep.json:results.RandomForest_undefended_k1.5_s42"
     },
     {
@@ -708,6 +1020,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.22857142857142856,
+      "n_detected": 980,
+      "n_evaded": 224,
+      "asr_ci95": [
+        0.2033705742901178,
+        0.25589197366475624
+      ],
       "source": "hardened_budget_sweep.json:results.RandomForest_undefended_k5.0_s42"
     },
     {
@@ -720,6 +1038,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.3979591836734694,
+      "n_detected": 980,
+      "n_evaded": 390,
+      "asr_ci95": [
+        0.3677688133536124,
+        0.42894643023844564
+      ],
       "source": "hardened_budget_sweep.json:results.RandomForest_undefended_k20.0_s42"
     },
     {
@@ -732,6 +1056,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.27760891590678827,
+      "n_detected": 987,
+      "n_evaded": 274,
+      "asr_ci95": [
+        0.250573708372606,
+        0.30636859199104455
+      ],
       "source": "hardened_budget_sweep.json:results.XGBoost_undefended_k1.5_s42"
     },
     {
@@ -744,6 +1074,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.30192502532928067,
+      "n_detected": 987,
+      "n_evaded": 298,
+      "asr_ci95": [
+        0.27409659366274725,
+        0.33128937317594837
+      ],
       "source": "hardened_budget_sweep.json:results.XGBoost_undefended_k5.0_s42"
     },
     {
@@ -756,6 +1092,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.3080040526849038,
+      "n_detected": 987,
+      "n_evaded": 304,
+      "asr_ci95": [
+        0.2799923734625345,
+        0.33750450999492226
+      ],
       "source": "hardened_budget_sweep.json:results.XGBoost_undefended_k20.0_s42"
     },
     {
@@ -768,6 +1110,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.5447916666666667,
+      "n_detected": 960,
+      "n_evaded": 523,
+      "asr_ci95": [
+        0.5131732822046977,
+        0.5760529973001505
+      ],
       "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k1.5"
     },
     {
@@ -780,6 +1128,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.8802083333333334,
+      "n_detected": 960,
+      "n_evaded": 845,
+      "asr_ci95": [
+        0.8581367408147638,
+        0.8992491200984818
+      ],
       "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k5.0"
     },
     {
@@ -792,6 +1146,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.8958333333333334,
+      "n_detected": 960,
+      "n_evaded": 860,
+      "asr_ci95": [
+        0.8749057144892829,
+        0.9136055927628632
+      ],
       "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k20.0"
     },
     {
@@ -804,6 +1164,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.4394829612220917,
+      "n_detected": 851,
+      "n_evaded": 374,
+      "asr_ci95": [
+        0.4064818268204616,
+        0.47302801453494275
+      ],
       "source": "defense_svm_mlp_summary.json:results.SVM.original.random_k1.5"
     },
     {
@@ -816,6 +1182,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.7873090481786134,
+      "n_detected": 851,
+      "n_evaded": 670,
+      "asr_ci95": [
+        0.7585553491196687,
+        0.8134804526007903
+      ],
       "source": "defense_svm_mlp_summary.json:results.SVM.original.random_k5.0"
     },
     {
@@ -828,6 +1200,12 @@
       "n_valid": null,
       "raw_attack_success": null,
       "valid_attack_success": 0.8037602820211516,
+      "n_detected": 851,
+      "n_evaded": 684,
+      "asr_ci95": [
+        0.775736435434634,
+        0.8290539725193075
+      ],
       "source": "defense_svm_mlp_summary.json:results.SVM.original.random_k20.0"
     }
   ],
@@ -844,6 +1222,14 @@
       "defended_attacked_accuracy": 0.954,
       "undefended_asr": 0.053061224489795916,
       "defended_asr": 0.008316008316008316,
+      "undefended_asr_ci95": [
+        0.0406911518369531,
+        0.06892161509626055
+      ],
+      "defended_asr_ci95": [
+        0.0042197098484946915,
+        0.016323617338903328
+      ],
       "defense_recovery_rate": 0.49999999999999895,
       "clean_accuracy_cost_of_defense": 0.0005757234685036527,
       "defense": "adversarial training",
@@ -861,6 +1247,14 @@
       "defended_attacked_accuracy": 0.955,
       "undefended_asr": 0.22857142857142856,
       "defended_asr": 0.007276507276507277,
+      "undefended_asr_ci95": [
+        0.2033705742901178,
+        0.25589197366475624
+      ],
+      "defended_asr_ci95": [
+        0.003529089096455747,
+        0.0149435051674484
+      ],
       "defense_recovery_rate": 0.888392857142857,
       "clean_accuracy_cost_of_defense": 0.0005757234685036527,
       "defense": "adversarial training",
@@ -878,6 +1272,14 @@
       "defended_attacked_accuracy": 0.955,
       "undefended_asr": 0.3979591836734694,
       "defended_asr": 0.007276507276507277,
+      "undefended_asr_ci95": [
+        0.3677688133536124,
+        0.42894643023844564
+      ],
+      "defended_asr_ci95": [
+        0.003529089096455747,
+        0.0149435051674484
+      ],
       "defense_recovery_rate": 0.9358974358974358,
       "clean_accuracy_cost_of_defense": 0.0005757234685036527,
       "defense": "adversarial training",
@@ -895,6 +1297,14 @@
       "defended_attacked_accuracy": 0.956,
       "undefended_asr": 0.0163265306122449,
       "defended_asr": 0.006237006237006237,
+      "undefended_asr_ci95": [
+        0.010074115142968031,
+        0.02635613948338646
+      ],
+      "defended_asr_ci95": [
+        0.0028614792582626215,
+        0.013540382082147652
+      ],
       "defense_recovery_rate": -0.5,
       "clean_accuracy_cost_of_defense": 0.0005757234685036527,
       "defense": "adversarial training",
@@ -912,6 +1322,14 @@
       "defended_attacked_accuracy": 0.98,
       "undefended_asr": 0.27760891590678827,
       "defended_asr": 0.002036659877800407,
+      "undefended_asr_ci95": [
+        0.250573708372606,
+        0.30636859199104455
+      ],
+      "defended_asr_ci95": [
+        0.0005586916976709887,
+        0.0073955273168238335
+      ],
       "defense_recovery_rate": 0.9744525547445255,
       "clean_accuracy_cost_of_defense": 0.0005037580349406268,
       "defense": "adversarial training",
@@ -929,6 +1347,14 @@
       "defended_attacked_accuracy": 0.955,
       "undefended_asr": 0.30192502532928067,
       "defended_asr": 0.0274949083503055,
+      "undefended_asr_ci95": [
+        0.27409659366274725,
+        0.33128937317594837
+      ],
+      "defended_asr_ci95": [
+        0.018963798883162165,
+        0.03970850709378179
+      ],
       "defense_recovery_rate": 0.8926174496644295,
       "clean_accuracy_cost_of_defense": 0.0005037580349406268,
       "defense": "adversarial training",
@@ -946,6 +1372,14 @@
       "defended_attacked_accuracy": 0.953,
       "undefended_asr": 0.3080040526849038,
       "defended_asr": 0.029531568228105907,
+      "undefended_asr_ci95": [
+        0.2799923734625345,
+        0.33750450999492226
+      ],
+      "defended_asr_ci95": [
+        0.020639188545882953,
+        0.042090564388056945
+      ],
       "defense_recovery_rate": 0.888157894736842,
       "clean_accuracy_cost_of_defense": 0.0005037580349406268,
       "defense": "adversarial training",
@@ -963,6 +1397,14 @@
       "defended_attacked_accuracy": 0.981,
       "undefended_asr": 0.12056737588652482,
       "defended_asr": 0.0010183299389002036,
+      "undefended_asr_ci95": [
+        0.10170974535389961,
+        0.14236720902508487
+      ],
+      "defended_asr_ci95": [
+        0.00017977823729430076,
+        0.005745717298702556
+      ],
       "defense_recovery_rate": 0.9495798319327731,
       "clean_accuracy_cost_of_defense": 0.0005037580349406268,
       "defense": "adversarial training",
@@ -980,6 +1422,14 @@
       "defended_attacked_accuracy": 0.964,
       "undefended_asr": 0.475,
       "defended_asr": 0.004132231404958678,
+      "undefended_asr_ci95": [
+        0.4435726997804028,
+        0.5066265860773563
+      ],
+      "defended_asr_ci95": [
+        0.0016080560638924392,
+        0.010576645640582857
+      ],
       "defense_recovery_rate": 1.0087719298245614,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -997,6 +1447,14 @@
       "defended_attacked_accuracy": 0.966,
       "undefended_asr": 0.7833333333333333,
       "defended_asr": 0.002066115702479339,
+      "undefended_asr_ci95": [
+        0.7561706056046108,
+        0.8082374880074515
+      ],
+      "defended_asr_ci95": [
+        0.0005667745597778698,
+        0.007502030068466074
+      ],
       "defense_recovery_rate": 1.0079787234042554,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1014,6 +1472,14 @@
       "defended_attacked_accuracy": 0.965,
       "undefended_asr": 0.8979166666666667,
       "defended_asr": 0.0030991735537190084,
+      "undefended_asr_ci95": [
+        0.8771511252600952,
+        0.9155102415039043
+      ],
+      "defended_asr_ci95": [
+        0.0010545272599039339,
+        0.009072225906455685
+      ],
       "defense_recovery_rate": 1.005800464037123,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1031,6 +1497,14 @@
       "defended_attacked_accuracy": 0.965,
       "undefended_asr": 0.22083333333333333,
       "defended_asr": 0.0030991735537190084,
+      "undefended_asr_ci95": [
+        0.19573448179487601,
+        0.2481575436167684
+      ],
+      "defended_asr_ci95": [
+        0.0010545272599039339,
+        0.009072225906455685
+      ],
       "defense_recovery_rate": 1.0235849056603774,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1048,6 +1522,14 @@
       "defended_attacked_accuracy": 0.964,
       "undefended_asr": 0.3177083333333333,
       "defended_asr": 0.004132231404958678,
+      "undefended_asr_ci95": [
+        0.2890323318729064,
+        0.3478374608399211
+      ],
+      "defended_asr_ci95": [
+        0.0016080560638924392,
+        0.010576645640582857
+      ],
       "defense_recovery_rate": 1.0131147540983607,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1065,6 +1547,14 @@
       "defended_attacked_accuracy": 0.965,
       "undefended_asr": 0.3614583333333333,
       "defended_asr": 0.0030991735537190084,
+      "undefended_asr_ci95": [
+        0.3316751760271079,
+        0.39234586643464103
+      ],
+      "defended_asr_ci95": [
+        0.0010545272599039339,
+        0.009072225906455685
+      ],
       "defense_recovery_rate": 1.0144092219020173,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1082,6 +1572,14 @@
       "defended_attacked_accuracy": 0.937,
       "undefended_asr": 0.5447916666666667,
       "defended_asr": 0.03202479338842975,
+      "undefended_asr_ci95": [
+        0.5131732822046977,
+        0.5760529973001505
+      ],
+      "defended_asr_ci95": [
+        0.022651510942420336,
+        0.04509780129117821
+      ],
       "defense_recovery_rate": 0.9560229445506694,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1099,6 +1597,14 @@
       "defended_attacked_accuracy": 0.848,
       "undefended_asr": 0.8802083333333334,
       "defended_asr": 0.12396694214876033,
+      "undefended_asr_ci95": [
+        0.8581367408147638,
+        0.8992491200984818
+      ],
+      "defended_asr_ci95": [
+        0.10468098501644585,
+        0.1462257471094479
+      ],
       "defense_recovery_rate": 0.8674556213017751,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1116,6 +1622,14 @@
       "defended_attacked_accuracy": 0.836,
       "undefended_asr": 0.8958333333333334,
       "defended_asr": 0.13636363636363635,
+      "undefended_asr_ci95": [
+        0.8749057144892829,
+        0.9136055927628632
+      ],
+      "defended_asr_ci95": [
+        0.11617712269006988,
+        0.15942499189321194
+      ],
       "defense_recovery_rate": 0.8558139534883721,
       "clean_accuracy_cost_of_defense": -0.0010046374525388702,
       "defense": "adversarial training",
@@ -1133,6 +1647,14 @@
       "defended_attacked_accuracy": 0.602,
       "undefended_asr": 0.14806110458284372,
       "defended_asr": 0.2934272300469484,
+      "undefended_asr_ci95": [
+        0.12578139539253533,
+        0.17350399268403935
+      ],
+      "defended_asr_ci95": [
+        0.26383418663332087,
+        0.32487475203009536
+      ],
       "defense_recovery_rate": -0.9761904761904762,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1150,6 +1672,14 @@
       "defended_attacked_accuracy": 0.518,
       "undefended_asr": 0.3889541715628672,
       "defended_asr": 0.392018779342723,
+      "undefended_asr_ci95": [
+        0.3567680917399859,
+        0.42213831618400843
+      ],
+      "defended_asr_ci95": [
+        0.3597915874838784,
+        0.42521535772654373
+      ],
       "defense_recovery_rate": -0.006042296072507559,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1167,6 +1697,14 @@
       "defended_attacked_accuracy": 0.579,
       "undefended_asr": 0.3936545240893067,
       "defended_asr": 0.3204225352112676,
+      "undefended_asr_ci95": [
+        0.36137746593029557,
+        0.4268874009175508
+      ],
+      "defended_asr_ci95": [
+        0.2899545107872899,
+        0.3525026915735208
+      ],
       "defense_recovery_rate": 0.18805970149253717,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1184,6 +1722,14 @@
       "defended_attacked_accuracy": 0.837,
       "undefended_asr": 0.0011750881316098707,
       "defended_asr": 0.017605633802816902,
+      "undefended_asr_ci95": [
+        0.0002074566976410187,
+        0.006626090008555778
+      ],
+      "defended_asr_ci95": [
+        0.010697726239335117,
+        0.0288441702985289
+      ],
       "defense_recovery_rate": null,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1201,6 +1747,14 @@
       "defended_attacked_accuracy": 0.635,
       "undefended_asr": 0.0035252643948296123,
       "defended_asr": 0.2546948356807512,
+      "undefended_asr_ci95": [
+        0.0011995950219068413,
+        0.010313181146216002
+      ],
+      "defended_asr_ci95": [
+        0.22658500989176028,
+        0.28500685477104654
+      ],
       "defense_recovery_rate": null,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1218,6 +1772,14 @@
       "defended_attacked_accuracy": 0.635,
       "undefended_asr": 0.0035252643948296123,
       "defended_asr": 0.2546948356807512,
+      "undefended_asr_ci95": [
+        0.0011995950219068413,
+        0.010313181146216002
+      ],
+      "defended_asr_ci95": [
+        0.22658500989176028,
+        0.28500685477104654
+      ],
       "defense_recovery_rate": null,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1235,6 +1797,14 @@
       "defended_attacked_accuracy": 0.653,
       "undefended_asr": 0.4394829612220917,
       "defended_asr": 0.2335680751173709,
+      "undefended_asr_ci95": [
+        0.4064818268204616,
+        0.47302801453494275
+      ],
+      "defended_asr_ci95": [
+        0.2063920603858236,
+        0.2631359457311962
+      ],
       "defense_recovery_rate": 0.47058823529411775,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1252,6 +1822,14 @@
       "defended_attacked_accuracy": 0.506,
       "undefended_asr": 0.7873090481786134,
       "defended_asr": 0.4061032863849765,
+      "undefended_asr_ci95": [
+        0.7585553491196687,
+        0.8134804526007903
+      ],
+      "defended_asr_ci95": [
+        0.3736192419806289,
+        0.4394302755936511
+      ],
       "defense_recovery_rate": 0.4850746268656717,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1269,6 +1847,14 @@
       "defended_attacked_accuracy": 0.451,
       "undefended_asr": 0.8037602820211516,
       "defended_asr": 0.4706572769953052,
+      "undefended_asr_ci95": [
+        0.775736435434634,
+        0.8290539725193075
+      ],
+      "defended_asr_ci95": [
+        0.43734765215087335,
+        0.5042303220910892
+      ],
       "defense_recovery_rate": 0.4152046783625732,
       "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
       "defense": "adversarial training",
@@ -1277,7 +1863,7 @@
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-09T15:02:13Z",
+    "generated_utc": "2026-12-09T15:09:57Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."

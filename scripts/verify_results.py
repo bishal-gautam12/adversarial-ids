@@ -131,6 +131,11 @@ def level3(summary, rdir):
             stored != stored and r["valid_attack_success"] is None)       # NaN -> null
         if "raw_evasion" in rec:
             ok &= close(rec["raw_evasion"], r["raw_attack_success"])
+        cnt = rec["overall"] if "overall" in rec else rec
+        if r.get("n_detected") is not None:
+            ok &= cnt["evaded"] == r["n_evaded"] and cnt["denominator"] == r["n_detected"]
+            lo, hi = r["asr_ci95"]
+            ok &= lo - 1e-12 <= cnt["evaded"] / cnt["denominator"] <= hi + 1e-12
         if not ok:
             bad += 1
             print(f"        mismatch: {r['model']} {r['attack']} <- {r['source']}")
@@ -150,6 +155,9 @@ def level3(summary, rdir):
         # ASR itself must equal evaded / denominator in the source.
         ok &= close(und["asr"], und["evaded"] / und["denominator"])
         ok &= close(dfd["asr"], dfd["evaded"] / dfd["denominator"])
+        for key, rec in (("undefended_asr_ci95", und), ("defended_asr_ci95", dfd)):
+            lo, hi = r[key]
+            ok &= lo - 1e-12 <= rec["asr"] <= hi + 1e-12
         if r["defense_recovery_rate"] is not None:
             ok &= close((da - ua) / (clean - ua), r["defense_recovery_rate"])
         if not ok:

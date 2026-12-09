@@ -172,6 +172,10 @@ def attack_frame(summary: dict[str, Any]) -> pd.DataFrame:
                 "Validity Rate": (finite(item.get("n_valid")) / finite(item.get("n_attacked"))) if finite(item.get("n_valid")) is not None and finite(item.get("n_attacked")) else None,
                 "Raw ASR": finite(item.get("raw_attack_success")),
                 "Valid ASR": finite(item.get("valid_attack_success", item.get("asr"))),
+                "CI Low": finite((item.get("asr_ci95") or [None, None])[0]),
+                "CI High": finite((item.get("asr_ci95") or [None, None])[1]),
+                "Evaded": item.get("n_evaded"),
+                "Detected Before": item.get("n_detected"),
                 "Constraint": "Consistent" if "consistent" in str(item.get("attack", "")).lower() else ("Naive" if "naive" in str(item.get("attack", "")).lower() else "Constrained"),
             })
     for section, constraint in (("attacks_before", "Naive"), ("attacks_before_consistent", "Consistent")):
@@ -213,6 +217,12 @@ def defense_frame(summary: dict[str, Any]) -> pd.DataFrame:
                 "Defended Accuracy": defended,
                 "Robustness Before": undefended / clean if clean and undefended is not None else None,
                 "Robustness After": defended / clean if clean and defended is not None else None,
+                "Undefended ASR": finite(item.get("undefended_asr")),
+                "Undefended ASR CI Low": finite((item.get("undefended_asr_ci95") or [None, None])[0]),
+                "Undefended ASR CI High": finite((item.get("undefended_asr_ci95") or [None, None])[1]),
+                "Defended ASR": finite(item.get("defended_asr")),
+                "Defended ASR CI Low": finite((item.get("defended_asr_ci95") or [None, None])[0]),
+                "Defended ASR CI High": finite((item.get("defended_asr_ci95") or [None, None])[1]),
                 "DRR": finite(item.get("defense_recovery_rate", item.get("drr"))),
                 "Clean Cost": finite(item.get("clean_accuracy_cost_of_defense")),
             })
@@ -276,7 +286,9 @@ def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
 
 
 def styled_table(frame: pd.DataFrame, percent_columns: list[str], height: int | None = None) -> None:
-    formats = {column: st.column_config.NumberColumn(column, format="%.2f%%") for column in percent_columns if column in frame.columns}
+    # Values are fractions (0.446 = 44.6%). The "percent" preset multiplies by
+    # 100; a printf format such as "%.2f%%" does not and showed 44.6% as 0.45%.
+    formats = {column: st.column_config.NumberColumn(column, format="percent") for column in percent_columns if column in frame.columns}
     table_options: dict[str, Any] = {
         "hide_index": True,
         "use_container_width": True,
@@ -501,14 +513,20 @@ with attack_tab:
             if filtered.empty:
                 st.warning("No attack scenarios match the selected filters.")
             else:
-                plot = filtered.melt(id_vars=["Model", "Attack", "Constraint"], value_vars=["Raw ASR", "Valid ASR"], var_name="Measure", value_name="ASR")
+                plot = filtered.melt(id_vars=["Model", "Attack", "Constraint", "CI Low", "CI High"], value_vars=["Raw ASR", "Valid ASR"], var_name="Measure", value_name="ASR")
                 plot["Scenario"] = plot["Model"] + " · " + plot["Attack"]
-                fig = px.bar(plot, x="ASR", y="Scenario", color="Measure", barmode="group", orientation="h", text_auto=".1%", color_discrete_map={"Raw ASR": "#64748B", "Valid ASR": "#F97316"})
+                is_valid = plot["Measure"] == "Valid ASR"
+                plot["CI +"] = (plot["CI High"] - plot["ASR"]).where(is_valid)
+                plot["CI -"] = (plot["ASR"] - plot["CI Low"]).where(is_valid)
+                fig = px.bar(plot, x="ASR", y="Scenario", color="Measure", barmode="group", orientation="h", text_auto=".1%",
+                             error_x="CI +", error_x_minus="CI -",
+                             color_discrete_map={"Raw ASR": "#64748B", "Valid ASR": "#F97316"})
                 fig.update_xaxes(tickformat=".0%", range=[0, 1], title="Attack Success Rate")
                 fig.update_layout(height=max(390, 54 * len(filtered)))
                 st.plotly_chart(chart_layout(fig, max(390, 54 * len(filtered))), use_container_width=True, config={"displayModeBar": False})
         display_attack = filtered.copy()
-        styled_table(display_attack, ["Validity Rate", "Raw ASR", "Valid ASR"], height=420)
+        styled_table(display_attack, ["Validity Rate", "Raw ASR", "Valid ASR", "CI Low", "CI High"], height=420)
+        st.caption("CI Low / CI High: Wilson 95% interval for Valid ASR, from the recorded evaded / detected-before counts. Error bars on the chart show the same interval.")
 
 with simulation_tab:
     st.subheader("Attacker-Model Simulation")
@@ -608,7 +626,10 @@ with defense_tab:
         fig = px.bar(plot, x="Scenario", y="Accuracy", color="Condition", barmode="group", text_auto=".1%", color_discrete_map={"Clean Accuracy": "#60A5FA", "Undefended Accuracy": "#FB7185", "Defended Accuracy": "#2DD4BF"})
         fig.update_yaxes(tickformat=".0%", range=[0, 1.08])
         st.plotly_chart(chart_layout(fig), use_container_width=True, config={"displayModeBar": False})
-        styled_table(defense_df, ["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy", "Robustness Before", "Robustness After", "DRR", "Clean Cost"])
+        styled_table(defense_df, ["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy", "Robustness Before", "Robustness After",
+                                  "Undefended ASR", "Undefended ASR CI Low", "Undefended ASR CI High",
+                                  "Defended ASR", "Defended ASR CI Low", "Defended ASR CI High", "DRR", "Clean Cost"])
+        st.caption("ASR intervals are Wilson 95% intervals from the recorded counts. When the undefended and defended intervals overlap, the difference may be noise.")
 
 with matrix_tab:
     st.subheader("Decision Matrix")
