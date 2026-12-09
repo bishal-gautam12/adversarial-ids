@@ -1863,7 +1863,7 @@
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-09T15:09:57Z",
+    "generated_utc": "2026-12-09T18:13:05Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."
@@ -3715,5 +3715,1452 @@
         "source": "increase_only_check.json:results.FGSM_increase-only_k20.0"
       }
     ]
+  },
+  "svm_seed_variation": {
+    "title": "SVM defence across training seeds",
+    "description": "The SVM's adversarial training was repeated with different training seeds. Only the training randomness changes (which attack flows are perturbed into the training pool and which 200,000 clean rows are used); the evaluation flows and attacks are identical, so the original model scores the same in every run.",
+    "seeds": [
+      7,
+      42,
+      123
+    ],
+    "original_identical_across_runs": true,
+    "rule": "consistent = same sign in every seed and at least 3.0 points in each",
+    "rows": [
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.14806110458284372,
+        "n_evaded": 126,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.12578139539253533,
+          0.17350399268403935
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.3889541715628672,
+        "n_evaded": 331,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.3567680917399859,
+          0.42213831618400843
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.3936545240893067,
+        "n_evaded": 335,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.36137746593029557,
+          0.4268874009175508
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0011750881316098707,
+        "n_evaded": 1,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0002074566976410187,
+          0.006626090008555778
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0035252643948296123,
+        "n_evaded": 3,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0011995950219068413,
+          0.010313181146216002
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.0035252643948296123,
+        "n_evaded": 3,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0011995950219068413,
+          0.010313181146216002
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.4394829612220917,
+        "n_evaded": 374,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.4064818268204616,
+          0.47302801453494275
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.7873090481786134,
+        "n_evaded": 670,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.7585553491196687,
+          0.8134804526007903
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.8037602820211516,
+        "n_evaded": 684,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.775736435434634,
+          0.8290539725193075
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.4297423887587822,
+        "n_evaded": 367,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.39692775655027934,
+          0.46318627848835725
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.5515222482435597,
+        "n_evaded": 471,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.5180090982673602,
+          0.5845739427043062
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.5210772833723654,
+        "n_evaded": 445,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.4875527667218498,
+          0.5544130227665593
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.00936768149882904,
+        "n_evaded": 8,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.0047541838580564995,
+          0.018375494161755084
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.02576112412177986,
+        "n_evaded": 22,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.017072733183834794,
+          0.03869700332696161
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.026932084309133488,
+        "n_evaded": 23,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.018012128278221576,
+          0.04008904098193089
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.43676814988290397,
+        "n_evaded": 373,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.403859011141268,
+          0.470243620393505
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.8126463700234192,
+        "n_evaded": 694,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.7850971089910231,
+          0.8373954350870446
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.8149882903981265,
+        "n_evaded": 696,
+        "n_detected": 854,
+        "asr_ci95": [
+          0.7875541422280478,
+          0.839601267348732
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.0023446658851113715,
+        "n_evaded": 2,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.000643214150753268,
+          0.008508535717600463
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.10433763188745604,
+        "n_evaded": 89,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.08556575135427198,
+          0.1266573713325817
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.15123094958968347,
+        "n_evaded": 129,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.12875424336786462,
+          0.1768350277412879
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0023446658851113715,
+        "n_evaded": 2,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.000643214150753268,
+          0.008508535717600463
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0023446658851113715,
+        "n_evaded": 2,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.000643214150753268,
+          0.008508535717600463
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.0023446658851113715,
+        "n_evaded": 2,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.000643214150753268,
+          0.008508535717600463
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.1817116060961313,
+        "n_evaded": 155,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.15727957993179587,
+          0.2089976876518509
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.37397420867526376,
+        "n_evaded": 319,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.3421359728672816,
+          0.40694250324779035
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 7,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.41617819460726846,
+        "n_evaded": 355,
+        "n_detected": 853,
+        "asr_ci95": [
+          0.3835464185632142,
+          0.4495615911319268
+        ],
+        "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.14806110458284372,
+        "n_evaded": 126,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.12578139539253533,
+          0.17350399268403935
+        ],
+        "source": "svm_control_summary.json:results.original.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.3889541715628672,
+        "n_evaded": 331,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.3567680917399859,
+          0.42213831618400843
+        ],
+        "source": "svm_control_summary.json:results.original.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.3936545240893067,
+        "n_evaded": 335,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.36137746593029557,
+          0.4268874009175508
+        ],
+        "source": "svm_control_summary.json:results.original.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0011750881316098707,
+        "n_evaded": 1,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0002074566976410187,
+          0.006626090008555778
+        ],
+        "source": "svm_control_summary.json:results.original.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0035252643948296123,
+        "n_evaded": 3,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0011995950219068413,
+          0.010313181146216002
+        ],
+        "source": "svm_control_summary.json:results.original.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.0035252643948296123,
+        "n_evaded": 3,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0011995950219068413,
+          0.010313181146216002
+        ],
+        "source": "svm_control_summary.json:results.original.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.4394829612220917,
+        "n_evaded": 374,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.4064818268204616,
+          0.47302801453494275
+        ],
+        "source": "svm_control_summary.json:results.original.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.7873090481786134,
+        "n_evaded": 670,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.7585553491196687,
+          0.8134804526007903
+        ],
+        "source": "svm_control_summary.json:results.original.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.8037602820211516,
+        "n_evaded": 684,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.775736435434634,
+          0.8290539725193075
+        ],
+        "source": "svm_control_summary.json:results.original.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.13380281690140844,
+        "n_evaded": 114,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.11257871427578361,
+          0.15831440426390872
+        ],
+        "source": "svm_control_summary.json:results.control.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.4084507042253521,
+        "n_evaded": 348,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.3759265783364974,
+          0.4417967012984257
+        ],
+        "source": "svm_control_summary.json:results.control.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.42370892018779344,
+        "n_evaded": 361,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.39094303009906506,
+          0.4571597029300376
+        ],
+        "source": "svm_control_summary.json:results.control.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0011737089201877935,
+        "n_evaded": 1,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.00020721316853888417,
+          0.006618348944824149
+        ],
+        "source": "svm_control_summary.json:results.control.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0035211267605633804,
+        "n_evaded": 3,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.0011981862146575473,
+          0.010301137959348483
+        ],
+        "source": "svm_control_summary.json:results.control.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.004694835680751174,
+        "n_evaded": 4,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.001827169610224351,
+          0.012009035594103178
+        ],
+        "source": "svm_control_summary.json:results.control.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.43779342723004694,
+        "n_evaded": 373,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.4048329388239967,
+          0.47131236656896386
+        ],
+        "source": "svm_control_summary.json:results.control.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.863849765258216,
+        "n_evaded": 736,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.8391818864414592,
+          0.8852512329582055
+        ],
+        "source": "svm_control_summary.json:results.control.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.8650234741784038,
+        "n_evaded": 737,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.8404334554039323,
+          0.8863365450260536
+        ],
+        "source": "svm_control_summary.json:results.control.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.2934272300469484,
+        "n_evaded": 250,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.26383418663332087,
+          0.32487475203009536
+        ],
+        "source": "svm_control_summary.json:results.hardened.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.392018779342723,
+        "n_evaded": 334,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.3597915874838784,
+          0.42521535772654373
+        ],
+        "source": "svm_control_summary.json:results.hardened.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.3204225352112676,
+        "n_evaded": 273,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.2899545107872899,
+          0.3525026915735208
+        ],
+        "source": "svm_control_summary.json:results.hardened.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.017605633802816902,
+        "n_evaded": 15,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.010697726239335117,
+          0.0288441702985289
+        ],
+        "source": "svm_control_summary.json:results.hardened.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.2546948356807512,
+        "n_evaded": 217,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.22658500989176028,
+          0.28500685477104654
+        ],
+        "source": "svm_control_summary.json:results.hardened.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.2546948356807512,
+        "n_evaded": 217,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.22658500989176028,
+          0.28500685477104654
+        ],
+        "source": "svm_control_summary.json:results.hardened.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.2335680751173709,
+        "n_evaded": 199,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.2063920603858236,
+          0.2631359457311962
+        ],
+        "source": "svm_control_summary.json:results.hardened.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.4061032863849765,
+        "n_evaded": 346,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.3736192419806289,
+          0.4394302755936511
+        ],
+        "source": "svm_control_summary.json:results.hardened.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 42,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.4706572769953052,
+        "n_evaded": 401,
+        "n_detected": 852,
+        "asr_ci95": [
+          0.43734765215087335,
+          0.5042303220910892
+        ],
+        "source": "svm_control_summary.json:results.hardened.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.14806110458284372,
+        "n_evaded": 126,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.12578139539253533,
+          0.17350399268403935
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.3889541715628672,
+        "n_evaded": 331,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.3567680917399859,
+          0.42213831618400843
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.3936545240893067,
+        "n_evaded": 335,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.36137746593029557,
+          0.4268874009175508
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0011750881316098707,
+        "n_evaded": 1,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0002074566976410187,
+          0.006626090008555778
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0035252643948296123,
+        "n_evaded": 3,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0011995950219068413,
+          0.010313181146216002
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.0035252643948296123,
+        "n_evaded": 3,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0011995950219068413,
+          0.010313181146216002
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.4394829612220917,
+        "n_evaded": 374,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.4064818268204616,
+          0.47302801453494275
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.7873090481786134,
+        "n_evaded": 670,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.7585553491196687,
+          0.8134804526007903
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "original",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.8037602820211516,
+        "n_evaded": 684,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.775736435434634,
+          0.8290539725193075
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.08225616921269095,
+        "n_evaded": 70,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.06561938858189609,
+          0.1026475745607493
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.40658049353701525,
+        "n_evaded": 346,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.37406948115004585,
+          0.43993114773839376
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.41480611045828436,
+        "n_evaded": 353,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.3821584858482813,
+          0.4482194461568995
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0,
+        "n_evaded": 0,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0,
+          0.004493931975233774
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0023501762632197414,
+        "n_evaded": 2,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0006447263729374353,
+          0.008528435064222385
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.004700352526439483,
+        "n_evaded": 4,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.0018293184270795635,
+          0.012023072472006305
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.4371327849588719,
+        "n_evaded": 372,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.4041617120925533,
+          0.470668899800925
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.8072855464159812,
+        "n_evaded": 687,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.7794272192370456,
+          0.8323820329097847
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "control",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.8119858989424207,
+        "n_evaded": 691,
+        "n_detected": 851,
+        "asr_ci95": [
+          0.7843535115267352,
+          0.8368141995439474
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.random_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "asr": 0.009422850412249705,
+        "n_evaded": 8,
+        "n_detected": 849,
+        "asr_ci95": [
+          0.00478222660614394,
+          0.018483055012388738
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.pgd_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "asr": 0.08598351001177856,
+        "n_evaded": 73,
+        "n_detected": 849,
+        "asr_ci95": [
+          0.06894113876891637,
+          0.10675573155260641
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.pgd_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "asr": 0.14016489988221437,
+        "n_evaded": 119,
+        "n_detected": 849,
+        "asr_ci95": [
+          0.1184298215851243,
+          0.16514171151082227
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.pgd_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "asr": 0.0,
+        "n_evaded": 0,
+        "n_detected": 849,
+        "asr_ci95": [
+          4.336808689942018e-19,
+          0.004504470701241591
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.jsma_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "asr": 0.0,
+        "n_evaded": 0,
+        "n_detected": 849,
+        "asr_ci95": [
+          4.336808689942018e-19,
+          0.004504470701241591
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.jsma_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "asr": 0.0,
+        "n_evaded": 0,
+        "n_detected": 849,
+        "asr_ci95": [
+          4.336808689942018e-19,
+          0.004504470701241591
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.jsma_k20.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 1.5,
+        "asr": 0.20023557126030625,
+        "n_evaded": 170,
+        "n_detected": 849,
+        "asr_ci95": [
+          0.17469393819725923,
+          0.22847776449641807
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.random_k1.5"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 5.0,
+        "asr": 0.4122497055359246,
+        "n_evaded": 350,
+        "n_detected": 849,
+        "asr_ci95": [
+          0.3796057705759741,
+          0.44568417775675273
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.random_k5.0"
+      },
+      {
+        "model": "SVM",
+        "seed": 123,
+        "variant": "hardened",
+        "attack": "random",
+        "budget_k": 20.0,
+        "asr": 0.4734982332155477,
+        "n_evaded": 402,
+        "n_detected": 849,
+        "asr_ci95": [
+          0.4401068913669528,
+          0.5071283279281661
+        ],
+        "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.random_k20.0"
+      }
+    ],
+    "effects": [
+      {
+        "comparison": "hardened - original",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "points_by_seed": {
+          "7": -14.571643869773235,
+          "42": 14.536612546410465,
+          "123": -13.8638254170594
+        },
+        "mean_points": -4.63295224680739,
+        "consistent": false
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "points_by_seed": {
+          "7": -28.461653967541118,
+          "42": 0.3064607779855788,
+          "123": -30.297066155108865
+        },
+        "mean_points": -19.48408644822147,
+        "consistent": false
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "points_by_seed": {
+          "7": -24.24235744996232,
+          "42": -7.323198887803906,
+          "123": -25.34896242070923
+        },
+        "mean_points": -18.971506252825154,
+        "consistent": true
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "points_by_seed": {
+          "7": 0.11695777535015008,
+          "42": 1.6430545671207033,
+          "123": -0.11750881316098707
+        },
+        "mean_points": 0.5475011764366221,
+        "consistent": false
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "points_by_seed": {
+          "7": -0.11805985097182409,
+          "42": 25.11695712859216,
+          "123": -0.35252643948296125
+        },
+        "mean_points": 8.21545694604579,
+        "consistent": false
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "points_by_seed": {
+          "7": -0.11805985097182409,
+          "42": 25.11695712859216,
+          "123": -0.35252643948296125
+        },
+        "mean_points": 8.21545694604579,
+        "consistent": false
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "random",
+        "budget_k": 1.5,
+        "points_by_seed": {
+          "7": -25.77713551259604,
+          "42": -20.591488610472076,
+          "123": -23.924738996178544
+        },
+        "mean_points": -23.431121039748888,
+        "consistent": true
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "random",
+        "budget_k": 5.0,
+        "points_by_seed": {
+          "7": -41.33348395033496,
+          "42": -38.12057617936369,
+          "123": -37.50593426426887
+        },
+        "mean_points": -38.98666479798917,
+        "consistent": true
+      },
+      {
+        "comparison": "hardened - original",
+        "attack": "random",
+        "budget_k": 20.0,
+        "points_by_seed": {
+          "7": -38.75820874138831,
+          "42": -33.31030050258464,
+          "123": -33.02620488056039
+        },
+        "mean_points": -35.03157137484445,
+        "consistent": true
+      },
+      {
+        "comparison": "control - original",
+        "attack": "pgd",
+        "budget_k": 1.5,
+        "points_by_seed": {
+          "7": 28.168128417593845,
+          "42": -1.4258287681435278,
+          "123": -6.580493537015276
+        },
+        "mean_points": 6.720602037478347,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "pgd",
+        "budget_k": 5.0,
+        "points_by_seed": {
+          "7": 16.256807668069246,
+          "42": 1.9496532662484911,
+          "123": 1.762632197414804
+        },
+        "mean_points": 6.656364377244181,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "pgd",
+        "budget_k": 20.0,
+        "points_by_seed": {
+          "7": 12.742275928305869,
+          "42": 3.0054396098486755,
+          "123": 2.1151586368977684
+        },
+        "mean_points": 5.954291391684104,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "jsma",
+        "budget_k": 1.5,
+        "points_by_seed": {
+          "7": 0.819259336721917,
+          "42": -0.0001379211422077248,
+          "123": -0.11750881316098707
+        },
+        "mean_points": 0.2338708674729074,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "jsma",
+        "budget_k": 5.0,
+        "points_by_seed": {
+          "7": 2.223585972695025,
+          "42": -0.0004137634266231961,
+          "123": -0.11750881316098709
+        },
+        "mean_points": 0.7018877987024715,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "jsma",
+        "budget_k": 20.0,
+        "points_by_seed": {
+          "7": 2.3406819914303876,
+          "42": 0.11695712859215615,
+          "123": 0.11750881316098705
+        },
+        "mean_points": 0.8583826443945103,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "random",
+        "budget_k": 1.5,
+        "points_by_seed": {
+          "7": -0.2714811339187717,
+          "42": -0.1689533992044745,
+          "123": -0.2350176263219761
+        },
+        "mean_points": -0.2251507198150741,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "random",
+        "budget_k": 5.0,
+        "points_by_seed": {
+          "7": 2.533732184480586,
+          "42": 7.654071707960264,
+          "123": 1.9976498237367801
+        },
+        "mean_points": 4.061817905392544,
+        "consistent": false
+      },
+      {
+        "comparison": "control - original",
+        "attack": "random",
+        "budget_k": 20.0,
+        "points_by_seed": {
+          "7": 1.1228008376974907,
+          "42": 6.126319215725218,
+          "123": 0.8225616921269108
+        },
+        "mean_points": 2.690560581849873,
+        "consistent": false
+      }
+    ],
+    "source": "svm_seed_summary.json"
   }
 }

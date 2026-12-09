@@ -48,6 +48,15 @@ Sections written (the keys dashboard/app.py reads):
                     from the recorded evaded/denominator counts. These are recorded
                     results of simulated attacks, not estimates.
 
+  svm_seed_variation
+                    the SVM defence repeated with several training seeds
+                    (svm_seed_summary.json, built by experiments/compare_svm_seeds.py
+                    from svm_control_summary.json and defense_svm_mlp_summary_s*.json).
+                    One row per seed x variant (original / control / hardened) x
+                    attack x k, each naming the experiment file it came from, plus the
+                    hardening and retraining effects per seed. The robustness_table's
+                    SVM rows are seed 42 only; this section shows how far they move.
+
 Budgets: the experiments bound perturbations by a relative multiplier k (each
 attacker-controlled feature within [x/k, x*k]), not an L-inf epsilon. k is put in
 the attack name and in `budget_k`; the dashboard's "Epsilon" column is left empty
@@ -301,6 +310,49 @@ def simulation_section(rdir):
     }
 
 
+def seed_variation_section(rdir):
+    if not os.path.exists(os.path.join(rdir, "svm_seed_summary.json")):
+        return None                     # optional: extra seeds may not have been run
+    d = _load(rdir, "svm_seed_summary.json")
+    rows = []
+    for seed, variants in d["per_seed"].items():
+        for variant, recs in variants.items():
+            for key, r in recs.items():
+                atk, kpart = key.split("_k")
+                src = (f"svm_control_summary.json:results.{variant}.{key}" if seed == "42"
+                       else f"{d['sources'][seed]}:results.SVM.{variant}.{key}")
+                rows.append({
+                    "model": "SVM", "seed": int(seed), "variant": variant,
+                    "attack": atk, "budget_k": float(kpart),
+                    "asr": _num(r["asr"]), "n_evaded": r["evaded"],
+                    "n_detected": r["denominator"], "asr_ci95": r["ci95"],
+                    "source": src,
+                })
+    effects = []
+    for variant, label in (("hardened", "hardened - original"), ("control", "control - original")):
+        for key, e in d["effects"].get(variant, {}).items():
+            atk, kpart = key.split("_k")
+            effects.append({
+                "comparison": label, "attack": atk, "budget_k": float(kpart),
+                "points_by_seed": e["points_by_seed"], "mean_points": e["mean"],
+                "consistent": e["consistent"],
+            })
+    return {
+        "title": "SVM defence across training seeds",
+        "description": ("The SVM's adversarial training was repeated with different "
+                        "training seeds. Only the training randomness changes (which "
+                        "attack flows are perturbed into the training pool and which "
+                        "200,000 clean rows are used); the evaluation flows and attacks "
+                        "are identical, so the original model scores the same in every run."),
+        "seeds": d["seeds"],
+        "original_identical_across_runs": d["original_identical_across_runs"],
+        "rule": d["rule"],
+        "rows": rows,
+        "effects": effects,
+        "source": "svm_seed_summary.json",
+    }
+
+
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -329,6 +381,7 @@ def main():
         "attack_results": attack_rows(rdir),
         "robustness_table": robustness_rows(rdir),
         "attacker_simulation": simulation_section(rdir),
+        "svm_seed_variation": seed_variation_section(rdir),
         "provenance": {
             "generated_by": "scripts/export_dashboard_summary.py",
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -352,7 +405,8 @@ def main():
     print(f"wrote {out_path}: {len(summary['clean_metrics'])} models, "
           f"{len(summary['attack_results'])} attack rows, "
           f"{len(summary['robustness_table'])} defence rows, "
-          f"{len(sim['rows']) if sim else 0} simulation rows")
+          f"{len(sim['rows']) if sim else 0} simulation rows, "
+          f"{len(summary['svm_seed_variation']['rows']) if summary['svm_seed_variation'] else 0} SVM seed rows")
 
 
 if __name__ == "__main__":

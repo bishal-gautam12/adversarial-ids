@@ -200,6 +200,40 @@ def level3(summary, rdir):
         check(bad == 0, f"{n_std} standard-budget simulation rows equal the white-box attack rows",
               f"{bad} mismatches" if bad else "")
 
+    sv = summary.get("svm_seed_variation")
+    if sv:
+        bad = 0
+        asr = {}
+        for r in sv["rows"]:
+            rec = _get(rdir, r["source"])
+            ok = (close(rec["asr"], r["asr"]) and rec["evaded"] == r["n_evaded"]
+                  and rec["denominator"] == r["n_detected"]
+                  and close(rec["asr"], rec["evaded"] / rec["denominator"]))
+            lo, hi = r["asr_ci95"]
+            ok &= lo - 1e-12 <= r["asr"] <= hi + 1e-12
+            if not ok:
+                bad += 1
+                print(f"        mismatch: seed {r['seed']} {r['variant']} {r['attack']} k={r['budget_k']} <- {r['source']}")
+            asr[(r["seed"], r["variant"], r["attack"], r["budget_k"])] = r["asr"]
+        check(bad == 0, f"{len(sv['rows'])} SVM seed rows equal their source runs",
+              f"{bad} mismatches" if bad else "")
+        # the original model is shared, so it must score identically in every run
+        seeds = sorted({r["seed"] for r in sv["rows"]})
+        diff = [k for k, v in asr.items() if k[1] == "original"
+                and not close(v, asr[(seeds[0], "original", k[2], k[3])])]
+        check(not diff, f"original SVM identical across {len(seeds)} seed runs",
+              f"{len(diff)} differences" if diff else "")
+        # effects recompute from the rows
+        bad = 0
+        for e in sv["effects"]:
+            var = e["comparison"].split(" ")[0]
+            for s, pts in e["points_by_seed"].items():
+                want = 100 * (asr[(int(s), var, e["attack"], e["budget_k"])]
+                              - asr[(int(s), "original", e["attack"], e["budget_k"])])
+                bad += not close(want, pts)
+        check(bad == 0, f"{len(sv['effects'])} SVM seed effects recompute from the rows",
+              f"{bad} mismatches" if bad else "")
+
 
 # --------------------------------------------------------------------------- #
 def main():

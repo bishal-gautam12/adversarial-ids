@@ -274,6 +274,34 @@ def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFra
     return pd.DataFrame(rows), pd.DataFrame(fam_rows)
 
 
+ATTACK_LABELS = {"pgd": "PGD", "jsma": "JSMA", "random": "Random search"}
+
+
+def seed_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rows and hardening/retraining effects of the SVM multi-seed defence."""
+    sv = summary.get("svm_seed_variation") or {}
+    rows, effects = [], []
+    for item in sv.get("rows", []) if isinstance(sv, dict) else []:
+        ci = item.get("asr_ci95") or [None, None]
+        rows.append({
+            "Seed": item.get("seed"), "Variant": str(item.get("variant", "")).title(),
+            "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+            "Budget k": finite(item.get("budget_k")), "ASR": finite(item.get("asr")),
+            "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
+            "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
+        })
+    for item in sv.get("effects", []) if isinstance(sv, dict) else []:
+        row = {"Comparison": item.get("comparison"),
+               "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+               "Budget k": finite(item.get("budget_k"))}
+        for seed, points in (item.get("points_by_seed") or {}).items():
+            row[f"Seed {seed}"] = finite(points)
+        row["Mean"] = finite(item.get("mean_points"))
+        row["Same direction in every seed"] = "Yes" if item.get("consistent") else "No"
+        effects.append(row)
+    return pd.DataFrame(rows), pd.DataFrame(effects)
+
+
 def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
     fig.update_layout(
         height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -429,6 +457,7 @@ clean_df = clean_frame(summary)
 attack_df = attack_frame(summary)
 defense_df = defense_frame(summary)
 sim_df, sim_family_df = simulation_frames(summary)
+seed_df, seed_effects_df = seed_frames(summary)
 dataset_name = str(summary.get("dataset") or selected.parent.name).upper()
 status = str(summary.get("status", "recorded")).title()
 
@@ -630,6 +659,52 @@ with defense_tab:
                                   "Undefended ASR", "Undefended ASR CI Low", "Undefended ASR CI High",
                                   "Defended ASR", "Defended ASR CI Low", "Defended ASR CI High", "DRR", "Clean Cost"])
         st.caption("ASR intervals are Wilson 95% intervals from the recorded counts. When the undefended and defended intervals overlap, the difference may be noise.")
+
+    if not seed_df.empty:
+        seed_meta = summary.get("svm_seed_variation") or {}
+        seeds = sorted(int(s) for s in seed_df["Seed"].dropna().unique())
+        st.subheader("SVM Defence Across Training Seeds")
+        st.caption(seed_meta.get("description", ""))
+        show_controls = st.toggle("Also show the retrained controls (same clean rows, no adversarial rows)", value=False)
+        plot = seed_df.copy()
+        plot["Scenario"] = plot["Attack"] + " k=" + plot["Budget k"].map(lambda v: f"{v:g}")
+        plot["Series"] = plot["Variant"] + " · seed " + plot["Seed"].astype(str)
+        plot.loc[plot["Variant"] == "Original", "Series"] = "Original"
+        plot = plot[(plot["Variant"] != "Original") | (plot["Seed"] == seeds[0])]
+        if not show_controls:
+            plot = plot[plot["Variant"] != "Control"]
+        hardened_colors = ["#2DD4BF", "#F97316", "#A78BFA", "#FBBF24", "#F472B6"]
+        control_colors = ["#94A3B8", "#64748B", "#475569", "#334155", "#1E293B"]
+        color_map = {"Original": "#60A5FA"}
+        for i, s in enumerate(seeds):
+            color_map[f"Hardened · seed {s}"] = hardened_colors[i % len(hardened_colors)]
+            color_map[f"Control · seed {s}"] = control_colors[i % len(control_colors)]
+        order = [f"{a} k={k:g}" for a in ATTACK_LABELS.values() for k in sorted(seed_df["Budget k"].dropna().unique())]
+        series_order = ["Original"] + [f"Control · seed {s}" for s in seeds] + [f"Hardened · seed {s}" for s in seeds]
+        fig = px.bar(plot, x="Scenario", y="ASR", color="Series", barmode="group",
+                     error_y=plot["CI High"] - plot["ASR"], error_y_minus=plot["ASR"] - plot["CI Low"],
+                     category_orders={"Scenario": order, "Series": series_order}, color_discrete_map=color_map,
+                     hover_data=["Evaded", "Detected Before"])
+        fig.update_yaxes(tickformat=".0%", range=[0, 1], title="Valid attack success rate")
+        fig.update_xaxes(title="")
+        st.plotly_chart(chart_layout(fig, 430), use_container_width=True, config={"displayModeBar": False})
+
+        hard = seed_effects_df[seed_effects_df["Comparison"] == "hardened - original"].drop(columns=["Comparison"])
+        if not hard.empty:
+            consistent = hard[hard["Same direction in every seed"] == "Yes"]
+            unstable = hard[hard["Same direction in every seed"] == "No"]
+            label = lambda frame: ", ".join(f"{a} k={k:g}" for a, k in zip(frame["Attack"], frame["Budget k"])) or "none"
+            st.markdown(
+                f'<div class="note"><b>Across {len(seeds)} training seeds:</b> adversarial training changed the SVM\'s '
+                f'evasion in the same direction, by at least 3 points, every time for: {label(consistent)}. '
+                f'The effect was <b>not</b> stable for: {label(unstable)}. The main robustness table above uses seed 42 only; '
+                f'read single-seed SVM results with this spread in mind.</div>', unsafe_allow_html=True)
+            point_cols = [c for c in hard.columns if c.startswith("Seed ")] + ["Mean"]
+            st.markdown("**Hardening effect, hardened − original, in percentage points** (negative = fewer evasions)")
+            st.dataframe(hard, hide_index=True, use_container_width=True,
+                         column_config={c: st.column_config.NumberColumn(c, format="%+.1f") for c in point_cols})
+        st.caption("Recorded results, not estimates · source: svm_seed_summary.json (experiments/compare_svm_seeds.py) · "
+                   f"original model identical across runs: {'yes' if seed_meta.get('original_identical_across_runs') else 'no'}")
 
 with matrix_tab:
     st.subheader("Decision Matrix")
