@@ -46,7 +46,9 @@ models:
     C: 1.0
     kernel: rbf
     gamma: scale
-    train_subsample: 50000   # kernel SVM cannot train on millions of rows
+    # Kernel SVM cannot train on millions of rows. 200,000 with seed 42 is the
+    # subsample the saved models/SVM.joblib was trained on (same rows, same order).
+    train_subsample: 200000
   mlp:
     hidden: [256, 128, 64]
     dropout: 0.3

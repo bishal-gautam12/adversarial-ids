@@ -263,9 +263,9 @@ file, not from `config.yaml`.
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make
   the attacker's job harder. This is a stated limitation, not a bug.
-- **Kernel SVM is subsampled** (`models.svm.train_subsample`) because an RBF SVM
-  cannot train on millions of rows. RF and XGBoost use the full data. Report the
-  subsample size.
+- **Kernel SVM is subsampled** (`models.svm.train_subsample`: 200,000 of the
+  1,480,474 training rows) because an RBF SVM cannot train on millions of rows.
+  RF and XGBoost use the full data. Report the subsample size.
 - **Derived-feature recomputation (`src/schema.py`, `DERIVED`) uses only
   formulas verified against real CICIDS2017 rows**; anything unverified stays
   Tier C (immutable). A consistent attack writes Tier A only and recomputes
