@@ -94,8 +94,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 4998,
-      "raw_attack_success": 0.804,
-      "valid_attack_success": 0.8000411861614497,
+      "raw_attack_success": 0.803,
+      "valid_attack_success": 0.7990115321252059,
       "source": "attack_summary.json:results.FGSM_consistent_kNone"
     },
     {
@@ -118,8 +118,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 4998,
-      "raw_attack_success": 0.6346,
-      "valid_attack_success": 0.6272652388797364,
+      "raw_attack_success": 0.6168,
+      "valid_attack_success": 0.609349258649094,
       "source": "attack_summary.json:results.PGD_consistent_kNone"
     },
     {
@@ -142,8 +142,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.6118,
-      "valid_attack_success": 0.6002883031301482,
+      "raw_attack_success": 0.4572,
+      "valid_attack_success": 0.4411037891268534,
       "source": "attack_summary.json:results.JSMA_consistent_kNone"
     },
     {
@@ -166,8 +166,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.4874,
-      "valid_attack_success": 0.4721993410214168,
+      "raw_attack_success": 0.512,
+      "valid_attack_success": 0.4975288303130148,
       "source": "attack_summary.json:results.FGSM_consistent_k1.5"
     },
     {
@@ -190,8 +190,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.4488,
-      "valid_attack_success": 0.4328665568369028,
+      "raw_attack_success": 0.4618,
+      "valid_attack_success": 0.4462520593080725,
       "source": "attack_summary.json:results.PGD_consistent_k1.5"
     },
     {
@@ -214,8 +214,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.2512,
-      "valid_attack_success": 0.22899505766062603,
+      "raw_attack_success": 0.2616,
+      "valid_attack_success": 0.2397034596375618,
       "source": "attack_summary.json:results.JSMA_consistent_k1.5"
     },
     {
@@ -238,8 +238,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.6274,
-      "valid_attack_success": 0.6167627677100495,
+      "raw_attack_success": 0.6334,
+      "valid_attack_success": 0.6229406919275123,
       "source": "attack_summary.json:results.FGSM_consistent_k2.0"
     },
     {
@@ -262,8 +262,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.5702,
-      "valid_attack_success": 0.5586902800658978,
+      "raw_attack_success": 0.5696,
+      "valid_attack_success": 0.5580724876441515,
       "source": "attack_summary.json:results.PGD_consistent_k2.0"
     },
     {
@@ -286,8 +286,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.3074,
-      "valid_attack_success": 0.28686161449752884,
+      "raw_attack_success": 0.328,
+      "valid_attack_success": 0.30807248764415157,
       "source": "attack_summary.json:results.JSMA_consistent_k2.0"
     },
     {
@@ -310,8 +310,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.7406,
-      "valid_attack_success": 0.7331136738056013,
+      "raw_attack_success": 0.7506,
+      "valid_attack_success": 0.7434102141680395,
       "source": "attack_summary.json:results.FGSM_consistent_k5.0"
     },
     {
@@ -334,8 +334,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.7346,
-      "valid_attack_success": 0.7269357495881383,
+      "raw_attack_success": 0.7378,
+      "valid_attack_success": 0.7302306425041186,
       "source": "attack_summary.json:results.PGD_consistent_k5.0"
     },
     {
@@ -358,8 +358,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.3554,
-      "valid_attack_success": 0.3362850082372323,
+      "raw_attack_success": 0.3724,
+      "valid_attack_success": 0.35378912685337727,
       "source": "attack_summary.json:results.JSMA_consistent_k5.0"
     },
     {
@@ -382,8 +382,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.851,
-      "valid_attack_success": 0.8467874794069192,
+      "raw_attack_success": 0.863,
+      "valid_attack_success": 0.8591433278418451,
       "source": "attack_summary.json:results.FGSM_consistent_k20.0"
     },
     {
@@ -406,8 +406,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.8448,
-      "valid_attack_success": 0.8404036243822076,
+      "raw_attack_success": 0.8588,
+      "valid_attack_success": 0.8546128500823723,
       "source": "attack_summary.json:results.PGD_consistent_k20.0"
     },
     {
@@ -430,8 +430,8 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.4324,
-      "valid_attack_success": 0.4155683690280066,
+      "raw_attack_success": 0.4242,
+      "valid_attack_success": 0.40712520593080725,
       "source": "attack_summary.json:results.JSMA_consistent_k20.0"
     },
     {
@@ -1277,7 +1277,7 @@
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-09T03:13:39Z",
+    "generated_utc": "2026-12-09T03:42:53Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."

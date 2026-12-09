@@ -270,6 +270,36 @@ def repair_inequalities(x, schema: Schema):
                 d = np.maximum(d, x[:, I[f]])
         x[:, I["Flow Duration"]] = d
 
+    # 4b. Flow IAT Mean (Tier B) = duration / (n - 1), n = packets in both
+    #     directions, must stay inside the FROZEN [Flow IAT Min, Flow IAT Max]
+    #     (holds on 100% of 300k real rows). That is a window on duration:
+    #         (n-1)*Min <= duration <= (n-1)*Max
+    #     Duration must also cover Fwd IAT Total / Fwd IAT Max / Flow IAT Max
+    #     (step 4). Flow IAT Max <= (n-1)*Max always, so cap the two Tier A
+    #     IAT features at the window's top first; then the window and the
+    #     coverage floor always intersect. Bounds are rounded inward (duration
+    #     is an integer) with the same relative slack as schema._tol, because
+    #     float32 storage moves Min/Max off their true integer values.
+    if {"Flow Duration", "Flow IAT Min", "Flow IAT Max",
+        "Total Fwd Packet", "Total Bwd packets"} <= set(I):
+        tol = lambda v: 1e-4 * np.abs(v) + 1e-6
+        gaps = x[:, I["Total Fwd Packet"]] + x[:, I["Total Bwd packets"]] - 1
+        m = gaps >= 1
+        lo_w = np.ceil(gaps * x[:, I["Flow IAT Min"]] - tol(gaps * x[:, I["Flow IAT Min"]]))
+        hi_w = np.floor(gaps * x[:, I["Flow IAT Max"]] + tol(gaps * x[:, I["Flow IAT Max"]]))
+        for f in ("Fwd IAT Total", "Fwd IAT Max"):
+            if f in I:
+                x[m, I[f]] = np.minimum(x[m, I[f]], hi_w[m])
+        if {"Fwd IAT Min", "Fwd IAT Max"} <= set(I):
+            x[m, I["Fwd IAT Min"]] = np.minimum(x[m, I["Fwd IAT Min"]], x[m, I["Fwd IAT Max"]])
+        need = np.zeros_like(lo_w)
+        for f in ("Fwd IAT Total", "Fwd IAT Max", "Flow IAT Max"):
+            if f in I:
+                need = np.maximum(need, np.ceil(x[:, I[f]] - tol(x[:, I[f]])))
+        lo_d = np.minimum(np.maximum(lo_w, need), hi_w)   # never inverted
+        d = x[:, I["Flow Duration"]]
+        x[m, I["Flow Duration"]] = np.clip(d[m], lo_d[m], hi_w[m])
+
     # 5. Packets carrying data <= total packets
     if {"Fwd Act Data Pkts", "Total Fwd Packet"} <= set(I):
         x[:, I["Fwd Act Data Pkts"]] = np.minimum(

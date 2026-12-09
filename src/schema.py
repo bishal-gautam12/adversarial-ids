@@ -288,6 +288,17 @@ INEQUALITIES = [
      lambda d: ((d["Total Fwd Packet"] + d["Total Bwd packets"]) <= 1) |
                (d["Flow IAT Max"] <= d["Flow Duration"] + _tol(d["Flow Duration"]))),
 
+    # VERIFIED 100% on 300,000 raw rows (with Flow IAT Mean in Tier B).
+    # Min/Max are frozen (Tier C) while the mean is recomputed from duration
+    # and packet counts; repair_inequalities step 4b keeps duration inside
+    # the window this implies.
+    ("flow_iat_min<=mean<=max",
+     ["Flow IAT Min", "Flow IAT Mean", "Flow IAT Max",
+      "Total Fwd Packet", "Total Bwd packets"],
+     lambda d: ((d["Total Fwd Packet"] + d["Total Bwd packets"]) <= 1) |
+               ((d["Flow IAT Min"] <= d["Flow IAT Mean"] + _tol(d["Flow IAT Mean"])) &
+                (d["Flow IAT Mean"] <= d["Flow IAT Max"] + _tol(d["Flow IAT Max"])))),
+
     ("act_data_pkts<=fwd_packets",
      ["Fwd Act Data Pkts", "Total Fwd Packet"],
      lambda d: d["Fwd Act Data Pkts"] <= d["Total Fwd Packet"] + _tol(d["Total Fwd Packet"])),
