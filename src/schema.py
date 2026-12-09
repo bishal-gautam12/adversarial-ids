@@ -83,8 +83,9 @@ BINARY_FEATURES = set()
 # ---------------------------------------------------------------------------
 # TIER B — derived features, VERIFIED
 # ---------------------------------------------------------------------------
-# Each entry: target -> (inputs, function). All 12 verified to ~1e-15 on 200k
-# rows. Order matters: entries are applied top to bottom, so a formula may
+# Each entry: target -> (inputs, function). The original 12 were verified to
+# ~1e-15 on 200k rows; Fwd IAT Mean and Flow IAT Mean were verified later
+# (see their comments). Order matters: entries are applied top to bottom, so a formula may
 # depend on an earlier one (e.g. Packet Length Variance needs nothing from
 # Tier A, but Average Packet Size needs the totals).
 #
@@ -173,6 +174,21 @@ DERIVED = {
     "Down/Up Ratio": (
         ["Total Bwd packets", "Total Fwd Packet"],
         lambda d: _safe_div(d["Total Bwd packets"], d["Total Fwd Packet"]),
+    ),
+
+    # --- flow timing -------------------------------------------------------
+    # Mean gap between consecutive packets of the flow (both directions):
+    # duration / (total packets - 1). VERIFIED 100% (rtol 1e-6) on 300,000
+    # raw rows (60,000 sampled per day CSV, seed 42). It was previously left
+    # in Tier C, which froze it while the attacker changed Flow Duration and
+    # Total Fwd Packet: every "consistent" sample then carried a stale mean.
+    # Flow IAT Min / Max / Std stay Tier C: they depend on individual gaps,
+    # which the feature set does not expose.
+    "Flow IAT Mean": (
+        ["Flow Duration", "Total Fwd Packet", "Total Bwd packets"],
+        lambda d: _safe_div(
+            d["Flow Duration"],
+            np.maximum(d["Total Fwd Packet"] + d["Total Bwd packets"] - 1, 0)),
     ),
 }
 

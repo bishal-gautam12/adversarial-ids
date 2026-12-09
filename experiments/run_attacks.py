@@ -112,6 +112,23 @@ del raw_all, col
 
 
 # ============================ helpers ======================================
+def flow_iat_order(adv):
+    """DIAGNOSTIC, not a constraint: share of samples with
+    Flow IAT Min <= Flow IAT Mean <= Flow IAT Max.
+
+    Holds on 100% of 300k real rows. Min and Max are Tier C (frozen), while
+    the mean is now recomputed from duration and packet counts, so a large
+    timing change can push the mean outside the frozen range. Reported so
+    the thesis can state how often that happens; validate() does not enforce
+    it, so ASR stays comparable with the earlier run.
+    """
+    raw = space.to_raw(adv)
+    mn, me, mx = (raw[:, s.idx[f]] for f in ("Flow IAT Min", "Flow IAT Mean", "Flow IAT Max"))
+    n = raw[:, s.idx["Total Fwd Packet"]] + raw[:, s.idx["Total Bwd packets"]]
+    tol = lambda v: 1e-4 * np.abs(v) + 1e-6   # same slack as schema._tol
+    return (n <= 1) | ((mn <= me + tol(me)) & (me <= mx + tol(mx)))
+
+
 def run_one(attack_name, mode, x0, y0, f0, n0, thr, k=None, **kw):
     """Generate, evaluate undefended and defended, return one result dict.
 
@@ -136,6 +153,11 @@ def run_one(attack_name, mode, x0, y0, f0, n0, thr, k=None, **kw):
     d = A.evaluate_with_defense(mlp, adv, x0, y0, s, B, space)
 
     r["defended"] = d
+    order = flow_iat_order(adv)
+    valid, _ = C.validate(space.to_raw(adv), space.to_raw(x0), s, B)
+    r["flow_iat_order"] = float(order.mean())
+    # Sensitivity check: ASR if the IAT ordering were ALSO required.
+    r["overall_with_iat_order"] = A.attack_success_rate(mlp, adv, x0, y0, valid & order)
     r["seconds"] = round(time.time() - t0, 1)
     r["raw_evasion"] = float((mlp.predict(adv) != y0).mean())
     r["k"] = k
@@ -153,6 +175,8 @@ def show(attack_name, mode, r):
           f"raw_evade={r['raw_evasion']:.4f}  "
           f"defended_ASR={d['asr']:.4f}  "
           f"sanitizer_moved={d['sanitizer_displacement']:.3g}  "
+          f"iat_order={r['flow_iat_order']:.3f}  "
+          f"ASR+order={r['overall_with_iat_order']['asr']:.4f}  "
           f"[{r['seconds']}s]")
 
 

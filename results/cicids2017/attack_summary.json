@@ -32,7 +32,8 @@
       "Flow Packets/s",
       "Fwd Packets/s",
       "Bwd Packets/s",
-      "Down/Up Ratio"
+      "Down/Up Ratio",
+      "Flow IAT Mean"
     ],
     "n_inequalities": 10,
     "pgd_vs_art": {
@@ -87,8 +88,8 @@
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 252999600.6692503,
         "per_feature": {
           "Total Fwd Packet": {
@@ -229,20 +230,26 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.7734761120263591,
-        "evaded": 3756,
+        "asr": 0.7707990115321252,
+        "evaded": 3743,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 0.8092
       },
-      "seconds": 0.3,
-      "raw_evasion": 0.993,
+      "flow_iat_order": 0.0734,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 0.2,
+      "raw_evasion": 0.997,
       "k": null
     },
     "FGSM_consistent_kNone": {
       "overall": {
-        "asr": 0.8027182866556837,
-        "evaded": 3898,
+        "asr": 0.8000411861614497,
+        "evaded": 3885,
         "denominator": 4856
       },
       "validity": {
@@ -264,8 +271,8 @@
       },
       "valid_fraction": 0.9996,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 119996802.9999999,
         "per_feature": {
           "Total Fwd Packet": {
@@ -339,8 +346,8 @@
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.8046181172291297,
-          "evaded": 453,
+          "asr": 0.8028419182948491,
+          "evaded": 452,
           "denominator": 563,
           "n": 564
         },
@@ -351,8 +358,8 @@
           "n": 565
         },
         "DoS Slowhttptest": {
-          "asr": 0.92,
-          "evaded": 299,
+          "asr": 0.8830769230769231,
+          "evaded": 287,
           "denominator": 325,
           "n": 326
         },
@@ -400,20 +407,26 @@
         "n": 2397
       },
       "novel": {
-        "asr": 0.7636805837049048,
-        "evaded": 1884,
+        "asr": 0.7584110255370896,
+        "evaded": 1871,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.7734761120263591,
-        "evaded": 3756,
+        "asr": 0.7707990115321252,
+        "evaded": 3743,
         "denominator": 4856,
         "sanitizer_displacement": 310614996.0,
         "valid_fraction": 0.8092
       },
-      "seconds": 0.4,
-      "raw_evasion": 0.8066,
+      "flow_iat_order": 0.758,
+      "overall_with_iat_order": {
+        "asr": 0.5566309719934102,
+        "evaded": 2703,
+        "denominator": 4856
+      },
+      "seconds": 0.3,
+      "raw_evasion": 0.804,
       "k": null
     },
     "PGD_naive_kNone": {
@@ -427,26 +440,26 @@
         "within_bounds_tierA": 1.0,
         "derived_consistent": 0.0,
         "integral": 1.0,
-        "ineq:fwd_len_min<=mean<=max": 0.9382,
+        "ineq:fwd_len_min<=mean<=max": 0.9444,
         "ineq:bwd_len_min<=mean<=max": 0.9998,
-        "ineq:pkt_len_min<=mean<=max": 0.3888,
-        "ineq:fwd_iat_total<=duration": 0.991,
-        "ineq:fwd_iat_max<=duration": 0.0456,
-        "ineq:flow_iat_max<=duration": 0.0376,
+        "ineq:pkt_len_min<=mean<=max": 0.4118,
+        "ineq:fwd_iat_total<=duration": 0.985,
+        "ineq:fwd_iat_max<=duration": 0.0264,
+        "ineq:flow_iat_max<=duration": 0.0322,
         "ineq:act_data_pkts<=fwd_packets": 1.0,
         "ineq:fwd_bytes<=packets*max_len": 1.0,
-        "ineq:fwd_bytes>=packets*min_len": 0.9356,
+        "ineq:fwd_bytes>=packets*min_len": 0.9442,
         "ineq:fwd_max<=flow_max": 0.0,
         "ALL": 0.0
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 252999583.37710273,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 252999585.32024342,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9912,
+            "frac_rows_changed": 0.9906,
             "median_abs_change": 219751.0,
             "median_rel_change": 27468.875
           },
@@ -461,24 +474,24 @@
             "median_rel_change": 826.3666318035079
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.1058,
-            "median_abs_change": 1012.0,
-            "median_rel_change": 183.0
+            "frac_rows_changed": 0.0924,
+            "median_abs_change": 644.0,
+            "median_rel_change": 125.5
           },
           "Flow Duration": {
-            "frac_rows_changed": 0.9956,
-            "median_abs_change": 8895175.371047735,
-            "median_rel_change": 0.999999885869743
+            "frac_rows_changed": 0.9958,
+            "median_abs_change": 8864289.7335049,
+            "median_rel_change": 0.9999998870043474
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.8442,
-            "median_abs_change": 10338208.325811705,
+            "frac_rows_changed": 0.8462,
+            "median_abs_change": 10242870.99224375,
             "median_rel_change": 1.0
           },
           "Fwd IAT Max": {
-            "frac_rows_changed": 0.9934,
-            "median_abs_change": 117265137.96080247,
-            "median_rel_change": 44.029627507422205
+            "frac_rows_changed": 0.9894,
+            "median_abs_change": 117195223.00001024,
+            "median_rel_change": 41.98535771371199
           },
           "Fwd IAT Min": {
             "frac_rows_changed": 1.0,
@@ -583,20 +596,26 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.9771416803953872,
-        "evaded": 4745,
+        "asr": 0.9884678747940692,
+        "evaded": 4800,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
-        "valid_fraction": 0.9828
+        "valid_fraction": 0.9926
       },
-      "seconds": 3.2,
+      "flow_iat_order": 0.1386,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 2.2,
       "raw_evasion": 1.0,
       "k": null
     },
     "PGD_consistent_kNone": {
       "overall": {
-        "asr": 0.6278830313014827,
-        "evaded": 3049,
+        "asr": 0.6272652388797364,
+        "evaded": 3046,
         "denominator": 4856
       },
       "validity": {
@@ -618,19 +637,19 @@
       },
       "valid_fraction": 0.9996,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 119997022.0,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9482,
+            "frac_rows_changed": 0.961,
             "median_abs_change": 219751.0,
             "median_rel_change": 27468.875
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.7852,
-            "median_abs_change": 53620664.9999872,
-            "median_rel_change": 109655.46727869287
+            "frac_rows_changed": 0.7862,
+            "median_abs_change": 80871292.0,
+            "median_rel_change": 109878.5
           },
           "Fwd Packet Length Max": {
             "frac_rows_changed": 0.6612,
@@ -638,27 +657,27 @@
             "median_rel_change": 4.919404220639887
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.5764,
+            "frac_rows_changed": 0.5786,
             "median_abs_change": 975.999984108144,
             "median_rel_change": 975999984108.1439
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9984,
-            "median_abs_change": 111248619.34492058,
+            "median_abs_change": 111271297.90257372,
             "median_rel_change": 12.771369948602855
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.8398,
-            "median_abs_change": 10511029.315249167,
+            "frac_rows_changed": 0.839,
+            "median_abs_change": 10533319.366764015,
             "median_rel_change": 1.0
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 0.996,
-            "median_abs_change": 117189522.44145393,
+            "median_abs_change": 117332137.99150738,
             "median_rel_change": 45.63409908465982
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.9954,
+            "frac_rows_changed": 0.9956,
             "median_abs_change": 119996802.0,
             "median_rel_change": 29999200.5
           },
@@ -673,7 +692,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.9946,
+            "frac_rows_changed": 0.9942,
             "median_abs_change": 32.0,
             "median_rel_change": 1.0
           }
@@ -681,32 +700,32 @@
       },
       "per_family": {
         "Botnet": {
-          "asr": 0.9612403100775194,
-          "evaded": 124,
+          "asr": 0.9534883720930233,
+          "evaded": 123,
           "denominator": 129,
           "n": 141
         },
         "DDoS": {
-          "asr": 0.3374558303886926,
-          "evaded": 191,
+          "asr": 0.3339222614840989,
+          "evaded": 189,
           "denominator": 566,
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.055062166962699825,
-          "evaded": 31,
+          "asr": 0.0497335701598579,
+          "evaded": 28,
           "denominator": 563,
           "n": 564
         },
         "DoS Hulk": {
-          "asr": 0.08672566371681416,
-          "evaded": 49,
+          "asr": 0.08495575221238938,
+          "evaded": 48,
           "denominator": 565,
           "n": 565
         },
         "DoS Slowhttptest": {
-          "asr": 0.8153846153846154,
-          "evaded": 265,
+          "asr": 0.8276923076923077,
+          "evaded": 269,
           "denominator": 325,
           "n": 326
         },
@@ -723,8 +742,8 @@
           "n": 561
         },
         "Infiltration - Portscan": {
-          "asr": 0.9606126914660832,
-          "evaded": 439,
+          "asr": 0.962800875273523,
+          "evaded": 440,
           "denominator": 457,
           "n": 561
         },
@@ -735,8 +754,8 @@
           "n": 558
         },
         "SSH-Patator": {
-          "asr": 0.5485008818342152,
-          "evaded": 311,
+          "asr": 0.54673721340388,
+          "evaded": 310,
           "denominator": 567,
           "n": 567
         },
@@ -748,8 +767,8 @@
         }
       },
       "memorised": {
-        "asr": 0.7840100460443701,
-        "evaded": 1873,
+        "asr": 0.7827542904981164,
+        "evaded": 1870,
         "denominator": 2389,
         "n": 2397
       },
@@ -760,14 +779,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.5090609555189456,
-        "evaded": 2472,
+        "asr": 0.5067957166392092,
+        "evaded": 2461,
         "denominator": 4856,
         "sanitizer_displacement": 310614996.0,
-        "valid_fraction": 0.5368
+        "valid_fraction": 0.5336
       },
-      "seconds": 6.6,
-      "raw_evasion": 0.6352,
+      "flow_iat_order": 0.716,
+      "overall_with_iat_order": {
+        "asr": 0.34822899505766064,
+        "evaded": 1691,
+        "denominator": 4856
+      },
+      "seconds": 6.5,
+      "raw_evasion": 0.6346,
       "k": null
     },
     "JSMA_naive_kNone": {
@@ -937,20 +962,26 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.3500823723228995,
-        "evaded": 1700,
+        "asr": 0.4233937397034596,
+        "evaded": 2056,
         "denominator": 4856,
         "sanitizer_displacement": 118007419.14201483,
         "valid_fraction": 1.0
       },
-      "seconds": 0.8,
+      "flow_iat_order": 1.0,
+      "overall_with_iat_order": {
+        "asr": 0.03459637561779242,
+        "evaded": 168,
+        "denominator": 4856
+      },
+      "seconds": 0.6,
       "raw_evasion": 0.4404,
       "k": null
     },
     "JSMA_consistent_kNone": {
       "overall": {
-        "asr": 0.5720757825370676,
-        "evaded": 2778,
+        "asr": 0.6002883031301482,
+        "evaded": 2915,
         "denominator": 4856
       },
       "validity": {
@@ -972,17 +1003,17 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 21.0,
-        "l0_max": 24,
-        "linf_median": 11999702.049136862,
+        "l0_median": 22.0,
+        "l0_max": 25,
+        "linf_median": 11999702.043141592,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.8466,
+            "frac_rows_changed": 0.7782,
             "median_abs_change": 21976.0,
             "median_rel_change": 2441.7778320263487
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.704,
+            "frac_rows_changed": 0.7046,
             "median_abs_change": 1.6094960301415995e-05,
             "median_rel_change": 2.43863040419351e-08
           },
@@ -992,32 +1023,32 @@
             "median_rel_change": 3.754916742723983
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.0872,
+            "frac_rows_changed": 0.0844,
             "median_abs_change": 147.0,
             "median_rel_change": 147000000000.0
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9998,
-            "median_abs_change": 11998116.996347135,
-            "median_rel_change": 1.0313491869491642
+            "median_abs_change": 11997658.00609667,
+            "median_rel_change": 1.036234386584919
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.8392,
-            "median_abs_change": 0.39199588634073734,
-            "median_rel_change": 3.989107557306418e-08
+            "frac_rows_changed": 0.8252,
+            "median_abs_change": 0.31963813956826925,
+            "median_rel_change": 3.28871405582515e-08
           },
           "Fwd IAT Max": {
-            "frac_rows_changed": 0.9942,
+            "frac_rows_changed": 0.965,
             "median_abs_change": 11999702.0,
-            "median_rel_change": 4.161176686699718
+            "median_rel_change": 3.963523403061432
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.826,
-            "median_abs_change": 11999680.999999894,
-            "median_rel_change": 55554.07848440811
+            "frac_rows_changed": 0.7614,
+            "median_abs_change": 11999680.999996696,
+            "median_rel_change": 28707.370535242844
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.2252,
+            "frac_rows_changed": 0.2284,
             "median_abs_change": 2.409797081881493e-07,
             "median_rel_change": 3.442567378343401e-08
           },
@@ -1027,7 +1058,7 @@
             "median_rel_change": 2.8469781149959182e-08
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.2462,
+            "frac_rows_changed": 0.2192,
             "median_abs_change": 4.0,
             "median_rel_change": 0.125
           }
@@ -1041,20 +1072,20 @@
           "n": 141
         },
         "DDoS": {
-          "asr": 0.14664310954063603,
-          "evaded": 83,
+          "asr": 0.13427561837455831,
+          "evaded": 76,
           "denominator": 566,
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.20781527531083482,
-          "evaded": 117,
+          "asr": 0.20426287744227353,
+          "evaded": 115,
           "denominator": 563,
           "n": 564
         },
         "DoS Hulk": {
-          "asr": 0.4230088495575221,
-          "evaded": 239,
+          "asr": 0.4247787610619469,
+          "evaded": 240,
           "denominator": 565,
           "n": 565
         },
@@ -1065,8 +1096,8 @@
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.6156648451730419,
-          "evaded": 338,
+          "asr": 0.6247723132969034,
+          "evaded": 343,
           "denominator": 549,
           "n": 561
         },
@@ -1077,14 +1108,14 @@
           "n": 561
         },
         "Infiltration - Portscan": {
-          "asr": 0.7527352297592997,
-          "evaded": 344,
+          "asr": 0.9059080962800875,
+          "evaded": 414,
           "denominator": 457,
           "n": 561
         },
         "Portscan": {
-          "asr": 0.6899641577060932,
-          "evaded": 385,
+          "asr": 0.8154121863799283,
+          "evaded": 455,
           "denominator": 558,
           "n": 558
         },
@@ -1102,26 +1133,32 @@
         }
       },
       "memorised": {
-        "asr": 0.7069903725408121,
-        "evaded": 1689,
+        "asr": 0.7542904981163667,
+        "evaded": 1802,
         "denominator": 2389,
         "n": 2397
       },
       "novel": {
-        "asr": 0.441426834211593,
-        "evaded": 1089,
+        "asr": 0.4511552492906364,
+        "evaded": 1113,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.5720757825370676,
-        "evaded": 2778,
+        "asr": 0.6002883031301482,
+        "evaded": 2915,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 1.2,
-      "raw_evasion": 0.5844,
+      "flow_iat_order": 0.76,
+      "overall_with_iat_order": {
+        "asr": 0.3824135090609555,
+        "evaded": 1857,
+        "denominator": 4856
+      },
+      "seconds": 0.8,
+      "raw_evasion": 0.6118,
       "k": null
     },
     "FGSM_naive_k1.5": {
@@ -1149,8 +1186,8 @@
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 252999600.6692503,
         "per_feature": {
           "Total Fwd Packet": {
@@ -1291,14 +1328,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.4724052718286656,
-        "evaded": 2294,
+        "asr": 0.4721993410214168,
+        "evaded": 2293,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
+      "flow_iat_order": 0.0734,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
       "seconds": 0.3,
-      "raw_evasion": 0.8946,
+      "raw_evasion": 0.9126,
       "k": 1.5,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -1360,8 +1403,8 @@
     },
     "FGSM_consistent_k1.5": {
       "overall": {
-        "asr": 0.4724052718286656,
-        "evaded": 2294,
+        "asr": 0.4721993410214168,
+        "evaded": 2293,
         "denominator": 4856
       },
       "validity": {
@@ -1383,8 +1426,8 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 3002824.881893477,
         "per_feature": {
           "Total Fwd Packet": {
@@ -1500,8 +1543,8 @@
           "n": 558
         },
         "SSH-Patator": {
-          "asr": 0.9876543209876543,
-          "evaded": 560,
+          "asr": 0.9858906525573192,
+          "evaded": 559,
           "denominator": 567,
           "n": 567
         },
@@ -1519,20 +1562,26 @@
         "n": 2397
       },
       "novel": {
-        "asr": 0.35589785164167004,
-        "evaded": 878,
+        "asr": 0.3554925010133766,
+        "evaded": 877,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.4724052718286656,
-        "evaded": 2294,
+        "asr": 0.4721993410214168,
+        "evaded": 2293,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 0.5,
-      "raw_evasion": 0.4876,
+      "flow_iat_order": 0.807,
+      "overall_with_iat_order": {
+        "asr": 0.35399505766062606,
+        "evaded": 1719,
+        "denominator": 4856
+      },
+      "seconds": 0.3,
+      "raw_evasion": 0.4874,
       "k": 1.5,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -1603,76 +1652,76 @@
         "within_bounds_tierA": 1.0,
         "derived_consistent": 0.0,
         "integral": 1.0,
-        "ineq:fwd_len_min<=mean<=max": 0.8486,
-        "ineq:bwd_len_min<=mean<=max": 0.957,
-        "ineq:pkt_len_min<=mean<=max": 0.4114,
-        "ineq:fwd_iat_total<=duration": 0.7186,
-        "ineq:fwd_iat_max<=duration": 0.5156,
-        "ineq:flow_iat_max<=duration": 0.4778,
+        "ineq:fwd_len_min<=mean<=max": 0.858,
+        "ineq:bwd_len_min<=mean<=max": 0.985,
+        "ineq:pkt_len_min<=mean<=max": 0.4862,
+        "ineq:fwd_iat_total<=duration": 0.7396,
+        "ineq:fwd_iat_max<=duration": 0.5032,
+        "ineq:flow_iat_max<=duration": 0.4734,
         "ineq:act_data_pkts<=fwd_packets": 1.0,
         "ineq:fwd_bytes<=packets*max_len": 1.0,
-        "ineq:fwd_bytes>=packets*min_len": 0.9296,
-        "ineq:fwd_max<=flow_max": 0.4778,
+        "ineq:fwd_bytes>=packets*min_len": 0.9312,
+        "ineq:fwd_max<=flow_max": 0.4774,
         "ALL": 0.0
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 252999634.70909506,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 252999638.63732702,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9974,
+            "frac_rows_changed": 0.9976,
             "median_abs_change": 5.0,
             "median_rel_change": 0.6363636066309626
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.7894,
-            "median_abs_change": 113.9999948788763,
-            "median_rel_change": 0.3364269135899503
+            "frac_rows_changed": 0.7896,
+            "median_abs_change": 113.99999213541716,
+            "median_rel_change": 0.3364377501892861
           },
           "Fwd Packet Length Max": {
-            "frac_rows_changed": 0.9996,
+            "frac_rows_changed": 1.0,
             "median_abs_change": 15.999998735875096,
             "median_rel_change": 0.5200000823487124
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.155,
+            "frac_rows_changed": 0.1378,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9958,
-            "median_abs_change": 2882650.2195541933,
-            "median_rel_change": 0.33333346362879346
+            "median_abs_change": 2874295.187573055,
+            "median_rel_change": 0.33333346336224967
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.8388,
-            "median_abs_change": 3549081.227039247,
-            "median_rel_change": 0.33333348191282614
+            "frac_rows_changed": 0.8384,
+            "median_abs_change": 3405460.5629450106,
+            "median_rel_change": 0.33333346676809467
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 1.0,
-            "median_abs_change": 1266413.0286421909,
-            "median_rel_change": 0.500000385667139
+            "median_abs_change": 1266208.9965894795,
+            "median_rel_change": 0.5000003840880841
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.9982,
+            "frac_rows_changed": 0.9988,
             "median_abs_change": 3.0,
             "median_rel_change": 0.75
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.7924,
+            "frac_rows_changed": 0.7922,
             "median_abs_change": 2.0,
             "median_rel_change": 1.0
           },
           "Fwd Act Data Pkts": {
-            "frac_rows_changed": 0.7754,
+            "frac_rows_changed": 0.7756,
             "median_abs_change": 2.0,
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.9924,
+            "frac_rows_changed": 0.9942,
             "median_abs_change": 12.0,
             "median_rel_change": 0.375
           }
@@ -1759,14 +1808,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.4032125205930807,
-        "evaded": 1958,
+        "asr": 0.443163097199341,
+        "evaded": 2152,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
-      "seconds": 4.2,
-      "raw_evasion": 0.991,
+      "flow_iat_order": 0.1124,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 4.0,
+      "raw_evasion": 0.9932,
       "k": 1.5,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -1775,12 +1830,12 @@
           "max_multiplier": 2.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.6635730864100498,
+          "median_multiplier": 0.6635802439168638,
           "p95_multiplier": 0.6663346506726795,
-          "max_multiplier": 0.666666106414718
+          "max_multiplier": 1.55
         },
         "Fwd Packet Length Max": {
-          "median_multiplier": 1.5031447027445064,
+          "median_multiplier": 1.5031249728551757,
           "p95_multiplier": 1.625,
           "max_multiplier": 1.75
         },
@@ -1790,17 +1845,17 @@
           "max_multiplier": 2.0
         },
         "Flow Duration": {
-          "median_multiplier": 0.666666548824963,
-          "p95_multiplier": 1.0500078288865669,
+          "median_multiplier": 0.6666665457072976,
+          "p95_multiplier": 1.0152808310741723,
           "max_multiplier": 2.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.6666666470421343,
-          "p95_multiplier": 1.5000060174794154,
+          "median_multiplier": 0.6666666063731321,
+          "p95_multiplier": 1.5000031606102346,
           "max_multiplier": 2.0
         },
         "Fwd IAT Max": {
-          "median_multiplier": 1.500000268837046,
+          "median_multiplier": 1.5000002682892868,
           "p95_multiplier": 1.5208333333333333,
           "max_multiplier": 2.0
         },
@@ -1812,16 +1867,16 @@
         "Fwd PSH Flags": {
           "median_multiplier": 0.0,
           "p95_multiplier": 0.625,
-          "max_multiplier": 1.5714286255260588
+          "max_multiplier": 2.0
         },
         "Fwd Act Data Pkts": {
           "median_multiplier": 0.0,
           "p95_multiplier": 0.625,
-          "max_multiplier": 1.714285665480375
+          "max_multiplier": 2.0
         },
         "Fwd Seg Size Min": {
           "median_multiplier": 0.625,
-          "p95_multiplier": 1.5416666666666667,
+          "p95_multiplier": 1.125,
           "max_multiplier": 1.55
         }
       }
@@ -1851,8 +1906,8 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 2988660.9322412396,
         "per_feature": {
           "Total Fwd Packet": {
@@ -1871,19 +1926,19 @@
             "median_rel_change": 0.5015773191445689
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.3596,
+            "frac_rows_changed": 0.36,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9816,
-            "median_abs_change": 2929124.911805693,
-            "median_rel_change": 0.3333334266471396
+            "median_abs_change": 2929614.521060434,
+            "median_rel_change": 0.33333342693989804
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8736,
-            "median_abs_change": 3154783.3431001166,
-            "median_rel_change": 0.3333334893927638
+            "median_abs_change": 3153963.8796258867,
+            "median_rel_change": 0.33333348984467404
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 1.0,
@@ -1906,7 +1961,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.9954,
+            "frac_rows_changed": 0.9956,
             "median_abs_change": 12.0,
             "median_rel_change": 0.375
           }
@@ -1999,7 +2054,13 @@
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 8.9,
+      "flow_iat_order": 0.867,
+      "overall_with_iat_order": {
+        "asr": 0.3692339373970346,
+        "evaded": 1793,
+        "denominator": 4856
+      },
+      "seconds": 8.5,
       "raw_evasion": 0.4488,
       "k": 1.5,
       "budget_realised": {
@@ -2024,12 +2085,12 @@
           "max_multiplier": 2.0
         },
         "Flow Duration": {
-          "median_multiplier": 1.0980028748668165,
+          "median_multiplier": 1.098603557611996,
           "p95_multiplier": 1.5348837133213917,
           "max_multiplier": 2.0000001421085605
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.666666611814498,
+          "median_multiplier": 0.6666666122213365,
           "p95_multiplier": 1.519999967599251,
           "max_multiplier": 2.0
         },
@@ -2039,7 +2100,7 @@
           "max_multiplier": 2.0
         },
         "Fwd IAT Min": {
-          "median_multiplier": 1.507092547121947,
+          "median_multiplier": 1.5071599173640335,
           "p95_multiplier": 2.0,
           "max_multiplier": 2.0
         },
@@ -2227,13 +2288,19 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.19357495881383854,
-        "evaded": 940,
+        "asr": 0.18719110378912684,
+        "evaded": 909,
         "denominator": 4856,
         "sanitizer_displacement": 78012787.9737935,
         "valid_fraction": 1.0
       },
-      "seconds": 0.8,
+      "flow_iat_order": 1.0,
+      "overall_with_iat_order": {
+        "asr": 0.006177924217462933,
+        "evaded": 30,
+        "denominator": 4856
+      },
+      "seconds": 0.7,
       "raw_evasion": 0.039,
       "k": 1.5,
       "budget_realised": {
@@ -2296,8 +2363,8 @@
     },
     "JSMA_consistent_k1.5": {
       "overall": {
-        "asr": 0.2343492586490939,
-        "evaded": 1138,
+        "asr": 0.22899505766062603,
+        "evaded": 1112,
         "denominator": 4856
       },
       "validity": {
@@ -2319,19 +2386,19 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 21.0,
-        "l0_max": 24,
+        "l0_median": 22.0,
+        "l0_max": 25,
         "linf_median": 1276644.022503467,
         "per_feature": {
           "Total Fwd Packet": {
             "frac_rows_changed": 0.9096,
             "median_abs_change": 5.0,
-            "median_rel_change": 0.625
+            "median_rel_change": 0.6363636066309626
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.6764,
-            "median_abs_change": 2.0850289445206727e-05,
-            "median_rel_change": 2.5763057203506083e-08
+            "frac_rows_changed": 0.6766,
+            "median_abs_change": 2.0850289388363308e-05,
+            "median_rel_change": 2.5959612715479126e-08
           },
           "Fwd Packet Length Max": {
             "frac_rows_changed": 0.661,
@@ -2339,19 +2406,19 @@
             "median_rel_change": 0.5015624728833927
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.1134,
+            "frac_rows_changed": 0.1124,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9974,
-            "median_abs_change": 6998.99990492938,
-            "median_rel_change": 0.19998981423560838
+            "median_abs_change": 7000.9998820143755,
+            "median_rel_change": 0.1254612525123899
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8742,
-            "median_abs_change": 5975.000406608091,
-            "median_rel_change": 0.11378677585744339
+            "median_abs_change": 2.000000106581413,
+            "median_rel_change": 0.09892057477739065
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 0.9942,
@@ -2359,22 +2426,22 @@
             "median_rel_change": 0.5000003520339994
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.9088,
+            "frac_rows_changed": 0.9086,
             "median_abs_change": 2.999999893421427,
-            "median_rel_change": 0.5247950675873421
+            "median_rel_change": 0.5263157580807348
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.1916,
+            "frac_rows_changed": 0.1914,
             "median_abs_change": 2.409797081881493e-07,
             "median_rel_change": 3.442567378343401e-08
           },
           "Fwd Act Data Pkts": {
-            "frac_rows_changed": 0.1916,
+            "frac_rows_changed": 0.192,
             "median_abs_change": 1.9928847372341352e-07,
             "median_rel_change": 2.8469781149959182e-08
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.3392,
+            "frac_rows_changed": 0.3418,
             "median_abs_change": 4.0,
             "median_rel_change": 0.125
           }
@@ -2412,8 +2479,8 @@
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.31876138433515483,
-          "evaded": 175,
+          "asr": 0.29508196721311475,
+          "evaded": 162,
           "denominator": 549,
           "n": 561
         },
@@ -2436,8 +2503,8 @@
           "n": 558
         },
         "SSH-Patator": {
-          "asr": 0.6490299823633157,
-          "evaded": 368,
+          "asr": 0.6261022927689595,
+          "evaded": 355,
           "denominator": 567,
           "n": 567
         },
@@ -2449,26 +2516,32 @@
         }
       },
       "memorised": {
-        "asr": 0.2917538719129343,
-        "evaded": 697,
+        "asr": 0.289242360820427,
+        "evaded": 691,
         "denominator": 2389,
         "n": 2397
       },
       "novel": {
-        "asr": 0.17875962707742196,
-        "evaded": 441,
+        "asr": 0.1706526145115525,
+        "evaded": 421,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.2343492586490939,
-        "evaded": 1138,
+        "asr": 0.22899505766062603,
+        "evaded": 1112,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 1.6,
-      "raw_evasion": 0.2564,
+      "flow_iat_order": 0.8076,
+      "overall_with_iat_order": {
+        "asr": 0.22672981878088963,
+        "evaded": 1101,
+        "denominator": 4856
+      },
+      "seconds": 1.1,
+      "raw_evasion": 0.2512,
       "k": 1.5,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -2477,8 +2550,8 @@
           "max_multiplier": 2.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.9999999965508171,
-          "p95_multiplier": 1.0000000480336304,
+          "median_multiplier": 1.0,
+          "p95_multiplier": 2.0,
           "max_multiplier": 2.0
         },
         "Fwd Packet Length Max": {
@@ -2492,12 +2565,12 @@
           "max_multiplier": 1.0000000376999385
         },
         "Flow Duration": {
-          "median_multiplier": 1.1993958197723016,
+          "median_multiplier": 1.1242904147003303,
           "p95_multiplier": 1.555555583187774,
           "max_multiplier": 2.0000001421085605
         },
         "Fwd IAT Total": {
-          "median_multiplier": 1.1043139712674146,
+          "median_multiplier": 1.0909209856464246,
           "p95_multiplier": 1.5002137850203963,
           "max_multiplier": 2.0
         },
@@ -2507,7 +2580,7 @@
           "max_multiplier": 2.0
         },
         "Fwd IAT Min": {
-          "median_multiplier": 1.5041095438041028,
+          "median_multiplier": 1.50413221683148,
           "p95_multiplier": 2.0,
           "max_multiplier": 2.0
         },
@@ -2553,8 +2626,8 @@
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 252999600.6692503,
         "per_feature": {
           "Total Fwd Packet": {
@@ -2701,8 +2774,14 @@
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
-      "seconds": 0.3,
-      "raw_evasion": 0.9046,
+      "flow_iat_order": 0.0734,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 0.2,
+      "raw_evasion": 0.9208,
       "k": 2.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -2787,8 +2866,8 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 4689760.798772747,
         "per_feature": {
           "Total Fwd Packet": {
@@ -2935,6 +3014,12 @@
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
+      "flow_iat_order": 0.8068,
+      "overall_with_iat_order": {
+        "asr": 0.4271004942339374,
+        "evaded": 2074,
+        "denominator": 4856
+      },
       "seconds": 0.4,
       "raw_evasion": 0.6274,
       "k": 2.0,
@@ -3007,26 +3092,26 @@
         "within_bounds_tierA": 1.0,
         "derived_consistent": 0.0,
         "integral": 1.0,
-        "ineq:fwd_len_min<=mean<=max": 0.8214,
-        "ineq:bwd_len_min<=mean<=max": 0.9588,
-        "ineq:pkt_len_min<=mean<=max": 0.4454,
-        "ineq:fwd_iat_total<=duration": 0.7334,
-        "ineq:fwd_iat_max<=duration": 0.3732,
-        "ineq:flow_iat_max<=duration": 0.361,
+        "ineq:fwd_len_min<=mean<=max": 0.8204,
+        "ineq:bwd_len_min<=mean<=max": 0.9798,
+        "ineq:pkt_len_min<=mean<=max": 0.5222,
+        "ineq:fwd_iat_total<=duration": 0.7704,
+        "ineq:fwd_iat_max<=duration": 0.3666,
+        "ineq:flow_iat_max<=duration": 0.3552,
         "ineq:act_data_pkts<=fwd_packets": 1.0,
-        "ineq:fwd_bytes<=packets*max_len": 1.0,
-        "ineq:fwd_bytes>=packets*min_len": 0.9174,
-        "ineq:fwd_max<=flow_max": 0.3446,
+        "ineq:fwd_bytes<=packets*max_len": 0.9996,
+        "ineq:fwd_bytes>=packets*min_len": 0.9268,
+        "ineq:fwd_max<=flow_max": 0.3444,
         "ALL": 0.0
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 252999609.23946232,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 252999617.33862644,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9964,
+            "frac_rows_changed": 0.999,
             "median_abs_change": 9.0,
             "median_rel_change": 1.125
           },
@@ -3036,37 +3121,37 @@
             "median_rel_change": 0.5031055851699866
           },
           "Fwd Packet Length Max": {
-            "frac_rows_changed": 0.9992,
+            "frac_rows_changed": 0.9994,
             "median_abs_change": 30.999998735875096,
             "median_rel_change": 1.03333324765376
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.185,
+            "frac_rows_changed": 0.1736,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
-            "frac_rows_changed": 0.9966,
-            "median_abs_change": 4348003.465550063,
-            "median_rel_change": 0.5000001232890077
+            "frac_rows_changed": 0.9958,
+            "median_abs_change": 4333934.304173654,
+            "median_rel_change": 0.5000001237122529
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.84,
-            "median_abs_change": 5548342.85616071,
-            "median_rel_change": 0.5000001385688464
+            "frac_rows_changed": 0.8368,
+            "median_abs_change": 5328010.432606601,
+            "median_rel_change": 0.5000001264997291
           },
           "Fwd IAT Max": {
-            "frac_rows_changed": 1.0,
-            "median_abs_change": 2522387.533095478,
-            "median_rel_change": 1.00000037444191
+            "frac_rows_changed": 0.9998,
+            "median_abs_change": 2526533.940833864,
+            "median_rel_change": 1.000000373270844
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.998,
+            "frac_rows_changed": 0.9996,
             "median_abs_change": 5.0,
             "median_rel_change": 1.25
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.792,
+            "frac_rows_changed": 0.7916,
             "median_abs_change": 2.0,
             "median_rel_change": 1.0
           },
@@ -3076,7 +3161,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.996,
+            "frac_rows_changed": 0.9974,
             "median_abs_change": 17.0,
             "median_rel_change": 0.53125
           }
@@ -3163,14 +3248,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.5615733113673805,
-        "evaded": 2727,
+        "asr": 0.5982289950576606,
+        "evaded": 2905,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
-      "seconds": 3.8,
-      "raw_evasion": 0.9946,
+      "flow_iat_order": 0.1076,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 2.3,
+      "raw_evasion": 0.9994,
       "k": 2.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -3179,12 +3270,12 @@
           "max_multiplier": 3.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.4968944208510909,
+          "median_multiplier": 0.4968944268721684,
           "p95_multiplier": 0.49950198402443763,
-          "max_multiplier": 0.49999957981103854
+          "max_multiplier": 2.05
         },
         "Fwd Packet Length Max": {
-          "median_multiplier": 2.0032467415011403,
+          "median_multiplier": 2.0032362570768556,
           "p95_multiplier": 2.125,
           "max_multiplier": 2.25
         },
@@ -3194,17 +3285,17 @@
           "max_multiplier": 2.5
         },
         "Flow Duration": {
-          "median_multiplier": 0.49999988521945316,
-          "p95_multiplier": 1.0,
+          "median_multiplier": 0.4999998827705948,
+          "p95_multiplier": 0.9237893346640513,
           "max_multiplier": 3.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.49999995663435676,
-          "p95_multiplier": 2.000006137458287,
+          "median_multiplier": 0.49999993494967093,
+          "p95_multiplier": 2.0000039904257547,
           "max_multiplier": 3.0
         },
         "Fwd IAT Max": {
-          "median_multiplier": 2.0000002997697957,
+          "median_multiplier": 2.0000002992351225,
           "p95_multiplier": 2.0208333333333335,
           "max_multiplier": 3.0
         },
@@ -3216,24 +3307,24 @@
         "Fwd PSH Flags": {
           "median_multiplier": 0.0,
           "p95_multiplier": 0.4545454512261749,
-          "max_multiplier": 0.499885709834345
+          "max_multiplier": 3.0
         },
         "Fwd Act Data Pkts": {
           "median_multiplier": 0.0,
           "p95_multiplier": 0.4375,
-          "max_multiplier": 0.4997376580782344
+          "max_multiplier": 3.0
         },
         "Fwd Seg Size Min": {
           "median_multiplier": 0.46875,
-          "p95_multiplier": 1.6,
+          "p95_multiplier": 1.0833333333333333,
           "max_multiplier": 2.05
         }
       }
     },
     "PGD_consistent_k2.0": {
       "overall": {
-        "asr": 0.5580724876441515,
-        "evaded": 2710,
+        "asr": 0.5586902800658978,
+        "evaded": 2713,
         "denominator": 4856
       },
       "validity": {
@@ -3255,8 +3346,8 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 4645150.637078779,
         "per_feature": {
           "Total Fwd Packet": {
@@ -3267,7 +3358,7 @@
           "Total Length of Fwd Packet": {
             "frac_rows_changed": 0.7892,
             "median_abs_change": 170.99998939195802,
-            "median_rel_change": 0.5020242966603141
+            "median_rel_change": 0.5019011566184121
           },
           "Fwd Packet Length Max": {
             "frac_rows_changed": 0.661,
@@ -3275,27 +3366,27 @@
             "median_rel_change": 1.0018017643486927
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.3438,
+            "frac_rows_changed": 0.351,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9788,
-            "median_abs_change": 2465362.0596940117,
-            "median_rel_change": 0.4729045580341073
+            "median_abs_change": 2500956.6550079035,
+            "median_rel_change": 0.4890119498074643
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8708,
-            "median_abs_change": 4735167.192659546,
-            "median_rel_change": 0.5000001323723818
+            "median_abs_change": 4735981.187640094,
+            "median_rel_change": 0.5000001328640953
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 1.0,
-            "median_abs_change": 2509586.063846223,
+            "median_abs_change": 2512545.101919995,
             "median_rel_change": 1.0000003750228856
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.9982,
+            "frac_rows_changed": 0.998,
             "median_abs_change": 5.0,
             "median_rel_change": 1.25
           },
@@ -3310,7 +3401,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.996,
+            "frac_rows_changed": 0.9956,
             "median_abs_change": 17.0,
             "median_rel_change": 0.53125
           }
@@ -3342,14 +3433,14 @@
           "n": 565
         },
         "DoS Slowhttptest": {
-          "asr": 0.046153846153846156,
-          "evaded": 15,
+          "asr": 0.05846153846153846,
+          "evaded": 19,
           "denominator": 325,
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.8233151183970856,
-          "evaded": 452,
+          "asr": 0.8214936247723132,
+          "evaded": 451,
           "denominator": 549,
           "n": 561
         },
@@ -3391,20 +3482,26 @@
         "n": 2397
       },
       "novel": {
-        "asr": 0.41021483583299556,
-        "evaded": 1012,
+        "asr": 0.41143088771787595,
+        "evaded": 1015,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.5580724876441515,
-        "evaded": 2710,
+        "asr": 0.5586902800658978,
+        "evaded": 2713,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 8.4,
-      "raw_evasion": 0.5696,
+      "flow_iat_order": 0.9124,
+      "overall_with_iat_order": {
+        "asr": 0.5047364085667215,
+        "evaded": 2451,
+        "denominator": 4856
+      },
+      "seconds": 4.9,
+      "raw_evasion": 0.5702,
       "k": 2.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -3428,12 +3525,12 @@
           "max_multiplier": 2.5
         },
         "Flow Duration": {
-          "median_multiplier": 1.11643211222895,
+          "median_multiplier": 1.1203327154194223,
           "p95_multiplier": 2.0303030303030303,
           "max_multiplier": 3.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.49999992320247266,
+          "median_multiplier": 0.4999999235307021,
           "p95_multiplier": 2.0000124740206213,
           "max_multiplier": 3.0
         },
@@ -3443,7 +3540,7 @@
           "max_multiplier": 3.0
         },
         "Fwd IAT Min": {
-          "median_multiplier": 2.0200000430577445,
+          "median_multiplier": 2.0196078726809508,
           "p95_multiplier": 3.0,
           "max_multiplier": 3.0
         },
@@ -3637,7 +3734,13 @@
         "sanitizer_displacement": 88012788.2237935,
         "valid_fraction": 1.0
       },
-      "seconds": 0.8,
+      "flow_iat_order": 1.0,
+      "overall_with_iat_order": {
+        "asr": 0.0006177924217462932,
+        "evaded": 3,
+        "denominator": 4856
+      },
+      "seconds": 0.5,
       "raw_evasion": 0.0534,
       "k": 2.0,
       "budget_realised": {
@@ -3700,8 +3803,8 @@
     },
     "JSMA_consistent_k2.0": {
       "overall": {
-        "asr": 0.28706754530477757,
-        "evaded": 1394,
+        "asr": 0.28686161449752884,
+        "evaded": 1393,
         "denominator": 4856
       },
       "validity": {
@@ -3723,19 +3826,19 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 21.0,
-        "l0_max": 24,
+        "l0_median": 22.0,
+        "l0_max": 25,
         "linf_median": 2532973.563782489,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9178,
+            "frac_rows_changed": 0.9176,
             "median_abs_change": 9.0,
-            "median_rel_change": 1.111111157994115
+            "median_rel_change": 1.125
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.6784,
+            "frac_rows_changed": 0.6786,
             "median_abs_change": 3.218992060283199e-05,
-            "median_rel_change": 2.3885512970098513e-08
+            "median_rel_change": 2.4110751492762324e-08
           },
           "Fwd Packet Length Max": {
             "frac_rows_changed": 0.661,
@@ -3743,19 +3846,19 @@
             "median_rel_change": 1.00169490606395
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.1228,
+            "frac_rows_changed": 0.1226,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9974,
-            "median_abs_change": 24957.006342126988,
-            "median_rel_change": 0.20000655116900828
+            "median_abs_change": 24985.000092619248,
+            "median_rel_change": 0.128807495631633
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8728,
-            "median_abs_change": 4.000000106581413,
-            "median_rel_change": 0.0987345382285195
+            "median_abs_change": 1.0,
+            "median_rel_change": 0.06384587991882179
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 0.9942,
@@ -3763,7 +3866,7 @@
             "median_rel_change": 1.0000003545359344
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.918,
+            "frac_rows_changed": 0.9178,
             "median_abs_change": 3.999999893421427,
             "median_rel_change": 1.0208332615408249
           },
@@ -3773,12 +3876,12 @@
             "median_rel_change": 3.442567378343401e-08
           },
           "Fwd Act Data Pkts": {
-            "frac_rows_changed": 0.1898,
+            "frac_rows_changed": 0.1904,
             "median_abs_change": 1.9928847372341352e-07,
             "median_rel_change": 2.8469781149959182e-08
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.3704,
+            "frac_rows_changed": 0.3684,
             "median_abs_change": 4.0,
             "median_rel_change": 0.125
           }
@@ -3840,8 +3943,8 @@
           "n": 558
         },
         "SSH-Patator": {
-          "asr": 0.9894179894179894,
-          "evaded": 561,
+          "asr": 0.9876543209876543,
+          "evaded": 560,
           "denominator": 567,
           "n": 567
         },
@@ -3859,20 +3962,26 @@
         "n": 2397
       },
       "novel": {
-        "asr": 0.2338873125253344,
-        "evaded": 577,
+        "asr": 0.23348196189704093,
+        "evaded": 576,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.28706754530477757,
-        "evaded": 1394,
+        "asr": 0.28686161449752884,
+        "evaded": 1393,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 1.5,
-      "raw_evasion": 0.3076,
+      "flow_iat_order": 0.8058,
+      "overall_with_iat_order": {
+        "asr": 0.2860378912685338,
+        "evaded": 1389,
+        "denominator": 4856
+      },
+      "seconds": 0.9,
+      "raw_evasion": 0.3074,
       "k": 2.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -3881,8 +3990,8 @@
           "max_multiplier": 3.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.9999999938693651,
-          "p95_multiplier": 1.00000004492214,
+          "median_multiplier": 1.0,
+          "p95_multiplier": 2.5,
           "max_multiplier": 3.0
         },
         "Fwd Packet Length Max": {
@@ -3896,12 +4005,12 @@
           "max_multiplier": 1.0000000376999385
         },
         "Flow Duration": {
-          "median_multiplier": 1.200006293674189,
+          "median_multiplier": 1.1283888860303162,
           "p95_multiplier": 2.047738051923779,
           "max_multiplier": 3.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 1.0671966484365503,
+          "median_multiplier": 1.0000000395430644,
           "p95_multiplier": 2.0001600002682207,
           "max_multiplier": 3.0
         },
@@ -3911,7 +4020,7 @@
           "max_multiplier": 3.0
         },
         "Fwd IAT Min": {
-          "median_multiplier": 2.00425540550219,
+          "median_multiplier": 2.004219431815068,
           "p95_multiplier": 3.0,
           "max_multiplier": 3.0
         },
@@ -3957,8 +4066,8 @@
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 252999600.6692503,
         "per_feature": {
           "Total Fwd Packet": {
@@ -4105,8 +4214,14 @@
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
-      "seconds": 0.3,
-      "raw_evasion": 0.9482,
+      "flow_iat_order": 0.0734,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 0.2,
+      "raw_evasion": 0.962,
       "k": 5.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -4191,8 +4306,8 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 11178260.967572346,
         "per_feature": {
           "Total Fwd Packet": {
@@ -4339,7 +4454,13 @@
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 0.4,
+      "flow_iat_order": 0.7834,
+      "overall_with_iat_order": {
+        "asr": 0.5222405271828665,
+        "evaded": 2536,
+        "denominator": 4856
+      },
+      "seconds": 0.3,
       "raw_evasion": 0.7406,
       "k": 5.0,
       "budget_realised": {
@@ -4411,58 +4532,58 @@
         "within_bounds_tierA": 1.0,
         "derived_consistent": 0.0,
         "integral": 1.0,
-        "ineq:fwd_len_min<=mean<=max": 0.721,
-        "ineq:bwd_len_min<=mean<=max": 0.9804,
-        "ineq:pkt_len_min<=mean<=max": 0.4776,
-        "ineq:fwd_iat_total<=duration": 0.8088,
-        "ineq:fwd_iat_max<=duration": 0.305,
-        "ineq:flow_iat_max<=duration": 0.1786,
-        "ineq:act_data_pkts<=fwd_packets": 0.9996,
-        "ineq:fwd_bytes<=packets*max_len": 0.9996,
-        "ineq:fwd_bytes>=packets*min_len": 0.8704,
-        "ineq:fwd_max<=flow_max": 0.3348,
+        "ineq:fwd_len_min<=mean<=max": 0.719,
+        "ineq:bwd_len_min<=mean<=max": 0.9964,
+        "ineq:pkt_len_min<=mean<=max": 0.5548,
+        "ineq:fwd_iat_total<=duration": 0.8236,
+        "ineq:fwd_iat_max<=duration": 0.2756,
+        "ineq:flow_iat_max<=duration": 0.171,
+        "ineq:act_data_pkts<=fwd_packets": 0.9994,
+        "ineq:fwd_bytes<=packets*max_len": 1.0,
+        "ineq:fwd_bytes>=packets*min_len": 0.8356,
+        "ineq:fwd_max<=flow_max": 0.3344,
         "ALL": 0.0
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 252999583.37710273,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 252999586.6791548,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9956,
-            "median_abs_change": 28.999999800130354,
+            "frac_rows_changed": 0.999,
+            "median_abs_change": 33.0,
             "median_rel_change": 4.125
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.79,
+            "frac_rows_changed": 0.7892,
             "median_abs_change": 271.999989391958,
-            "median_rel_change": 0.8030496790845051
+            "median_rel_change": 0.8030303002231429
           },
           "Fwd Packet Length Max": {
-            "frac_rows_changed": 0.9996,
+            "frac_rows_changed": 1.0,
             "median_abs_change": 120.9999987358751,
             "median_rel_change": 4.033333121241275
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.2746,
+            "frac_rows_changed": 0.2774,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
-            "frac_rows_changed": 0.9958,
-            "median_abs_change": 6998994.166388506,
-            "median_rel_change": 0.8000001391416707
+            "frac_rows_changed": 0.9954,
+            "median_abs_change": 7009786.7839853745,
+            "median_rel_change": 0.8000001401390384
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.841,
-            "median_abs_change": 9235274.870800413,
-            "median_rel_change": 0.8000001381627139
+            "frac_rows_changed": 0.8464,
+            "median_abs_change": 9091281.495390672,
+            "median_rel_change": 0.8000001383810907
           },
           "Fwd IAT Max": {
-            "frac_rows_changed": 1.0,
-            "median_abs_change": 10030156.291489728,
-            "median_rel_change": 4.0000003807909215
+            "frac_rows_changed": 0.9996,
+            "median_abs_change": 10054023.462485766,
+            "median_rel_change": 4.0000003772503945
           },
           "Fwd IAT Min": {
             "frac_rows_changed": 0.9988,
@@ -4470,7 +4591,7 @@
             "median_rel_change": 4.25
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.791,
+            "frac_rows_changed": 0.7908,
             "median_abs_change": 2.0,
             "median_rel_change": 1.0
           },
@@ -4480,7 +4601,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.9952,
+            "frac_rows_changed": 0.9948,
             "median_abs_change": 27.0,
             "median_rel_change": 0.84375
           }
@@ -4567,14 +4688,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.7510296540362438,
-        "evaded": 3647,
+        "asr": 0.785831960461285,
+        "evaded": 3816,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
-      "seconds": 3.7,
-      "raw_evasion": 0.9996,
+      "flow_iat_order": 0.1222,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 2.2,
+      "raw_evasion": 0.9998,
       "k": 5.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -4583,7 +4710,7 @@
           "max_multiplier": 6.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.19696970077495848,
+          "median_multiplier": 0.1969697017730599,
           "p95_multiplier": 0.19970119201774625,
           "max_multiplier": 5.05
         },
@@ -4598,17 +4725,17 @@
           "max_multiplier": 5.5
         },
         "Flow Duration": {
-          "median_multiplier": 0.19999988912136843,
-          "p95_multiplier": 5.0000000550161285,
-          "max_multiplier": 6.0
+          "median_multiplier": 0.19999988683459335,
+          "p95_multiplier": 4.06495374884693,
+          "max_multiplier": 5.5
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.1999999399147872,
-          "p95_multiplier": 5.000000709731745,
+          "median_multiplier": 0.1999999300571205,
+          "p95_multiplier": 5.000000299886162,
           "max_multiplier": 6.0
         },
         "Fwd IAT Max": {
-          "median_multiplier": 5.000000261406527,
+          "median_multiplier": 5.000000258492829,
           "p95_multiplier": 5.020833333333333,
           "max_multiplier": 6.0
         },
@@ -4629,15 +4756,15 @@
         },
         "Fwd Seg Size Min": {
           "median_multiplier": 0.15625,
-          "p95_multiplier": 1.419999999999982,
+          "p95_multiplier": 0.8774999999999864,
           "max_multiplier": 2.2
         }
       }
     },
     "PGD_consistent_k5.0": {
       "overall": {
-        "asr": 0.7238467874794069,
-        "evaded": 3515,
+        "asr": 0.7269357495881383,
+        "evaded": 3530,
         "denominator": 4856
       },
       "validity": {
@@ -4659,9 +4786,9 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 10870907.04388807,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 10874465.813093487,
         "per_feature": {
           "Total Fwd Packet": {
             "frac_rows_changed": 0.906,
@@ -4671,7 +4798,7 @@
           "Total Length of Fwd Packet": {
             "frac_rows_changed": 0.7892,
             "median_abs_change": 271.999989391958,
-            "median_rel_change": 0.8024316094046016
+            "median_rel_change": 0.8023952056853604
           },
           "Fwd Packet Length Max": {
             "frac_rows_changed": 0.661,
@@ -4679,19 +4806,19 @@
             "median_rel_change": 4.001536129527703
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.4792,
+            "frac_rows_changed": 0.4838,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.976,
             "median_abs_change": 6439992.537120334,
-            "median_rel_change": 0.9037699321246317
+            "median_rel_change": 0.9045906334982332
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8684,
-            "median_abs_change": 7517100.622651333,
-            "median_rel_change": 0.8000001267836406
+            "median_abs_change": 7509286.0892287325,
+            "median_rel_change": 0.8000001269682546
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 1.0,
@@ -4714,7 +4841,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.9942,
+            "frac_rows_changed": 0.9946,
             "median_abs_change": 27.0,
             "median_rel_change": 0.84375
           }
@@ -4728,14 +4855,14 @@
           "n": 141
         },
         "DDoS": {
-          "asr": 0.1784452296819788,
-          "evaded": 101,
+          "asr": 0.18021201413427562,
+          "evaded": 102,
           "denominator": 566,
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.3978685612788632,
-          "evaded": 224,
+          "asr": 0.3960923623445826,
+          "evaded": 223,
           "denominator": 563,
           "n": 564
         },
@@ -4746,14 +4873,14 @@
           "n": 565
         },
         "DoS Slowhttptest": {
-          "asr": 0.88,
-          "evaded": 286,
+          "asr": 0.8923076923076924,
+          "evaded": 290,
           "denominator": 325,
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.8998178506375227,
-          "evaded": 494,
+          "asr": 0.9198542805100182,
+          "evaded": 505,
           "denominator": 549,
           "n": 561
         },
@@ -4789,26 +4916,32 @@
         }
       },
       "memorised": {
-        "asr": 0.82628714943491,
-        "evaded": 1974,
+        "asr": 0.8313101716199247,
+        "evaded": 1986,
         "denominator": 2389,
         "n": 2397
       },
       "novel": {
-        "asr": 0.6246453182002432,
-        "evaded": 1541,
+        "asr": 0.6258613700851237,
+        "evaded": 1544,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.7238467874794069,
-        "evaded": 3515,
+        "asr": 0.7269357495881383,
+        "evaded": 3530,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 7.9,
-      "raw_evasion": 0.7316,
+      "flow_iat_order": 0.8868,
+      "overall_with_iat_order": {
+        "asr": 0.6480642504118617,
+        "evaded": 3147,
+        "denominator": 4856
+      },
+      "seconds": 5.1,
+      "raw_evasion": 0.7346,
       "k": 5.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -4817,7 +4950,7 @@
           "max_multiplier": 6.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.1985157641512294,
+          "median_multiplier": 0.19855333905534733,
           "p95_multiplier": 5.5,
           "max_multiplier": 21.229999689367272
         },
@@ -4837,8 +4970,8 @@
           "max_multiplier": 6.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.19999991350636565,
-          "p95_multiplier": 5.000000144154494,
+          "median_multiplier": 0.19999991361236316,
+          "p95_multiplier": 5.000000148802882,
           "max_multiplier": 6.0
         },
         "Fwd IAT Max": {
@@ -5035,11 +5168,17 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.15403624382207579,
-        "evaded": 748,
+        "asr": 0.1812191103789127,
+        "evaded": 880,
         "denominator": 4856,
         "sanitizer_displacement": 106211509.67379351,
         "valid_fraction": 1.0
+      },
+      "flow_iat_order": 1.0,
+      "overall_with_iat_order": {
+        "asr": 0.002471169686985173,
+        "evaded": 12,
+        "denominator": 4856
       },
       "seconds": 0.8,
       "raw_evasion": 0.2712,
@@ -5104,8 +5243,8 @@
     },
     "JSMA_consistent_k5.0": {
       "overall": {
-        "asr": 0.335667215815486,
-        "evaded": 1630,
+        "asr": 0.3362850082372323,
+        "evaded": 1633,
         "denominator": 4856
       },
       "validity": {
@@ -5127,19 +5266,19 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 21.0,
-        "l0_max": 24,
+        "l0_median": 22.0,
+        "l0_max": 25,
         "linf_median": 10129972.996749349,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9204,
+            "frac_rows_changed": 0.92,
             "median_abs_change": 17.0,
             "median_rel_change": 4.125
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.7198,
-            "median_abs_change": 2.3045056764203764e-05,
-            "median_rel_change": 2.4110751492762324e-08
+            "frac_rows_changed": 0.7216,
+            "median_abs_change": 3.218992060283199e-05,
+            "median_rel_change": 2.5332031994811147e-08
           },
           "Fwd Packet Length Max": {
             "frac_rows_changed": 0.6606,
@@ -5147,19 +5286,19 @@
             "median_rel_change": 3.754916742723983
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.1148,
+            "frac_rows_changed": 0.1164,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9986,
             "median_abs_change": 2453745.6868399344,
-            "median_rel_change": 1.020037834200327
+            "median_rel_change": 1.0170404471127585
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8754,
-            "median_abs_change": 1.0,
-            "median_rel_change": 0.06689444548238448
+            "median_abs_change": 0.42084587551653385,
+            "median_rel_change": 4.080305665104541e-08
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 0.9942,
@@ -5167,22 +5306,22 @@
             "median_rel_change": 4.000000229271127
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.92,
+            "frac_rows_changed": 0.9138,
             "median_abs_change": 5.0,
-            "median_rel_change": 4.020833154962255
+            "median_rel_change": 4.02000010700489
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.2214,
+            "frac_rows_changed": 0.2226,
             "median_abs_change": 2.409797081881493e-07,
             "median_rel_change": 3.442567378343401e-08
           },
           "Fwd Act Data Pkts": {
-            "frac_rows_changed": 0.1864,
+            "frac_rows_changed": 0.1866,
             "median_abs_change": 1.9928847372341352e-07,
             "median_rel_change": 2.8469781149959182e-08
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.3438,
+            "frac_rows_changed": 0.3174,
             "median_abs_change": 4.0,
             "median_rel_change": 0.125
           }
@@ -5220,8 +5359,8 @@
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.51183970856102,
-          "evaded": 281,
+          "asr": 0.517304189435337,
+          "evaded": 284,
           "denominator": 549,
           "n": 561
         },
@@ -5263,20 +5402,26 @@
         "n": 2397
       },
       "novel": {
-        "asr": 0.28617754357519254,
-        "evaded": 706,
+        "asr": 0.287393595460073,
+        "evaded": 709,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.335667215815486,
-        "evaded": 1630,
+        "asr": 0.3362850082372323,
+        "evaded": 1633,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 1.3,
-      "raw_evasion": 0.3548,
+      "flow_iat_order": 0.7734,
+      "overall_with_iat_order": {
+        "asr": 0.3193986820428336,
+        "evaded": 1551,
+        "denominator": 4856
+      },
+      "seconds": 1.0,
+      "raw_evasion": 0.3554,
       "k": 5.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -5286,7 +5431,7 @@
         },
         "Total Length of Fwd Packet": {
           "median_multiplier": 1.0,
-          "p95_multiplier": 2.3,
+          "p95_multiplier": 5.5,
           "max_multiplier": 6.0
         },
         "Fwd Packet Length Max": {
@@ -5300,12 +5445,12 @@
           "max_multiplier": 1.0000000376999385
         },
         "Flow Duration": {
-          "median_multiplier": 2.016932355747494,
+          "median_multiplier": 2.0162906023544265,
           "p95_multiplier": 5.047737988469775,
           "max_multiplier": 6.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 1.0000000477965425,
+          "median_multiplier": 1.0000000306648975,
           "p95_multiplier": 5.0001122296164,
           "max_multiplier": 6.0
         },
@@ -5315,7 +5460,7 @@
           "max_multiplier": 6.0
         },
         "Fwd IAT Min": {
-          "median_multiplier": 5.00366309156684,
+          "median_multiplier": 5.002386704828396,
           "p95_multiplier": 6.0,
           "max_multiplier": 6.0
         },
@@ -5361,8 +5506,8 @@
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 252999600.6692503,
         "per_feature": {
           "Total Fwd Packet": {
@@ -5503,14 +5648,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.8465815485996705,
-        "evaded": 4111,
+        "asr": 0.8467874794069192,
+        "evaded": 4112,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
+      "flow_iat_order": 0.0734,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
       "seconds": 0.3,
-      "raw_evasion": 0.9576,
+      "raw_evasion": 0.9708,
       "k": 20.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -5572,8 +5723,8 @@
     },
     "FGSM_consistent_k20.0": {
       "overall": {
-        "asr": 0.8465815485996705,
-        "evaded": 4111,
+        "asr": 0.8467874794069192,
+        "evaded": 4112,
         "denominator": 4856
       },
       "validity": {
@@ -5595,8 +5746,8 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
+        "l0_median": 25.0,
+        "l0_max": 26,
         "linf_median": 42580218.431305565,
         "per_feature": {
           "Total Fwd Packet": {
@@ -5670,8 +5821,8 @@
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.7122557726465364,
-          "evaded": 401,
+          "asr": 0.7140319715808171,
+          "evaded": 402,
           "denominator": 563,
           "n": 564
         },
@@ -5731,20 +5882,26 @@
         "n": 2397
       },
       "novel": {
-        "asr": 0.7798946088366437,
-        "evaded": 1924,
+        "asr": 0.7802999594649371,
+        "evaded": 1925,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.8465815485996705,
-        "evaded": 4111,
+        "asr": 0.8467874794069192,
+        "evaded": 4112,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 0.4,
-      "raw_evasion": 0.8508,
+      "flow_iat_order": 0.7804,
+      "overall_with_iat_order": {
+        "asr": 0.6365321252059308,
+        "evaded": 3091,
+        "denominator": 4856
+      },
+      "seconds": 0.3,
+      "raw_evasion": 0.851,
       "k": 20.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -5815,31 +5972,31 @@
         "within_bounds_tierA": 1.0,
         "derived_consistent": 0.0,
         "integral": 1.0,
-        "ineq:fwd_len_min<=mean<=max": 0.7452,
-        "ineq:bwd_len_min<=mean<=max": 0.984,
-        "ineq:pkt_len_min<=mean<=max": 0.4688,
-        "ineq:fwd_iat_total<=duration": 0.878,
-        "ineq:fwd_iat_max<=duration": 0.2584,
-        "ineq:flow_iat_max<=duration": 0.0628,
-        "ineq:act_data_pkts<=fwd_packets": 1.0,
+        "ineq:fwd_len_min<=mean<=max": 0.8074,
+        "ineq:bwd_len_min<=mean<=max": 0.999,
+        "ineq:pkt_len_min<=mean<=max": 0.5372,
+        "ineq:fwd_iat_total<=duration": 0.8656,
+        "ineq:fwd_iat_max<=duration": 0.2532,
+        "ineq:flow_iat_max<=duration": 0.0764,
+        "ineq:act_data_pkts<=fwd_packets": 0.9996,
         "ineq:fwd_bytes<=packets*max_len": 1.0,
-        "ineq:fwd_bytes>=packets*min_len": 0.7642,
+        "ineq:fwd_bytes>=packets*min_len": 0.8162,
         "ineq:fwd_max<=flow_max": 0.169,
         "ALL": 0.0
       },
       "valid_fraction": 0.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 252999557.88841462,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 252999565.3327512,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9974,
+            "frac_rows_changed": 0.9978,
             "median_abs_change": 153.0,
             "median_rel_change": 19.125
           },
           "Total Length of Fwd Packet": {
-            "frac_rows_changed": 0.7894,
+            "frac_rows_changed": 0.7892,
             "median_abs_change": 322.999989391958,
             "median_rel_change": 0.9532710272386353
           },
@@ -5849,32 +6006,32 @@
             "median_rel_change": 19.03333248917885
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.2746,
+            "frac_rows_changed": 0.2182,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
-            "frac_rows_changed": 0.996,
-            "median_abs_change": 8450418.371047735,
-            "median_rel_change": 0.9500001200074792
+            "frac_rows_changed": 0.9954,
+            "median_abs_change": 8504295.105741018,
+            "median_rel_change": 0.9500001232608479
           },
           "Fwd IAT Total": {
-            "frac_rows_changed": 0.8394,
-            "median_abs_change": 10883588.879734386,
-            "median_rel_change": 0.9500001194535777
+            "frac_rows_changed": 0.8472,
+            "median_abs_change": 10852593.04146454,
+            "median_rel_change": 0.950000124080469
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 1.0,
-            "median_abs_change": 22912277.247957632,
-            "median_rel_change": 19.000000368751536
+            "median_abs_change": 23744332.438783713,
+            "median_rel_change": 19.00000036462604
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.9996,
+            "frac_rows_changed": 0.9998,
             "median_abs_change": 77.0,
             "median_rel_change": 19.25
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.7908,
+            "frac_rows_changed": 0.7906,
             "median_abs_change": 2.0,
             "median_rel_change": 1.0
           },
@@ -5884,7 +6041,7 @@
             "median_rel_change": 1.0
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.9896,
+            "frac_rows_changed": 0.9924,
             "median_abs_change": 31.0,
             "median_rel_change": 0.96875
           }
@@ -5971,14 +6128,20 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.8562602965403624,
-        "evaded": 4158,
+        "asr": 0.8920922570016474,
+        "evaded": 4332,
         "denominator": 4856,
         "sanitizer_displacement": 252999986.36973393,
         "valid_fraction": 1.0
       },
-      "seconds": 3.6,
-      "raw_evasion": 0.9998,
+      "flow_iat_order": 0.1336,
+      "overall_with_iat_order": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4856
+      },
+      "seconds": 2.3,
+      "raw_evasion": 1.0,
       "k": 20.0,
       "budget_realised": {
         "Total Fwd Packet": {
@@ -5989,10 +6152,10 @@
         "Total Length of Fwd Packet": {
           "median_multiplier": 0.04672897276136465,
           "p95_multiplier": 0.04958677802305684,
-          "max_multiplier": 0.04999969360070225
+          "max_multiplier": 20.05
         },
         "Fwd Packet Length Max": {
-          "median_multiplier": 20.003246635961954,
+          "median_multiplier": 20.003241496488283,
           "p95_multiplier": 20.125,
           "max_multiplier": 20.25
         },
@@ -6002,17 +6165,17 @@
           "max_multiplier": 20.5
         },
         "Flow Duration": {
-          "median_multiplier": 0.049999896169094726,
-          "p95_multiplier": 3.8183743186919648,
-          "max_multiplier": 21.0
+          "median_multiplier": 0.049999897458549575,
+          "p95_multiplier": 7.502795878091125,
+          "max_multiplier": 20.5
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.04999992127440335,
-          "p95_multiplier": 20.000000244271977,
+          "median_multiplier": 0.049999918555791285,
+          "p95_multiplier": 20.000000178582145,
           "max_multiplier": 21.0
         },
         "Fwd IAT Max": {
-          "median_multiplier": 20.000000269415278,
+          "median_multiplier": 20.000000265856315,
           "p95_multiplier": 20.020833333333332,
           "max_multiplier": 21.0
         },
@@ -6033,7 +6196,7 @@
         },
         "Fwd Seg Size Min": {
           "median_multiplier": 0.03125,
-          "p95_multiplier": 1.3333333333333333,
+          "p95_multiplier": 0.75,
           "max_multiplier": 2.2
         }
       }
@@ -6063,9 +6226,9 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 24.0,
-        "l0_max": 25,
-        "linf_median": 51767201.50008207,
+        "l0_median": 25.0,
+        "l0_max": 26,
+        "linf_median": 48533061.60964915,
         "per_feature": {
           "Total Fwd Packet": {
             "frac_rows_changed": 0.9128,
@@ -6074,7 +6237,7 @@
           },
           "Total Length of Fwd Packet": {
             "frac_rows_changed": 0.7892,
-            "median_abs_change": 238.00000402374008,
+            "median_abs_change": 238.49999762233543,
             "median_rel_change": 0.9506972119457434
           },
           "Fwd Packet Length Max": {
@@ -6083,19 +6246,19 @@
             "median_rel_change": 5.088082708819679
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.5536,
+            "frac_rows_changed": 0.5532,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9744,
-            "median_abs_change": 18905377.00977858,
-            "median_rel_change": 6.968350512125419
+            "median_abs_change": 18922430.006981723,
+            "median_rel_change": 6.885199000931509
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.869,
-            "median_abs_change": 9499428.039390892,
-            "median_rel_change": 0.9500001283272784
+            "median_abs_change": 9522841.070476959,
+            "median_rel_change": 0.950000128834825
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 1.0,
@@ -6132,14 +6295,14 @@
           "n": 141
         },
         "DDoS": {
-          "asr": 0.6148409893992933,
-          "evaded": 348,
+          "asr": 0.6183745583038869,
+          "evaded": 350,
           "denominator": 566,
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.7460035523978685,
-          "evaded": 420,
+          "asr": 0.7477797513321492,
+          "evaded": 421,
           "denominator": 563,
           "n": 564
         },
@@ -6150,14 +6313,14 @@
           "n": 565
         },
         "DoS Slowhttptest": {
-          "asr": 0.8738461538461538,
-          "evaded": 284,
+          "asr": 0.8769230769230769,
+          "evaded": 285,
           "denominator": 325,
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.9253187613843351,
-          "evaded": 508,
+          "asr": 0.9180327868852459,
+          "evaded": 504,
           "denominator": 549,
           "n": 561
         },
@@ -6193,14 +6356,14 @@
         }
       },
       "memorised": {
-        "asr": 0.8627040602762662,
-        "evaded": 2061,
+        "asr": 0.861029719547928,
+        "evaded": 2057,
         "denominator": 2389,
         "n": 2397
       },
       "novel": {
-        "asr": 0.8188082691528172,
-        "evaded": 2020,
+        "asr": 0.8204296716659911,
+        "evaded": 2024,
         "denominator": 2467,
         "n": 2603
       },
@@ -6211,7 +6374,13 @@
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 7.0,
+      "flow_iat_order": 0.7902,
+      "overall_with_iat_order": {
+        "asr": 0.6771004942339374,
+        "evaded": 3288,
+        "denominator": 4856
+      },
+      "seconds": 5.4,
       "raw_evasion": 0.8448,
       "k": 20.0,
       "budget_realised": {
@@ -6221,9 +6390,9 @@
           "max_multiplier": 21.0
         },
         "Total Length of Fwd Packet": {
-          "median_multiplier": 0.15283019015596663,
+          "median_multiplier": 0.15311909929799308,
           "p95_multiplier": 20.5,
-          "max_multiplier": 21.0
+          "max_multiplier": 25.125
         },
         "Fwd Packet Length Max": {
           "median_multiplier": 1.524999947629112,
@@ -6236,13 +6405,13 @@
           "max_multiplier": 20.5
         },
         "Flow Duration": {
-          "median_multiplier": 7.709741329831058,
+          "median_multiplier": 7.673267950207281,
           "p95_multiplier": 20.026314834595794,
           "max_multiplier": 21.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 0.0499999165264999,
-          "p95_multiplier": 20.00000022443307,
+          "median_multiplier": 0.04999991672490686,
+          "p95_multiplier": 20.00000022878028,
           "max_multiplier": 21.0
         },
         "Fwd IAT Max": {
@@ -6439,13 +6608,19 @@
         "n": 2603
       },
       "defended": {
-        "asr": 0.19604612850082373,
-        "evaded": 952,
+        "asr": 0.22672981878088963,
+        "evaded": 1101,
         "denominator": 4856,
         "sanitizer_displacement": 115062469.1487935,
         "valid_fraction": 1.0
       },
-      "seconds": 0.6,
+      "flow_iat_order": 1.0,
+      "overall_with_iat_order": {
+        "asr": 0.001029654036243822,
+        "evaded": 5,
+        "denominator": 4856
+      },
+      "seconds": 0.5,
       "raw_evasion": 0.3026,
       "k": 20.0,
       "budget_realised": {
@@ -6508,8 +6683,8 @@
     },
     "JSMA_consistent_k20.0": {
       "overall": {
-        "asr": 0.4165980230642504,
-        "evaded": 2023,
+        "asr": 0.4155683690280066,
+        "evaded": 2018,
         "denominator": 4856
       },
       "validity": {
@@ -6531,18 +6706,18 @@
       },
       "valid_fraction": 1.0,
       "perturbation": {
-        "l0_median": 21.0,
-        "l0_max": 24,
-        "linf_median": 11999701.984038338,
+        "l0_median": 22.0,
+        "l0_max": 25,
+        "linf_median": 11999701.98417348,
         "per_feature": {
           "Total Fwd Packet": {
-            "frac_rows_changed": 0.9264,
+            "frac_rows_changed": 0.9258,
             "median_abs_change": 77.0,
             "median_rel_change": 19.125
           },
           "Total Length of Fwd Packet": {
             "frac_rows_changed": 0.7084,
-            "median_abs_change": 1.97529057572865e-05,
+            "median_abs_change": 2.048449493941007e-05,
             "median_rel_change": 2.346497960517281e-08
           },
           "Fwd Packet Length Max": {
@@ -6551,19 +6726,19 @@
             "median_rel_change": 3.754916742723983
           },
           "Fwd Packet Length Min": {
-            "frac_rows_changed": 0.08,
+            "frac_rows_changed": 0.0784,
             "median_abs_change": 1.0,
             "median_rel_change": 999999999.9999999
           },
           "Flow Duration": {
             "frac_rows_changed": 0.9994,
             "median_abs_change": 5499202.8280290775,
-            "median_rel_change": 1.0362473333510955
+            "median_rel_change": 1.0366664389573552
           },
           "Fwd IAT Total": {
             "frac_rows_changed": 0.8568,
-            "median_abs_change": 0.4352627694606781,
-            "median_rel_change": 4.6719040379513015e-08
+            "median_abs_change": 0.372422369197011,
+            "median_rel_change": 3.5685654669009923e-08
           },
           "Fwd IAT Max": {
             "frac_rows_changed": 0.9942,
@@ -6571,22 +6746,22 @@
             "median_rel_change": 4.172809365089858
           },
           "Fwd IAT Min": {
-            "frac_rows_changed": 0.9184,
+            "frac_rows_changed": 0.9126,
             "median_abs_change": 20.0,
-            "median_rel_change": 19.02083262206941
+            "median_rel_change": 19.020408729361343
           },
           "Fwd PSH Flags": {
-            "frac_rows_changed": 0.2286,
+            "frac_rows_changed": 0.2312,
             "median_abs_change": 2.409797081881493e-07,
             "median_rel_change": 3.442567378343401e-08
           },
           "Fwd Act Data Pkts": {
-            "frac_rows_changed": 0.184,
+            "frac_rows_changed": 0.1836,
             "median_abs_change": 1.9928847372341352e-07,
             "median_rel_change": 2.8469781149959182e-08
           },
           "Fwd Seg Size Min": {
-            "frac_rows_changed": 0.3262,
+            "frac_rows_changed": 0.2954,
             "median_abs_change": 4.0,
             "median_rel_change": 0.125
           }
@@ -6594,20 +6769,20 @@
       },
       "per_family": {
         "Botnet": {
-          "asr": 0.07751937984496124,
-          "evaded": 10,
+          "asr": 0.08527131782945736,
+          "evaded": 11,
           "denominator": 129,
           "n": 141
         },
         "DDoS": {
-          "asr": 0.026501766784452298,
-          "evaded": 15,
+          "asr": 0.028268551236749116,
+          "evaded": 16,
           "denominator": 566,
           "n": 567
         },
         "DoS GoldenEye": {
-          "asr": 0.19715808170515098,
-          "evaded": 111,
+          "asr": 0.18650088809946713,
+          "evaded": 105,
           "denominator": 563,
           "n": 564
         },
@@ -6624,8 +6799,8 @@
           "n": 326
         },
         "DoS Slowloris": {
-          "asr": 0.6156648451730419,
-          "evaded": 338,
+          "asr": 0.6138433515482696,
+          "evaded": 337,
           "denominator": 549,
           "n": 561
         },
@@ -6661,36 +6836,42 @@
         }
       },
       "memorised": {
-        "asr": 0.4780242779405609,
-        "evaded": 1142,
+        "asr": 0.47760569275847636,
+        "evaded": 1141,
         "denominator": 2389,
         "n": 2397
       },
       "novel": {
-        "asr": 0.3571139035265505,
-        "evaded": 881,
+        "asr": 0.3554925010133766,
+        "evaded": 877,
         "denominator": 2467,
         "n": 2603
       },
       "defended": {
-        "asr": 0.4165980230642504,
-        "evaded": 2023,
+        "asr": 0.4155683690280066,
+        "evaded": 2018,
         "denominator": 4856,
         "sanitizer_displacement": 1.862645149230957e-09,
         "valid_fraction": 1.0
       },
-      "seconds": 1.8,
-      "raw_evasion": 0.4334,
+      "flow_iat_order": 0.7698,
+      "overall_with_iat_order": {
+        "asr": 0.3605848434925865,
+        "evaded": 1751,
+        "denominator": 4856
+      },
+      "seconds": 1.0,
+      "raw_evasion": 0.4324,
       "k": 20.0,
       "budget_realised": {
         "Total Fwd Packet": {
-          "median_multiplier": 20.111111557733413,
+          "median_multiplier": 20.125,
           "p95_multiplier": 21.0,
           "max_multiplier": 21.0
         },
         "Total Length of Fwd Packet": {
           "median_multiplier": 1.0,
-          "p95_multiplier": 9.05,
+          "p95_multiplier": 20.5,
           "max_multiplier": 21.0
         },
         "Fwd Packet Length Max": {
@@ -6704,12 +6885,12 @@
           "max_multiplier": 1.0000000376999385
         },
         "Flow Duration": {
-          "median_multiplier": 2.0352035729008184,
+          "median_multiplier": 2.036533022905677,
           "p95_multiplier": 20.049999252064964,
           "max_multiplier": 21.0
         },
         "Fwd IAT Total": {
-          "median_multiplier": 1.0000000371102513,
+          "median_multiplier": 1.0000000263970037,
           "p95_multiplier": 20.000076545485754,
           "max_multiplier": 21.0
         },
@@ -6719,7 +6900,7 @@
           "max_multiplier": 21.0
         },
         "Fwd IAT Min": {
-          "median_multiplier": 20.004047987416197,
+          "median_multiplier": 20.002392150695208,
           "p95_multiplier": 21.0,
           "max_multiplier": 21.0
         },
