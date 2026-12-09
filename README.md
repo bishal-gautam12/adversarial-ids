@@ -146,6 +146,7 @@ adversarial-ids/
 │   ├── eval_hardened.py          # hardened trees at larger budgets, second seed
 │   ├── run_defense_svm_mlp.py    # adversarial training: MLP, SVM (+ MLP control)
 │   ├── run_svm_control.py        # control for the hardened SVM
+│   ├── compare_svm_seeds.py      # SVM defence across training seeds -> svm_seed_summary.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
@@ -206,6 +207,10 @@ python experiments/run_control.py          # -> models_adv/*_control.joblib, con
 python experiments/eval_hardened.py        # -> hardened_budget_sweep.json
 python experiments/run_defense_svm_mlp.py  # -> models_adv/{MLP,SVM}*, processed/adv_train_*.npy, defense_svm_mlp_summary.json
 python experiments/run_svm_control.py      # -> svm_control_summary.json
+# optional: repeat the SVM defence with other training seeds (each ~2.5-3 h), then compare
+python experiments/run_defense_svm_mlp.py --seed 7   --only svm --svm-control   # -> defense_svm_mlp_summary_s7.json
+python experiments/run_defense_svm_mlp.py --seed 123 --only svm --svm-control   # -> defense_svm_mlp_summary_s123.json
+python experiments/compare_svm_seeds.py    # -> svm_seed_summary.json
 python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above,
                                            #    incl. the "Attack Simulation" tab from increase_only_check.json)
 python scripts/verify_results.py           # checks summary.json against y_test, the saved models and its sources
