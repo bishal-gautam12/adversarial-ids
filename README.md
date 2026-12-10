@@ -123,10 +123,10 @@ adversarial-ids/
 ├── src/                     # the library — importable, no side effects on import
 │   ├── config.py            # loads config.yaml; resolves results/<dataset>/... paths
 │   ├── utils.py             # seeding, logging, JSON IO, reserved key-column names
-│   ├── schema.py            # *** three-tier constraint model: Tier A/B/C, formulas, inequalities ***
+│   ├── schema.py            # *** three-tier constraint model: Tier A/B/C, formulas, inequalities (CICIDS2017 + UNSW-NB15) ***
 │   ├── constraints.py       # *** projections (naive / consistent), sanitize, validate, budgets ***
 │   ├── attacks.py           # hand-rolled constrained PGD/FGSM/JSMA, ART black-box wrappers, ASR
-│   ├── data_loaders.py      # CICIDS2017 / synthetic loaders (UNSW-NB15 loader: see Status)
+│   ├── data_loaders.py      # CICIDS2017 / UNSW-NB15 (original files) / synthetic loaders
 │   ├── preprocess.py        # clean, session split, MinMax-scale, families; (optional SMOTE)
 │   ├── models_classical.py  # Random Forest, XGBoost, SVM
 │   ├── models_neural.py     # MLP (white-box target and transfer surrogate)
@@ -135,6 +135,7 @@ adversarial-ids/
 │
 ├── scripts/
 │   ├── 00_make_session_split.py  # an ALTERNATIVE split generator (not the saved split; see below)
+│   ├── 00_make_unsw_split.py     # UNSW-NB15 split: by time within each capture day; test rows seen in train dropped
 │   ├── 01_preprocess.py          # stage 1-2
 │   ├── 02_train_baseline.py      # stage 3-4
 │   ├── 03_evaluate_clean.py      # stage 5
@@ -143,6 +144,7 @@ adversarial-ids/
 │   ├── export_dashboard_summary.py  # experiment JSONs -> results/<dataset>/summary.json
 │   ├── verify_results.py         # re-derives every dashboard number; exits non-zero on mismatch
 │   ├── validate_constraints.py   # checks every formula/inequality on raw CSV rows
+│   ├── validate_constraints_unsw.py  # the same for UNSW-NB15, plus a projection self-test
 │   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
@@ -209,6 +211,16 @@ python scripts/build_eval_artifacts.py            # compare rebuilt vs saved; wr
 python scripts/build_eval_artifacts.py --write    # write only the ones that are missing
 ```
 
+**UNSW-NB15 (in progress)** — data, split, preprocessing and constraint model:
+
+```bash
+python experiments/audit_unsw.py                    # -> results/unsw_nb15/audit.json (~1 min)
+python scripts/00_make_unsw_split.py                # -> results/unsw_nb15/split_assignment.parquet, split_report.json
+python scripts/01_preprocess.py --dataset unsw_nb15 # -> results/unsw_nb15/processed/ (~1 min)
+python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only bounds --write
+python scripts/validate_constraints_unsw.py         # -> results/unsw_nb15/constraint_validation.json
+```
+
 **Stages 6-8 — attacks and defences**, in dependency order:
 
 ```bash
@@ -260,9 +272,13 @@ file, not from `config.yaml`.
 - **No producer in the repository** (made by code that was not kept): the
   figures `novelty.png`, `per_family_detection.png`, `split_composition.png`,
   `feature_importance_tiers.png`.
-- Cross-dataset validation (UNSW-NB15) is not supported yet. The loader now
-  reads the four original headerless files (`load_unsw_nb15`, audited by
-  `experiments/audit_unsw.py`), but `schema.py` is still CICIDS2017-specific.
+- UNSW-NB15 is in progress. Done: the loader for the four original files,
+  the audit (`experiments/audit_unsw.py`), the split
+  (`scripts/00_make_unsw_split.py`), preprocessing and the constraint model
+  (the UNSW_NB15 profile in `schema.py`, checked by
+  `scripts/validate_constraints_unsw.py`). Models, attacks and defences have
+  not been run on it yet; the `experiments/` drivers still read
+  `results/cicids2017`.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 

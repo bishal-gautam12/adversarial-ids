@@ -15,6 +15,12 @@ produces wrong values would invalidate the whole naive-vs-consistent comparison
 without ever raising an error.
 
 See results/cicids2017/constraint_validation.json for the evidence.
+
+The module-level constants are the CICIDS2017 model. A Profile bundles one
+dataset's model (CICIDS2017, UNSW_NB15 below); Schema picks it from the
+feature names and constraints.py reads the rules from the schema, so the same
+projection and validation code serves both datasets. The UNSW-NB15 model and
+its evidence: results/unsw_nb15/constraint_validation.json.
 """
 from __future__ import annotations
 
@@ -340,25 +346,179 @@ NOT_RECOMPUTABLE = {
 
 
 # ---------------------------------------------------------------------------
+# Dataset profiles
+# ---------------------------------------------------------------------------
+# Everything above is the CICIDS2017 constraint model. A profile bundles one
+# dataset's model so the same projection and validation code serves both
+# datasets; Schema picks the profile from the feature names.
+class Profile:
+    """One dataset's constraint model (see CICIDS2017 and UNSW_NB15 below).
+
+    tier_a           features the attacker writes directly
+    integer, binary  type constraints on (Tier A) features
+    derived          target -> (inputs, fn): exact formulas, recomputed
+    scaled_derived   target -> (inputs, ref): features with no exact formula
+                     that still depend on Tier A. They follow the RATIO RULE:
+                     new = original * ref(new inputs) / ref(original inputs),
+                     so an untouched flow keeps its exact value and a changed
+                     flow moves in proportion (constraints.recompute_scaled).
+    inequalities     (label, features, predicate), checked by validate()
+    exempt_upper     Tier A features the repair may raise above their bound
+    min_one          Tier A counts that are at least 1 (a flow has a packet)
+    budget_unit      absolute slack of the relative budget for a feature whose
+                     original value is 0 (default 1: one packet, byte, or
+                     microsecond for CICIDS2017)
+    """
+
+    def __init__(self, name, tier_a, integer, binary, derived, inequalities,
+                 constant=(), not_recomputable=(), scaled_derived=None,
+                 exempt_upper=(), min_one=(), budget_unit=None):
+        self.name = name
+        self.tier_a = list(tier_a)
+        self.integer, self.binary = set(integer), set(binary)
+        self.derived = derived
+        self.scaled_derived = scaled_derived or {}
+        self.inequalities = inequalities
+        self.constant, self.not_recomputable = set(constant), set(not_recomputable)
+        self.exempt_upper, self.min_one = set(exempt_upper), set(min_one)
+        self.budget_unit = budget_unit or {}
+
+
+CICIDS2017 = Profile(
+    "cicids2017", TIER_A_BASE, INTEGER_FEATURES, BINARY_FEATURES, DERIVED, INEQUALITIES,
+    constant=CONSTANT_FEATURES, not_recomputable=NOT_RECOMPUTABLE,
+    exempt_upper={"Flow Duration", "Total Length of Fwd Packet"},
+    min_one={"Total Fwd Packet"},
+)
+
+
+# ---------------------------------------------------------------------------
+# UNSW-NB15 (Argus / Bro features; results/unsw_nb15/constraint_validation.json)
+# ---------------------------------------------------------------------------
+# Source = the host that opened the flow (the attacker for attack flows), as
+# "forward" is for CICIDS2017. Units: dur, synack, ackdat in SECONDS;
+# Sintpkt, Dintpkt, Sjit, Djit in MILLISECONDS; Sload, Dload in bits/s.
+#
+# Tier A: how long the flow lasts, how many packets and bytes the source
+# sends, and how long the source waits before its handshake ACK (ackdat; it
+# is 0 on every flow without a SYN-ACK, which repair keeps).
+#
+# Deliberately Tier C although the attacker's host sets them: sttl (source
+# TTL), swin (TCP window) and stcpb (initial sequence number), like
+# CICIDS2017's FWD Init Win Bytes. sttl alone separates attacks from normal
+# traffic with 98.9% balanced accuracy (results/unsw_nb15/audit.json), which
+# marks it as a testbed artefact; the shortcut ablation tests what the models
+# do without it. Sjit (source jitter) is Tier C like CICIDS2017's IAT Std:
+# it depends on individual gaps that no feature exposes. The ct_* features
+# count OTHER connections in a window, so one flow cannot change them.
+UNSW_TIER_A = ["dur", "sbytes", "Spkts", "ackdat"]
+
+# Smallest and largest source bytes per packet in all 2,016,173 preprocessed
+# rows (28 = an IPv4 + UDP header with no payload).
+UNSW_SRC_BYTES_PER_PACKET = (28.0, 1504.0)
+
+UNSW_DERIVED = {
+    # 100% of the 2,540,047 source rows: the mean is rounded half up. The
+    # counts are rounded first: float32 storage blurs them by ~1e-7, which
+    # tips means that end in exactly .5 (e.g. 133 bytes / 2 packets).
+    "smeansz": (
+        ["sbytes", "Spkts"],
+        lambda d: np.where(np.rint(d["Spkts"]) > 0,
+                           np.floor(_safe_div(np.rint(d["sbytes"]), np.rint(d["Spkts"])) + 0.5), 0.0),
+    ),
+    # TCP round trip = SYN to SYN-ACK + SYN-ACK to ACK. 100%.
+    "tcprtt": (
+        ["synack", "ackdat"],
+        lambda d: d["synack"] + d["ackdat"],
+    ),
+}
+
+# Ratio-rule features: the reference formula explains each feature's
+# dependence on Tier A but not its exact value (Sload / Dload are within 0.2%
+# of it on 99.9% of rows; Sintpkt varies more), so they scale with it.
+UNSW_SCALED = {
+    "Sload": (
+        ["sbytes", "Spkts", "dur"],
+        lambda d: _safe_div(8.0 * d["sbytes"] * np.maximum(d["Spkts"] - 1, 0),
+                            d["Spkts"] * d["dur"]),
+    ),
+    "Dload": (
+        ["dbytes", "Dpkts", "dur"],
+        lambda d: _safe_div(8.0 * d["dbytes"] * np.maximum(d["Dpkts"] - 1, 0),
+                            d["Dpkts"] * d["dur"]),
+    ),
+    "Sintpkt": (
+        ["dur", "Spkts"],
+        lambda d: _safe_div(1000.0 * d["dur"], np.maximum(d["Spkts"] - 1, 0)),
+    ),
+}
+
+# Each holds on all but a handful of the 2,016,173 preprocessed rows (counts
+# in constraint_validation.json); repair_inequalities enforces all of them.
+_BPP_LO, _BPP_HI = UNSW_SRC_BYTES_PER_PACKET
+UNSW_INEQUALITIES = [
+    ("src_bytes_per_packet_in_range",
+     ["sbytes", "Spkts"],
+     lambda d: (d["Spkts"] <= 0) |
+               ((d["sbytes"] >= _BPP_LO * d["Spkts"] - _tol(_BPP_LO * d["Spkts"])) &
+                (d["sbytes"] <= _BPP_HI * d["Spkts"] + _tol(_BPP_HI * d["Spkts"])))),
+    ("no_synack=>ackdat=0",
+     ["synack", "ackdat"],
+     lambda d: (d["synack"] > 1e-7) | (d["ackdat"] <= 1e-7)),
+    ("tcprtt<=dur",
+     ["tcprtt", "dur"],
+     lambda d: d["tcprtt"] <= d["dur"] + _tol(d["dur"])),
+    ("sloss<=Spkts",
+     ["sloss", "Spkts"],
+     lambda d: d["sloss"] <= d["Spkts"] + _tol(d["Spkts"])),
+]
+
+UNSW_NB15 = Profile(
+    "unsw_nb15", UNSW_TIER_A, integer={"sbytes", "Spkts"}, binary=set(),
+    derived=UNSW_DERIVED, scaled_derived=UNSW_SCALED, inequalities=UNSW_INEQUALITIES,
+    exempt_upper={"dur", "sbytes"}, min_one={"Spkts"},
+    # dur and ackdat are in seconds: one unit would let a 1 ms flow last 1 s.
+    budget_unit={"dur": 1e-6, "ackdat": 1e-6},
+)
+
+PROFILES = {p.name: p for p in (CICIDS2017, UNSW_NB15)}
+
+
+def detect_dataset(feature_names):
+    """'unsw_nb15' if the UNSW-NB15 volume features are present, else 'cicids2017'."""
+    present = set(feature_names)
+    return "unsw_nb15" if {"sbytes", "Spkts", "dur"} <= present else "cicids2017"
+
+
+# ---------------------------------------------------------------------------
 # Schema object
 # ---------------------------------------------------------------------------
 class Schema:
-    """Maps feature names to column indices and exposes the tier partition."""
+    """Maps feature names to column indices and exposes the tier partition.
 
-    def __init__(self, feature_names):
+    dataset: a key of PROFILES; by default detected from the feature names.
+    """
+
+    def __init__(self, feature_names, dataset=None):
         self.names = list(feature_names)
         self.idx = {n: i for i, n in enumerate(self.names)}
         self.n = len(self.names)
+        self.dataset = dataset or detect_dataset(self.names)
+        if self.dataset not in PROFILES:
+            raise ValueError(f"no constraint model for dataset {self.dataset!r}; "
+                             f"known: {sorted(PROFILES)}")
+        p = PROFILES[self.dataset]
 
         present = set(self.names)
+        tier_b_all = list(p.derived) + list(p.scaled_derived)
 
-        self.tier_a = [f for f in TIER_A_BASE if f in present]
-        self.tier_b = [f for f in TIER_B_DERIVED if f in present]
+        self.tier_a = [f for f in p.tier_a if f in present]
+        self.tier_b = [f for f in tier_b_all if f in present]
         self.tier_c = [f for f in self.names
                        if f not in set(self.tier_a) | set(self.tier_b)]
 
-        missing_a = [f for f in TIER_A_BASE if f not in present]
-        missing_b = [f for f in TIER_B_DERIVED if f not in present]
+        missing_a = [f for f in p.tier_a if f not in present]
+        missing_b = [f for f in tier_b_all if f not in present]
         if missing_a or missing_b:
             raise ValueError(
                 "schema/feature mismatch — the constraint model does not "
@@ -368,12 +528,40 @@ class Schema:
         # Tier B formulas may read Tier C features (e.g. backward totals).
         # They must exist, or the recomputation is silently wrong.
         needed = set()
-        for tgt, (inputs, _) in DERIVED.items():
-            if tgt in present:
-                needed.update(inputs)
+        for formulas in (p.derived, p.scaled_derived):
+            for tgt, (inputs, _) in formulas.items():
+                if tgt in present:
+                    needed.update(inputs)
         missing_in = sorted(needed - present)
         if missing_in:
             raise ValueError(f"Tier B formulas need absent features: {missing_in}")
+
+    # -- the profile's rules (constraints.py reads these) ----------------------
+    # Looked up by name rather than stored, so a Schema stays picklable (the
+    # formulas are lambdas) inside a saved Bounds object.
+    @property
+    def profile(self):
+        return PROFILES[self.dataset]
+
+    @property
+    def derived(self):
+        return self.profile.derived
+
+    @property
+    def scaled_derived(self):
+        return self.profile.scaled_derived
+
+    @property
+    def inequalities(self):
+        return self.profile.inequalities
+
+    @property
+    def integer_features(self):
+        return self.profile.integer
+
+    @property
+    def binary_features(self):
+        return self.profile.binary
 
     # -- masks ---------------------------------------------------------------
     def mutable_mask(self):
@@ -408,11 +596,16 @@ class Schema:
         return np.array([self.idx[f] for f in feats], dtype=int)
 
     def summary(self):
-        return {
+        p = self.profile
+        out = {
+            "dataset": self.dataset,
             "n_features": self.n,
             "tier_a": self.tier_a,
             "tier_b": self.tier_b,
             "n_tier_c": len(self.tier_c),
-            "constant": sorted(CONSTANT_FEATURES & set(self.names)),
-            "not_recomputable": sorted(NOT_RECOMPUTABLE & set(self.names)),
+            "constant": sorted(p.constant & set(self.names)),
+            "not_recomputable": sorted(p.not_recomputable & set(self.names)),
         }
+        if p.scaled_derived:
+            out["tier_b_ratio_rule"] = [f for f in p.scaled_derived if f in self.idx]
+        return out
