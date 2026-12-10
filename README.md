@@ -29,7 +29,11 @@ them:
 
 1. **The mutable/immutable feature map (`src/constraints.py`) is a defensible
    default, not ground truth.** Which traffic features an attacker can actually
-   control is itself a research judgement. Defend your choices.
+   control is itself a research judgement. Defend your choices. The shortcut
+   ablation shows how much rides on it: without 16 Tier C features
+   (destination port, TCP initial windows, flag counts) the trees detect
+   attacks as well as before, but random search evades the Random Forest on
+   53.8% instead of 5.3% of flows at k = 1.5 (`shortcut_ablation.json`).
 2. **Numbers in the report must come from real runs on CICIDS2017 / UNSW-NB15**,
    not from the synthetic demo, which only proves the pipeline works.
 3. **Constrained attacks may produce weak adversarial examples.** If the attack
@@ -148,6 +152,7 @@ adversarial-ids/
 │   ├── run_svm_control.py        # control for the hardened SVM
 │   ├── compare_svm_seeds.py      # SVM defence across training seeds -> svm_seed_summary.json
 │   ├── compare_tree_mlp_seeds.py # tree and MLP defences across training seeds -> tree_mlp_seed_summary.json
+│   ├── run_shortcut_ablation.py  # retrain without 16 shortcut features -> shortcut_ablation.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
@@ -218,6 +223,7 @@ python experiments/run_control.py --seed 7                # -> models_adv/*_cont
 python experiments/run_defense_svm_mlp.py --seed 7 --only mlp   # -> defense_mlp_summary_s7.json
 #   (repeat the three lines with --seed 123)
 python experiments/compare_tree_mlp_seeds.py   # -> tree_mlp_seed_summary.json
+python experiments/run_shortcut_ablation.py    # -> models_ablation/, shortcut_ablation.json (~70 min)
 python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above,
                                            #    incl. the "Attack Simulation" tab from increase_only_check.json)
 python scripts/verify_results.py           # checks summary.json against y_test, the saved models and its sources
@@ -277,6 +283,13 @@ file, not from `config.yaml`.
   the MLP, PGD and JSMA stay below 3.2%, but random search after hardening ranges
   from 12.4% to 35.1% at k = 5, and seed 42 was the most favourable seed. For the
   SVM, the effect on PGD and JSMA even changes direction between seeds.
+- **Tree robustness depends on shortcut features.** Retrained without 16 Tier C
+  features (destination port, TCP initial window sizes, TCP flag counts), both
+  trees detect attacks as well as before (recall 99.2%), but random search at
+  k = 1.5 evades the Random Forest on 53.8% of flows instead of 5.3% and
+  XGBoost on 52.4% instead of 28.9%. The MLP is unaffected. The trees'
+  robustness holds only while these features are both informative and
+  immutable; report it that way.
 - **The input sanitizer is not an effective defence.** It repairs naive
   samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
   MLP), about as often as a consistent attack.
