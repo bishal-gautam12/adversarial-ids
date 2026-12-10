@@ -50,8 +50,23 @@ METRICS
   cost   clean accuracy before minus after. A defence that fixes robustness
          and ruins clean accuracy is not deployable, so this is always
          reported next to the gain.
+
+REPEATING WITH OTHER TRAINING SEEDS
+-----------------------------------
+    python experiments/run_defense.py --seed 7
+    python experiments/run_control.py --seed 7
+
+--seed changes only the TRAINING randomness: which training attack flows are
+searched for evasions, the random-search draws that generate them, the 100k
+clean rows, and the model's random_state. The evaluation sample and the
+evaluation attacks stay on seed 42, so the "undefended" numbers must
+reproduce the seed-42 run. A non-default run writes its own files
+(models_adv/RandomForest_s7.joblib, defense_summary_s7.json) and refuses to
+overwrite an existing summary.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
+import argparse
+import hashlib
 import json
 import time
 
@@ -75,12 +90,22 @@ K_GEN       = 5.0      # GENERATION budget — larger, because evasions are scar
                   # 12.1% / 32.2% on test flows the model never saw). Training
                   # on stronger attacks that generalise downward is standard.
 N_DRAWS     = 1500     # random draws per flow when generating
-SEED        = 42
+ap = argparse.ArgumentParser(description="Adversarial training for RandomForest and XGBoost.")
+ap.add_argument("--seed", type=int, default=42, help="training seed (evaluation stays on 42)")
+args = ap.parse_args()
+SEED        = args.seed  # training randomness
+EVAL_SEED   = 42         # evaluation sample and evaluation attacks: fixed
+DEFAULT_RUN = SEED == 42
+TAG         = "" if DEFAULT_RUN else f"_s{SEED}"   # non-default runs never overwrite
+OUT_JSON    = f"{R}/defense_summary{TAG}.json"
 # ---------------------------------------------------------------------------
 
 import os
 os.makedirs(OUT, exist_ok=True)
+if not DEFAULT_RUN and os.path.exists(OUT_JSON):
+    raise SystemExit(f"{OUT_JSON} already exists; move it away to re-run seed {SEED}.")
 rng = np.random.default_rng(SEED)
+print(f"training seed {SEED}, evaluation seed {EVAL_SEED}, outputs tagged '{TAG}'")
 
 # ============================ load =========================================
 print("=" * 72)
@@ -145,11 +170,11 @@ def evaluate(model, name, tag):
     rec_clean = recall_score(yte, p_clean)
 
     sel, _ = A.stratified_attack_sample(Xte, yte, fam, n_total=N_EVAL,
-                                        cap=120, seed=SEED)
+                                        cap=120, seed=EVAL_SEED)
     xe, ye = Xte[sel], yte[sel]
 
     # (a) SEEN attack — random search, the same method used for training
-    f_seen, adv_seen = find_evasions(model, xe, ye, proj, seed=SEED + 1)
+    f_seen, adv_seen = find_evasions(model, xe, ye, proj, seed=EVAL_SEED + 1)
     v_seen, _ = C.validate(space.to_raw(adv_seen), space.to_raw(xe), s, B)
     r_seen = A.attack_success_rate(model, adv_seen, xe, ye, v_seen)
 
@@ -182,7 +207,7 @@ mlp  = A.TorchModel(net, dev)
 ADV_TRANSFER = np.array(Xte, copy=True)
 att_idx = np.where(yte == 1)[0]
 ADV_TRANSFER[att_idx] = A.pgd(mlp, Xte[att_idx], yte[att_idx], proj,
-                            eps=1.0, steps=40, seed=SEED)
+                            eps=1.0, steps=40, seed=EVAL_SEED)
 VALID_TRANSFER, _ = C.validate(space.to_raw(ADV_TRANSFER),
                              space.to_raw(Xte), s, B)
 print(f"  transfer samples ready, validity {VALID_TRANSFER.mean():.4f}")
@@ -204,14 +229,15 @@ for name in ("RandomForest", "XGBoost"):
     att_tr = np.where(ytr == 1)[0]
     pick = rng.choice(att_tr, min(N_ADV_TRAIN, len(att_tr)), replace=False)
     t0 = time.time()
-    found, adv = find_evasions(base, Xtr[pick], ytr[pick], proj_gen, label=name)
+    found, adv = find_evasions(base, Xtr[pick], ytr[pick], proj_gen,
+                               seed=SEED, label=name)
 
     x_adv = adv[found]
     y_adv = ytr[pick][found]
     print(f"    {found.sum()}/{len(pick)} evasions found in "
           f"{time.time()-t0:.0f}s — these become the adversarial training set")
 
-    if len(adv) < 50:
+    if found.sum() < 50:
         print("    too few evasions to train on; skipping this model")
         continue
 
@@ -222,6 +248,8 @@ for name in ("RandomForest", "XGBoost"):
 
     # ---- build the augmented training set ----------------------------
     clean_idx = rng.choice(len(Xtr), min(N_CLEAN, len(Xtr)), replace=False)
+    clean_sha1 = hashlib.sha1(np.sort(clean_idx).tobytes()).hexdigest()[:12]
+    print(f"    clean subset fingerprint {clean_sha1}")
     X_aug = np.vstack([Xtr[clean_idx], x_adv])
     y_aug = np.concatenate([ytr[clean_idx], y_adv])
     print(f"    augmented set: {len(Xtr[clean_idx]):,} clean + "
@@ -245,8 +273,8 @@ for name in ("RandomForest", "XGBoost"):
             scale_pos_weight=p.get("scale_pos_weight", 1),
             n_jobs=-1, random_state=SEED, eval_metric="logloss")
     m.fit(X_aug, y_aug)
-    joblib.dump(m, f"{OUT}/{name}.joblib")
-    print(f"    done in {time.time()-t0:.0f}s -> {OUT}/{name}.joblib")
+    joblib.dump(m, f"{OUT}/{name}{TAG}.joblib")
+    print(f"    done in {time.time()-t0:.0f}s -> {OUT}/{name}{TAG}.joblib")
 
     print("\n  AFTER defence:")
     results[name]["defended"] = evaluate(m, name, "defended")
@@ -269,6 +297,9 @@ for name in ("RandomForest", "XGBoost"):
         "asr_unseen_after": d["asr_unseen"]["asr"],
         "drr": float(drr), "clean_accuracy_cost": float(cost),
     }
+    if not DEFAULT_RUN:
+        results[name]["n_adv_found"] = int(found.sum())
+        results[name]["clean_subset_sha1"] = clean_sha1
     print(f"\n  {name} SUMMARY")
     print(f"    ASR, attack the defence SAW    : "
           f"{u['asr_seen']['asr']:.4f} -> {d['asr_seen']['asr']:.4f}")
@@ -287,12 +318,12 @@ for name in ("RandomForest", "XGBoost"):
 out = {"config": {"scope": "RandomForest and XGBoost only; SVM and MLP deferred",
                   "n_adv_train": N_ADV_TRAIN, "n_clean": N_CLEAN,
                   "n_eval": N_EVAL, "k": K_MAIN, "k_gen": K_GEN, "n_draws": N_DRAWS,
-                  "seed": SEED,
+                  "seed": SEED, "eval_seed": EVAL_SEED, "default_run": DEFAULT_RUN,
                   "generator": "random search in the feasible box",
                   "generator_rationale": (
                       "PGD transfers achieve 0.4% ASR against these models "
                       "while random search achieves 32%; training on PGD "
                       "samples would not expose a real weakness.")},
        "results": results}
-json.dump(out, open(f"{R}/defense_summary.json", "w"), indent=2, default=float)
-print(f"\nwrote {R}/defense_summary.json")
+json.dump(out, open(OUT_JSON, "w"), indent=2, default=float)
+print(f"\nwrote {OUT_JSON}")

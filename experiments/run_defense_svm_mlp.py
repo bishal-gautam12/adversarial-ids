@@ -66,6 +66,10 @@ between seeds reflect training alone and the "original" column must
 reproduce the seed-42 run. Any non-default run writes to its own files
 (models_adv/SVM_s7.joblib, processed/adv_train_SVM_s7.npy,
 defense_svm_mlp_summary_s7.json) and never touches the main results.
+An --only mlp run writes defense_mlp_summary_s7.json instead, so it cannot
+overwrite the SVM summary of the same seed, and no non-default run
+overwrites an existing summary:
+    python experiments/run_defense_svm_mlp.py --seed 7 --only mlp
 --svm-control fits the size-matched control on the same in-process subset
 as the hardened model. An interrupted run can simply be restarted: the saved
 pool and any finished model are reused, and the random stream stays aligned,
@@ -112,6 +116,11 @@ SEED           = args.seed    # training randomness
 EVAL_SEED      = 42           # evaluation sample and evaluation attacks: fixed
 DEFAULT_RUN    = (args.seed == 42 and args.only == "all" and not args.svm_control)
 TAG            = "" if DEFAULT_RUN else f"_s{args.seed}"   # non-default runs never overwrite
+
+OUT_JSON       = (f"{R}/defense_mlp_summary_s{args.seed}.json" if args.only == "mlp"
+                  and not DEFAULT_RUN else f"{R}/defense_svm_mlp_summary{TAG}.json")
+if not DEFAULT_RUN and os.path.exists(OUT_JSON):
+    raise SystemExit(f"{OUT_JSON} already exists; move it away to re-run seed {args.seed}.")
 
 RUN_MLP        = args.only in ("all", "mlp")
 RUN_SVM        = args.only in ("all", "svm")
@@ -592,7 +601,7 @@ for model_name, res in results.items():
     else:
         print("    -> modest reduction. Report as is.")
 
-out_json = f"{R}/defense_svm_mlp_summary{TAG}.json"
+out_json = OUT_JSON
 json.dump({"config": {"k_gen": K_GEN, "k_eval": K_EVAL, "seed": SEED,
                       "eval_seed": EVAL_SEED, "only": args.only,
                       "svm_control": RUN_SVM_CONTROL, "default_run": DEFAULT_RUN,
