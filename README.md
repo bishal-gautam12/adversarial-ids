@@ -163,6 +163,7 @@ adversarial-ids/
 │   ├── check_subflow_attacker.py # re-test the trees with forward Subflow features attacker-influenced
 │   ├── run_subflow_defense.py    # re-harden the ablated XGBoost under the Subflow rule -> subflow_defense.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
+│   ├── audit_unsw.py             # audit of the original UNSW-NB15 files -> results/unsw_nb15/audit.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -259,8 +260,9 @@ file, not from `config.yaml`.
 - **No producer in the repository** (made by code that was not kept): the
   figures `novelty.png`, `per_family_detection.png`, `split_composition.png`,
   `feature_importance_tiers.png`.
-- Cross-dataset validation (UNSW-NB15) is not supported yet: the raw UNSW CSVs
-  have no header row and `schema.py` is CICIDS2017-specific.
+- Cross-dataset validation (UNSW-NB15) is not supported yet. The loader now
+  reads the four original headerless files (`load_unsw_nb15`, audited by
+  `experiments/audit_unsw.py`), but `schema.py` is still CICIDS2017-specific.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 

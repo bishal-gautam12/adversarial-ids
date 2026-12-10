@@ -8,7 +8,7 @@ seed: 42
 # Which dataset the numbered scripts use. Options: synthetic, cicids2017.
 # Start with 'synthetic' to verify your install end-to-end.
 # Cross-dataset validation (UNSW-NB15, Stage 9) is NOT supported yet: the
-# loader cannot read the headerless raw UNSW CSVs and src/schema.py is
+# loader reads the original UNSW files, but src/schema.py is
 # CICIDS2017-specific.
 dataset: synthetic
 
