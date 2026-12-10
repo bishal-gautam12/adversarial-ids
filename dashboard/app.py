@@ -430,7 +430,7 @@ with st.sidebar:
     st.markdown(
         '<p class="definition"><b>ASR</b> — detected malicious flows that evade after attack.<br><br>'
         '<b>Robustness</b> — attacked accuracy divided by clean accuracy.<br><br>'
-        '<b>DRR</b> — fraction of attack-induced loss recovered by a defense.</p>',
+        '<b>DRR</b> — secondary defence measure: recovered share of attack-induced loss. It also counts changes in detection before the attack, so it can exceed 100% or go negative; compare ASR before and after first.</p>',
         unsafe_allow_html=True,
     )
     st.caption("All values are read from the selected experiment artifact.")
@@ -465,14 +465,24 @@ st.markdown(f'<span class="status-chip">● {status}</span>&nbsp;&nbsp; **{datas
 
 best_clean = clean_df.loc[clean_df["F1-Score"].idxmax()] if not clean_df.empty and clean_df["F1-Score"].notna().any() else None
 worst_attack = attack_df.loc[attack_df["Valid ASR"].idxmax()] if not attack_df.empty and attack_df["Valid ASR"].notna().any() else None
-best_defense = defense_df.loc[defense_df["DRR"].idxmax()] if not defense_df.empty and defense_df["DRR"].notna().any() else None
+# Headline defence figure: the largest drop in attack success rate. DRR is not
+# used here: it is not a clean fraction (it exceeds 100% when the hardened model
+# also detects more flows before the attack, and goes negative when it detects
+# fewer), so its maximum is not a meaningful "best recovery".
+if not defense_df.empty and {"Undefended ASR", "Defended ASR"} <= set(defense_df.columns):
+    _asr_drop = defense_df["Undefended ASR"] - defense_df["Defended ASR"]
+    best_defense = defense_df.loc[_asr_drop.idxmax()] if _asr_drop.notna().any() else None
+else:
+    best_defense = None
 validity = attack_df["Validity Rate"].mean() if not attack_df.empty and "Validity Rate" in attack_df else None
 
 st.markdown("### Evaluation Snapshot")
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Best Baseline F1", percent(best_clean["F1-Score"] if best_clean is not None else None), best_clean["Model"] if best_clean is not None else "No clean metrics")
 k2.metric("Highest Valid ASR", percent(worst_attack["Valid ASR"] if worst_attack is not None else None), f'{worst_attack["Model"]} · {worst_attack["Attack"]}' if worst_attack is not None else "No attack metrics", delta_color="inverse")
-k3.metric("Best Defense Recovery", percent(best_defense["DRR"] if best_defense is not None else None), best_defense["Model"] if best_defense is not None else "No defense metrics")
+k3.metric("Largest ASR Drop",
+          f'{100 * (best_defense["Undefended ASR"] - best_defense["Defended ASR"]):.1f} pts' if best_defense is not None else "—",
+          f'{best_defense["Model"]} · {best_defense["Evaluation Attack"]}: {percent(best_defense["Undefended ASR"])} → {percent(best_defense["Defended ASR"])}' if best_defense is not None else "No defense metrics")
 k4.metric("Mean Attack Validity", percent(validity), "Constraint-compliant samples")
 
 overview_tab, baseline_tab, attack_tab, simulation_tab, defense_tab, matrix_tab, operations_tab = st.tabs([
@@ -644,7 +654,9 @@ with simulation_tab:
 
 with defense_tab:
     st.subheader("Defense Recovery & Robustness")
-    st.caption("DRR measures recovered attack-induced loss; robustness normalizes attacked accuracy by clean accuracy.")
+    st.caption("Main measure: ASR before vs after the defence, with 95% intervals (table below). Robustness normalizes attacked accuracy by clean accuracy. "
+               "DRR is secondary: it also counts changes in detection before the attack, so it exceeds 100% when the hardened model detects more flows "
+               "and can be negative even when ASR falls (Random Forest, PGD transfer). It is left empty when the undefended model was evaded on fewer than 10 flows.")
     if defense_df.empty:
         st.info("No defense records were found.")
     else:
@@ -717,7 +729,7 @@ with matrix_tab:
             attack_rollup = attack_df.groupby("Model", as_index=False).agg(**{"Mean Valid ASR": ("Valid ASR", "mean"), "Worst Valid ASR": ("Valid ASR", "max"), "Mean Validity": ("Validity Rate", "mean")})
             matrix = matrix.merge(attack_rollup, on="Model", how="left")
         if not defense_df.empty:
-            defense_rollup = defense_df.groupby("Model", as_index=False).agg(**{"Defense DRR": ("DRR", "mean"), "Defended Robustness": ("Robustness After", "mean"), "Clean Cost": ("Clean Cost", "mean")})
+            defense_rollup = defense_df.groupby("Model", as_index=False).agg(**{"Mean Defended ASR": ("Defended ASR", "mean"), "Defended Robustness": ("Robustness After", "mean"), "Clean Cost": ("Clean Cost", "mean")})
             matrix = matrix.merge(defense_rollup, on="Model", how="left")
         exposure = matrix["Worst Valid ASR"].fillna(0) if "Worst Valid ASR" in matrix else pd.Series(0.0, index=matrix.index)
         matrix["Risk-Adjusted Score"] = matrix["F1-Score"] * (1 - exposure)

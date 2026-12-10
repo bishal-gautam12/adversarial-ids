@@ -37,13 +37,16 @@ THE HEADLINE COMPARISON
 Every attack is run in two modes:
 
     naive       perturbs Tier A AND Tier B directly (the literature standard).
-                Produces internally inconsistent flows. Should show HIGH ASR
-                undefended and near-zero ASR after sanitization.
+                Produces internally inconsistent flows: high raw evasion,
+                but no sample is a valid flow.
     consistent  perturbs Tier A only, recomputes Tier B every step.
-                Produces deployable flows. Should be a fixed point of
-                sanitize(), so its ASR should barely move.
+                Produces deployable flows and is a fixed point of sanitize().
 
-The gap between those two numbers is the thesis.
+The original hypothesis was that sanitization would push naive ASR to near
+zero. The results do not support it: sanitized naive flows still evade about
+as often as consistent ones (PGD at k=1.5: 46.9% vs 47.5%). The finding is
+that valid, constraint-respecting attacks still evade at high rates, not
+that sanitization separates naive from consistent attacks.
 """
 from __future__ import annotations
 

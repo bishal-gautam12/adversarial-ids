@@ -398,8 +398,9 @@ class Schema:
 
         This is the strawman most of the literature uses. It produces vectors
         where 'Packet Length Variance' no longer equals 'Packet Length Std'
-        squared, which is trivially detectable by sanitization. The contrast
-        with mutable_mask() is the thesis's headline finding.
+        squared, so none of them is a valid flow. Sanitization repairs such a
+        vector, but the repaired flow often still evades (see
+        constraints.sanitize).
         """
         return self.mutable_mask() | self.derived_mask()
 

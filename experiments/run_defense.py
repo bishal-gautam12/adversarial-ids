@@ -41,6 +41,12 @@ METRICS
   ASR    attack success rate, undefended vs defended
   DRR    Defence Recovery Rate = how much of the accuracy lost to the attack
          is restored:  (Acc_def_att - Acc_undef_att) / (Acc_clean - Acc_undef_att)
+         CAUTION: the "drr" saved by this script mixes populations (Acc_clean
+         is full-test accuracy, Acc_*_att is 1 - ASR on the attacked flows),
+         which inflates it (Random Forest: 0.90 here vs 0.55 on one
+         population). Do not quote it; the report and dashboard use the
+         one-population DRR that scripts/export_dashboard_summary.py computes
+         from the evaded/denominator counts saved below.
   cost   clean accuracy before minus after. A defence that fixes robustness
          and ruins clean accuracy is not deployable, so this is always
          reported next to the gain.
@@ -246,6 +252,8 @@ for name in ("RandomForest", "XGBoost"):
     results[name]["defended"] = evaluate(m, name, "defended")
 
     # ---- DRR and the cost ---------------------------------------------
+    # Mixed-population DRR, kept so old and new runs stay comparable; see the
+    # CAUTION in the module docstring before using it.
     u, d = results[name]["undefended"], results[name]["defended"]
     acc_clean = u["clean_accuracy"]
     acc_u_att = u["acc_under_seen_attack"]

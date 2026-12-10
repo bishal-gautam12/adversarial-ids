@@ -263,6 +263,13 @@ file, not from `config.yaml`.
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make
   the attacker's job harder. This is a stated limitation, not a bug.
+- **The input sanitizer is not an effective defence.** It repairs naive
+  samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
+  MLP), about as often as a consistent attack.
+- **DRR is a secondary measure.** Report ASR before -> after first. DRR also
+  counts changes in detection before the attack, so it can exceed 1 or go
+  negative. Quote only the one-population DRR in `summary.json`; the `drr`
+  saved by `run_defense.py` and `run_defense_svm_mlp.py` mixes populations.
 - **Kernel SVM is subsampled** (`models.svm.train_subsample`: 200,000 of the
   1,480,474 training rows) because an RBF SVM cannot train on millions of rows.
   RF and XGBoost use the full data. Report the subsample size.

@@ -343,7 +343,12 @@ def evaluate_variant(tag, model):
 
 
 def drr(orig, var):
-    """Defence Recovery Rate on the attack the defence was trained against."""
+    """Defence Recovery Rate on the attack the defence was trained against.
+
+    CAUTION: this mixes populations (full-test clean accuracy times 1 - ASR on
+    the evaluation flows). The report and dashboard use the one-population DRR
+    from scripts/export_dashboard_summary.py instead; do not quote this value.
+    """
     ac0, ac1 = orig["clean"]["accuracy"], var["clean"]["accuracy"]
     a0 = ac0 * (1 - orig["pgd_k1.5"]["asr"])
     a1 = ac1 * (1 - var["pgd_k1.5"]["asr"])

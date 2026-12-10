@@ -19,9 +19,12 @@ Three functions matter:
     project_consistent  Tier A written, Tier B recomputed. The realistic
                         attacker.
     sanitize            The defender's input-sanitization: recompute Tier B
-                        and clip to valid ranges. Defeats naive attacks
-                        almost entirely; consistent attacks pass through it
-                        unchanged, which is the point.
+                        and clip to valid ranges. Consistent attacks pass
+                        through it unchanged. It does NOT defeat naive
+                        attacks: measured on the MLP, it turns them into
+                        valid flows that still evade about as often as a
+                        consistent attack (PGD at k=1.5: 46.9% after
+                        sanitizing vs 47.5% consistent; attack_summary.json).
 """
 from __future__ import annotations
 
@@ -317,8 +320,8 @@ def project_naive(x_adv, x_orig, schema: Schema, bounds: Bounds):
     This is the standard feature-space attack from the literature. It produces
     vectors where the derived features contradict their own inputs — e.g.
     Packet Length Variance no longer equals Packet Length Std squared. Such a
-    flow cannot be produced by any packet capture, and sanitization removes
-    the perturbation almost completely.
+    flow cannot be produced by any packet capture. Sanitization repairs it into
+    a valid flow, but the repaired flow often still evades (see sanitize()).
     """
     x_adv = np.atleast_2d(np.asarray(x_adv, dtype=np.float64))
     x_orig = np.atleast_2d(np.asarray(x_orig, dtype=np.float64))
@@ -382,6 +385,11 @@ def sanitize(x, schema: Schema, bounds: Bounds, squeeze_bits=None):
     Recomputes every Tier B feature from its inputs and clips to valid ranges.
     A naive adversarial vector loses its inconsistent derived values here; a
     consistent one is already a fixed point and passes through unchanged.
+
+    Measured effect (MLP, attack_summary.json "defended" entries): this is not
+    an effective defence. The repaired naive flows still evade on 46.9% (PGD,
+    k=1.5) to 98.2% (PGD, no budget) of detected attacks, about the same as a
+    consistent attack, and for JSMA at k=1.5 evasion rose (3.9% -> 19.9%).
 
     squeeze_bits: optional feature-squeezing (Xu et al. 2018) — quantise each
     feature to 2^bits levels within its range to remove small perturbations.
