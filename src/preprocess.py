@@ -133,9 +133,15 @@ def _merge_split_assignment(df: pd.DataFrame, assignment: pd.DataFrame) -> pd.Da
             f"was built from a different set of CSVs, or a different 'Attempted' "
             f"policy, than the one just loaded."
         )
-    bad = set(pd.unique(merged[KEY_SPLIT])) - {"train", "test"}
+    bad = set(pd.unique(merged[KEY_SPLIT])) - {"train", "test", "drop"}
     if bad:
         raise ValueError(f"split column contains unexpected value(s): {sorted(bad)}")
+    # "drop": rows the split excludes from both sides (UNSW-NB15: test rows
+    # whose features also occur in train). The CICIDS2017 assignment has none.
+    dropped = (merged[KEY_SPLIT] == "drop").to_numpy()
+    if dropped.any():
+        merged = merged.loc[~dropped].reset_index(drop=True)
+        log.info("Dropped %d rows assigned 'drop' by the split.", int(dropped.sum()))
     log.info("Joined session split on %s for %d rows.", tuple(keys), n_before)
     return merged
 

@@ -239,7 +239,7 @@ def load_unsw_nb15(path: str, blank_policy: str = "zero", float_dtype: str = "fl
 
 
 def load_dataset(name: str, path: Optional[str], seed: int = 42,
-                 attempted: str = "drop") -> pd.DataFrame:
+                 attempted: str = "drop", float_dtype: str = "float64") -> pd.DataFrame:
     name = name.lower()
     if name == "synthetic":
         return load_synthetic(seed=seed)
@@ -252,7 +252,7 @@ def load_dataset(name: str, path: Optional[str], seed: int = 42,
     if name == "cicids2017":
         return load_cicids2017(path, attempted=attempted)
     if name == "unsw_nb15":
-        return load_unsw_nb15(path)
+        return load_unsw_nb15(path, float_dtype=float_dtype)
     raise ValueError(f"Unknown dataset '{name}'.")
 
 

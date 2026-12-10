@@ -45,7 +45,8 @@ def stage_preprocess(cfg, dataset):
     set_seed(cfg["seed"])
     ds_cfg = cfg["datasets"][dataset]
     df = load_dataset(dataset, ds_cfg.get("path"), seed=cfg["seed"],
-                      attempted=ds_cfg.get("attempted", "drop"))
+                      attempted=ds_cfg.get("attempted", "drop"),
+                      float_dtype=ds_cfg.get("float_dtype", "float64"))
 
     # Session-aware split when results/<dataset>/split_assignment.parquet exists;
     # otherwise preprocess()'s time-aware / stratified split. Opt-in by presence
