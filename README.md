@@ -38,7 +38,8 @@ them:
    Freezing the Subflow features matters too: when the forward Subflow
    features follow the attacker's padding, the hardened XGBoost without the
    shortcut features is evaded on 17.5-42.9% instead of 3.1-6.9% of flows
-   (`subflow_attacker_check.json`).
+   (`subflow_attacker_check.json`). Re-hardening it with evasions found under
+   the same rule brings that back to 3.8-11.5% (`subflow_defense.json`).
 2. **Numbers in the report must come from real runs on CICIDS2017 / UNSW-NB15**,
    not from the synthetic demo, which only proves the pipeline works.
 3. **Constrained attacks may produce weak adversarial examples.** If the attack
@@ -160,6 +161,7 @@ adversarial-ids/
 │   ├── run_shortcut_ablation.py  # retrain without 16 shortcut features -> shortcut_ablation.json
 │   ├── run_shortcut_defense.py   # adversarial training of the ablated trees -> shortcut_defense.json
 │   ├── check_subflow_attacker.py # re-test the trees with forward Subflow features attacker-influenced
+│   ├── run_subflow_defense.py    # re-harden the ablated XGBoost under the Subflow rule -> subflow_defense.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
@@ -233,6 +235,7 @@ python experiments/compare_tree_mlp_seeds.py   # -> tree_mlp_seed_summary.json
 python experiments/run_shortcut_ablation.py    # -> models_ablation/, shortcut_ablation.json (~70 min)
 python experiments/run_shortcut_defense.py     # -> models_ablation/*_control, *_hardened, shortcut_defense.json (~70 min)
 python experiments/check_subflow_attacker.py   # -> subflow_attacker_check.json (~30 min)
+python experiments/run_subflow_defense.py      # -> models_ablation/XGBoost_ablated_hardened_subflow, subflow_defense.json (~65 min)
 python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above,
                                            #    incl. the "Attack Simulation" tab from increase_only_check.json)
 python scripts/verify_results.py           # checks summary.json against y_test, the saved models and its sources
@@ -305,7 +308,10 @@ file, not from `config.yaml`.
   forward totals, random search evades that model on 17.5%, 26.3% and 42.9%
   of flows at k = 1.5, 5 and 20 (`subflow_attacker_check.json`); the other
   hardened trees, including both full-feature ones, stay at or below 4.0%,
-  and transfer attacks are unchanged. Without adversarial
+  and transfer attacks are unchanged. Re-hardened with evasions generated
+  under the same rule, the XGBoost is evaded on 3.8%, 5.5% and 11.5% with the
+  rule and 3.8-6.9% without it (`subflow_defense.json`), so adversarial
+  training recovers when it sees the attacker it is tested against. Without adversarial
   training, the trees' robustness holds only while these features are both
   informative and immutable; report it that way.
 - **The input sanitizer is not an effective defence.** It repairs naive
