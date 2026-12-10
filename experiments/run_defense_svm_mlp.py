@@ -70,6 +70,7 @@ An --only mlp run writes defense_mlp_summary_s7.json instead, so it cannot
 overwrite the SVM summary of the same seed, and no non-default run
 overwrites an existing summary:
     python experiments/run_defense_svm_mlp.py --seed 7 --only mlp
+compare_svm_seeds.py and compare_tree_mlp_seeds.py put the seeds side by side.
 --svm-control fits the size-matched control on the same in-process subset
 as the hardened model. An interrupted run can simply be restarted: the saved
 pool and any finished model are reused, and the random stream stays aligned,

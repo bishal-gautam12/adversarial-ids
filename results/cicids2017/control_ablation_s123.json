@@ -1,0 +1,131 @@
+{
+  "config": {
+    "n_clean": 100000,
+    "k_eval": [
+      1.5,
+      5.0,
+      20.0
+    ],
+    "seed": 123,
+    "n_eval": 1000,
+    "n_draws": 1500,
+    "eval_seed": 42,
+    "control_subset_sha1": "79e8f4efd0de"
+  },
+  "results": {
+    "RandomForest_original_clean": {
+      "accuracy": 0.9981029911712807,
+      "recall": 0.9917254714848949
+    },
+    "RandomForest_control_clean": {
+      "accuracy": 0.9972624349072653,
+      "recall": 0.9880590643127998
+    },
+    "RandomForest_hardened_clean": {
+      "accuracy": 0.9979101238093319,
+      "recall": 0.9908842068255443
+    },
+    "RandomForest_original_k1.5": {
+      "asr": 0.053061224489795916,
+      "evaded": 52,
+      "denominator": 980
+    },
+    "RandomForest_control_k1.5": {
+      "asr": 0.059006211180124224,
+      "evaded": 57,
+      "denominator": 966
+    },
+    "RandomForest_hardened_k1.5": {
+      "asr": 0.004140786749482402,
+      "evaded": 4,
+      "denominator": 966
+    },
+    "RandomForest_original_k5.0": {
+      "asr": 0.22857142857142856,
+      "evaded": 224,
+      "denominator": 980
+    },
+    "RandomForest_control_k5.0": {
+      "asr": 0.15734989648033126,
+      "evaded": 152,
+      "denominator": 966
+    },
+    "RandomForest_hardened_k5.0": {
+      "asr": 0.005175983436853002,
+      "evaded": 5,
+      "denominator": 966
+    },
+    "RandomForest_original_k20.0": {
+      "asr": 0.3979591836734694,
+      "evaded": 390,
+      "denominator": 980
+    },
+    "RandomForest_control_k20.0": {
+      "asr": 0.2774327122153209,
+      "evaded": 268,
+      "denominator": 966
+    },
+    "RandomForest_hardened_k20.0": {
+      "asr": 0.007246376811594203,
+      "evaded": 7,
+      "denominator": 966
+    },
+    "XGBoost_original_clean": {
+      "accuracy": 0.9985376623900009,
+      "recall": 0.9936214560156701
+    },
+    "XGBoost_control_clean": {
+      "accuracy": 0.9975905972843124,
+      "recall": 0.9894904698525904
+    },
+    "XGBoost_hardened_clean": {
+      "accuracy": 0.9976999847433281,
+      "recall": 0.9899676050325206
+    },
+    "XGBoost_original_k1.5": {
+      "asr": 0.27760891590678827,
+      "evaded": 274,
+      "denominator": 987
+    },
+    "XGBoost_control_k1.5": {
+      "asr": 0.21699078812691913,
+      "evaded": 212,
+      "denominator": 977
+    },
+    "XGBoost_hardened_k1.5": {
+      "asr": 0.01120162932790224,
+      "evaded": 11,
+      "denominator": 982
+    },
+    "XGBoost_original_k5.0": {
+      "asr": 0.30192502532928067,
+      "evaded": 298,
+      "denominator": 987
+    },
+    "XGBoost_control_k5.0": {
+      "asr": 0.23439099283520984,
+      "evaded": 229,
+      "denominator": 977
+    },
+    "XGBoost_hardened_k5.0": {
+      "asr": 0.01120162932790224,
+      "evaded": 11,
+      "denominator": 982
+    },
+    "XGBoost_original_k20.0": {
+      "asr": 0.3080040526849038,
+      "evaded": 304,
+      "denominator": 987
+    },
+    "XGBoost_control_k20.0": {
+      "asr": 0.26202661207778916,
+      "evaded": 256,
+      "denominator": 977
+    },
+    "XGBoost_hardened_k20.0": {
+      "asr": 0.015274949083503055,
+      "evaded": 15,
+      "denominator": 982
+    }
+  }
+}

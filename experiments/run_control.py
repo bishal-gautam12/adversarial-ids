@@ -26,6 +26,7 @@ attack it identically. Three-way comparison:
 REPEATING WITH OTHER TRAINING SEEDS
 -----------------------------------
     python experiments/run_control.py --seed 7     (after run_defense.py --seed 7)
+    python experiments/compare_tree_mlp_seeds.py   (compares seeds 42, 7, ...)
 
 --seed changes the control's clean subset and random_state; the evaluation
 sample and the random-search attack stay on seed 42. It reads

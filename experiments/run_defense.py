@@ -55,6 +55,7 @@ REPEATING WITH OTHER TRAINING SEEDS
 -----------------------------------
     python experiments/run_defense.py --seed 7
     python experiments/run_control.py --seed 7
+    python experiments/compare_tree_mlp_seeds.py   (after the MLP seed runs too)
 
 --seed changes only the TRAINING randomness: which training attack flows are
 searched for evasions, the random-search draws that generate them, the 100k

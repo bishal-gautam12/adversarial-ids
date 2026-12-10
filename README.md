@@ -143,10 +143,11 @@ adversarial-ids/
 │   ├── check_eps_vs_k.py         # oracle validity + is eps or k the binding budget?
 │   ├── run_defense.py            # adversarial training: RandomForest, XGBoost
 │   ├── run_control.py            # control: same data, no adversarial rows (trees)
-│   ├── eval_hardened.py          # hardened trees at larger budgets, second seed
+│   ├── eval_hardened.py          # hardened trees at larger budgets, second evaluation sample
 │   ├── run_defense_svm_mlp.py    # adversarial training: MLP, SVM (+ MLP control)
 │   ├── run_svm_control.py        # control for the hardened SVM
 │   ├── compare_svm_seeds.py      # SVM defence across training seeds -> svm_seed_summary.json
+│   ├── compare_tree_mlp_seeds.py # tree and MLP defences across training seeds -> tree_mlp_seed_summary.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
@@ -211,6 +212,12 @@ python experiments/run_svm_control.py      # -> svm_control_summary.json
 python experiments/run_defense_svm_mlp.py --seed 7   --only svm --svm-control   # -> defense_svm_mlp_summary_s7.json
 python experiments/run_defense_svm_mlp.py --seed 123 --only svm --svm-control   # -> defense_svm_mlp_summary_s123.json
 python experiments/compare_svm_seeds.py    # -> svm_seed_summary.json
+# optional: the same for the tree and MLP defences (per seed: trees ~2.5 h, control ~25 min, MLP ~10 min)
+python experiments/run_defense.py --seed 7                # -> models_adv/*_s7.joblib, defense_summary_s7.json
+python experiments/run_control.py --seed 7                # -> models_adv/*_control_s7.joblib, control_ablation_s7.json
+python experiments/run_defense_svm_mlp.py --seed 7 --only mlp   # -> defense_mlp_summary_s7.json
+#   (repeat the three lines with --seed 123)
+python experiments/compare_tree_mlp_seeds.py   # -> tree_mlp_seed_summary.json
 python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above,
                                            #    incl. the "Attack Simulation" tab from increase_only_check.json)
 python scripts/verify_results.py           # checks summary.json against y_test, the saved models and its sources
@@ -263,6 +270,13 @@ file, not from `config.yaml`.
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make
   the attacker's job harder. This is a stated limitation, not a bug.
+- **Defence results vary with the training seed.** Every defence was repeated
+  with training seeds 7, 42 and 123 (`svm_seed_summary.json`,
+  `tree_mlp_seed_summary.json`); the robustness table in `summary.json` is seed
+  42 only. The tree results are stable (hardened 0.2-3.0% at every budget). For
+  the MLP, PGD and JSMA stay below 3.2%, but random search after hardening ranges
+  from 12.4% to 35.1% at k = 5, and seed 42 was the most favourable seed. For the
+  SVM, the effect on PGD and JSMA even changes direction between seeds.
 - **The input sanitizer is not an effective defence.** It repairs naive
   samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
   MLP), about as often as a consistent attack.

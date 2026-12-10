@@ -1,0 +1,102 @@
+{
+  "config": {
+    "scope": "RandomForest and XGBoost only; SVM and MLP deferred",
+    "n_adv_train": 100000,
+    "n_clean": 100000,
+    "n_eval": 1000,
+    "k": 1.5,
+    "k_gen": 5.0,
+    "n_draws": 1500,
+    "seed": 7,
+    "eval_seed": 42,
+    "default_run": false,
+    "generator": "random search in the feasible box",
+    "generator_rationale": "PGD transfers achieve 0.4% ASR against these models while random search achieves 32%; training on PGD samples would not expose a real weakness."
+  },
+  "results": {
+    "RandomForest": {
+      "undefended": {
+        "clean_accuracy": 0.9981029911712807,
+        "clean_recall": 0.9917254714848949,
+        "asr_seen": {
+          "asr": 0.05714285714285714,
+          "evaded": 56,
+          "denominator": 980
+        },
+        "asr_unseen": {
+          "asr": 0.0163265306122449,
+          "evaded": 16,
+          "denominator": 980
+        },
+        "acc_under_seen_attack": 0.9428571428571428
+      },
+      "defended": {
+        "clean_accuracy": 0.9968680643313403,
+        "clean_recall": 0.986338866427262,
+        "asr_seen": {
+          "asr": 0.0041279669762641896,
+          "evaded": 4,
+          "denominator": 969
+        },
+        "asr_unseen": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 969
+        },
+        "acc_under_seen_attack": 0.9958720330237358
+      },
+      "summary": {
+        "asr_seen_before": 0.05714285714285714,
+        "asr_seen_after": 0.0041279669762641896,
+        "asr_unseen_before": 0.0163265306122449,
+        "asr_unseen_after": 0.0,
+        "drr": 0.9596176325348615,
+        "clean_accuracy_cost": 0.001234926839940309
+      },
+      "n_adv_found": 3745,
+      "clean_subset_sha1": "5a20a8c05a12"
+    },
+    "XGBoost": {
+      "undefended": {
+        "clean_accuracy": 0.9985376623900009,
+        "clean_recall": 0.9936214560156701,
+        "asr_seen": {
+          "asr": 0.27760891590678827,
+          "evaded": 274,
+          "denominator": 987
+        },
+        "asr_unseen": {
+          "asr": 0.12056737588652482,
+          "evaded": 119,
+          "denominator": 987
+        },
+        "acc_under_seen_attack": 0.7223910840932117
+      },
+      "defended": {
+        "clean_accuracy": 0.9977777074115761,
+        "clean_recall": 0.9903066221340499,
+        "asr_seen": {
+          "asr": 0.00815494393476045,
+          "evaded": 8,
+          "denominator": 981
+        },
+        "asr_unseen": {
+          "asr": 0.0020387359836901123,
+          "evaded": 2,
+          "denominator": 981
+        },
+        "acc_under_seen_attack": 0.9918450560652395
+      },
+      "summary": {
+        "asr_seen_before": 0.27760891590678827,
+        "asr_seen_after": 0.00815494393476045,
+        "asr_unseen_before": 0.12056737588652482,
+        "asr_unseen_after": 0.0020387359836901123,
+        "drr": 0.9757642974754935,
+        "clean_accuracy_cost": 0.0007599549784247372
+      },
+      "n_adv_found": 1618,
+      "clean_subset_sha1": "db0c7ad76ee2"
+    }
+  }
+}
