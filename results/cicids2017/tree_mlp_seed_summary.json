@@ -1,0 +1,2352 @@
+{
+ "seeds": {
+  "RandomForest": [
+   7,
+   42,
+   123
+  ],
+  "XGBoost": [
+   7,
+   42,
+   123
+  ],
+  "MLP": [
+   7,
+   42,
+   123
+  ]
+ },
+ "runs": {
+  "RandomForest": {
+   "7": {
+    "sources": [
+     "control_ablation_s7.json",
+     "defense_summary_s7.json"
+    ],
+    "n_adv_found": 3745,
+    "clean_subset_sha1": "5a20a8c05a12",
+    "control_subset_sha1": "366ff113d36a"
+   },
+   "42": {
+    "sources": [
+     "control_ablation.json",
+     "defense_summary.json"
+    ],
+    "n_adv_found": null,
+    "clean_subset_sha1": null,
+    "control_subset_sha1": null
+   },
+   "123": {
+    "sources": [
+     "control_ablation_s123.json",
+     "defense_summary_s123.json"
+    ],
+    "n_adv_found": 3621,
+    "clean_subset_sha1": "7866b1a545da",
+    "control_subset_sha1": "79e8f4efd0de"
+   }
+  },
+  "XGBoost": {
+   "7": {
+    "sources": [
+     "control_ablation_s7.json",
+     "defense_summary_s7.json"
+    ],
+    "n_adv_found": 1618,
+    "clean_subset_sha1": "db0c7ad76ee2",
+    "control_subset_sha1": "366ff113d36a"
+   },
+   "42": {
+    "sources": [
+     "control_ablation.json",
+     "defense_summary.json"
+    ],
+    "n_adv_found": null,
+    "clean_subset_sha1": null,
+    "control_subset_sha1": null
+   },
+   "123": {
+    "sources": [
+     "control_ablation_s123.json",
+     "defense_summary_s123.json"
+    ],
+    "n_adv_found": 1601,
+    "clean_subset_sha1": "d71462b33754",
+    "control_subset_sha1": "79e8f4efd0de"
+   }
+  },
+  "MLP": {
+   "7": {
+    "sources": [
+     "defense_mlp_summary_s7.json"
+    ],
+    "pool_sizes": [
+     20000,
+     39998,
+     59993
+    ]
+   },
+   "42": {
+    "sources": [
+     "defense_svm_mlp_summary.json"
+    ],
+    "pool_sizes": [
+     20000,
+     39996,
+     59994
+    ]
+   },
+   "123": {
+    "sources": [
+     "defense_mlp_summary_s123.json"
+    ],
+    "pool_sizes": [
+     19999,
+     39996,
+     59993
+    ]
+   }
+  }
+ },
+ "original_identical_across_runs": {
+  "RandomForest": true,
+  "XGBoost": true,
+  "MLP": true
+ },
+ "per_seed": {
+  "RandomForest": {
+   "7": {
+    "original": {
+     "random_k1.5": {
+      "asr": 0.053061224489795916,
+      "evaded": 52,
+      "denominator": 980,
+      "ci95": [
+       0.0406911518369531,
+       0.06892161509626055
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_original_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.22857142857142856,
+      "evaded": 224,
+      "denominator": 980,
+      "ci95": [
+       0.2033705742901178,
+       0.25589197366475624
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_original_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.3979591836734694,
+      "evaded": 390,
+      "denominator": 980,
+      "ci95": [
+       0.3677688133536124,
+       0.42894643023844564
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_original_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.0163265306122449,
+      "evaded": 16,
+      "denominator": 980,
+      "ci95": [
+       0.010074115142968031,
+       0.02635613948338646
+      ],
+      "source": "defense_summary_s7.json:results.RandomForest.undefended.asr_unseen"
+     }
+    },
+    "control": {
+     "random_k1.5": {
+      "asr": 0.1101871101871102,
+      "evaded": 106,
+      "denominator": 962,
+      "ci95": [
+       0.0919290431210826,
+       0.13154611056871499
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_control_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.17151767151767153,
+      "evaded": 165,
+      "denominator": 962,
+      "ci95": [
+       0.1490144926822808,
+       0.19663390349365537
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_control_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.18814968814968816,
+      "evaded": 181,
+      "denominator": 962,
+      "ci95": [
+       0.16471023839603713,
+       0.21406988455580103
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_control_k20.0"
+     }
+    },
+    "hardened": {
+     "random_k1.5": {
+      "asr": 0.0030959752321981426,
+      "evaded": 3,
+      "denominator": 969,
+      "ci95": [
+       0.0010534384312677943,
+       0.009062905277718332
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_hardened_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.010319917440660475,
+      "evaded": 10,
+      "denominator": 969,
+      "ci95": [
+       0.005615043298009702,
+       0.018892132381977664
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_hardened_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.013415892672858616,
+      "evaded": 13,
+      "denominator": 969,
+      "ci95": [
+       0.007856797177320046,
+       0.02281787791881071
+      ],
+      "source": "control_ablation_s7.json:results.RandomForest_hardened_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 969,
+      "ci95": [
+       0.0,
+       0.00394884429284274
+      ],
+      "source": "defense_summary_s7.json:results.RandomForest.defended.asr_unseen"
+     }
+    }
+   },
+   "42": {
+    "original": {
+     "random_k1.5": {
+      "asr": 0.053061224489795916,
+      "evaded": 52,
+      "denominator": 980,
+      "ci95": [
+       0.0406911518369531,
+       0.06892161509626055
+      ],
+      "source": "control_ablation.json:results.RandomForest_original_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.22857142857142856,
+      "evaded": 224,
+      "denominator": 980,
+      "ci95": [
+       0.2033705742901178,
+       0.25589197366475624
+      ],
+      "source": "control_ablation.json:results.RandomForest_original_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.3979591836734694,
+      "evaded": 390,
+      "denominator": 980,
+      "ci95": [
+       0.3677688133536124,
+       0.42894643023844564
+      ],
+      "source": "control_ablation.json:results.RandomForest_original_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.0163265306122449,
+      "evaded": 16,
+      "denominator": 980,
+      "ci95": [
+       0.010074115142968031,
+       0.02635613948338646
+      ],
+      "source": "defense_summary.json:results.RandomForest.undefended.asr_unseen"
+     }
+    },
+    "control": {
+     "random_k1.5": {
+      "asr": 0.11838006230529595,
+      "evaded": 114,
+      "denominator": 963,
+      "ci95": [
+       0.0994762171137468,
+       0.14031652659939092
+      ],
+      "source": "control_ablation.json:results.RandomForest_control_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.17445482866043613,
+      "evaded": 168,
+      "denominator": 963,
+      "ci95": [
+       0.15179178187493017,
+       0.199704885210971
+      ],
+      "source": "control_ablation.json:results.RandomForest_control_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.21495327102803738,
+      "evaded": 207,
+      "denominator": 963,
+      "ci95": [
+       0.19016716057446123,
+       0.242004562280658
+      ],
+      "source": "control_ablation.json:results.RandomForest_control_k20.0"
+     }
+    },
+    "hardened": {
+     "random_k1.5": {
+      "asr": 0.008316008316008316,
+      "evaded": 8,
+      "denominator": 962,
+      "ci95": [
+       0.0042197098484946915,
+       0.016323617338903328
+      ],
+      "source": "control_ablation.json:results.RandomForest_hardened_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.007276507276507277,
+      "evaded": 7,
+      "denominator": 962,
+      "ci95": [
+       0.003529089096455747,
+       0.0149435051674484
+      ],
+      "source": "control_ablation.json:results.RandomForest_hardened_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.007276507276507277,
+      "evaded": 7,
+      "denominator": 962,
+      "ci95": [
+       0.003529089096455747,
+       0.0149435051674484
+      ],
+      "source": "control_ablation.json:results.RandomForest_hardened_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.006237006237006237,
+      "evaded": 6,
+      "denominator": 962,
+      "ci95": [
+       0.0028614792582626215,
+       0.013540382082147652
+      ],
+      "source": "defense_summary.json:results.RandomForest.defended.asr_unseen"
+     }
+    }
+   },
+   "123": {
+    "original": {
+     "random_k1.5": {
+      "asr": 0.053061224489795916,
+      "evaded": 52,
+      "denominator": 980,
+      "ci95": [
+       0.0406911518369531,
+       0.06892161509626055
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_original_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.22857142857142856,
+      "evaded": 224,
+      "denominator": 980,
+      "ci95": [
+       0.2033705742901178,
+       0.25589197366475624
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_original_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.3979591836734694,
+      "evaded": 390,
+      "denominator": 980,
+      "ci95": [
+       0.3677688133536124,
+       0.42894643023844564
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_original_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.0163265306122449,
+      "evaded": 16,
+      "denominator": 980,
+      "ci95": [
+       0.010074115142968031,
+       0.02635613948338646
+      ],
+      "source": "defense_summary_s123.json:results.RandomForest.undefended.asr_unseen"
+     }
+    },
+    "control": {
+     "random_k1.5": {
+      "asr": 0.059006211180124224,
+      "evaded": 57,
+      "denominator": 966,
+      "ci95": [
+       0.04582026227594733,
+       0.07568576510006954
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_control_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.15734989648033126,
+      "evaded": 152,
+      "denominator": 966,
+      "ci95": [
+       0.1357497458987818,
+       0.18166456175723128
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_control_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.2774327122153209,
+      "evaded": 268,
+      "denominator": 966,
+      "ci95": [
+       0.25012165202620545,
+       0.30650697681380307
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_control_k20.0"
+     }
+    },
+    "hardened": {
+     "random_k1.5": {
+      "asr": 0.004140786749482402,
+      "evaded": 4,
+      "denominator": 966,
+      "ci95": [
+       0.001611387737057165,
+       0.010598441166961802
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_hardened_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.005175983436853002,
+      "evaded": 5,
+      "denominator": 966,
+      "ci95": [
+       0.002212804023892888,
+       0.012059217304126037
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_hardened_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.007246376811594203,
+      "evaded": 7,
+      "denominator": 966,
+      "ci95": [
+       0.0035144579951898,
+       0.014881948180829045
+      ],
+      "source": "control_ablation_s123.json:results.RandomForest_hardened_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.002070393374741201,
+      "evaded": 2,
+      "denominator": 966,
+      "ci95": [
+       0.0005679483859340547,
+       0.00751749567008499
+      ],
+      "source": "defense_summary_s123.json:results.RandomForest.defended.asr_unseen"
+     }
+    }
+   }
+  },
+  "XGBoost": {
+   "7": {
+    "original": {
+     "random_k1.5": {
+      "asr": 0.27760891590678827,
+      "evaded": 274,
+      "denominator": 987,
+      "ci95": [
+       0.250573708372606,
+       0.30636859199104455
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_original_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.30192502532928067,
+      "evaded": 298,
+      "denominator": 987,
+      "ci95": [
+       0.27409659366274725,
+       0.33128937317594837
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_original_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.3080040526849038,
+      "evaded": 304,
+      "denominator": 987,
+      "ci95": [
+       0.2799923734625345,
+       0.33750450999492226
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_original_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.12056737588652482,
+      "evaded": 119,
+      "denominator": 987,
+      "ci95": [
+       0.10170974535389961,
+       0.14236720902508487
+      ],
+      "source": "defense_summary_s7.json:results.XGBoost.undefended.asr_unseen"
+     }
+    },
+    "control": {
+     "random_k1.5": {
+      "asr": 0.08273748723186926,
+      "evaded": 81,
+      "denominator": 979,
+      "ci95": [
+       0.06706824044222437,
+       0.10166861400105523
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_control_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.16241062308478038,
+      "evaded": 159,
+      "denominator": 979,
+      "ci95": [
+       0.14063360255572221,
+       0.18682669216521758
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_control_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.177732379979571,
+      "evaded": 174,
+      "denominator": 979,
+      "ci95": [
+       0.15505850039942048,
+       0.20292553283645404
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_control_k20.0"
+     }
+    },
+    "hardened": {
+     "random_k1.5": {
+      "asr": 0.007135575942915392,
+      "evaded": 7,
+      "denominator": 981,
+      "ci95": [
+       0.0034606553053480975,
+       0.014655557494761079
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_hardened_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.012232415902140673,
+      "evaded": 12,
+      "denominator": 981,
+      "ci95": [
+       0.0070110396517587895,
+       0.021259090285888037
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_hardened_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.013251783893985729,
+      "evaded": 13,
+      "denominator": 981,
+      "ci95": [
+       0.007760492715727664,
+       0.02254042064942669
+      ],
+      "source": "control_ablation_s7.json:results.XGBoost_hardened_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.0020387359836901123,
+      "evaded": 2,
+      "denominator": 981,
+      "ci95": [
+       0.0005592613916431208,
+       0.007403034270928402
+      ],
+      "source": "defense_summary_s7.json:results.XGBoost.defended.asr_unseen"
+     }
+    }
+   },
+   "42": {
+    "original": {
+     "random_k1.5": {
+      "asr": 0.27760891590678827,
+      "evaded": 274,
+      "denominator": 987,
+      "ci95": [
+       0.250573708372606,
+       0.30636859199104455
+      ],
+      "source": "control_ablation.json:results.XGBoost_original_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.30192502532928067,
+      "evaded": 298,
+      "denominator": 987,
+      "ci95": [
+       0.27409659366274725,
+       0.33128937317594837
+      ],
+      "source": "control_ablation.json:results.XGBoost_original_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.3080040526849038,
+      "evaded": 304,
+      "denominator": 987,
+      "ci95": [
+       0.2799923734625345,
+       0.33750450999492226
+      ],
+      "source": "control_ablation.json:results.XGBoost_original_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.12056737588652482,
+      "evaded": 119,
+      "denominator": 987,
+      "ci95": [
+       0.10170974535389961,
+       0.14236720902508487
+      ],
+      "source": "defense_summary.json:results.XGBoost.undefended.asr_unseen"
+     }
+    },
+    "control": {
+     "random_k1.5": {
+      "asr": 0.0744138634046891,
+      "evaded": 73,
+      "denominator": 981,
+      "ci95": [
+       0.05959900172153011,
+       0.09254891729407606
+      ],
+      "source": "control_ablation.json:results.XGBoost_control_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.16819571865443425,
+      "evaded": 165,
+      "denominator": 981,
+      "ci95": [
+       0.14609319813973856,
+       0.19288679620656038
+      ],
+      "source": "control_ablation.json:results.XGBoost_control_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.17940876656472987,
+      "evaded": 176,
+      "denominator": 981,
+      "ci95": [
+       0.15666276329468126,
+       0.2046558487542005
+      ],
+      "source": "control_ablation.json:results.XGBoost_control_k20.0"
+     }
+    },
+    "hardened": {
+     "random_k1.5": {
+      "asr": 0.002036659877800407,
+      "evaded": 2,
+      "denominator": 982,
+      "ci95": [
+       0.0005586916976709887,
+       0.0073955273168238335
+      ],
+      "source": "control_ablation.json:results.XGBoost_hardened_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.0274949083503055,
+      "evaded": 27,
+      "denominator": 982,
+      "ci95": [
+       0.018963798883162165,
+       0.03970850709378179
+      ],
+      "source": "control_ablation.json:results.XGBoost_hardened_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.029531568228105907,
+      "evaded": 29,
+      "denominator": 982,
+      "ci95": [
+       0.020639188545882953,
+       0.042090564388056945
+      ],
+      "source": "control_ablation.json:results.XGBoost_hardened_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.0010183299389002036,
+      "evaded": 1,
+      "denominator": 982,
+      "ci95": [
+       0.00017977823729430076,
+       0.005745717298702556
+      ],
+      "source": "defense_summary.json:results.XGBoost.defended.asr_unseen"
+     }
+    }
+   },
+   "123": {
+    "original": {
+     "random_k1.5": {
+      "asr": 0.27760891590678827,
+      "evaded": 274,
+      "denominator": 987,
+      "ci95": [
+       0.250573708372606,
+       0.30636859199104455
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_original_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.30192502532928067,
+      "evaded": 298,
+      "denominator": 987,
+      "ci95": [
+       0.27409659366274725,
+       0.33128937317594837
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_original_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.3080040526849038,
+      "evaded": 304,
+      "denominator": 987,
+      "ci95": [
+       0.2799923734625345,
+       0.33750450999492226
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_original_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.12056737588652482,
+      "evaded": 119,
+      "denominator": 987,
+      "ci95": [
+       0.10170974535389961,
+       0.14236720902508487
+      ],
+      "source": "defense_summary_s123.json:results.XGBoost.undefended.asr_unseen"
+     }
+    },
+    "control": {
+     "random_k1.5": {
+      "asr": 0.21699078812691913,
+      "evaded": 212,
+      "denominator": 977,
+      "ci95": [
+       0.19227893315566486,
+       0.24391953150978168
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_control_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.23439099283520984,
+      "evaded": 229,
+      "denominator": 977,
+      "ci95": [
+       0.20889960954810335,
+       0.2619629639805888
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_control_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.26202661207778916,
+      "evaded": 256,
+      "denominator": 977,
+      "ci95": [
+       0.2354228088474053,
+       0.29049452581702984
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_control_k20.0"
+     }
+    },
+    "hardened": {
+     "random_k1.5": {
+      "asr": 0.01120162932790224,
+      "evaded": 11,
+      "denominator": 982,
+      "ci95": [
+       0.006266097516758682,
+       0.019946632804217827
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_hardened_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.01120162932790224,
+      "evaded": 11,
+      "denominator": 982,
+      "ci95": [
+       0.006266097516758682,
+       0.019946632804217827
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_hardened_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.015274949083503055,
+      "evaded": 15,
+      "denominator": 982,
+      "ci95": [
+       0.009278281849007005,
+       0.02504934238596137
+      ],
+      "source": "control_ablation_s123.json:results.XGBoost_hardened_k20.0"
+     },
+     "transfer_pgd_k1.5": {
+      "asr": 0.003054989816700611,
+      "evaded": 3,
+      "denominator": 982,
+      "ci95": [
+       0.001039485561675258,
+       0.008943456931317529
+      ],
+      "source": "defense_summary_s123.json:results.XGBoost.defended.asr_unseen"
+     }
+    }
+   }
+  },
+  "MLP": {
+   "7": {
+    "original": {
+     "pgd_k1.5": {
+      "asr": 0.475,
+      "evaded": 456,
+      "denominator": 960,
+      "ci95": [
+       0.4435726997804028,
+       0.5066265860773563
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.7833333333333333,
+      "evaded": 752,
+      "denominator": 960,
+      "ci95": [
+       0.7561706056046108,
+       0.8082374880074515
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.8979166666666667,
+      "evaded": 862,
+      "denominator": 960,
+      "ci95": [
+       0.8771511252600952,
+       0.9155102415039043
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.22083333333333333,
+      "evaded": 212,
+      "denominator": 960,
+      "ci95": [
+       0.19573448179487601,
+       0.2481575436167684
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.3177083333333333,
+      "evaded": 305,
+      "denominator": 960,
+      "ci95": [
+       0.2890323318729064,
+       0.3478374608399211
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.3614583333333333,
+      "evaded": 347,
+      "denominator": 960,
+      "ci95": [
+       0.3316751760271079,
+       0.39234586643464103
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.5447916666666667,
+      "evaded": 523,
+      "denominator": 960,
+      "ci95": [
+       0.5131732822046977,
+       0.5760529973001505
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.8802083333333334,
+      "evaded": 845,
+      "denominator": 960,
+      "ci95": [
+       0.8581367408147638,
+       0.8992491200984818
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.8958333333333334,
+      "evaded": 860,
+      "denominator": 960,
+      "ci95": [
+       0.8749057144892829,
+       0.9136055927628632
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.original.random_k20.0"
+     }
+    },
+    "control": {
+     "pgd_k1.5": {
+      "asr": 0.28482328482328484,
+      "evaded": 274,
+      "denominator": 962,
+      "ci95": [
+       0.2572021724933318,
+       0.3141561123434365
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.6340956340956341,
+      "evaded": 610,
+      "denominator": 962,
+      "ci95": [
+       0.6031792338094707,
+       0.6639453133212389
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.735966735966736,
+      "evaded": 708,
+      "denominator": 962,
+      "ci95": [
+       0.7072112774832658,
+       0.7628450961498435
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.04573804573804574,
+      "evaded": 44,
+      "denominator": 962,
+      "ci95": [
+       0.0342457865121614,
+       0.06084392592101606
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.19750519750519752,
+      "evaded": 190,
+      "denominator": 962,
+      "ci95": [
+       0.17357146922816524,
+       0.22384525003511774
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.2609147609147609,
+      "evaded": 251,
+      "denominator": 962,
+      "ci95": [
+       0.2341544983114859,
+       0.28957692928492335
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.5634095634095634,
+      "evaded": 542,
+      "denominator": 962,
+      "ci95": [
+       0.5318773752442955,
+       0.5944373330888307
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.8648648648648649,
+      "evaded": 832,
+      "denominator": 962,
+      "ci95": [
+       0.8418042152583765,
+       0.8850230408879731
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.8773388773388774,
+      "evaded": 844,
+      "denominator": 962,
+      "ci95": [
+       0.8550946218216998,
+       0.8965814294065763
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.control.random_k20.0"
+     }
+    },
+    "hardened": {
+     "pgd_k1.5": {
+      "asr": 0.005170630816959669,
+      "evaded": 5,
+      "denominator": 967,
+      "ci95": [
+       0.0022105136704601526,
+       0.012046806988234324
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.010341261633919338,
+      "evaded": 10,
+      "denominator": 967,
+      "ci95": [
+       0.0056266760590747795,
+       0.01893098607654034
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.011375387797311272,
+      "evaded": 11,
+      "denominator": 967,
+      "ci95": [
+       0.006363472735217216,
+       0.020254257695782027
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.004136504653567736,
+      "evaded": 4,
+      "denominator": 967,
+      "ci95": [
+       0.001609720176566365,
+       0.010587532186743982
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.009307135470527405,
+      "evaded": 9,
+      "denominator": 967,
+      "ci95": [
+       0.004904080536899741,
+       0.017593513303331247
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.02171664943123061,
+      "evaded": 21,
+      "denominator": 967,
+      "ci95": [
+       0.014247158817873938,
+       0.0329712545669666
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.125129265770424,
+      "evaded": 121,
+      "denominator": 967,
+      "ci95": [
+       0.10574689591791972,
+       0.1474783470053336
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.250258531540848,
+      "evaded": 242,
+      "denominator": 967,
+      "ci95": [
+       0.2239809979535854,
+       0.2785125087111475
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.2647362978283351,
+      "evaded": 256,
+      "denominator": 967,
+      "ci95": [
+       0.2378986060433763,
+       0.29343585675673445
+      ],
+      "source": "defense_mlp_summary_s7.json:results.MLP.hardened.random_k20.0"
+     }
+    }
+   },
+   "42": {
+    "original": {
+     "pgd_k1.5": {
+      "asr": 0.475,
+      "evaded": 456,
+      "denominator": 960,
+      "ci95": [
+       0.4435726997804028,
+       0.5066265860773563
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.7833333333333333,
+      "evaded": 752,
+      "denominator": 960,
+      "ci95": [
+       0.7561706056046108,
+       0.8082374880074515
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.8979166666666667,
+      "evaded": 862,
+      "denominator": 960,
+      "ci95": [
+       0.8771511252600952,
+       0.9155102415039043
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.22083333333333333,
+      "evaded": 212,
+      "denominator": 960,
+      "ci95": [
+       0.19573448179487601,
+       0.2481575436167684
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.3177083333333333,
+      "evaded": 305,
+      "denominator": 960,
+      "ci95": [
+       0.2890323318729064,
+       0.3478374608399211
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.3614583333333333,
+      "evaded": 347,
+      "denominator": 960,
+      "ci95": [
+       0.3316751760271079,
+       0.39234586643464103
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.5447916666666667,
+      "evaded": 523,
+      "denominator": 960,
+      "ci95": [
+       0.5131732822046977,
+       0.5760529973001505
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.8802083333333334,
+      "evaded": 845,
+      "denominator": 960,
+      "ci95": [
+       0.8581367408147638,
+       0.8992491200984818
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.8958333333333334,
+      "evaded": 860,
+      "denominator": 960,
+      "ci95": [
+       0.8749057144892829,
+       0.9136055927628632
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k20.0"
+     }
+    },
+    "control": {
+     "pgd_k1.5": {
+      "asr": 0.36542443064182195,
+      "evaded": 353,
+      "denominator": 966,
+      "ci95": [
+       0.33564558286814933,
+       0.39626940201185584
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.7474120082815735,
+      "evaded": 722,
+      "denominator": 966,
+      "ci95": [
+       0.7190685502135976,
+       0.7737954391223929
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.8819875776397516,
+      "evaded": 852,
+      "denominator": 966,
+      "ci95": [
+       0.8601133090438393,
+       0.9008356954121461
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.15942028985507245,
+      "evaded": 154,
+      "denominator": 966,
+      "ci95": [
+       0.137690708542429,
+       0.18384798396158394
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.2670807453416149,
+      "evaded": 258,
+      "denominator": 966,
+      "ci95": [
+       0.24014257197149042,
+       0.2958641326285186
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.37577639751552794,
+      "evaded": 363,
+      "denominator": 966,
+      "ci95": [
+       0.34578269028473246,
+       0.40675421883527224
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.5631469979296067,
+      "evaded": 544,
+      "denominator": 966,
+      "ci95": [
+       0.5316793662896325,
+       0.5941143715743652
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.8592132505175983,
+      "evaded": 830,
+      "denominator": 966,
+      "ci95": [
+       0.8358546293279095,
+       0.8797261418000767
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.8778467908902692,
+      "evaded": 848,
+      "denominator": 966,
+      "ci95": [
+       0.855686343505583,
+       0.8970138912544026
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.control.random_k20.0"
+     }
+    },
+    "hardened": {
+     "pgd_k1.5": {
+      "asr": 0.004132231404958678,
+      "evaded": 4,
+      "denominator": 968,
+      "ci95": [
+       0.0016080560638924392,
+       0.010576645640582857
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.002066115702479339,
+      "evaded": 2,
+      "denominator": 968,
+      "ci95": [
+       0.0005667745597778698,
+       0.007502030068466074
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.0030991735537190084,
+      "evaded": 3,
+      "denominator": 968,
+      "ci95": [
+       0.0010545272599039339,
+       0.009072225906455685
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.0030991735537190084,
+      "evaded": 3,
+      "denominator": 968,
+      "ci95": [
+       0.0010545272599039339,
+       0.009072225906455685
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.004132231404958678,
+      "evaded": 4,
+      "denominator": 968,
+      "ci95": [
+       0.0016080560638924392,
+       0.010576645640582857
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.0030991735537190084,
+      "evaded": 3,
+      "denominator": 968,
+      "ci95": [
+       0.0010545272599039339,
+       0.009072225906455685
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.03202479338842975,
+      "evaded": 31,
+      "denominator": 968,
+      "ci95": [
+       0.022651510942420336,
+       0.04509780129117821
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.12396694214876033,
+      "evaded": 120,
+      "denominator": 968,
+      "ci95": [
+       0.10468098501644585,
+       0.1462257471094479
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.13636363636363635,
+      "evaded": 132,
+      "denominator": 968,
+      "ci95": [
+       0.11617712269006988,
+       0.15942499189321194
+      ],
+      "source": "defense_svm_mlp_summary.json:results.MLP.hardened.random_k20.0"
+     }
+    }
+   },
+   "123": {
+    "original": {
+     "pgd_k1.5": {
+      "asr": 0.475,
+      "evaded": 456,
+      "denominator": 960,
+      "ci95": [
+       0.4435726997804028,
+       0.5066265860773563
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.7833333333333333,
+      "evaded": 752,
+      "denominator": 960,
+      "ci95": [
+       0.7561706056046108,
+       0.8082374880074515
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.8979166666666667,
+      "evaded": 862,
+      "denominator": 960,
+      "ci95": [
+       0.8771511252600952,
+       0.9155102415039043
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.22083333333333333,
+      "evaded": 212,
+      "denominator": 960,
+      "ci95": [
+       0.19573448179487601,
+       0.2481575436167684
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.3177083333333333,
+      "evaded": 305,
+      "denominator": 960,
+      "ci95": [
+       0.2890323318729064,
+       0.3478374608399211
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.3614583333333333,
+      "evaded": 347,
+      "denominator": 960,
+      "ci95": [
+       0.3316751760271079,
+       0.39234586643464103
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.5447916666666667,
+      "evaded": 523,
+      "denominator": 960,
+      "ci95": [
+       0.5131732822046977,
+       0.5760529973001505
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.8802083333333334,
+      "evaded": 845,
+      "denominator": 960,
+      "ci95": [
+       0.8581367408147638,
+       0.8992491200984818
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.8958333333333334,
+      "evaded": 860,
+      "denominator": 960,
+      "ci95": [
+       0.8749057144892829,
+       0.9136055927628632
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.original.random_k20.0"
+     }
+    },
+    "control": {
+     "pgd_k1.5": {
+      "asr": 0.2892819979188345,
+      "evaded": 278,
+      "denominator": 961,
+      "ci95": [
+       0.26149740228318796,
+       0.3187445773329479
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.7221644120707597,
+      "evaded": 694,
+      "denominator": 961,
+      "ci95": [
+       0.6930015894471123,
+       0.7495581011798259
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.7918834547346514,
+      "evaded": 761,
+      "denominator": 961,
+      "ci95": [
+       0.7650789060749434,
+       0.8163636851234459
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.06555671175858481,
+      "evaded": 63,
+      "denominator": 961,
+      "ci95": [
+       0.05157342620463018,
+       0.08299954411505753
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.13111342351716962,
+      "evaded": 126,
+      "denominator": 961,
+      "ci95": [
+       0.11123386903051449,
+       0.15393048540859758
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.19667013527575442,
+      "evaded": 189,
+      "denominator": 961,
+      "ci95": [
+       0.1727678437997836,
+       0.2229878947587528
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.5598335067637877,
+      "evaded": 538,
+      "denominator": 961,
+      "ci95": [
+       0.5282711778184654,
+       0.5909193711794218
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.8657648283038502,
+      "evaded": 832,
+      "denominator": 961,
+      "ci95": [
+       0.842748233661704,
+       0.8858687745601637
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.8813735691987513,
+      "evaded": 847,
+      "denominator": 961,
+      "ci95": [
+       0.8593954464551365,
+       0.9003147484618321
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.control.random_k20.0"
+     }
+    },
+    "hardened": {
+     "pgd_k1.5": {
+      "asr": 0.02063983488132095,
+      "evaded": 20,
+      "denominator": 969,
+      "ci95": [
+       0.013400151684241347,
+       0.03166535538289064
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.pgd_k1.5"
+     },
+     "pgd_k5.0": {
+      "asr": 0.03199174406604747,
+      "evaded": 31,
+      "denominator": 969,
+      "ci95": [
+       0.02262804161885061,
+       0.04505162997414046
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.pgd_k5.0"
+     },
+     "pgd_k20.0": {
+      "asr": 0.02476780185758514,
+      "evaded": 24,
+      "denominator": 969,
+      "ci95": [
+       0.016699396277523877,
+       0.03658944334446597
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.pgd_k20.0"
+     },
+     "jsma_k1.5": {
+      "asr": 0.006191950464396285,
+      "evaded": 6,
+      "denominator": 969,
+      "ci95": [
+       0.0028407862259595814,
+       0.013443056899169935
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.jsma_k1.5"
+     },
+     "jsma_k5.0": {
+      "asr": 0.006191950464396285,
+      "evaded": 6,
+      "denominator": 969,
+      "ci95": [
+       0.0028407862259595814,
+       0.013443056899169935
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.jsma_k5.0"
+     },
+     "jsma_k20.0": {
+      "asr": 0.0041279669762641896,
+      "evaded": 4,
+      "denominator": 969,
+      "ci95": [
+       0.0016063953883534597,
+       0.01056578145934713
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.jsma_k20.0"
+     },
+     "random_k1.5": {
+      "asr": 0.15273477812177502,
+      "evaded": 148,
+      "denominator": 969,
+      "ci95": [
+       0.13145904333689779,
+       0.1767531054856854
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.random_k1.5"
+     },
+     "random_k5.0": {
+      "asr": 0.3508771929824561,
+      "evaded": 340,
+      "denominator": 969,
+      "ci95": [
+       0.3214703065790762,
+       0.38146180487668374
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.random_k5.0"
+     },
+     "random_k20.0": {
+      "asr": 0.36119711042311664,
+      "evaded": 350,
+      "denominator": 969,
+      "ci95": [
+       0.3315552875278628,
+       0.39193515531504197
+      ],
+      "source": "defense_mlp_summary_s123.json:results.MLP.hardened.random_k20.0"
+     }
+    }
+   }
+  }
+ },
+ "clean": {
+  "RandomForest": {
+   "7": {
+    "original": {
+     "accuracy": 0.9981029911712807,
+     "recall": 0.9917254714848949,
+     "source": "control_ablation_s7.json:results.RandomForest_original_clean"
+    },
+    "control": {
+     "accuracy": 0.9969141222088207,
+     "recall": 0.9865397654503905,
+     "source": "control_ablation_s7.json:results.RandomForest_control_clean"
+    },
+    "hardened": {
+     "accuracy": 0.9968680643313403,
+     "recall": 0.986338866427262,
+     "source": "control_ablation_s7.json:results.RandomForest_hardened_clean"
+    }
+   },
+   "42": {
+    "original": {
+     "accuracy": 0.9981029911712807,
+     "recall": 0.9917254714848949,
+     "source": "control_ablation.json:results.RandomForest_original_clean"
+    },
+    "control": {
+     "accuracy": 0.9973631865142535,
+     "recall": 0.9884985309258933,
+     "source": "control_ablation.json:results.RandomForest_control_clean"
+    },
+    "hardened": {
+     "accuracy": 0.997527267702777,
+     "recall": 0.9892142336957886,
+     "source": "control_ablation.json:results.RandomForest_hardened_clean"
+    }
+   },
+   "123": {
+    "original": {
+     "accuracy": 0.9981029911712807,
+     "recall": 0.9917254714848949,
+     "source": "control_ablation_s123.json:results.RandomForest_original_clean"
+    },
+    "control": {
+     "accuracy": 0.9972624349072653,
+     "recall": 0.9880590643127998,
+     "source": "control_ablation_s123.json:results.RandomForest_control_clean"
+    },
+    "hardened": {
+     "accuracy": 0.9979101238093319,
+     "recall": 0.9908842068255443,
+     "source": "control_ablation_s123.json:results.RandomForest_hardened_clean"
+    }
+   }
+  },
+  "XGBoost": {
+   "7": {
+    "original": {
+     "accuracy": 0.9985376623900009,
+     "recall": 0.9936214560156701,
+     "source": "control_ablation_s7.json:results.XGBoost_original_clean"
+    },
+    "control": {
+     "accuracy": 0.997360307896911,
+     "recall": 0.9884859747369479,
+     "source": "control_ablation_s7.json:results.XGBoost_control_clean"
+    },
+    "hardened": {
+     "accuracy": 0.9977777074115761,
+     "recall": 0.9903066221340499,
+     "source": "control_ablation_s7.json:results.XGBoost_hardened_clean"
+    }
+   },
+   "42": {
+    "original": {
+     "accuracy": 0.9985376623900009,
+     "recall": 0.9936214560156701,
+     "source": "control_ablation.json:results.XGBoost_original_clean"
+    },
+    "control": {
+     "accuracy": 0.9978122508196863,
+     "recall": 0.9904572964013962,
+     "source": "control_ablation.json:results.XGBoost_control_clean"
+    },
+    "hardened": {
+     "accuracy": 0.9980339043550602,
+     "recall": 0.9914241229502021,
+     "source": "control_ablation.json:results.XGBoost_hardened_clean"
+    }
+   },
+   "123": {
+    "original": {
+     "accuracy": 0.9985376623900009,
+     "recall": 0.9936214560156701,
+     "source": "control_ablation_s123.json:results.XGBoost_original_clean"
+    },
+    "control": {
+     "accuracy": 0.9975905972843124,
+     "recall": 0.9894904698525904,
+     "source": "control_ablation_s123.json:results.XGBoost_control_clean"
+    },
+    "hardened": {
+     "accuracy": 0.9976999847433281,
+     "recall": 0.9899676050325206,
+     "source": "control_ablation_s123.json:results.XGBoost_hardened_clean"
+    }
+   }
+  },
+  "MLP": {
+   "7": {
+    "original": {
+     "accuracy": 0.9967471624029546,
+     "recall": 0.9858115064915497,
+     "source": "defense_mlp_summary_s7.json:results.MLP.original.clean"
+    },
+    "control": {
+     "accuracy": 0.996893971887423,
+     "recall": 0.9864518721277717,
+     "source": "defense_mlp_summary_s7.json:results.MLP.control.clean"
+    },
+    "hardened": {
+     "accuracy": 0.9977172564473832,
+     "recall": 0.9900429421661937,
+     "source": "defense_mlp_summary_s7.json:results.MLP.hardened.clean"
+    }
+   },
+   "42": {
+    "original": {
+     "accuracy": 0.9967471624029546,
+     "recall": 0.9858115064915497,
+     "source": "defense_svm_mlp_summary.json:results.MLP.original.clean"
+    },
+    "control": {
+     "accuracy": 0.9968910932700805,
+     "recall": 0.9864393159388263,
+     "source": "defense_svm_mlp_summary.json:results.MLP.control.clean"
+    },
+    "hardened": {
+     "accuracy": 0.9977517998554934,
+     "recall": 0.9901936164335401,
+     "source": "defense_svm_mlp_summary.json:results.MLP.hardened.clean"
+    }
+   },
+   "123": {
+    "original": {
+     "accuracy": 0.9967471624029546,
+     "recall": 0.9858115064915497,
+     "source": "defense_mlp_summary_s123.json:results.MLP.original.clean"
+    },
+    "control": {
+     "accuracy": 0.9969630587036434,
+     "recall": 0.9867532206624645,
+     "source": "defense_mlp_summary_s123.json:results.MLP.control.clean"
+    },
+    "hardened": {
+     "accuracy": 0.9977402853861234,
+     "recall": 0.990143391677758,
+     "source": "defense_mlp_summary_s123.json:results.MLP.hardened.clean"
+    }
+   }
+  }
+ },
+ "effects": {
+  "RandomForest": {
+   "hardened": {
+    "random_k1.5": {
+     "points_by_seed": {
+      "7": -4.996524925759777,
+      "42": -4.47452161737876,
+      "123": -4.892043774031352
+     },
+     "mean": -4.787696772389963,
+     "min": -4.996524925759777,
+     "max": -4.47452161737876,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k5.0": {
+     "points_by_seed": {
+      "7": -21.82515111307681,
+      "42": -22.129492129492128,
+      "123": -22.339544513457557
+     },
+     "mean": -22.098062585342166,
+     "min": -22.339544513457557,
+     "max": -21.82515111307681,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k20.0": {
+     "points_by_seed": {
+      "7": -38.454329100061074,
+      "42": -39.06826763969621,
+      "123": -39.07128068618752
+     },
+     "mean": -38.86462580864827,
+     "min": -39.07128068618752,
+     "max": -38.454329100061074,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "transfer_pgd_k1.5": {
+     "points_by_seed": {
+      "7": -1.6326530612244898,
+      "42": -1.0089524375238663,
+      "123": -1.4256137237503699
+     },
+     "mean": -1.3557397408329086,
+     "min": -1.6326530612244898,
+     "max": -1.0089524375238663,
+     "consistent": false,
+     "same_sign": true,
+     "verdict": "same sign (decrease), under 3 points in some seed"
+    }
+   },
+   "control": {
+    "random_k1.5": {
+     "points_by_seed": {
+      "7": 5.712588569731428,
+      "42": 6.531883781550003,
+      "123": 0.5944986690328308
+     },
+     "mean": 4.27965700677142,
+     "min": 0.5944986690328308,
+     "max": 6.531883781550003,
+     "consistent": false,
+     "same_sign": true,
+     "verdict": "same sign (increase), under 3 points in some seed"
+    },
+    "random_k5.0": {
+     "points_by_seed": {
+      "7": -5.705375705375704,
+      "42": -5.411659991099244,
+      "123": -7.12215320910973
+     },
+     "mean": -6.079729635194892,
+     "min": -7.12215320910973,
+     "max": -5.411659991099244,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k20.0": {
+     "points_by_seed": {
+      "7": -20.98094955237812,
+      "42": -18.3005912645432,
+      "123": -12.052647145814849
+     },
+     "mean": -17.11139598757872,
+     "min": -20.98094955237812,
+     "max": -12.052647145814849,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    }
+   }
+  },
+  "XGBoost": {
+   "hardened": {
+    "random_k1.5": {
+     "points_by_seed": {
+      "7": -27.047333996387284,
+      "42": -27.55722560289879,
+      "123": -26.6407286578886
+     },
+     "mean": -27.08176275239156,
+     "min": -27.55722560289879,
+     "max": -26.6407286578886,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k5.0": {
+     "points_by_seed": {
+      "7": -28.969260942713998,
+      "42": -27.443011697897518,
+      "123": -29.07233960013784
+     },
+     "mean": -28.49487074691645,
+     "min": -29.07233960013784,
+     "max": -27.443011697897518,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k20.0": {
+     "points_by_seed": {
+      "7": -29.475226879091803,
+      "42": -27.847248445679785,
+      "123": -29.27291036014007
+     },
+     "mean": -28.86512856163722,
+     "min": -29.475226879091803,
+     "max": -27.847248445679785,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "transfer_pgd_k1.5": {
+     "points_by_seed": {
+      "7": -11.85286399028347,
+      "42": -11.95490459476246,
+      "123": -11.75123860698242
+     },
+     "mean": -11.853002397342784,
+     "min": -11.95490459476246,
+     "max": -11.75123860698242,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    }
+   },
+   "control": {
+    "random_k1.5": {
+     "points_by_seed": {
+      "7": -19.4871428674919,
+      "42": -20.319505250209918,
+      "123": -6.061812777986914
+     },
+     "mean": -15.289486965229578,
+     "min": -20.319505250209918,
+     "max": -6.061812777986914,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k5.0": {
+     "points_by_seed": {
+      "7": -13.951440224450028,
+      "42": -13.372930667484642,
+      "123": -6.753403249407083
+     },
+     "mean": -11.359258047113919,
+     "min": -13.951440224450028,
+     "max": -6.753403249407083,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k20.0": {
+     "points_by_seed": {
+      "7": -13.027167270533276,
+      "42": -12.85952861201739,
+      "123": -4.597744060711461
+     },
+     "mean": -10.161479981087377,
+     "min": -13.027167270533276,
+     "max": -4.597744060711461,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    }
+   }
+  },
+  "MLP": {
+   "hardened": {
+    "pgd_k1.5": {
+     "points_by_seed": {
+      "7": -46.98293691830403,
+      "42": -47.086776859504134,
+      "123": -45.436016511867905
+     },
+     "mean": -46.501910096558696,
+     "min": -47.086776859504134,
+     "max": -45.436016511867905,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "pgd_k5.0": {
+     "points_by_seed": {
+      "7": -77.2992071699414,
+      "42": -78.1267217630854,
+      "123": -75.13415892672859
+     },
+     "mean": -76.85336261991846,
+     "min": -78.1267217630854,
+     "max": -75.13415892672859,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "pgd_k20.0": {
+     "points_by_seed": {
+      "7": -88.65412788693554,
+      "42": -89.48174931129476,
+      "123": -87.31488648090816
+     },
+     "mean": -88.48358789304615,
+     "min": -89.48174931129476,
+     "max": -87.31488648090816,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "jsma_k1.5": {
+     "points_by_seed": {
+      "7": -21.669682867976558,
+      "42": -21.773415977961434,
+      "123": -21.464138286893704
+     },
+     "mean": -21.635745710943898,
+     "min": -21.773415977961434,
+     "max": -21.464138286893704,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "jsma_k5.0": {
+     "points_by_seed": {
+      "7": -30.84011978628059,
+      "42": -31.357610192837466,
+      "123": -31.1516382868937
+     },
+     "mean": -31.116456088670585,
+     "min": -31.357610192837466,
+     "max": -30.84011978628059,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "jsma_k20.0": {
+     "points_by_seed": {
+      "7": -33.97416839021027,
+      "42": -35.83591597796143,
+      "123": -35.73303663570692
+     },
+     "mean": -35.1810403346262,
+     "min": -35.83591597796143,
+     "max": -33.97416839021027,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k1.5": {
+     "points_by_seed": {
+      "7": -41.96624008962427,
+      "42": -51.27668732782369,
+      "123": -39.20568885448916
+     },
+     "mean": -44.14953875731237,
+     "min": -51.27668732782369,
+     "max": -39.20568885448916,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k5.0": {
+     "points_by_seed": {
+      "7": -62.994980179248536,
+      "42": -75.62413911845731,
+      "123": -52.933114035087726
+     },
+     "mean": -63.85074444426453,
+     "min": -75.62413911845731,
+     "max": -52.933114035087726,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "random_k20.0": {
+     "points_by_seed": {
+      "7": -63.10970355049983,
+      "42": -75.9469696969697,
+      "123": -53.46362229102167
+     },
+     "mean": -64.17343184616374,
+     "min": -75.9469696969697,
+     "max": -53.46362229102167,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    }
+   },
+   "control": {
+    "pgd_k1.5": {
+     "points_by_seed": {
+      "7": -19.017671517671513,
+      "42": -10.957556935817802,
+      "123": -18.571800208116546
+     },
+     "mean": -16.182342887201955,
+     "min": -19.017671517671513,
+     "max": -10.957556935817802,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "pgd_k5.0": {
+     "points_by_seed": {
+      "7": -14.923769923769925,
+      "42": -3.5921325051759823,
+      "123": -6.116892126257367
+     },
+     "mean": -8.210931518401091,
+     "min": -14.923769923769925,
+     "max": -3.5921325051759823,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "pgd_k20.0": {
+     "points_by_seed": {
+      "7": -16.194993069993068,
+      "42": -1.5929089026915144,
+      "123": -10.60332119320153
+     },
+     "mean": -9.46374105529537,
+     "min": -16.194993069993068,
+     "max": -1.5929089026915144,
+     "consistent": false,
+     "same_sign": true,
+     "verdict": "same sign (decrease), under 3 points in some seed"
+    },
+    "jsma_k1.5": {
+     "points_by_seed": {
+      "7": -17.50952875952876,
+      "42": -6.141304347826088,
+      "123": -15.527662157474854
+     },
+     "mean": -13.0594984216099,
+     "min": -17.50952875952876,
+     "max": -6.141304347826088,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "jsma_k5.0": {
+     "points_by_seed": {
+      "7": -12.02031358281358,
+      "42": -5.06275879917184,
+      "123": -18.65949098161637
+     },
+     "mean": -11.914187787867263,
+     "min": -18.65949098161637,
+     "max": -5.06275879917184,
+     "consistent": true,
+     "same_sign": true,
+     "verdict": "consistent decrease"
+    },
+    "jsma_k20.0": {
+     "points_by_seed": {
+      "7": -10.054357241857243,
+      "42": 1.4318064182194612,
+      "123": -16.47881980575789
+     },
+     "mean": -8.36712354313189,
+     "min": -16.47881980575789,
+     "max": 1.4318064182194612,
+     "consistent": false,
+     "same_sign": false,
+     "verdict": "not consistent"
+    },
+    "random_k1.5": {
+     "points_by_seed": {
+      "7": 1.8617896742896711,
+      "42": 1.8355331262939978,
+      "123": 1.5041840097121062
+     },
+     "mean": 1.733835603431925,
+     "min": 1.5041840097121062,
+     "max": 1.8617896742896711,
+     "consistent": false,
+     "same_sign": true,
+     "verdict": "same sign (increase), under 3 points in some seed"
+    },
+    "random_k5.0": {
+     "points_by_seed": {
+      "7": -1.5343468468468457,
+      "42": -2.0995082815735033,
+      "123": -1.4443505029483217
+     },
+     "mean": -1.6927352104562237,
+     "min": -2.0995082815735033,
+     "max": -1.4443505029483217,
+     "consistent": false,
+     "same_sign": true,
+     "verdict": "same sign (decrease), under 3 points in some seed"
+    },
+    "random_k20.0": {
+     "points_by_seed": {
+      "7": -1.8494455994455983,
+      "42": -1.798654244306419,
+      "123": -1.4459764134582054
+     },
+     "mean": -1.698025419070074,
+     "min": -1.8494455994455983,
+     "max": -1.4459764134582054,
+     "consistent": false,
+     "same_sign": true,
+     "verdict": "same sign (decrease), under 3 points in some seed"
+    }
+   }
+  }
+ },
+ "control_share": {
+  "RandomForest": {
+   "random_k1.5": {
+    "7": -1.1433123329936685,
+    "42": -1.4597948876100135,
+    "123": -0.12152357920193475
+   },
+   "random_k5.0": {
+    "7": 0.2614128844201797,
+    "42": 0.24454515085265272,
+    "123": 0.3188137164040778
+   },
+   "random_k20.0": {
+    "7": 0.545606958784383,
+    "42": 0.4684259725391168,
+    "123": 0.3084784254352763
+   }
+  },
+  "XGBoost": {
+   "random_k1.5": {
+    "7": 0.7204829455684912,
+    "42": 0.737356711557802,
+    "123": 0.2275393010390482
+   },
+   "random_k5.0": {
+    "7": 0.48159462031284334,
+    "42": 0.4872982169267223,
+    "123": 0.23229651766227521
+   },
+   "random_k20.0": {
+    "7": 0.4419700422992867,
+    "42": 0.4617881237746638,
+    "123": 0.15706480852590776
+   }
+  },
+  "MLP": {
+   "pgd_k1.5": {
+    "7": 0.4047782613236858,
+    "42": 0.2327098533100402,
+    "123": 0.40874622455658244
+   },
+   "pgd_k5.0": {
+    "7": 0.19306498048498988,
+    "42": 0.04597828277076452,
+    "123": 0.08141293139679127
+   },
+   "pgd_k20.0": {
+    "7": 0.18267613089203524,
+    "42": 0.017801494885286633,
+    "123": 0.12143772523279867
+   },
+   "jsma_k1.5": {
+    "7": 0.8080196127560467,
+    "42": 0.2820551609376397,
+    "123": 0.7234235052872472
+   },
+   "jsma_k5.0": {
+    "7": 0.38976222096779556,
+    "42": 0.16145231629699408,
+    "123": 0.5989890743392106
+   },
+   "jsma_k20.0": {
+    "7": 0.29594123177285564,
+    "42": -0.03995450874201183,
+    "123": 0.46116483112692186
+   },
+   "random_k1.5": {
+    "7": -0.04436398567785871,
+    "42": -0.035796640187752596,
+    "123": -0.038366473174208056
+   },
+   "random_k5.0": {
+    "7": 0.024356652585348092,
+    "42": 0.02776240901446618,
+    "123": 0.027286331614476834
+   },
+   "random_k20.0": {
+    "7": 0.029305249357821625,
+    "42": 0.023683028453710453,
+    "123": 0.02704598662595731
+   }
+  }
+ },
+ "attacks": {
+  "trees": "random search (control_ablation*.json) at k = 1.5, 5, 20; transfer PGD from the MLP at k = 1.5 (defense_summary*.json, original and hardened only)",
+  "MLP": "PGD, JSMA, random search at k = 1.5, 5, 20"
+ },
+ "rule": "consistent = same sign in every seed and at least 3 points in each",
+ "producer": "experiments/compare_tree_mlp_seeds.py"
+}

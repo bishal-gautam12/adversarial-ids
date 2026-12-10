@@ -1,41 +1,365 @@
 {
-  "n_rows_checked": 200000,
-  "sample": "random across all 5 CSVs, seed 42",
-  "identities_verified": 12,
-  "inequalities_verified": 8,
-  "all_passed": true,
-  "duration_unit": "microseconds",
-  "tier_a_base": [
-    "Total Fwd Packet",
+ "n_rows_checked": 198526,
+ "sample": "uniform random across all 5 CSVs, seed 42, 'Attempted' rows dropped",
+ "rows_per_file": {
+  "friday.csv": 51730,
+  "monday.csv": 35238,
+  "thursday.csv": 34113,
+  "tuesday.csv": 30600,
+  "wednesday.csv": 46845
+ },
+ "tolerance": {
+  "rtol": 0.0001,
+  "atol": 1e-06,
+  "note": "same tolerance as constraints.validate(); pass_rate_rtol_1e-6 is also reported per identity"
+ },
+ "identities_verified": 14,
+ "identities_total": 14,
+ "inequalities_verified": 11,
+ "inequalities_total": 11,
+ "integer_features_verified": 12,
+ "integer_features_total": 12,
+ "all_passed": true,
+ "duration_unit": "microseconds",
+ "tier_a_base": [
+  "Total Fwd Packet",
+  "Total Length of Fwd Packet",
+  "Fwd Packet Length Max",
+  "Fwd Packet Length Min",
+  "Flow Duration",
+  "Fwd IAT Total",
+  "Fwd IAT Max",
+  "Fwd IAT Min",
+  "Fwd PSH Flags",
+  "Fwd Act Data Pkts",
+  "Fwd Seg Size Min"
+ ],
+ "tier_b_derived": [
+  "Fwd IAT Mean",
+  "Fwd Packet Length Mean",
+  "Fwd Segment Size Avg",
+  "Bwd Packet Length Mean",
+  "Bwd Segment Size Avg",
+  "Average Packet Size",
+  "Packet Length Mean",
+  "Packet Length Variance",
+  "Flow Bytes/s",
+  "Flow Packets/s",
+  "Fwd Packets/s",
+  "Bwd Packets/s",
+  "Down/Up Ratio",
+  "Flow IAT Mean"
+ ],
+ "n_tier_c": 58,
+ "not_recomputable": [
+  "Subflow Bwd Bytes",
+  "Subflow Bwd Packets",
+  "Subflow Fwd Bytes",
+  "Subflow Fwd Packets"
+ ],
+ "constant_features": [
+  "Fwd URG Flags",
+  "Subflow Bwd Packets"
+ ],
+ "constant_in_this_sample": [
+  "Bwd URG Flags"
+ ],
+ "zero_denominator_rows": {
+  "fwd_packets_zero": 5,
+  "bwd_packets_zero": 4686,
+  "single_packet_flows": 0
+ },
+ "identities": {
+  "Fwd IAT Mean": {
+   "inputs": [
+    "Fwd IAT Total",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 2.6024620858451886e-14
+  },
+  "Fwd Packet Length Mean": {
+   "inputs": [
     "Total Length of Fwd Packet",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 3.0481384982705345e-14
+  },
+  "Fwd Segment Size Avg": {
+   "inputs": [
+    "Fwd Packet Length Mean"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 3.04162754302937e-14
+  },
+  "Bwd Packet Length Mean": {
+   "inputs": [
+    "Total Length of Bwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 1.998466475201397e-14
+  },
+  "Bwd Segment Size Avg": {
+   "inputs": [
+    "Bwd Packet Length Mean"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 1.998466475201437e-14
+  },
+  "Average Packet Size": {
+   "inputs": [
+    "Total Length of Fwd Packet",
+    "Total Length of Bwd Packet",
+    "Total Fwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 4.668272257655329e-16
+  },
+  "Packet Length Mean": {
+   "inputs": [
+    "Total Length of Fwd Packet",
+    "Total Length of Bwd Packet",
+    "Total Fwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 5.111315797045731e-14
+  },
+  "Packet Length Variance": {
+   "inputs": [
+    "Packet Length Std"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 1.0952767633458292e-15
+  },
+  "Flow Bytes/s": {
+   "inputs": [
+    "Total Length of Fwd Packet",
+    "Total Length of Bwd Packet",
     "Flow Duration"
-  ],
-  "tier_b_derived": [
-    "Packet Length Variance",
-    "Fwd Segment Size Avg",
-    "Bwd Segment Size Avg",
-    "Fwd Packet Length Mean",
-    "Bwd Packet Length Mean",
-    "Average Packet Size",
-    "Packet Length Mean",
-    "Flow Bytes/s",
-    "Flow Packets/s",
-    "Fwd Packets/s",
-    "Bwd Packets/s",
-    "Down/Up Ratio"
-  ],
-  "not_recomputable": [
-    "Subflow Fwd Packets",
-    "Subflow Fwd Bytes",
-    "Subflow Bwd Packets",
-    "Subflow Bwd Bytes"
-  ],
-  "constant_features": [
-    "Fwd URG Flags",
-    "Subflow Bwd Packets"
-  ],
-  "zero_denominator_rows": {
-    "fwd_packets_zero": 3,
-    "bwd_packets_zero": 5192
+   ],
+   "rows_compared": 198525,
+   "rows_skipped_nonfinite": 1,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 3.665706363453771e-15
+  },
+  "Flow Packets/s": {
+   "inputs": [
+    "Total Fwd Packet",
+    "Total Bwd packets",
+    "Flow Duration"
+   ],
+   "rows_compared": 198525,
+   "rows_skipped_nonfinite": 1,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 3.1117724369478333e-15
+  },
+  "Fwd Packets/s": {
+   "inputs": [
+    "Total Fwd Packet",
+    "Flow Duration"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 5.779717718312793e-15
+  },
+  "Bwd Packets/s": {
+   "inputs": [
+    "Total Bwd packets",
+    "Flow Duration"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 1.0744866149603577e-14
+  },
+  "Down/Up Ratio": {
+   "inputs": [
+    "Total Bwd packets",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 9.992007221626419e-16
+  },
+  "Flow IAT Mean": {
+   "inputs": [
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "rows_skipped_nonfinite": 0,
+   "pass_rate": 1.0,
+   "pass_rate_rtol_1e-6": 1.0,
+   "max_rel_error": 2.5449961790655462e-14
   }
+ },
+ "inequalities": {
+  "fwd_len_min<=mean<=max": {
+   "features": [
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Max",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "bwd_len_min<=mean<=max": {
+   "features": [
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "pkt_len_min<=mean<=max": {
+   "features": [
+    "Packet Length Min",
+    "Packet Length Mean",
+    "Packet Length Max",
+    "Total Fwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "fwd_iat_total<=duration": {
+   "features": [
+    "Fwd IAT Total",
+    "Flow Duration",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "fwd_iat_max<=duration": {
+   "features": [
+    "Fwd IAT Max",
+    "Flow Duration",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "flow_iat_max<=duration": {
+   "features": [
+    "Flow IAT Max",
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "flow_iat_min<=mean<=max": {
+   "features": [
+    "Flow IAT Min",
+    "Flow IAT Mean",
+    "Flow IAT Max",
+    "Total Fwd Packet",
+    "Total Bwd packets"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "act_data_pkts<=fwd_packets": {
+   "features": [
+    "Fwd Act Data Pkts",
+    "Total Fwd Packet"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "fwd_bytes<=packets*max_len": {
+   "features": [
+    "Total Length of Fwd Packet",
+    "Total Fwd Packet",
+    "Fwd Packet Length Max"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "fwd_bytes>=packets*min_len": {
+   "features": [
+    "Total Length of Fwd Packet",
+    "Total Fwd Packet",
+    "Fwd Packet Length Min"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  },
+  "fwd_max<=flow_max": {
+   "features": [
+    "Fwd Packet Length Max",
+    "Packet Length Max"
+   ],
+   "rows_compared": 198526,
+   "pass_rate": 1.0,
+   "violations": 0
+  }
+ },
+ "integer_features": {
+  "Flow Duration": 1.0,
+  "Fwd Act Data Pkts": 1.0,
+  "Fwd Header Length": 1.0,
+  "Fwd IAT Max": 1.0,
+  "Fwd IAT Min": 1.0,
+  "Fwd IAT Total": 1.0,
+  "Fwd PSH Flags": 1.0,
+  "Fwd Packet Length Max": 1.0,
+  "Fwd Packet Length Min": 1.0,
+  "Fwd Seg Size Min": 1.0,
+  "Total Fwd Packet": 1.0,
+  "Total Length of Fwd Packet": 1.0
+ },
+ "producer": "scripts/validate_constraints.py",
+ "seconds": 25.0
 }

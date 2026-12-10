@@ -112,6 +112,20 @@ del raw_all, col
 
 
 # ============================ helpers ======================================
+def flow_iat_order(adv):
+    """Share of samples with Flow IAT Min <= Flow IAT Mean <= Flow IAT Max.
+
+    Now also enforced by validate() (schema INEQUALITIES) and repaired by
+    repair_inequalities step 4b, so this should be 1.0 in consistent mode.
+    Kept as a visible cross-check; naive mode shows how often it breaks.
+    """
+    raw = space.to_raw(adv)
+    mn, me, mx = (raw[:, s.idx[f]] for f in ("Flow IAT Min", "Flow IAT Mean", "Flow IAT Max"))
+    n = raw[:, s.idx["Total Fwd Packet"]] + raw[:, s.idx["Total Bwd packets"]]
+    tol = lambda v: 1e-4 * np.abs(v) + 1e-6   # same slack as schema._tol
+    return (n <= 1) | ((mn <= me + tol(me)) & (me <= mx + tol(mx)))
+
+
 def run_one(attack_name, mode, x0, y0, f0, n0, thr, k=None, **kw):
     """Generate, evaluate undefended and defended, return one result dict.
 
@@ -136,6 +150,7 @@ def run_one(attack_name, mode, x0, y0, f0, n0, thr, k=None, **kw):
     d = A.evaluate_with_defense(mlp, adv, x0, y0, s, B, space)
 
     r["defended"] = d
+    r["flow_iat_order"] = float(flow_iat_order(adv).mean())
     r["seconds"] = round(time.time() - t0, 1)
     r["raw_evasion"] = float((mlp.predict(adv) != y0).mean())
     r["k"] = k
@@ -153,6 +168,7 @@ def show(attack_name, mode, r):
           f"raw_evade={r['raw_evasion']:.4f}  "
           f"defended_ASR={d['asr']:.4f}  "
           f"sanitizer_moved={d['sanitizer_displacement']:.3g}  "
+          f"iat_order={r['flow_iat_order']:.3f}  "
           f"[{r['seconds']}s]")
 
 

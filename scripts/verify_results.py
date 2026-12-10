@@ -122,7 +122,7 @@ def _expand(source):
 
 
 def level3(summary, rdir):
-    print("\n[3] traceability of attack and defence rows")
+    print("\n[3] traceability of attack, defence and simulation rows")
     bad = 0
     for r in summary["attack_results"]:
         rec = _get(rdir, r["source"])
@@ -131,6 +131,11 @@ def level3(summary, rdir):
             stored != stored and r["valid_attack_success"] is None)       # NaN -> null
         if "raw_evasion" in rec:
             ok &= close(rec["raw_evasion"], r["raw_attack_success"])
+        cnt = rec["overall"] if "overall" in rec else rec
+        if r.get("n_detected") is not None:
+            ok &= cnt["evaded"] == r["n_evaded"] and cnt["denominator"] == r["n_detected"]
+            lo, hi = r["asr_ci95"]
+            ok &= lo - 1e-12 <= cnt["evaded"] / cnt["denominator"] <= hi + 1e-12
         if not ok:
             bad += 1
             print(f"        mismatch: {r['model']} {r['attack']} <- {r['source']}")
@@ -150,6 +155,9 @@ def level3(summary, rdir):
         # ASR itself must equal evaded / denominator in the source.
         ok &= close(und["asr"], und["evaded"] / und["denominator"])
         ok &= close(dfd["asr"], dfd["evaded"] / dfd["denominator"])
+        for key, rec in (("undefended_asr_ci95", und), ("defended_asr_ci95", dfd)):
+            lo, hi = r[key]
+            ok &= lo - 1e-12 <= rec["asr"] <= hi + 1e-12
         if r["defense_recovery_rate"] is not None:
             ok &= close((da - ua) / (clean - ua), r["defense_recovery_rate"])
         if not ok:
@@ -157,6 +165,121 @@ def level3(summary, rdir):
             print(f"        mismatch: {r['model']} {r['attack']} <- {r['source']}")
     check(bad == 0, f"{len(summary['robustness_table'])} defence rows recompute from recorded counts",
           f"{bad} mismatches" if bad else "")
+
+    sim = summary.get("attacker_simulation")
+    if sim:
+        bad = 0
+        for r in sim["rows"]:
+            rec = _get(rdir, r["source"])
+            o = rec["overall"]
+            ok = (close(o["asr"], r["asr"]) and o["evaded"] == r["n_evaded"]
+                  and o["denominator"] == r["n_detected"]
+                  and close(o["asr"], o["evaded"] / o["denominator"])
+                  and close(rec["novel"]["asr"], r["asr_novel"])
+                  and close(rec["memorised"]["asr"], r["asr_memorised"])
+                  and rec["attacker_model"] == r["attacker_model"] and rec["k"] == r["budget_k"])
+            lo, hi = r["asr_ci95"]
+            ok &= lo <= r["asr"] <= hi
+            for f, pf in r["per_family"].items():
+                ok &= close(rec["per_family"][f]["asr"], pf["asr"])
+            if not ok:
+                bad += 1
+                print(f"        mismatch: {r['attack']} {r['attacker_model']} k={r['budget_k']} <- {r['source']}")
+        check(bad == 0, f"{len(sim['rows'])} simulation rows equal their sources",
+              f"{bad} mismatches" if bad else "")
+        # the standard attacker model must agree with the main white-box rows
+        main = {r["source"].split("results.")[1]: r["valid_attack_success"]
+                for r in summary["attack_results"] if r["source"].startswith("attack_summary.json")}
+        bad = 0
+        for r in sim["rows"]:
+            if r["attacker_model"] == "both directions":
+                ref = main.get(f"{r['attack']}_consistent_k{r['budget_k']}")
+                if ref is None or not close(ref, r["asr"]):
+                    bad += 1
+        n_std = sum(r["attacker_model"] == "both directions" for r in sim["rows"])
+        check(bad == 0, f"{n_std} standard-budget simulation rows equal the white-box attack rows",
+              f"{bad} mismatches" if bad else "")
+
+    sv = summary.get("svm_seed_variation")
+    if sv:
+        bad = 0
+        asr = {}
+        for r in sv["rows"]:
+            rec = _get(rdir, r["source"])
+            ok = (close(rec["asr"], r["asr"]) and rec["evaded"] == r["n_evaded"]
+                  and rec["denominator"] == r["n_detected"]
+                  and close(rec["asr"], rec["evaded"] / rec["denominator"]))
+            lo, hi = r["asr_ci95"]
+            ok &= lo - 1e-12 <= r["asr"] <= hi + 1e-12
+            if not ok:
+                bad += 1
+                print(f"        mismatch: seed {r['seed']} {r['variant']} {r['attack']} k={r['budget_k']} <- {r['source']}")
+            asr[(r["seed"], r["variant"], r["attack"], r["budget_k"])] = r["asr"]
+        check(bad == 0, f"{len(sv['rows'])} SVM seed rows equal their source runs",
+              f"{bad} mismatches" if bad else "")
+        # the original model is shared, so it must score identically in every run
+        seeds = sorted({r["seed"] for r in sv["rows"]})
+        diff = [k for k, v in asr.items() if k[1] == "original"
+                and not close(v, asr[(seeds[0], "original", k[2], k[3])])]
+        check(not diff, f"original SVM identical across {len(seeds)} seed runs",
+              f"{len(diff)} differences" if diff else "")
+        # effects recompute from the rows
+        bad = 0
+        for e in sv["effects"]:
+            var = e["comparison"].split(" ")[0]
+            for s, pts in e["points_by_seed"].items():
+                want = 100 * (asr[(int(s), var, e["attack"], e["budget_k"])]
+                              - asr[(int(s), "original", e["attack"], e["budget_k"])])
+                bad += not close(want, pts)
+        check(bad == 0, f"{len(sv['effects'])} SVM seed effects recompute from the rows",
+              f"{bad} mismatches" if bad else "")
+
+    tv = summary.get("tree_mlp_seed_variation")
+    if tv:
+        bad = 0
+        asr = {}
+        for r in tv["rows"]:
+            rec = _get(rdir, r["source"])
+            ok = (close(rec["asr"], r["asr"]) and rec["evaded"] == r["n_evaded"]
+                  and rec["denominator"] == r["n_detected"]
+                  and close(rec["asr"], rec["evaded"] / rec["denominator"]))
+            lo, hi = r["asr_ci95"]
+            ok &= lo - 1e-12 <= r["asr"] <= hi + 1e-12
+            if not ok:
+                bad += 1
+                print(f"        mismatch: {r['model']} seed {r['seed']} {r['variant']} {r['attack']} "
+                      f"k={r['budget_k']} <- {r['source']}")
+            asr[(r["model"], r["seed"], r["variant"], r["attack"], r["budget_k"])] = r["asr"]
+        check(bad == 0, f"{len(tv['rows'])} tree/MLP seed rows equal their source runs",
+              f"{bad} mismatches" if bad else "")
+        # each original model is shared by its runs, so it must score identically
+        for model in sorted({r["model"] for r in tv["rows"]}):
+            seeds = sorted({k[1] for k in asr if k[0] == model})
+            diff = [k for k, v in asr.items() if k[0] == model and k[2] == "original"
+                    and not close(v, asr[(model, seeds[0], "original", k[3], k[4])])]
+            check(not diff, f"original {model} identical across {len(seeds)} seed runs",
+                  f"{len(diff)} differences" if diff else "")
+        # effects and control shares recompute from the rows
+        bad = 0
+        for e in tv["effects"]:
+            var = e["comparison"].split(" ")[0]
+            pts = []
+            for s, p in e["points_by_seed"].items():
+                want = 100 * (asr[(e["model"], int(s), var, e["attack"], e["budget_k"])]
+                              - asr[(e["model"], int(s), "original", e["attack"], e["budget_k"])])
+                bad += not close(want, p)
+                pts.append(want)
+            same = all(x > 0 for x in pts) or all(x < 0 for x in pts)
+            bad += same != e["same_sign"] or (same and min(abs(x) for x in pts) >= 3.0) != e["consistent"]
+        for c in tv["control_share"]:
+            for s, share in c["share_by_seed"].items():
+                o, ctl, h = (asr[(c["model"], int(s), v, c["attack"], c["budget_k"])]
+                             for v in ("original", "control", "hardened"))
+                want = (o - ctl) / (o - h) if 100 * (o - h) >= 3.0 else None
+                bad += not close(want, share)
+        check(bad == 0, f"{len(tv['effects'])} tree/MLP seed effects and "
+              f"{len(tv['control_share'])} control shares recompute from the rows",
+              f"{bad} mismatches" if bad else "")
 
 
 # --------------------------------------------------------------------------- #

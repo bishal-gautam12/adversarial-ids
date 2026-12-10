@@ -56,8 +56,8 @@
       "denominator": 4670
     },
     "RandomForest_consistent_k1.5": {
-      "asr": 0.004263093788063338,
-      "evaded": 21,
+      "asr": 0.004466098254161592,
+      "evaded": 22,
       "denominator": 4926
     },
     "XGBoost_consistent_k1.5": {
@@ -66,8 +66,8 @@
       "denominator": 4950
     },
     "SVM_consistent_k1.5": {
-      "asr": 0.0961456102783726,
-      "evaded": 449,
+      "asr": 0.09314775160599571,
+      "evaded": 435,
       "denominator": 4670
     },
     "RandomForest_naive_k20.0": {
@@ -86,30 +86,30 @@
       "denominator": 4670
     },
     "RandomForest_consistent_k20.0": {
-      "asr": 0.3463256191636216,
-      "evaded": 1706,
+      "asr": 0.3865205034510759,
+      "evaded": 1904,
       "denominator": 4926
     },
     "XGBoost_consistent_k20.0": {
-      "asr": 0.013737373737373737,
-      "evaded": 68,
+      "asr": 0.013535353535353536,
+      "evaded": 67,
       "denominator": 4950
     },
     "SVM_consistent_k20.0": {
-      "asr": 0.21220556745182012,
-      "evaded": 991,
+      "asr": 0.2462526766595289,
+      "evaded": 1150,
       "denominator": 4670
     }
   },
   "query_based": {
     "HopSkipJump_RandomForest_unseeded": {
-      "asr": 0.015151515151515152,
-      "evaded": 3,
+      "asr": 0.020202020202020204,
+      "evaded": 4,
       "denominator": 198,
-      "seconds": 1118.3,
-      "queries": 22042,
+      "seconds": 1271.6,
+      "queries": 22254,
       "valid_fraction": 1.0,
-      "frac_moved": 0.015,
+      "frac_moved": 0.02,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Botnet": {
@@ -173,8 +173,8 @@
           "n": 17
         },
         "rare": {
-          "asr": 0.14285714285714285,
-          "evaded": 2,
+          "asr": 0.21428571428571427,
+          "evaded": 3,
           "denominator": 14,
           "n": 15
         }
@@ -184,8 +184,8 @@
       "asr": 0.020202020202020204,
       "evaded": 4,
       "denominator": 198,
-      "seconds": 1235.4,
-      "queries": 22452,
+      "seconds": 1099.2,
+      "queries": 22431,
       "valid_fraction": 1.0,
       "frac_moved": 0.02,
       "median_max_rel_change": 0.0,
@@ -259,13 +259,13 @@
       }
     },
     "HopSkipJump_XGBoost_unseeded": {
-      "asr": 0.10552763819095477,
-      "evaded": 21,
+      "asr": 0.10050251256281408,
+      "evaded": 20,
       "denominator": 199,
-      "seconds": 84.6,
-      "queries": 26671,
+      "seconds": 94.6,
+      "queries": 26288,
       "valid_fraction": 1.0,
-      "frac_moved": 0.105,
+      "frac_moved": 0.1,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Botnet": {
@@ -323,8 +323,8 @@
           "n": 23
         },
         "SSH-Patator": {
-          "asr": 0.17647058823529413,
-          "evaded": 3,
+          "asr": 0.11764705882352941,
+          "evaded": 2,
           "denominator": 17,
           "n": 17
         },
@@ -337,13 +337,13 @@
       }
     },
     "HopSkipJump_XGBoost_seeded": {
-      "asr": 0.11055276381909548,
-      "evaded": 22,
+      "asr": 0.11557788944723618,
+      "evaded": 23,
       "denominator": 199,
-      "seconds": 83.9,
-      "queries": 27243,
+      "seconds": 82.4,
+      "queries": 27474,
       "valid_fraction": 1.0,
-      "frac_moved": 0.11,
+      "frac_moved": 0.115,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Botnet": {
@@ -401,8 +401,8 @@
           "n": 23
         },
         "SSH-Patator": {
-          "asr": 0.23529411764705882,
-          "evaded": 4,
+          "asr": 0.29411764705882354,
+          "evaded": 5,
           "denominator": 17,
           "n": 17
         },
@@ -418,8 +418,8 @@
       "asr": 0.0,
       "evaded": 0,
       "denominator": 168,
-      "seconds": 132.1,
-      "queries": 42100,
+      "seconds": 82.7,
+      "queries": 42044,
       "valid_fraction": 1.0,
       "frac_moved": 0.425,
       "median_max_rel_change": 0.0,
@@ -497,10 +497,10 @@
       "asr": 0.0,
       "evaded": 0,
       "denominator": 168,
-      "seconds": 148.8,
-      "queries": 42215,
+      "seconds": 79.0,
+      "queries": 42534,
       "valid_fraction": 1.0,
-      "frac_moved": 0.425,
+      "frac_moved": 0.43,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Botnet": {
@@ -576,15 +576,15 @@
       "asr": 0.0,
       "evaded": 0,
       "denominator": 198,
-      "seconds": 1593.9,
-      "queries": 27994,
+      "seconds": 927.0,
+      "queries": 27796,
       "valid_fraction": 1.0
     },
     "ZOO_XGBoost": {
       "asr": 0.005025125628140704,
       "evaded": 1,
       "denominator": 199,
-      "seconds": 99.4,
+      "seconds": 103.4,
       "queries": 27400,
       "valid_fraction": 1.0
     },
@@ -592,8 +592,8 @@
       "asr": 0.0,
       "evaded": 0,
       "denominator": 168,
-      "seconds": 115.1,
-      "queries": 27796,
+      "seconds": 76.9,
+      "queries": 28192,
       "valid_fraction": 1.0
     }
   }

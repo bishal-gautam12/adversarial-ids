@@ -20,6 +20,9 @@ Sections written (the keys dashboard/app.py reads):
                     the attack, invalid samples counted as failures).
                     raw_attack_success = evasion before the validity filter, where the
                     experiment recorded it (white-box only).
+                    n_detected / n_evaded are the recorded counts behind the ASR, and
+                    asr_ci95 is a Wilson 95% interval derived from them (also in
+                    robustness_table as undefended_/defended_asr_ci95).
   robustness_table  undefended vs adversarially trained model on the SAME evaluation
                     sample of n attack flows. All three accuracies are malicious-flow
                     detection rates on that sample (src.metrics.accuracy_on_malicious):
@@ -34,6 +37,35 @@ Sections written (the keys dashboard/app.py reads):
                     Using one population for all three is deliberate: mixing full-test
                     accuracy with attack-sample accuracy distorts DRR.
                     clean_accuracy_cost_of_defense = full-test accuracy drop.
+
+  attacker_simulation
+                    white-box attacks on the MLP replayed under three attacker models
+                    (increase_only_check.json): "both directions" (the standard budget),
+                    "add-only" (totals and maxima may only grow) and "increase-only"
+                    (every attacker-controlled feature may only grow). One row per
+                    attack x attacker model x budget k, with the per-family and
+                    memorised/novel splits. asr_ci95 is a Wilson 95% interval derived
+                    from the recorded evaded/denominator counts. These are recorded
+                    results of simulated attacks, not estimates.
+
+  svm_seed_variation
+                    the SVM defence repeated with several training seeds
+                    (svm_seed_summary.json, built by experiments/compare_svm_seeds.py
+                    from svm_control_summary.json and defense_svm_mlp_summary_s*.json).
+                    One row per seed x variant (original / control / hardened) x
+                    attack x k, each naming the experiment file it came from, plus the
+                    hardening and retraining effects per seed. The robustness_table's
+                    SVM rows are seed 42 only; this section shows how far they move.
+
+  tree_mlp_seed_variation
+                    the same for the Random Forest, XGBoost and MLP defences
+                    (tree_mlp_seed_summary.json, built by
+                    experiments/compare_tree_mlp_seeds.py from control_ablation*.json,
+                    defense_summary*.json, defense_svm_mlp_summary.json and
+                    defense_mlp_summary_s*.json). Same row layout plus `model`; the
+                    effects carry a three-way verdict, and control_share gives the
+                    part of the hardened model's gain the retrained control already
+                    gives, per seed.
 
 Budgets: the experiments bound perturbations by a relative multiplier k (each
 attacker-controlled feature within [x/k, x*k]), not an L-inf epsilon. k is put in
@@ -70,6 +102,25 @@ def _num(x):
     return x if isinstance(x, (int, float)) and math.isfinite(x) else None
 
 
+def wilson(evaded, n, z=1.96):
+    """Wilson 95% interval for evaded / n (derived from recorded counts)."""
+    if not n:
+        return None
+    p = evaded / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [max(0.0, c - h), min(1.0, c + h)]
+
+
+def _counts(rec):
+    """n_detected / n_evaded / asr_ci95 from a recorded {asr, evaded, denominator}."""
+    if not isinstance(rec, dict) or "denominator" not in rec:
+        return {"n_detected": None, "n_evaded": None, "asr_ci95": None}
+    return {"n_detected": rec["denominator"], "n_evaded": rec["evaded"],
+            "asr_ci95": wilson(rec["evaded"], rec["denominator"])}
+
+
 # --------------------------------------------------------------------------- #
 def attack_rows(rdir):
     rows = []
@@ -86,7 +137,7 @@ def attack_rows(rdir):
             "budget_k": k, "perturbation_budget": None,
             "n_attacked": n, "n_valid": round(v["valid_fraction"] * n),
             "raw_attack_success": _num(v.get("raw_evasion")),
-            "valid_attack_success": _num(v["overall"]["asr"]),
+            "valid_attack_success": _num(v["overall"]["asr"]), **_counts(v["overall"]),
             "source": f"attack_summary.json:results.{key}",
         })
 
@@ -101,7 +152,7 @@ def attack_rows(rdir):
             "threat_model": "black-box (transfer from MLP surrogate)",
             "budget_k": k, "perturbation_budget": None,
             "n_attacked": bc["n_transfer"], "n_valid": None,
-            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
             "source": f"blackbox_summary.json:transfer.{key}",
         })
     for key, v in b["query_based"].items():
@@ -116,7 +167,7 @@ def attack_rows(rdir):
             "threat_model": threat, "budget_k": bc["k_main"], "perturbation_budget": None,
             "n_attacked": bc["n_query"],
             "n_valid": round(vf * bc["n_query"]) if vf is not None else None,
-            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+            "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
             "source": f"blackbox_summary.json:query_based.{key}",
         })
 
@@ -145,7 +196,7 @@ def _random_row(model, k, v, n, source):
         "model": model, "attack": f"random_search_consistent (k={_k(k)})",
         "threat_model": "black-box (label queries, random search in feasible box)",
         "budget_k": k, "perturbation_budget": None, "n_attacked": n, "n_valid": None,
-        "raw_attack_success": None, "valid_attack_success": _num(v["asr"]),
+        "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
         "source": source,
     }
 
@@ -164,6 +215,8 @@ def _defense_row(model, attack, k, und, dfd, n, clean_cost, source, threat):
         "undefended_attacked_accuracy": ua,
         "defended_attacked_accuracy": da,
         "undefended_asr": _num(und["asr"]), "defended_asr": _num(dfd["asr"]),
+        "undefended_asr_ci95": wilson(und["evaded"], und["denominator"]),
+        "defended_asr_ci95": wilson(dfd["evaded"], dfd["denominator"]),
         "defense_recovery_rate": drr,
         "clean_accuracy_cost_of_defense": clean_cost,
         "defense": "adversarial training",
@@ -220,6 +273,150 @@ def robustness_rows(rdir):
 
 
 # --------------------------------------------------------------------------- #
+ATTACKER_MODELS = {
+    "both directions": "Standard budget: each attacker-controlled feature may move "
+                       "anywhere in [x/k, x*k].",
+    "add-only": "The attacker only adds traffic: totals and maxima may only grow; "
+                "minima may move either way (an injected small packet or short gap "
+                "lowers a minimum).",
+    "increase-only": "Strictest: every attacker-controlled feature may only grow.",
+}
+
+
+def simulation_section(rdir):
+    path = os.path.join(rdir, "increase_only_check.json")
+    if not os.path.exists(path):
+        return None                     # optional: the check may not have been run
+    d = _load(rdir, "increase_only_check.json")
+    cfg = d["config"]
+    rows = []
+    for key, v in d["results"].items():
+        o = v["overall"]
+        rows.append({
+            "model": "MLP", "attack": v["attack"], "attacker_model": v["attacker_model"],
+            "budget_k": v["k"], "n_attacked": cfg["n_samples"],
+            "n_detected": o["denominator"], "n_evaded": o["evaded"],
+            "asr": _num(o["asr"]), "asr_ci95": wilson(o["evaded"], o["denominator"]),
+            "asr_memorised": _num(v["memorised"]["asr"]),
+            "asr_novel": _num(v["novel"]["asr"]),
+            "valid_fraction": _num(v["valid_fraction"]),
+            "direction_ok_fraction": _num(v["direction_ok_fraction"]),
+            "per_family": {f: {"asr": _num(r["asr"]), "evaded": r["evaded"],
+                               "detected": r["denominator"]}
+                           for f, r in v["per_family"].items()},
+            "source": f"increase_only_check.json:results.{key}",
+        })
+    return {
+        "title": "Attacker-model simulation (white-box, MLP)",
+        "description": ("The white-box PGD and FGSM attacks on the MLP were re-run with "
+                        "the attacker restricted in which direction it may change each "
+                        "feature. A sample counts as an evasion only if the final flow is "
+                        "valid and obeys the direction rule."),
+        "attacker_models": ATTACKER_MODELS,
+        "settings": {"eps": cfg["eps"], "steps": cfg["steps"], "seed": cfg["seed"],
+                     "n_samples": cfg["n_samples"], "k_values": cfg["k_values"],
+                     "reproduces_attack_summary": cfg["reproduces_attack_summary"]},
+        "rows": rows,
+    }
+
+
+def seed_variation_section(rdir):
+    if not os.path.exists(os.path.join(rdir, "svm_seed_summary.json")):
+        return None                     # optional: extra seeds may not have been run
+    d = _load(rdir, "svm_seed_summary.json")
+    rows = []
+    for seed, variants in d["per_seed"].items():
+        for variant, recs in variants.items():
+            for key, r in recs.items():
+                atk, kpart = key.split("_k")
+                src = (f"svm_control_summary.json:results.{variant}.{key}" if seed == "42"
+                       else f"{d['sources'][seed]}:results.SVM.{variant}.{key}")
+                rows.append({
+                    "model": "SVM", "seed": int(seed), "variant": variant,
+                    "attack": atk, "budget_k": float(kpart),
+                    "asr": _num(r["asr"]), "n_evaded": r["evaded"],
+                    "n_detected": r["denominator"], "asr_ci95": r["ci95"],
+                    "source": src,
+                })
+    effects = []
+    for variant, label in (("hardened", "hardened - original"), ("control", "control - original")):
+        for key, e in d["effects"].get(variant, {}).items():
+            atk, kpart = key.split("_k")
+            effects.append({
+                "comparison": label, "attack": atk, "budget_k": float(kpart),
+                "points_by_seed": e["points_by_seed"], "mean_points": e["mean"],
+                "consistent": e["consistent"],
+            })
+    return {
+        "title": "SVM defence across training seeds",
+        "description": ("The SVM's adversarial training was repeated with different "
+                        "training seeds. Only the training randomness changes (which "
+                        "attack flows are perturbed into the training pool and which "
+                        "200,000 clean rows are used); the evaluation flows and attacks "
+                        "are identical, so the original model scores the same in every run."),
+        "seeds": d["seeds"],
+        "original_identical_across_runs": d["original_identical_across_runs"],
+        "rule": d["rule"],
+        "rows": rows,
+        "effects": effects,
+        "source": "svm_seed_summary.json",
+    }
+
+
+def tree_mlp_seed_section(rdir):
+    if not os.path.exists(os.path.join(rdir, "tree_mlp_seed_summary.json")):
+        return None                     # optional: extra seeds may not have been run
+    d = _load(rdir, "tree_mlp_seed_summary.json")
+    rows = []
+    for model, by_seed in d["per_seed"].items():
+        for seed, variants in by_seed.items():
+            for variant, recs in variants.items():
+                for key, r in recs.items():
+                    atk, kpart = key.rsplit("_k", 1)
+                    rows.append({
+                        "model": model, "seed": int(seed), "variant": variant,
+                        "attack": atk, "budget_k": float(kpart),
+                        "asr": _num(r["asr"]), "n_evaded": r["evaded"],
+                        "n_detected": r["denominator"], "asr_ci95": r["ci95"],
+                        "source": r["source"],
+                    })
+    effects = []
+    for model, by_var in d["effects"].items():
+        for variant, label in (("hardened", "hardened - original"), ("control", "control - original")):
+            for key, e in by_var.get(variant, {}).items():
+                atk, kpart = key.rsplit("_k", 1)
+                effects.append({
+                    "model": model, "comparison": label, "attack": atk, "budget_k": float(kpart),
+                    "points_by_seed": e["points_by_seed"], "mean_points": e["mean"],
+                    "consistent": e["consistent"], "same_sign": e["same_sign"],
+                    "verdict": e["verdict"],
+                })
+    shares = []
+    for model, by_key in d["control_share"].items():
+        for key, by_seed in by_key.items():
+            atk, kpart = key.rsplit("_k", 1)
+            shares.append({"model": model, "attack": atk, "budget_k": float(kpart),
+                           "share_by_seed": by_seed})
+    return {
+        "title": "Tree and MLP defences across training seeds",
+        "description": ("The Random Forest, XGBoost and MLP adversarial training was repeated "
+                        "with different training seeds. Only the training randomness changes "
+                        "(which training attack flows are perturbed and which clean rows the "
+                        "hardened model and its control are trained on); the evaluation flows "
+                        "and attacks are identical, so each original model scores the same in "
+                        "every run. Trees: random search at k = 1.5, 5, 20, plus PGD transferred "
+                        "from the MLP at k = 1.5 (an attack the defence never saw; no control)."),
+        "seeds": d["seeds"],
+        "original_identical_across_runs": d["original_identical_across_runs"],
+        "rule": d["rule"],
+        "rows": rows,
+        "effects": effects,
+        "control_share": shares,
+        "source": "tree_mlp_seed_summary.json",
+    }
+
+
+# --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -246,6 +443,9 @@ def main():
         "clean_metrics": clean["clean"],
         "attack_results": attack_rows(rdir),
         "robustness_table": robustness_rows(rdir),
+        "attacker_simulation": simulation_section(rdir),
+        "svm_seed_variation": seed_variation_section(rdir),
+        "tree_mlp_seed_variation": tree_mlp_seed_section(rdir),
         "provenance": {
             "generated_by": "scripts/export_dashboard_summary.py",
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -265,9 +465,13 @@ def main():
 
     with open(out_path, "w") as fh:
         json.dump(summary, fh, indent=2)
+    sim = summary["attacker_simulation"]
     print(f"wrote {out_path}: {len(summary['clean_metrics'])} models, "
           f"{len(summary['attack_results'])} attack rows, "
-          f"{len(summary['robustness_table'])} defence rows")
+          f"{len(summary['robustness_table'])} defence rows, "
+          f"{len(sim['rows']) if sim else 0} simulation rows, "
+          f"{len(summary['svm_seed_variation']['rows']) if summary['svm_seed_variation'] else 0} SVM seed rows, "
+          f"{len(summary['tree_mlp_seed_variation']['rows']) if summary['tree_mlp_seed_variation'] else 0} tree/MLP seed rows")
 
 
 if __name__ == "__main__":

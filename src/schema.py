@@ -83,8 +83,9 @@ BINARY_FEATURES = set()
 # ---------------------------------------------------------------------------
 # TIER B — derived features, VERIFIED
 # ---------------------------------------------------------------------------
-# Each entry: target -> (inputs, function). All 12 verified to ~1e-15 on 200k
-# rows. Order matters: entries are applied top to bottom, so a formula may
+# Each entry: target -> (inputs, function). The original 12 were verified to
+# ~1e-15 on 200k rows; Fwd IAT Mean and Flow IAT Mean were verified later
+# (see their comments). Order matters: entries are applied top to bottom, so a formula may
 # depend on an earlier one (e.g. Packet Length Variance needs nothing from
 # Tier A, but Average Packet Size needs the totals).
 #
@@ -173,6 +174,21 @@ DERIVED = {
     "Down/Up Ratio": (
         ["Total Bwd packets", "Total Fwd Packet"],
         lambda d: _safe_div(d["Total Bwd packets"], d["Total Fwd Packet"]),
+    ),
+
+    # --- flow timing -------------------------------------------------------
+    # Mean gap between consecutive packets of the flow (both directions):
+    # duration / (total packets - 1). VERIFIED 100% (rtol 1e-6) on 300,000
+    # raw rows (60,000 sampled per day CSV, seed 42). It was previously left
+    # in Tier C, which froze it while the attacker changed Flow Duration and
+    # Total Fwd Packet: every "consistent" sample then carried a stale mean.
+    # Flow IAT Min / Max / Std stay Tier C: they depend on individual gaps,
+    # which the feature set does not expose.
+    "Flow IAT Mean": (
+        ["Flow Duration", "Total Fwd Packet", "Total Bwd packets"],
+        lambda d: _safe_div(
+            d["Flow Duration"],
+            np.maximum(d["Total Fwd Packet"] + d["Total Bwd packets"] - 1, 0)),
     ),
 }
 
@@ -271,6 +287,17 @@ INEQUALITIES = [
      ["Flow IAT Max", "Flow Duration", "Total Fwd Packet", "Total Bwd packets"],
      lambda d: ((d["Total Fwd Packet"] + d["Total Bwd packets"]) <= 1) |
                (d["Flow IAT Max"] <= d["Flow Duration"] + _tol(d["Flow Duration"]))),
+
+    # VERIFIED 100% on 300,000 raw rows (with Flow IAT Mean in Tier B).
+    # Min/Max are frozen (Tier C) while the mean is recomputed from duration
+    # and packet counts; repair_inequalities step 4b keeps duration inside
+    # the window this implies.
+    ("flow_iat_min<=mean<=max",
+     ["Flow IAT Min", "Flow IAT Mean", "Flow IAT Max",
+      "Total Fwd Packet", "Total Bwd packets"],
+     lambda d: ((d["Total Fwd Packet"] + d["Total Bwd packets"]) <= 1) |
+               ((d["Flow IAT Min"] <= d["Flow IAT Mean"] + _tol(d["Flow IAT Mean"])) &
+                (d["Flow IAT Mean"] <= d["Flow IAT Max"] + _tol(d["Flow IAT Max"])))),
 
     ("act_data_pkts<=fwd_packets",
      ["Fwd Act Data Pkts", "Total Fwd Packet"],
@@ -371,8 +398,9 @@ class Schema:
 
         This is the strawman most of the literature uses. It produces vectors
         where 'Packet Length Variance' no longer equals 'Packet Length Std'
-        squared, which is trivially detectable by sanitization. The contrast
-        with mutable_mask() is the thesis's headline finding.
+        squared, so none of them is a valid flow. Sanitization repairs such a
+        vector, but the repaired flow often still evades (see
+        constraints.sanitize).
         """
         return self.mutable_mask() | self.derived_mask()
 

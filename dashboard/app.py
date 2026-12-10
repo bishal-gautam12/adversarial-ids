@@ -172,6 +172,10 @@ def attack_frame(summary: dict[str, Any]) -> pd.DataFrame:
                 "Validity Rate": (finite(item.get("n_valid")) / finite(item.get("n_attacked"))) if finite(item.get("n_valid")) is not None and finite(item.get("n_attacked")) else None,
                 "Raw ASR": finite(item.get("raw_attack_success")),
                 "Valid ASR": finite(item.get("valid_attack_success", item.get("asr"))),
+                "CI Low": finite((item.get("asr_ci95") or [None, None])[0]),
+                "CI High": finite((item.get("asr_ci95") or [None, None])[1]),
+                "Evaded": item.get("n_evaded"),
+                "Detected Before": item.get("n_detected"),
                 "Constraint": "Consistent" if "consistent" in str(item.get("attack", "")).lower() else ("Naive" if "naive" in str(item.get("attack", "")).lower() else "Constrained"),
             })
     for section, constraint in (("attacks_before", "Naive"), ("attacks_before_consistent", "Consistent")):
@@ -213,6 +217,12 @@ def defense_frame(summary: dict[str, Any]) -> pd.DataFrame:
                 "Defended Accuracy": defended,
                 "Robustness Before": undefended / clean if clean and undefended is not None else None,
                 "Robustness After": defended / clean if clean and defended is not None else None,
+                "Undefended ASR": finite(item.get("undefended_asr")),
+                "Undefended ASR CI Low": finite((item.get("undefended_asr_ci95") or [None, None])[0]),
+                "Undefended ASR CI High": finite((item.get("undefended_asr_ci95") or [None, None])[1]),
+                "Defended ASR": finite(item.get("defended_asr")),
+                "Defended ASR CI Low": finite((item.get("defended_asr_ci95") or [None, None])[0]),
+                "Defended ASR CI High": finite((item.get("defended_asr_ci95") or [None, None])[1]),
                 "DRR": finite(item.get("defense_recovery_rate", item.get("drr"))),
                 "Clean Cost": finite(item.get("clean_accuracy_cost_of_defense")),
             })
@@ -232,6 +242,84 @@ def defense_frame(summary: dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+SIM_ORDER = ["both directions", "add-only", "increase-only"]
+SIM_COLORS = {"both directions": "#64748B", "add-only": "#F97316", "increase-only": "#2DD4BF"}
+
+
+def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rows and per-family rows of the recorded attacker-model simulation."""
+    sim = summary.get("attacker_simulation") or {}
+    rows, fam_rows = [], []
+    for item in sim.get("rows", []) if isinstance(sim, dict) else []:
+        ci = item.get("asr_ci95") or [None, None]
+        base = {
+            "Attack": str(item.get("attack", "")).upper(),
+            "Attacker Model": item.get("attacker_model", "Not recorded"),
+            "Budget k": finite(item.get("budget_k")),
+        }
+        rows.append({
+            **base,
+            "Valid ASR": finite(item.get("asr")),
+            "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
+            "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
+            "Novel-Flow ASR": finite(item.get("asr_novel")),
+            "Memorised-Flow ASR": finite(item.get("asr_memorised")),
+            "Validity Rate": finite(item.get("valid_fraction")),
+            "Direction Rule Held": finite(item.get("direction_ok_fraction")),
+            "Source": item.get("source", ""),
+        })
+        for fam, values in (item.get("per_family") or {}).items():
+            fam_rows.append({**base, "Family": fam, "Valid ASR": finite(values.get("asr")),
+                             "Evaded": values.get("evaded"), "Detected Before": values.get("detected")})
+    return pd.DataFrame(rows), pd.DataFrame(fam_rows)
+
+
+ATTACK_LABELS = {"pgd": "PGD", "jsma": "JSMA", "random": "Random search",
+                 "transfer_pgd": "Transfer PGD (unseen)"}
+SEED_SECTIONS = ("svm_seed_variation", "tree_mlp_seed_variation")
+VERDICTS = {"consistent": "Consistent (≥3 pts every seed)",
+            "same_sign": "Same direction, <3 pts in some seed",
+            "unstable": "Not consistent"}
+
+
+def seed_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Rows, hardening/retraining effects and control shares of the multi-seed defences."""
+    rows, effects, shares = [], [], []
+    for section in SEED_SECTIONS:
+        sv = summary.get(section) or {}
+        if not isinstance(sv, dict):
+            continue
+        for item in sv.get("rows", []):
+            ci = item.get("asr_ci95") or [None, None]
+            rows.append({
+                "Model": item.get("model", "SVM"), "Seed": item.get("seed"),
+                "Variant": str(item.get("variant", "")).title(),
+                "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+                "Budget k": finite(item.get("budget_k")), "ASR": finite(item.get("asr")),
+                "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
+                "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
+            })
+        for item in sv.get("effects", []):
+            row = {"Model": item.get("model", "SVM"), "Comparison": item.get("comparison"),
+                   "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+                   "Budget k": finite(item.get("budget_k"))}
+            points = [finite(p) for p in (item.get("points_by_seed") or {}).values()]
+            for seed, p in (item.get("points_by_seed") or {}).items():
+                row[f"Seed {seed}"] = finite(p)
+            row["Mean"] = finite(item.get("mean_points"))
+            same = bool(points) and None not in points and (all(p > 0 for p in points) or all(p < 0 for p in points))
+            row["Across seeds"] = VERDICTS["consistent" if item.get("consistent") else "same_sign" if same else "unstable"]
+            effects.append(row)
+        for item in sv.get("control_share", []):
+            row = {"Model": item.get("model"),
+                   "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+                   "Budget k": finite(item.get("budget_k"))}
+            for seed, share in (item.get("share_by_seed") or {}).items():
+                row[f"Seed {seed}"] = finite(share)
+            shares.append(row)
+    return pd.DataFrame(rows), pd.DataFrame(effects), pd.DataFrame(shares)
+
+
 def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
     fig.update_layout(
         height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -244,7 +332,9 @@ def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
 
 
 def styled_table(frame: pd.DataFrame, percent_columns: list[str], height: int | None = None) -> None:
-    formats = {column: st.column_config.NumberColumn(column, format="%.2f%%") for column in percent_columns if column in frame.columns}
+    # Values are fractions (0.446 = 44.6%). The "percent" preset multiplies by
+    # 100; a printf format such as "%.2f%%" does not and showed 44.6% as 0.45%.
+    formats = {column: st.column_config.NumberColumn(column, format="percent") for column in percent_columns if column in frame.columns}
     table_options: dict[str, Any] = {
         "hide_index": True,
         "use_container_width": True,
@@ -358,7 +448,7 @@ with st.sidebar:
     st.markdown(
         '<p class="definition"><b>ASR</b> — detected malicious flows that evade after attack.<br><br>'
         '<b>Robustness</b> — attacked accuracy divided by clean accuracy.<br><br>'
-        '<b>DRR</b> — fraction of attack-induced loss recovered by a defense.</p>',
+        '<b>DRR</b> — secondary defence measure: recovered share of attack-induced loss. It also counts changes in detection before the attack, so it can exceed 100% or go negative; compare ASR before and after first.</p>',
         unsafe_allow_html=True,
     )
     st.caption("All values are read from the selected experiment artifact.")
@@ -384,6 +474,8 @@ except (OSError, json.JSONDecodeError, ValueError) as exc:
 clean_df = clean_frame(summary)
 attack_df = attack_frame(summary)
 defense_df = defense_frame(summary)
+sim_df, sim_family_df = simulation_frames(summary)
+seed_df, seed_effects_df, seed_share_df = seed_frames(summary)
 dataset_name = str(summary.get("dataset") or selected.parent.name).upper()
 status = str(summary.get("status", "recorded")).title()
 
@@ -391,18 +483,28 @@ st.markdown(f'<span class="status-chip">● {status}</span>&nbsp;&nbsp; **{datas
 
 best_clean = clean_df.loc[clean_df["F1-Score"].idxmax()] if not clean_df.empty and clean_df["F1-Score"].notna().any() else None
 worst_attack = attack_df.loc[attack_df["Valid ASR"].idxmax()] if not attack_df.empty and attack_df["Valid ASR"].notna().any() else None
-best_defense = defense_df.loc[defense_df["DRR"].idxmax()] if not defense_df.empty and defense_df["DRR"].notna().any() else None
+# Headline defence figure: the largest drop in attack success rate. DRR is not
+# used here: it is not a clean fraction (it exceeds 100% when the hardened model
+# also detects more flows before the attack, and goes negative when it detects
+# fewer), so its maximum is not a meaningful "best recovery".
+if not defense_df.empty and {"Undefended ASR", "Defended ASR"} <= set(defense_df.columns):
+    _asr_drop = defense_df["Undefended ASR"] - defense_df["Defended ASR"]
+    best_defense = defense_df.loc[_asr_drop.idxmax()] if _asr_drop.notna().any() else None
+else:
+    best_defense = None
 validity = attack_df["Validity Rate"].mean() if not attack_df.empty and "Validity Rate" in attack_df else None
 
 st.markdown("### Evaluation Snapshot")
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Best Baseline F1", percent(best_clean["F1-Score"] if best_clean is not None else None), best_clean["Model"] if best_clean is not None else "No clean metrics")
 k2.metric("Highest Valid ASR", percent(worst_attack["Valid ASR"] if worst_attack is not None else None), f'{worst_attack["Model"]} · {worst_attack["Attack"]}' if worst_attack is not None else "No attack metrics", delta_color="inverse")
-k3.metric("Best Defense Recovery", percent(best_defense["DRR"] if best_defense is not None else None), best_defense["Model"] if best_defense is not None else "No defense metrics")
+k3.metric("Largest ASR Drop",
+          f'{100 * (best_defense["Undefended ASR"] - best_defense["Defended ASR"]):.1f} pts' if best_defense is not None else "—",
+          f'{best_defense["Model"]} · {best_defense["Evaluation Attack"]}: {percent(best_defense["Undefended ASR"])} → {percent(best_defense["Defended ASR"])}' if best_defense is not None else "No defense metrics")
 k4.metric("Mean Attack Validity", percent(validity), "Constraint-compliant samples")
 
-overview_tab, baseline_tab, attack_tab, defense_tab, matrix_tab, operations_tab = st.tabs([
-    "Executive Overview", "Baseline Models", "Attack Evaluation", "Defense Evaluation", "Evaluation Matrix", "NIDS Operations"
+overview_tab, baseline_tab, attack_tab, simulation_tab, defense_tab, matrix_tab, operations_tab = st.tabs([
+    "Executive Overview", "Baseline Models", "Attack Evaluation", "Attack Simulation", "Defense Evaluation", "Evaluation Matrix", "NIDS Operations"
 ])
 
 with overview_tab:
@@ -468,18 +570,111 @@ with attack_tab:
             if filtered.empty:
                 st.warning("No attack scenarios match the selected filters.")
             else:
-                plot = filtered.melt(id_vars=["Model", "Attack", "Constraint"], value_vars=["Raw ASR", "Valid ASR"], var_name="Measure", value_name="ASR")
+                plot = filtered.melt(id_vars=["Model", "Attack", "Constraint", "CI Low", "CI High"], value_vars=["Raw ASR", "Valid ASR"], var_name="Measure", value_name="ASR")
                 plot["Scenario"] = plot["Model"] + " · " + plot["Attack"]
-                fig = px.bar(plot, x="ASR", y="Scenario", color="Measure", barmode="group", orientation="h", text_auto=".1%", color_discrete_map={"Raw ASR": "#64748B", "Valid ASR": "#F97316"})
+                is_valid = plot["Measure"] == "Valid ASR"
+                plot["CI +"] = (plot["CI High"] - plot["ASR"]).where(is_valid)
+                plot["CI -"] = (plot["ASR"] - plot["CI Low"]).where(is_valid)
+                fig = px.bar(plot, x="ASR", y="Scenario", color="Measure", barmode="group", orientation="h", text_auto=".1%",
+                             error_x="CI +", error_x_minus="CI -",
+                             color_discrete_map={"Raw ASR": "#64748B", "Valid ASR": "#F97316"})
                 fig.update_xaxes(tickformat=".0%", range=[0, 1], title="Attack Success Rate")
                 fig.update_layout(height=max(390, 54 * len(filtered)))
                 st.plotly_chart(chart_layout(fig, max(390, 54 * len(filtered))), use_container_width=True, config={"displayModeBar": False})
         display_attack = filtered.copy()
-        styled_table(display_attack, ["Validity Rate", "Raw ASR", "Valid ASR"], height=420)
+        styled_table(display_attack, ["Validity Rate", "Raw ASR", "Valid ASR", "CI Low", "CI High"], height=420)
+        st.caption("CI Low / CI High: Wilson 95% interval for Valid ASR, from the recorded evaded / detected-before counts. Error bars on the chart show the same interval.")
+
+with simulation_tab:
+    st.subheader("Attacker-Model Simulation")
+    sim_meta = summary.get("attacker_simulation") or {}
+    st.caption(sim_meta.get("description", "How much does evasion depend on which way the attacker may change each feature?"))
+    if sim_df.empty:
+        st.info("No simulation records were found. Run `experiments/check_increase_only.py`, then `scripts/export_dashboard_summary.py`.")
+    else:
+        models_present = [m for m in SIM_ORDER if m in set(sim_df["Attacker Model"])]
+        k_values = sorted(sim_df["Budget k"].dropna().unique())
+        controls, explain = st.columns([1, 2])
+        with controls:
+            sim_attack = st.radio("Attack", sorted(sim_df["Attack"].unique(), reverse=True), horizontal=True)
+            sim_k = st.select_slider("Attacker budget k", options=k_values, value=k_values[0],
+                                     format_func=lambda v: f"k = {v:g}",
+                                     help="Each attacker-controlled feature stays within [x/k, x·k] of its original value.")
+        with explain:
+            descriptions = sim_meta.get("attacker_models", {})
+            st.markdown("".join(f"<p class='definition'><b>{m}</b> — {descriptions.get(m, '')}</p>" for m in models_present), unsafe_allow_html=True)
+
+        view = sim_df[sim_df["Attack"] == sim_attack]
+        at_k = view[view["Budget k"] == sim_k].set_index("Attacker Model")
+        standard = at_k["Valid ASR"].get("both directions") if "both directions" in at_k.index else None
+        cards = st.columns(len(models_present))
+        for card, model in zip(cards, models_present):
+            if model not in at_k.index:
+                continue
+            row = at_k.loc[model]
+            delta = None if standard is None or model == "both directions" else f"{(row['Valid ASR'] - standard) * 100:+.1f} pts vs standard"
+            card.metric(f"{model.title()} · {sim_attack} · k={sim_k:g}", percent(row["Valid ASR"]), delta,
+                        delta_color="inverse",
+                        help=f"{row['Evaded']} of {row['Detected Before']} detected attack flows evaded "
+                             f"(95% CI {percent(row['CI Low'])}–{percent(row['CI High'])}).")
+
+        left, right = st.columns(2)
+        with left:
+            fig = go.Figure()
+            for model in models_present:
+                part = view[view["Attacker Model"] == model].sort_values("Budget k")
+                fig.add_trace(go.Scatter(
+                    x=part["Budget k"], y=part["Valid ASR"], mode="lines+markers", name=model,
+                    line=dict(color=SIM_COLORS.get(model), width=3),
+                    error_y=dict(type="data", symmetric=False, array=part["CI High"] - part["Valid ASR"],
+                                 arrayminus=part["Valid ASR"] - part["CI Low"], thickness=1),
+                    hovertemplate="k=%{x:g}<br>ASR %{y:.1%}<extra>" + model + "</extra>"))
+            fig.add_vline(x=sim_k, line_dash="dot", line_color="#94A3B8")
+            fig.update_xaxes(type="log", tickvals=k_values, ticktext=[f"{v:g}" for v in k_values], title="Attacker budget k (log scale)")
+            fig.update_yaxes(tickformat=".0%", range=[0, 1], title="Valid attack success rate")
+            fig.update_layout(title=f"{sim_attack}: evasion vs budget")
+            st.plotly_chart(chart_layout(fig, 400), use_container_width=True, config={"displayModeBar": False})
+        with right:
+            fam = sim_family_df[(sim_family_df["Attack"] == sim_attack) & (sim_family_df["Budget k"] == sim_k)]
+            if fam.empty:
+                st.info("No per-family records for this selection.")
+            else:
+                order = fam[fam["Attacker Model"] == "both directions"].sort_values("Valid ASR")["Family"].tolist()
+                fig = px.bar(fam, x="Valid ASR", y="Family", color="Attacker Model", barmode="group", orientation="h",
+                             category_orders={"Attacker Model": models_present, "Family": order},
+                             color_discrete_map=SIM_COLORS, hover_data=["Evaded", "Detected Before"])
+                fig.update_xaxes(tickformat=".0%", range=[0, 1], title="Valid attack success rate")
+                fig.update_layout(title=f"Per attack family at k = {sim_k:g}")
+                st.plotly_chart(chart_layout(fig, 400), use_container_width=True, config={"displayModeBar": False})
+
+        if standard is not None and {"add-only", "increase-only"} <= set(at_k.index):
+            add_gap = (at_k.loc["add-only", "Valid ASR"] - standard) * 100
+            inc_gap = (at_k.loc["increase-only", "Valid ASR"] - standard) * 100
+            add_text = ("so evasion does not depend on removing packets, bytes or time"
+                        if abs(add_gap) < 5 else "so removing traffic does matter at this setting")
+            st.markdown(
+                f'<div class="note"><b>Reading this selection:</b> limiting the attacker to adding traffic changes {sim_attack} '
+                f'success by {add_gap:+.1f} points at k = {sim_k:g}, {add_text}. '
+                f'Also forbidding minima from falling (increase-only) changes it by {inc_gap:+.1f} points: the part lost comes '
+                f'from lowering per-packet minima, which an attacker can do by injecting small packets or short gaps.</div>',
+                unsafe_allow_html=True)
+
+        table = view.sort_values(["Budget k", "Attacker Model"]).drop(columns=["Source"])
+        st.dataframe(table, hide_index=True, use_container_width=True, column_config={
+            c: st.column_config.NumberColumn(c, format="percent") for c in
+            ["Valid ASR", "CI Low", "CI High", "Novel-Flow ASR", "Memorised-Flow ASR", "Validity Rate", "Direction Rule Held"]})
+        settings = sim_meta.get("settings", {})
+        st.caption(f"Recorded results, not estimates · {settings.get('n_samples', '?')} attack flows, eps={settings.get('eps')}, "
+                   f"{settings.get('steps')} steps, seed {settings.get('seed')} · standard-budget rows reproduce the white-box results: "
+                   f"{'yes' if settings.get('reproduces_attack_summary') else 'no'} · source: increase_only_check.json")
+        st.download_button("Download Simulation Results", sim_df.to_csv(index=False).encode("utf-8"),
+                           file_name=f"{dataset_name.lower()}_attacker_simulation.csv", mime="text/csv")
 
 with defense_tab:
     st.subheader("Defense Recovery & Robustness")
-    st.caption("DRR measures recovered attack-induced loss; robustness normalizes attacked accuracy by clean accuracy.")
+    st.caption("Main measure: ASR before vs after the defence, with 95% intervals (table below). Robustness normalizes attacked accuracy by clean accuracy. "
+               "DRR is secondary: it also counts changes in detection before the attack, so it exceeds 100% when the hardened model detects more flows "
+               "and can be negative even when ASR falls (Random Forest, PGD transfer). It is left empty when the undefended model was evaded on fewer than 10 flows.")
     if defense_df.empty:
         st.info("No defense records were found.")
     else:
@@ -490,7 +685,94 @@ with defense_tab:
         fig = px.bar(plot, x="Scenario", y="Accuracy", color="Condition", barmode="group", text_auto=".1%", color_discrete_map={"Clean Accuracy": "#60A5FA", "Undefended Accuracy": "#FB7185", "Defended Accuracy": "#2DD4BF"})
         fig.update_yaxes(tickformat=".0%", range=[0, 1.08])
         st.plotly_chart(chart_layout(fig), use_container_width=True, config={"displayModeBar": False})
-        styled_table(defense_df, ["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy", "Robustness Before", "Robustness After", "DRR", "Clean Cost"])
+        styled_table(defense_df, ["Clean Accuracy", "Undefended Accuracy", "Defended Accuracy", "Robustness Before", "Robustness After",
+                                  "Undefended ASR", "Undefended ASR CI Low", "Undefended ASR CI High",
+                                  "Defended ASR", "Defended ASR CI Low", "Defended ASR CI High", "DRR", "Clean Cost"])
+        st.caption("ASR intervals are Wilson 95% intervals from the recorded counts. When the undefended and defended intervals overlap, the difference may be noise.")
+
+    if not seed_df.empty:
+        st.subheader("Defence Across Training Seeds")
+        seed_models = [m for m in ("RandomForest", "XGBoost", "MLP", "SVM") if m in set(seed_df["Model"])]
+        seed_model = st.radio("Model", seed_models, horizontal=True, key="seed_model")
+        seed_meta = summary.get("svm_seed_variation" if seed_model == "SVM" else "tree_mlp_seed_variation") or {}
+        model_df = seed_df[seed_df["Model"] == seed_model]
+        model_effects = seed_effects_df[seed_effects_df["Model"] == seed_model] if not seed_effects_df.empty else seed_effects_df
+        seeds = sorted(int(s) for s in model_df["Seed"].dropna().unique())
+        st.caption(seed_meta.get("description", ""))
+        show_controls = st.toggle("Also show the retrained controls (refitted the same way, without adversarial rows)",
+                                  value=False, key="seed_controls")
+        plot = model_df.copy()
+        plot["Scenario"] = plot["Attack"] + " k=" + plot["Budget k"].map(lambda v: f"{v:g}")
+        plot["Series"] = plot["Variant"] + " · seed " + plot["Seed"].astype(str)
+        plot.loc[plot["Variant"] == "Original", "Series"] = "Original"
+        plot = plot[(plot["Variant"] != "Original") | (plot["Seed"] == seeds[0])]
+        if not show_controls:
+            plot = plot[plot["Variant"] != "Control"]
+        hardened_colors = ["#2DD4BF", "#F97316", "#A78BFA", "#FBBF24", "#F472B6"]
+        control_colors = ["#94A3B8", "#64748B", "#475569", "#334155", "#1E293B"]
+        color_map = {"Original": "#60A5FA"}
+        for i, s in enumerate(seeds):
+            color_map[f"Hardened · seed {s}"] = hardened_colors[i % len(hardened_colors)]
+            color_map[f"Control · seed {s}"] = control_colors[i % len(control_colors)]
+        order = [f"{a} k={k:g}" for a in ATTACK_LABELS.values() for k in sorted(model_df["Budget k"].dropna().unique())]
+        order = [o for o in order if o in set(plot["Scenario"])]
+        series_order = ["Original"] + [f"Control · seed {s}" for s in seeds] + [f"Hardened · seed {s}" for s in seeds]
+        fig = px.bar(plot, x="Scenario", y="ASR", color="Series", barmode="group",
+                     error_y=plot["CI High"] - plot["ASR"], error_y_minus=plot["ASR"] - plot["CI Low"],
+                     category_orders={"Scenario": order, "Series": series_order}, color_discrete_map=color_map,
+                     hover_data=["Evaded", "Detected Before"])
+        fig.update_yaxes(tickformat=".0%", range=[0, 1], title="Valid attack success rate")
+        fig.update_xaxes(title="")
+        st.plotly_chart(chart_layout(fig, 430), use_container_width=True, config={"displayModeBar": False})
+
+        label = lambda frame: ", ".join(f"{a} k={k:g}" for a, k in zip(frame["Attack"], frame["Budget k"])) or "none"
+        effect_cols = lambda frame: frame.dropna(axis=1, how="all").drop(columns=["Model", "Comparison"])
+        hard = model_effects[model_effects["Comparison"] == "hardened - original"] if not model_effects.empty else model_effects
+        if not hard.empty:
+            hard = effect_cols(hard)
+            parts = [f'changed {seed_model}\'s evasion in the same direction, by at least 3 points, every time for: '
+                     f'{label(hard[hard["Across seeds"] == VERDICTS["consistent"]])}']
+            small = hard[hard["Across seeds"] == VERDICTS["same_sign"]]
+            if not small.empty:
+                parts.append(f'in the same direction but by under 3 points in some seed for: {label(small)}')
+            parts.append(f'<b>not</b> in a stable direction for: {label(hard[hard["Across seeds"] == VERDICTS["unstable"]])}')
+            # direction alone hides how far the hardened model moves between seeds
+            spread = (model_df[model_df["Variant"] == "Hardened"].groupby(["Attack", "Budget k"])["ASR"]
+                      .agg(["min", "max"]).assign(gap=lambda f: f["max"] - f["min"]).sort_values("gap", ascending=False))
+            widest = ""
+            if not spread.empty:
+                (w_atk, w_k), w = next(iter(spread.iterrows()))
+                widest = (f' The hardened model\'s ASR varied most across seeds for {w_atk} k={w_k:g}: '
+                          f'{w["min"]:.1%} to {w["max"]:.1%}.')
+            st.markdown(
+                f'<div class="note"><b>Across {len(seeds)} training seeds,</b> adversarial training '
+                + "; ".join(parts) + '.' + widest + ' The main robustness table above uses seed 42 only; '
+                f'read single-seed results with this spread in mind.</div>', unsafe_allow_html=True)
+            point_cols = [c for c in hard.columns if c.startswith("Seed ")] + ["Mean"]
+            st.markdown("**Hardening effect, hardened − original, in percentage points** (negative = fewer evasions)")
+            st.dataframe(hard, hide_index=True, use_container_width=True,
+                         column_config={c: st.column_config.NumberColumn(c, format="%+.1f") for c in point_cols})
+        ctrl = model_effects[model_effects["Comparison"] == "control - original"] if not model_effects.empty else model_effects
+        if show_controls and not ctrl.empty:
+            ctrl = effect_cols(ctrl)
+            point_cols = [c for c in ctrl.columns if c.startswith("Seed ")] + ["Mean"]
+            st.markdown("**Retraining effect, control − original, in percentage points** (what refitting without adversarial rows does)")
+            st.dataframe(ctrl, hide_index=True, use_container_width=True,
+                         column_config={c: st.column_config.NumberColumn(c, format="%+.1f") for c in point_cols})
+            share = seed_share_df[seed_share_df["Model"] == seed_model] if not seed_share_df.empty else seed_share_df
+            if not share.empty:
+                share = share.dropna(axis=1, how="all").drop(columns=["Model"])
+                st.markdown("**Share of the hardened model's gain that the control already gives**, "
+                            "(original − control) ÷ (original − hardened); empty where the gain is under 3 points")
+                st.dataframe(share, hide_index=True, use_container_width=True, column_config={
+                    c: st.column_config.NumberColumn(c, format="percent") for c in share.columns if c.startswith("Seed ")})
+        producer = ("svm_seed_summary.json (experiments/compare_svm_seeds.py)" if seed_model == "SVM"
+                    else "tree_mlp_seed_summary.json (experiments/compare_tree_mlp_seeds.py)")
+        identical = seed_meta.get("original_identical_across_runs")
+        if isinstance(identical, dict):
+            identical = identical.get(seed_model)
+        st.caption(f"Recorded results, not estimates · source: {producer} · "
+                   f"original model identical across runs: {'yes' if identical else 'no'}")
 
 with matrix_tab:
     st.subheader("Decision Matrix")
@@ -503,7 +785,7 @@ with matrix_tab:
             attack_rollup = attack_df.groupby("Model", as_index=False).agg(**{"Mean Valid ASR": ("Valid ASR", "mean"), "Worst Valid ASR": ("Valid ASR", "max"), "Mean Validity": ("Validity Rate", "mean")})
             matrix = matrix.merge(attack_rollup, on="Model", how="left")
         if not defense_df.empty:
-            defense_rollup = defense_df.groupby("Model", as_index=False).agg(**{"Defense DRR": ("DRR", "mean"), "Defended Robustness": ("Robustness After", "mean"), "Clean Cost": ("Clean Cost", "mean")})
+            defense_rollup = defense_df.groupby("Model", as_index=False).agg(**{"Mean Defended ASR": ("Defended ASR", "mean"), "Defended Robustness": ("Robustness After", "mean"), "Clean Cost": ("Clean Cost", "mean")})
             matrix = matrix.merge(defense_rollup, on="Model", how="left")
         exposure = matrix["Worst Valid ASR"].fillna(0) if "Worst Valid ASR" in matrix else pd.Series(0.0, index=matrix.index)
         matrix["Risk-Adjusted Score"] = matrix["F1-Score"] * (1 - exposure)

@@ -54,9 +54,35 @@ verified against sklearn in Stage 0 and the script aborts if they disagree.
 The only slow step left is the refit itself (~1 hour, not resumable). The
 adversarial pool is saved before the fit and an existing hardened model is
 reloaded rather than refitted, so an interruption does not cost the pool.
+
+REPEATING WITH OTHER TRAINING SEEDS
+-----------------------------------
+    python experiments/run_defense_svm_mlp.py --seed 7 --only svm --svm-control
+
+--seed changes only the TRAINING randomness (which training attack flows
+are PGD'd into the pool, the 200k clean subset, the PGD start points). The
+evaluation sample and the evaluation attacks stay on seed 42, so differences
+between seeds reflect training alone and the "original" column must
+reproduce the seed-42 run. Any non-default run writes to its own files
+(models_adv/SVM_s7.joblib, processed/adv_train_SVM_s7.npy,
+defense_svm_mlp_summary_s7.json) and never touches the main results.
+An --only mlp run writes defense_mlp_summary_s7.json instead, so it cannot
+overwrite the SVM summary of the same seed, and no non-default run
+overwrites an existing summary:
+    python experiments/run_defense_svm_mlp.py --seed 7 --only mlp
+compare_svm_seeds.py and compare_tree_mlp_seeds.py put the seeds side by side.
+--svm-control fits the size-matched control on the same in-process subset
+as the hardened model. An interrupted run can simply be restarted: the saved
+pool and any finished model are reused, and the random stream stays aligned,
+so the same clean subset is rebuilt (the log prints its fingerprint). In
+non-default runs probability=False is used for both fits: it only adds Platt
+calibration, leaves the decision function unchanged (checked in
+run_svm_control.py) and halves the fit time.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import json
+import argparse
+import hashlib
 import os
 import time
 
@@ -81,12 +107,26 @@ K_GEN          = 5.0          # budget the training adversarials are made at
 K_EVAL         = [1.5, 5.0, 20.0]
 PGD_EPS        = 1.0          # eps unbound, so k is the only constraint
 PGD_STEPS      = 40
-SEED           = 42
+ap = argparse.ArgumentParser(description="Adversarial training for the MLP and the SVM.")
+ap.add_argument("--seed", type=int, default=42, help="training seed (evaluation stays on 42)")
+ap.add_argument("--only", choices=["all", "mlp", "svm"], default="all")
+ap.add_argument("--svm-control", action="store_true", help="also fit the size-matched SVM control")
+args = ap.parse_args()
 
-RUN_MLP        = True
-RUN_SVM        = True
-RUN_MLP_CONTROL = True
-RUN_SVM_CONTROL = False       # +1 SVM fit (~1h). See header for why optional.
+SEED           = args.seed    # training randomness
+EVAL_SEED      = 42           # evaluation sample and evaluation attacks: fixed
+DEFAULT_RUN    = (args.seed == 42 and args.only == "all" and not args.svm_control)
+TAG            = "" if DEFAULT_RUN else f"_s{args.seed}"   # non-default runs never overwrite
+
+OUT_JSON       = (f"{R}/defense_mlp_summary_s{args.seed}.json" if args.only == "mlp"
+                  and not DEFAULT_RUN else f"{R}/defense_svm_mlp_summary{TAG}.json")
+if not DEFAULT_RUN and os.path.exists(OUT_JSON):
+    raise SystemExit(f"{OUT_JSON} already exists; move it away to re-run seed {args.seed}.")
+
+RUN_MLP        = args.only in ("all", "mlp")
+RUN_SVM        = args.only in ("all", "svm")
+RUN_MLP_CONTROL = RUN_MLP
+RUN_SVM_CONTROL = args.svm_control    # +1 SVM fit. See header for why optional.
 
 # MLP
 MLP_ROUNDS     = 3            # generate against the CURRENT model each round
@@ -239,7 +279,7 @@ proj_gen = A.make_projector("consistent", s, B, space,
                             budget=C.RelativeBudget(s, k=K_GEN))
 
 sel_eval, comp_eval = A.stratified_attack_sample(Xte, yte, fam, n_total=N_EVAL,
-                                                 cap=120, seed=SEED + 11)
+                                                 cap=120, seed=EVAL_SEED + 11)
 xq, yq, fq = Xte[sel_eval], yte[sel_eval], fam[sel_eval]
 
 print(f"\n  train {Xtr.shape}  test {Xte.shape}  device {dev}")
@@ -290,7 +330,7 @@ def evaluate_variant(tag, model):
         base = proj(xq, xq)
         raw_base = space.to_raw(base)
 
-        adv = pgd_on(model, xq, yq, proj, SEED)
+        adv = pgd_on(model, xq, yq, proj, EVAL_SEED)
         valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B)
         r = A.attack_success_rate(model, adv, xq, yq, valid)
         rel = np.abs(space.to_raw(adv) - raw_base) / np.maximum(np.abs(raw_base), 1e-9)
@@ -301,7 +341,7 @@ def evaluate_variant(tag, model):
         valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B)
         out[f"jsma_k{k}"] = A.attack_success_rate(model, adv, xq, yq, valid)
 
-        found, evas = find_evasions(model, xq, yq, proj, N_DRAWS, SEED)
+        found, evas = find_evasions(model, xq, yq, proj, N_DRAWS, EVAL_SEED)
         valid, _ = C.validate(space.to_raw(evas), space.to_raw(xq), s, B)
         out[f"random_k{k}"] = A.attack_success_rate(model, evas, xq, yq,
                                                     valid & found)
@@ -313,7 +353,12 @@ def evaluate_variant(tag, model):
 
 
 def drr(orig, var):
-    """Defence Recovery Rate on the attack the defence was trained against."""
+    """Defence Recovery Rate on the attack the defence was trained against.
+
+    CAUTION: this mixes populations (full-test clean accuracy times 1 - ASR on
+    the evaluation flows). The report and dashboard use the one-population DRR
+    from scripts/export_dashboard_summary.py instead; do not quote this value.
+    """
     ac0, ac1 = orig["clean"]["accuracy"], var["clean"]["accuracy"]
     a0 = ac0 * (1 - orig["pgd_k1.5"]["asr"])
     a1 = ac1 * (1 - var["pgd_k1.5"]["asr"])
@@ -395,8 +440,8 @@ if RUN_MLP:
         y_all = np.concatenate([yc, np.ones(len(Xp), dtype=int)])
         finetune(net_h, X_all, y_all, f"hardened r{rd+1}", SEED + 100 + rd)
 
-    torch.save(net_h.state_dict(), f"{OUT_DIR}/MLP.pt")
-    np.save(f"{R}/processed/adv_train_MLP.npy", np.vstack(pool))
+    torch.save(net_h.state_dict(), f"{OUT_DIR}/MLP{TAG}.pt")
+    np.save(f"{R}/processed/adv_train_MLP{TAG}.npy", np.vstack(pool))
 
     # ---- control: same schedule, no adversarial rows ----------------------
     net_c = None
@@ -405,7 +450,7 @@ if RUN_MLP:
         net_c = load_mlp()
         for rd in range(MLP_ROUNDS):
             finetune(net_c, Xc, yc, f"control r{rd+1}", SEED + 100 + rd)
-        torch.save(net_c.state_dict(), f"{OUT_DIR}/MLP_control.pt")
+        torch.save(net_c.state_dict(), f"{OUT_DIR}/MLP_control{TAG}.pt")
 
     print("\n" + "-" * 72)
     print("  MLP evaluation")
@@ -439,13 +484,17 @@ if RUN_SVM:
     pinned_gamma = orig_fast.gamma
 
     # ---- adversarial pool, generated against the ORIGINAL SVM -------------
-    pool_path = f"{R}/processed/adv_train_SVM.npy"
+    pool_path = f"{R}/processed/adv_train_SVM{TAG}.npy"
+    # Draw the pool's training rows even when the pool is reused, so the
+    # random stream (and therefore the clean fit subset below) is the same
+    # as in a fresh run. Skipping this draw on a restart silently gave the
+    # hardened model and a later control different clean subsets.
+    att_idx = np.where(ytr == 1)[0]
+    sel = rng.choice(att_idx, SVM_N_GEN, replace=False)
     if os.path.exists(pool_path):
         pool_svm = np.load(pool_path)
         print(f"\n  reusing saved adversarial pool: {len(pool_svm):,} rows")
     else:
-        att_idx = np.where(ytr == 1)[0]
-        sel = rng.choice(att_idx, SVM_N_GEN, replace=False)
         xa, ya = Xtr[sel].astype(np.float64), ytr[sel]
         g0 = orig_fast.grad_decision(xa[:2000])
         zero = float((np.abs(g0).max(axis=1) == 0).mean())
@@ -469,7 +518,9 @@ if RUN_SVM:
         idx.append(rng.choice(ci, n, replace=False))
     idx = np.concatenate(idx)
     Xs, ys = Xtr[idx].astype(np.float64), ytr[idx]
-    print(f"\n  clean fit subset: {len(Xs):,} rows, attack fraction {ys.mean():.4f}")
+    subset_sha1 = hashlib.sha1(np.sort(idx).tobytes()).hexdigest()[:12]
+    print(f"\n  clean fit subset: {len(Xs):,} rows, attack fraction {ys.mean():.4f}, "
+          f"fingerprint {subset_sha1}")
 
     def fit_svm(X, y, path, label):
         if os.path.exists(path):
@@ -479,6 +530,8 @@ if RUN_SVM:
         # gamma pinned so it cannot drift with the data variance; a larger
         # kernel cache speeds the fit without changing the solution.
         m.set_params(gamma=pinned_gamma, cache_size=2000)
+        if not DEFAULT_RUN:
+            m.set_params(probability=False)   # decision function unchanged; ~2x faster
         print(f"  {label}: fitting on {len(X):,} rows. ~1 hour. Not resumable.")
         t0 = time.time()
         m.fit(X, y)
@@ -489,13 +542,13 @@ if RUN_SVM:
 
     X_h = np.vstack([Xs, pool_svm.astype(np.float64)])
     y_h = np.concatenate([ys, np.ones(len(pool_svm), dtype=int)])
-    svm_h = fit_svm(X_h, y_h, f"{OUT_DIR}/SVM.joblib", "hardened")
+    svm_h = fit_svm(X_h, y_h, f"{OUT_DIR}/SVM{TAG}.joblib", "hardened")
     hard_fast = RBFSVM(svm_h)
     verify_rbfsvm(hard_fast, svm_h, Xte, yte)
 
     ctrl_fast = None
     if RUN_SVM_CONTROL:
-        svm_c = fit_svm(Xs, ys, f"{OUT_DIR}/SVM_control.joblib", "control")
+        svm_c = fit_svm(Xs, ys, f"{OUT_DIR}/SVM_control{TAG}.joblib", "control")
         ctrl_fast = RBFSVM(svm_c)
         verify_rbfsvm(ctrl_fast, svm_c, Xte, yte)
 
@@ -508,6 +561,7 @@ if RUN_SVM:
         res["control"] = evaluate_variant("control", ctrl_fast)
     res["DRR_pgd_k1.5"] = drr(res["original"], res["hardened"])
     res["pool_size"] = int(len(pool_svm))
+    res["subset_sha1"] = subset_sha1
     res["pinned_gamma"] = pinned_gamma
     results["SVM"] = res
 
@@ -548,7 +602,10 @@ for model_name, res in results.items():
     else:
         print("    -> modest reduction. Report as is.")
 
+out_json = OUT_JSON
 json.dump({"config": {"k_gen": K_GEN, "k_eval": K_EVAL, "seed": SEED,
+                      "eval_seed": EVAL_SEED, "only": args.only,
+                      "svm_control": RUN_SVM_CONTROL, "default_run": DEFAULT_RUN,
                       "pgd_eps": PGD_EPS, "pgd_steps": PGD_STEPS,
                       "mlp": {"rounds": MLP_ROUNDS, "n_gen": MLP_N_GEN,
                               "n_clean": MLP_N_CLEAN, "epochs": MLP_EPOCHS,
@@ -557,6 +614,6 @@ json.dump({"config": {"k_gen": K_GEN, "k_eval": K_EVAL, "seed": SEED,
                       "n_eval": N_EVAL, "n_draws": N_DRAWS,
                       "eval_composition": comp_eval},
            "results": results},
-          open(f"{R}/defense_svm_mlp_summary.json", "w"), indent=2, default=float)
-print(f"\nwrote {R}/defense_svm_mlp_summary.json   "
+          open(out_json, "w"), indent=2, default=float)
+print(f"\nwrote {out_json}   "
       f"[total {(time.time()-t_start)/60:.0f} min]")

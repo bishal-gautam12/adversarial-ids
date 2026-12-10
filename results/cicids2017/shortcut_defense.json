@@ -1,0 +1,1108 @@
+{
+ "config": {
+  "dropped": [
+   [
+    "Dst Port",
+    "C"
+   ],
+   [
+    "FWD Init Win Bytes",
+    "C"
+   ],
+   [
+    "Bwd Init Win Bytes",
+    "C"
+   ],
+   [
+    "FIN Flag Count",
+    "C"
+   ],
+   [
+    "SYN Flag Count",
+    "C"
+   ],
+   [
+    "RST Flag Count",
+    "C"
+   ],
+   [
+    "PSH Flag Count",
+    "C"
+   ],
+   [
+    "ACK Flag Count",
+    "C"
+   ],
+   [
+    "URG Flag Count",
+    "C"
+   ],
+   [
+    "CWR Flag Count",
+    "C"
+   ],
+   [
+    "ECE Flag Count",
+    "C"
+   ],
+   [
+    "Fwd RST Flags",
+    "C"
+   ],
+   [
+    "Bwd RST Flags",
+    "C"
+   ],
+   [
+    "Bwd PSH Flags",
+    "C"
+   ],
+   [
+    "Fwd URG Flags",
+    "C"
+   ],
+   [
+    "Bwd URG Flags",
+    "C"
+   ]
+  ],
+  "n_features_kept": 67,
+  "variants": {
+   "ablated": "ablated model from run_shortcut_ablation.py (all training rows)",
+   "control": "clone of the ablated model refitted on the control's clean rows (run_control.py)",
+   "hardened": "clean rows plus valid random-search evasions found at k_gen (run_defense.py)"
+  },
+  "seed": 42,
+  "eval_seed": 42,
+  "smoke": false,
+  "n_adv_train": 100000,
+  "n_clean": 100000,
+  "k_gen": 5.0,
+  "n_draws": 1500,
+  "k_eval": [
+   1.5,
+   5.0,
+   20.0
+  ],
+  "n_eval": 1000,
+  "sample_seed": 42,
+  "sample_composition": {
+   "Botnet": 99,
+   "DDoS": 101,
+   "DoS GoldenEye": 99,
+   "DoS Hulk": 98,
+   "DoS Slowhttptest": 91,
+   "DoS Slowloris": 101,
+   "FTP-Patator": 96,
+   "Infiltration - Portscan": 101,
+   "Portscan": 95,
+   "SSH-Patator": 95,
+   "rare": 24
+  },
+  "transfer": {
+   "surrogate": "saved MLP (results/cicids2017/models/MLP.pt)",
+   "k": 1.5,
+   "eps": 1.0,
+   "steps": 40,
+   "seed": 42
+  },
+  "control_subset_sha1": "4ed3005d9be1",
+  "generator_note": "run_defense.py's random search with the same draws; each draw is projected and classified only for flows not yet evaded",
+  "importance": "RandomForest: mean decrease in impurity; XGBoost: gain (both normalised to 1)",
+  "fit_seconds": {
+   "RandomForest_control": 13.7,
+   "XGBoost_control": 3.0,
+   "RandomForest_hardened": 25.6,
+   "XGBoost_hardened": 3.5
+  }
+ },
+ "checks": {
+  "RandomForest_original_transfer_reproduces_defense_summary": true,
+  "RandomForest_hardened_full_transfer_reproduces_defense_summary": true,
+  "XGBoost_original_transfer_reproduces_defense_summary": true,
+  "XGBoost_hardened_full_transfer_reproduces_defense_summary": true,
+  "RandomForest_ablated_reproduces_shortcut_ablation": true,
+  "XGBoost_ablated_reproduces_shortcut_ablation": true
+ },
+ "generation": {
+  "RandomForest": {
+   "n_searched": 100000,
+   "search_flows_sha1": "ca95f0596853",
+   "n_found": 90404,
+   "found_fraction": 0.90404,
+   "n_valid": 90404,
+   "seconds": 1029.1,
+   "clean_subset_sha1": "28993561cb2f",
+   "n_clean": 100000,
+   "augmented_rows": 190404,
+   "adversarial_share": 0.4748009495598832
+  },
+  "XGBoost": {
+   "n_searched": 100000,
+   "search_flows_sha1": "6f2c7dc6838a",
+   "n_found": 35144,
+   "found_fraction": 0.35144,
+   "n_valid": 35135,
+   "seconds": 2243.4,
+   "clean_subset_sha1": "4e41cd425803",
+   "n_clean": 100000,
+   "augmented_rows": 135135,
+   "adversarial_share": 0.25999925999926
+  }
+ },
+ "results": {
+  "RandomForest": {
+   "ablated": {
+    "accuracy": 0.9980626905284854,
+    "precision": 0.9999873371237543,
+    "recall": 0.991562241028603,
+    "f1": 0.995756968218242,
+    "false_alarms": 1,
+    "missed": 672,
+    "per_family": {
+     "Botnet": {
+      "n": 147,
+      "detection_rate": 0.9931972789115646
+     },
+     "DDoS": {
+      "n": 19943,
+      "detection_rate": 1.0
+     },
+     "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.9938398357289527
+     },
+     "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.999969614099058
+     },
+     "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9971428571428571
+     },
+     "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9828220858895705
+     },
+     "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+     },
+     "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.8917499576486533
+     },
+     "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+     },
+     "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+     },
+     "rare": {
+      "n": 31,
+      "detection_rate": 0.7741935483870968
+     }
+    },
+    "importance": {
+     "tier_share": {
+      "A": 0.14378269979899913,
+      "B": 0.3561784687841641,
+      "C": 0.5000388314168368
+     },
+     "top10": [
+      [
+       "Bwd Packet Length Std",
+       "C",
+       0.08111580324726977
+      ],
+      [
+       "Bwd Segment Size Avg",
+       "B",
+       0.07237317609318523
+      ],
+      [
+       "Packet Length Variance",
+       "B",
+       0.06943963870333533
+      ],
+      [
+       "Packet Length Max",
+       "C",
+       0.06063922689028152
+      ],
+      [
+       "Bwd Packet Length Mean",
+       "B",
+       0.05536767546670634
+      ],
+      [
+       "Packet Length Std",
+       "C",
+       0.045962694210210715
+      ],
+      [
+       "Flow Duration",
+       "A",
+       0.04215963671842916
+      ],
+      [
+       "Bwd Packet Length Max",
+       "C",
+       0.04138602400353301
+      ],
+      [
+       "Flow IAT Max",
+       "C",
+       0.03662413441421611
+      ],
+      [
+       "Average Packet Size",
+       "B",
+       0.030053969837327027
+      ]
+     ]
+    },
+    "random_k1.5": {
+     "asr": 0.5379876796714579,
+     "evaded": 524,
+     "denominator": 974,
+     "ci95": [
+      0.5065891810336401,
+      0.5690876975119238
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.9425051334702259,
+     "evaded": 918,
+     "denominator": 974,
+     "ci95": [
+      0.9260727137553555,
+      0.9554606552483769
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.9650924024640657,
+     "evaded": 940,
+     "denominator": 974,
+     "ci95": [
+      0.9516165587649074,
+      0.9749138731578088
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.25667351129363447,
+     "evaded": 250,
+     "denominator": 974,
+     "ci95": [
+      0.2302347455100957,
+      0.28502416758994
+     ]
+    }
+   },
+   "control": {
+    "accuracy": 0.9973574292795684,
+    "precision": 1.0,
+    "recall": 0.9884734185480023,
+    "f1": 0.9942033012136443,
+    "false_alarms": 0,
+    "missed": 918,
+    "per_family": {
+     "Botnet": {
+      "n": 147,
+      "detection_rate": 0.9183673469387755
+     },
+     "DDoS": {
+      "n": 19943,
+      "detection_rate": 0.9994985709271423
+     },
+     "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.9780971937029432
+     },
+     "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.9997872986934062
+     },
+     "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9914285714285714
+     },
+     "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9815950920245399
+     },
+     "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+     },
+     "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.8599017448754871
+     },
+     "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+     },
+     "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+     },
+     "rare": {
+      "n": 31,
+      "detection_rate": 0.6129032258064516
+     }
+    },
+    "importance": {
+     "tier_share": {
+      "A": 0.14770789993267258,
+      "B": 0.36036063351975317,
+      "C": 0.49193146654757425
+     },
+     "top10": [
+      [
+       "Bwd Packet Length Std",
+       "C",
+       0.08175481360985827
+      ],
+      [
+       "Bwd Segment Size Avg",
+       "B",
+       0.07432350430663455
+      ],
+      [
+       "Packet Length Variance",
+       "B",
+       0.07052398103950691
+      ],
+      [
+       "Packet Length Max",
+       "C",
+       0.06188327720749919
+      ],
+      [
+       "Bwd Packet Length Mean",
+       "B",
+       0.060093849386995274
+      ],
+      [
+       "Flow Duration",
+       "A",
+       0.04330740979914967
+      ],
+      [
+       "Packet Length Std",
+       "C",
+       0.04118026103274338
+      ],
+      [
+       "Bwd Packet Length Max",
+       "C",
+       0.03924906424329242
+      ],
+      [
+       "Flow IAT Max",
+       "C",
+       0.036878334303536923
+      ],
+      [
+       "Subflow Fwd Bytes",
+       "C",
+       0.029101850573697834
+      ]
+     ]
+    },
+    "random_k1.5": {
+     "asr": 0.470281543274244,
+     "evaded": 451,
+     "denominator": 959,
+     "ci95": [
+      0.43887307260124986,
+      0.5019271587140567
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.629822732012513,
+     "evaded": 604,
+     "denominator": 959,
+     "ci95": [
+      0.5988008621386164,
+      0.6598086536945175
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.6809176225234619,
+     "evaded": 653,
+     "denominator": 959,
+     "ci95": [
+      0.6507442595528922,
+      0.7096473147205916
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.28154327424400416,
+     "evaded": 270,
+     "denominator": 959,
+     "ci95": [
+      0.2539928060564043,
+      0.31083696448944653
+     ]
+    }
+   },
+   "hardened": {
+    "accuracy": 0.9977575570901784,
+    "precision": 1.0,
+    "recall": 0.9902187288114311,
+    "f1": 0.9950853285385318,
+    "false_alarms": 0,
+    "missed": 779,
+    "per_family": {
+     "Botnet": {
+      "n": 147,
+      "detection_rate": 0.9319727891156463
+     },
+     "DDoS": {
+      "n": 19943,
+      "detection_rate": 1.0
+     },
+     "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.9931553730321697
+     },
+     "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.9998784563962322
+     },
+     "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9942857142857143
+     },
+     "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9815950920245399
+     },
+     "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+     },
+     "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.876842283584618
+     },
+     "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+     },
+     "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+     },
+     "rare": {
+      "n": 31,
+      "detection_rate": 0.6451612903225806
+     }
+    },
+    "importance": {
+     "tier_share": {
+      "A": 0.1083796260861439,
+      "B": 0.39965097579833614,
+      "C": 0.49196939811552015
+     },
+     "top10": [
+      [
+       "Fwd Segment Size Avg",
+       "B",
+       0.07514513416558286
+      ],
+      [
+       "Fwd Packet Length Mean",
+       "B",
+       0.07217859432526286
+      ],
+      [
+       "Bwd Packet Length Std",
+       "C",
+       0.06998356120092679
+      ],
+      [
+       "Packet Length Variance",
+       "B",
+       0.06842456994134409
+      ],
+      [
+       "Bwd Packet Length Mean",
+       "B",
+       0.05564110009813425
+      ],
+      [
+       "Bwd Segment Size Avg",
+       "B",
+       0.049341906289174516
+      ],
+      [
+       "Packet Length Max",
+       "C",
+       0.0485541771177661
+      ],
+      [
+       "Packet Length Std",
+       "C",
+       0.048534492672712475
+      ],
+      [
+       "Bwd Packet Length Max",
+       "C",
+       0.03548521794787985
+      ],
+      [
+       "Flow IAT Max",
+       "C",
+       0.03373955593333628
+      ]
+     ]
+    },
+    "random_k1.5": {
+     "asr": 0.010351966873706004,
+     "evaded": 10,
+     "denominator": 966,
+     "ci95": [
+      0.0056325105332328575,
+      0.01895047291478587
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.017598343685300208,
+     "evaded": 17,
+     "denominator": 966,
+     "ci95": [
+      0.011016075462820976,
+      0.028002254953197477
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.024844720496894408,
+     "evaded": 24,
+     "denominator": 966,
+     "ci95": [
+      0.016751430236834543,
+      0.03670224714718363
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.002070393374741201,
+     "evaded": 2,
+     "denominator": 966,
+     "ci95": [
+      0.0005679483859340547,
+      0.00751749567008499
+     ]
+    }
+   },
+   "control_share": {
+    "random_k1.5": 0.1283198516609249,
+    "random_k5.0": 0.3380690950819194,
+    "random_k20.0": 0.30223395961589383,
+    "transfer_pgd_k1.5": -0.09768051213847363
+   }
+  },
+  "XGBoost": {
+   "ablated": {
+    "accuracy": 0.9981634421354735,
+    "precision": 0.9999746861077359,
+    "recall": 0.9920142638306422,
+    "f1": 0.9959785691774345,
+    "false_alarms": 2,
+    "missed": 636,
+    "per_family": {
+     "Botnet": {
+      "n": 147,
+      "detection_rate": 1.0
+     },
+     "DDoS": {
+      "n": 19943,
+      "detection_rate": 1.0
+     },
+     "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 1.0
+     },
+     "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.9999392281981161
+     },
+     "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9971428571428571
+     },
+     "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9914110429447853
+     },
+     "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+     },
+     "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.8949686600033882
+     },
+     "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+     },
+     "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+     },
+     "rare": {
+      "n": 31,
+      "detection_rate": 0.8064516129032258
+     }
+    },
+    "importance": {
+     "tier_share": {
+      "A": 0.30763599118958224,
+      "B": 0.13546655373349284,
+      "C": 0.5568974550769247
+     },
+     "top10": [
+      [
+       "Bwd Packet Length Std",
+       "C",
+       0.406674285847534
+      ],
+      [
+       "Flow Duration",
+       "A",
+       0.2727821999509255
+      ],
+      [
+       "Packet Length Variance",
+       "B",
+       0.07358532966377002
+      ],
+      [
+       "Flow IAT Max",
+       "C",
+       0.04710772892372995
+      ],
+      [
+       "Active Std",
+       "C",
+       0.022919186769035864
+      ],
+      [
+       "Packet Length Std",
+       "C",
+       0.02237588299444184
+      ],
+      [
+       "Bwd Segment Size Avg",
+       "B",
+       0.020449233679098452
+      ],
+      [
+       "Packet Length Mean",
+       "B",
+       0.014663686621884843
+      ],
+      [
+       "Fwd PSH Flags",
+       "A",
+       0.011938601444080193
+      ],
+      [
+       "Fwd Seg Size Min",
+       "A",
+       0.01033841607351718
+      ]
+     ]
+    },
+    "random_k1.5": {
+     "asr": 0.5239551478083588,
+     "evaded": 514,
+     "denominator": 981,
+     "ci95": [
+      0.4926695186929897,
+      0.5550538918534373
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.6534148827726809,
+     "evaded": 641,
+     "denominator": 981,
+     "ci95": [
+      0.6230888180582158,
+      0.6825440877816674
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.6870540265035678,
+     "evaded": 674,
+     "denominator": 981,
+     "ci95": [
+      0.6573548925636948,
+      0.7152938663839371
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.1875637104994903,
+     "evaded": 184,
+     "denominator": 981,
+     "ci95": [
+      0.16437153514750102,
+      0.21319334432144094
+     ]
+    }
+   },
+   "control": {
+    "accuracy": 0.9977028633606706,
+    "precision": 1.0,
+    "recall": 0.989980161221466,
+    "f1": 0.9949648549398685,
+    "false_alarms": 0,
+    "missed": 798,
+    "per_family": {
+     "Botnet": {
+      "n": 147,
+      "detection_rate": 0.9319727891156463
+     },
+     "DDoS": {
+      "n": 19943,
+      "detection_rate": 0.9996489996489997
+     },
+     "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.9972621492128679
+     },
+     "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.9998480704952902
+     },
+     "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9914285714285714
+     },
+     "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9889570552147239
+     },
+     "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+     },
+     "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.8731153650686092
+     },
+     "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+     },
+     "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+     },
+     "rare": {
+      "n": 31,
+      "detection_rate": 0.6451612903225806
+     }
+    },
+    "importance": {
+     "tier_share": {
+      "A": 0.35874417788652524,
+      "B": 0.11743380802974251,
+      "C": 0.5238220140837321
+     },
+     "top10": [
+      [
+       "Flow Duration",
+       "A",
+       0.32594778936066016
+      ],
+      [
+       "Bwd Packet Length Std",
+       "C",
+       0.3164763133400838
+      ],
+      [
+       "Flow IAT Max",
+       "C",
+       0.10001983432891184
+      ],
+      [
+       "Packet Length Variance",
+       "B",
+       0.06485455443855255
+      ],
+      [
+       "Packet Length Std",
+       "C",
+       0.02003691519562724
+      ],
+      [
+       "Bwd Segment Size Avg",
+       "B",
+       0.014639357947412902
+      ],
+      [
+       "Bwd IAT Max",
+       "C",
+       0.01219474330597319
+      ],
+      [
+       "Active Std",
+       "C",
+       0.012107320056424373
+      ],
+      [
+       "Bwd Packet Length Mean",
+       "B",
+       0.010462969478077861
+      ],
+      [
+       "Fwd PSH Flags",
+       "A",
+       0.009440081136776515
+      ]
+     ]
+    },
+    "random_k1.5": {
+     "asr": 0.4731958762886598,
+     "evaded": 459,
+     "denominator": 970,
+     "ci95": [
+      0.4419428127532917,
+      0.5046604130690595
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.6525773195876289,
+     "evaded": 633,
+     "denominator": 970,
+     "ci95": [
+      0.6220634708524394,
+      0.6818873975434064
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.6628865979381443,
+     "evaded": 643,
+     "denominator": 970,
+     "ci95": [
+      0.6325464538917501,
+      0.6919416353416529
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.17525773195876287,
+     "evaded": 170,
+     "denominator": 970,
+     "ci95": [
+      0.1526257916205227,
+      0.2004517519964269
+     ]
+    }
+   },
+   "hardened": {
+    "accuracy": 0.9985750844154536,
+    "precision": 1.0,
+    "recall": 0.993784686471962,
+    "f1": 0.9968826555995692,
+    "false_alarms": 0,
+    "missed": 495,
+    "per_family": {
+     "Botnet": {
+      "n": 147,
+      "detection_rate": 0.9387755102040817
+     },
+     "DDoS": {
+      "n": 19943,
+      "detection_rate": 1.0
+     },
+     "DoS GoldenEye": {
+      "n": 1461,
+      "detection_rate": 0.9965776865160849
+     },
+     "DoS Hulk": {
+      "n": 32910,
+      "detection_rate": 0.999969614099058
+     },
+     "DoS Slowhttptest": {
+      "n": 350,
+      "detection_rate": 0.9914285714285714
+     },
+     "DoS Slowloris": {
+      "n": 815,
+      "detection_rate": 0.9815950920245399
+     },
+     "FTP-Patator": {
+      "n": 789,
+      "detection_rate": 1.0
+     },
+     "Infiltration - Portscan": {
+      "n": 5903,
+      "detection_rate": 0.9229205488734542
+     },
+     "Portscan": {
+      "n": 16694,
+      "detection_rate": 1.0
+     },
+     "SSH-Patator": {
+      "n": 599,
+      "detection_rate": 1.0
+     },
+     "rare": {
+      "n": 31,
+      "detection_rate": 0.7741935483870968
+     }
+    },
+    "importance": {
+     "tier_share": {
+      "A": 0.06807243578243818,
+      "B": 0.048740384826375896,
+      "C": 0.8831871793911859
+     },
+     "top10": [
+      [
+       "Subflow Fwd Bytes",
+       "C",
+       0.534716846343518
+      ],
+      [
+       "Bwd Packet Length Std",
+       "C",
+       0.20802469620998693
+      ],
+      [
+       "Fwd IAT Min",
+       "A",
+       0.044091623423643124
+      ],
+      [
+       "Down/Up Ratio",
+       "B",
+       0.027798883709712667
+      ],
+      [
+       "Fwd Packet Length Std",
+       "C",
+       0.019516121661239748
+      ],
+      [
+       "Bwd IAT Max",
+       "C",
+       0.019178304885267044
+      ],
+      [
+       "Total Length of Bwd Packet",
+       "C",
+       0.01692960975754583
+      ],
+      [
+       "Bwd Packet Length Mean",
+       "B",
+       0.014986423825576072
+      ],
+      [
+       "Active Std",
+       "C",
+       0.010372784954659547
+      ],
+      [
+       "Packet Length Max",
+       "C",
+       0.009535700114607625
+      ]
+     ]
+    },
+    "random_k1.5": {
+     "asr": 0.030737704918032786,
+     "evaded": 30,
+     "denominator": 976,
+     "ci95": [
+      0.021614302647109708,
+      0.04354071832770907
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.05122950819672131,
+     "evaded": 50,
+     "denominator": 976,
+     "ci95": [
+      0.039072856488135424,
+      0.06690508933494455
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.06864754098360656,
+     "evaded": 67,
+     "denominator": 976,
+     "ci95": [
+      0.054416215899645175,
+      0.0862612160444568
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.0020491803278688526,
+     "evaded": 2,
+     "denominator": 976,
+     "ci95": [
+      0.0005621273782013881,
+      0.007440798809051734
+     ]
+    }
+   },
+   "control_share": {
+    "random_k1.5": 0.10291459122419178,
+    "random_k5.0": 0.0013908726787690603,
+    "random_k20.0": 0.039080166737099076,
+    "transfer_pgd_k1.5": 0.06633431100703023
+   }
+  }
+ },
+ "reference_full_features": {
+  "RandomForest": {
+   "original_transfer_pgd_k1.5": {
+    "asr": 0.0163265306122449,
+    "evaded": 16,
+    "denominator": 980,
+    "ci95": [
+     0.010074115142968031,
+     0.02635613948338646
+    ]
+   },
+   "hardened_full_transfer_pgd_k1.5": {
+    "asr": 0.006237006237006237,
+    "evaded": 6,
+    "denominator": 962,
+    "ci95": [
+     0.0028614792582626215,
+     0.013540382082147652
+    ]
+   }
+  },
+  "XGBoost": {
+   "original_transfer_pgd_k1.5": {
+    "asr": 0.12056737588652482,
+    "evaded": 119,
+    "denominator": 987,
+    "ci95": [
+     0.10170974535389961,
+     0.14236720902508487
+    ]
+   },
+   "hardened_full_transfer_pgd_k1.5": {
+    "asr": 0.0010183299389002036,
+    "evaded": 1,
+    "denominator": 982,
+    "ci95": [
+     0.00017977823729430076,
+     0.005745717298702556
+    ]
+   }
+  }
+ },
+ "producer": "experiments/run_shortcut_defense.py"
+}

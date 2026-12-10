@@ -29,7 +29,17 @@ them:
 
 1. **The mutable/immutable feature map (`src/constraints.py`) is a defensible
    default, not ground truth.** Which traffic features an attacker can actually
-   control is itself a research judgement. Defend your choices.
+   control is itself a research judgement. Defend your choices. The shortcut
+   ablation shows how much rides on it: without 16 Tier C features
+   (destination port, TCP initial windows, flag counts) the trees detect
+   attacks as well as before, but random search evades the Random Forest on
+   53.8% instead of 5.3% of flows at k = 1.5 (`shortcut_ablation.json`).
+   Adversarial training brings that back down to 1.0% (`shortcut_defense.json`).
+   Freezing the Subflow features matters too: when the forward Subflow
+   features follow the attacker's padding, the hardened XGBoost without the
+   shortcut features is evaded on 17.5-42.9% instead of 3.1-6.9% of flows
+   (`subflow_attacker_check.json`). Re-hardening it with evasions found under
+   the same rule brings that back to 3.8-11.5% (`subflow_defense.json`).
 2. **Numbers in the report must come from real runs on CICIDS2017 / UNSW-NB15**,
    not from the synthetic demo, which only proves the pipeline works.
 3. **Constrained attacks may produce weak adversarial examples.** If the attack
@@ -132,19 +142,27 @@ adversarial-ids/
 │   ├── build_eval_artifacts.py   # bounds, novelty, families, clean_per_family (+ checks)
 │   ├── export_dashboard_summary.py  # experiment JSONs -> results/<dataset>/summary.json
 │   ├── verify_results.py         # re-derives every dashboard number; exits non-zero on mismatch
+│   ├── validate_constraints.py   # checks every formula/inequality on raw CSV rows
 │   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
 ├── experiments/             # stages 6-8: every attack/defence number comes from here
 │   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep
 │   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM
+│   ├── run_oracle.py             # feasible-box random-search oracle, all four models
 │   ├── check_eps_vs_k.py         # oracle validity + is eps or k the binding budget?
 │   ├── run_defense.py            # adversarial training: RandomForest, XGBoost
 │   ├── run_control.py            # control: same data, no adversarial rows (trees)
-│   ├── eval_hardened.py          # hardened trees at larger budgets, second seed
+│   ├── eval_hardened.py          # hardened trees at larger budgets, second evaluation sample
 │   ├── run_defense_svm_mlp.py    # adversarial training: MLP, SVM (+ MLP control)
 │   ├── run_svm_control.py        # control for the hardened SVM
-│   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? (prints only)
+│   ├── compare_svm_seeds.py      # SVM defence across training seeds -> svm_seed_summary.json
+│   ├── compare_tree_mlp_seeds.py # tree and MLP defences across training seeds -> tree_mlp_seed_summary.json
+│   ├── run_shortcut_ablation.py  # retrain without 16 shortcut features -> shortcut_ablation.json
+│   ├── run_shortcut_defense.py   # adversarial training of the ablated trees -> shortcut_defense.json
+│   ├── check_subflow_attacker.py # re-test the trees with forward Subflow features attacker-influenced
+│   ├── run_subflow_defense.py    # re-harden the ablated XGBoost under the Subflow rule -> subflow_defense.json
+│   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -194,14 +212,32 @@ python scripts/build_eval_artifacts.py --write    # write only the ones that are
 
 ```bash
 python experiments/run_attacks.py          # -> attack_summary.json
+python scripts/validate_constraints.py     # -> constraint_validation.json (needs the raw CSVs)
 python experiments/run_blackbox.py         # -> blackbox_summary.json
-python experiments/check_eps_vs_k.py       # -> eps_vs_k_check.json
+python experiments/run_oracle.py           # -> feasible_box_oracle.json
+python experiments/check_eps_vs_k.py       # -> eps_vs_k_check.json (reads the oracle file)
+python experiments/check_increase_only.py  # -> increase_only_check.json
 python experiments/run_defense.py          # -> models_adv/{RandomForest,XGBoost}.joblib, defense_summary.json
 python experiments/run_control.py          # -> models_adv/*_control.joblib, control_ablation.json
 python experiments/eval_hardened.py        # -> hardened_budget_sweep.json
 python experiments/run_defense_svm_mlp.py  # -> models_adv/{MLP,SVM}*, processed/adv_train_*.npy, defense_svm_mlp_summary.json
 python experiments/run_svm_control.py      # -> svm_control_summary.json
-python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above)
+# optional: repeat the SVM defence with other training seeds (each ~2.5-3 h), then compare
+python experiments/run_defense_svm_mlp.py --seed 7   --only svm --svm-control   # -> defense_svm_mlp_summary_s7.json
+python experiments/run_defense_svm_mlp.py --seed 123 --only svm --svm-control   # -> defense_svm_mlp_summary_s123.json
+python experiments/compare_svm_seeds.py    # -> svm_seed_summary.json
+# optional: the same for the tree and MLP defences (per seed: trees ~2.5 h, control ~25 min, MLP ~10 min)
+python experiments/run_defense.py --seed 7                # -> models_adv/*_s7.joblib, defense_summary_s7.json
+python experiments/run_control.py --seed 7                # -> models_adv/*_control_s7.joblib, control_ablation_s7.json
+python experiments/run_defense_svm_mlp.py --seed 7 --only mlp   # -> defense_mlp_summary_s7.json
+#   (repeat the three lines with --seed 123)
+python experiments/compare_tree_mlp_seeds.py   # -> tree_mlp_seed_summary.json
+python experiments/run_shortcut_ablation.py    # -> models_ablation/, shortcut_ablation.json (~70 min)
+python experiments/run_shortcut_defense.py     # -> models_ablation/*_control, *_hardened, shortcut_defense.json (~70 min)
+python experiments/check_subflow_attacker.py   # -> subflow_attacker_check.json (~30 min)
+python experiments/run_subflow_defense.py      # -> models_ablation/XGBoost_ablated_hardened_subflow, subflow_defense.json (~65 min)
+python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above,
+                                           #    incl. the "Attack Simulation" tab from increase_only_check.json)
 python scripts/verify_results.py           # checks summary.json against y_test, the saved models and its sources
 streamlit run dashboard/app.py             # Stage 10
 ```
@@ -214,12 +250,15 @@ file, not from `config.yaml`.
 - Reproducible: stages 1-5 (given the raw CSVs and the saved split), the
   evaluation artifacts (checked by `build_eval_artifacts.py`), and every
   `experiments/` output listed above.
-- **No producer in the repository** (made by code that was not kept):
-  `feasible_box_oracle.json`, `constraint_validation.json`, and the figures
-  `novelty.png`, `per_family_detection.png`, `split_composition.png`,
-  `feature_importance_tiers.png`. `constraint_validation.json` also predates
-  the current schema (it lists 3 Tier A / 12 Tier B features; `schema.py` now
-  has 11 / 13).
+- `feasible_box_oracle.json` is produced by `experiments/run_oracle.py` and
+  `constraint_validation.json` by `scripts/validate_constraints.py` (both
+  rewritten after the original scripts were lost, and re-run under the current
+  constraint model: 11 Tier A / 14 Tier B features, 11 inequalities).
+  `experiments/check_eps_vs_k.py` reads the oracle's MLP value from
+  `feasible_box_oracle.json`, so run the oracle first.
+- **No producer in the repository** (made by code that was not kept): the
+  figures `novelty.png`, `per_family_detection.png`, `split_composition.png`,
+  `feature_importance_tiers.png`.
 - Cross-dataset validation (UNSW-NB15) is not supported yet: the raw UNSW CSVs
   have no header row and `schema.py` is CICIDS2017-specific.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
@@ -236,17 +275,55 @@ file, not from `config.yaml`.
 - **Class weighting on by default; SMOTE off.** SMOTE interpolates new "flows"
   that may be physically invalid and, done wrong, leaks across the split. It is
   available (`preprocess.use_smote: true`) but train-split only — use with care.
-- **Constraint map goes beyond the proposal:** timing and length features are
-  **increase-only** (an attacker can add delay or padding, not make a flow
-  shorter than what the attack already sends). This is more realistic than free
-  perturbation. Be ready to defend it.
+- **The relative budget is two-sided** (each Tier A feature may move within
+  [x/k, x·k]), so it lets an attacker shrink a flow. `check_increase_only.py`
+  tests stricter attacker models on the white-box attacks against the MLP. With
+  **add-only** (totals and maxima may only grow; minima may move either way,
+  since injected packets or gaps can lower them), PGD ASR changes by at most
+  3 points (44.6% -> 43.7% at k=1.5). With **increase-only** (every Tier A
+  feature may only grow) it falls to 31.7% at k=1.5 and 56.8% at k=20. So
+  evasion does not depend on removing traffic, but part of it relies on
+  lowering per-packet minima.
 - **Black-box constraint handling is post-hoc projection + honest
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make
   the attacker's job harder. This is a stated limitation, not a bug.
-- **Kernel SVM is subsampled** (`models.svm.train_subsample`) because an RBF SVM
-  cannot train on millions of rows. RF and XGBoost use the full data. Report the
-  subsample size.
+- **Defence results vary with the training seed.** Every defence was repeated
+  with training seeds 7, 42 and 123 (`svm_seed_summary.json`,
+  `tree_mlp_seed_summary.json`); the robustness table in `summary.json` is seed
+  42 only. The tree results are stable (hardened 0.2-3.0% at every budget). For
+  the MLP, PGD and JSMA stay below 3.2%, but random search after hardening ranges
+  from 12.4% to 35.1% at k = 5, and seed 42 was the most favourable seed. For the
+  SVM, the effect on PGD and JSMA even changes direction between seeds.
+- **Tree robustness depends on shortcut features.** Retrained without 16 Tier C
+  features (destination port, TCP initial window sizes, TCP flag counts), both
+  trees detect attacks as well as before (recall 99.2%), but random search at
+  k = 1.5 evades the Random Forest on 53.8% of flows instead of 5.3% and
+  XGBoost on 52.4% instead of 28.9%. The MLP is unaffected. Adversarial
+  training restores the ablated trees (random-search evasion 1.0-2.5% for
+  Random Forest, 3.1-6.9% for XGBoost at k = 1.5-20; `shortcut_defense.json`),
+  but the hardened XGBoost leans on Subflow Fwd Bytes (53.5% of its
+  importance), which the constraint model freezes although padding would
+  change it. When the forward Subflow features scale with the attacker's
+  forward totals, random search evades that model on 17.5%, 26.3% and 42.9%
+  of flows at k = 1.5, 5 and 20 (`subflow_attacker_check.json`); the other
+  hardened trees, including both full-feature ones, stay at or below 4.0%,
+  and transfer attacks are unchanged. Re-hardened with evasions generated
+  under the same rule, the XGBoost is evaded on 3.8%, 5.5% and 11.5% with the
+  rule and 3.8-6.9% without it (`subflow_defense.json`), so adversarial
+  training recovers when it sees the attacker it is tested against. Without adversarial
+  training, the trees' robustness holds only while these features are both
+  informative and immutable; report it that way.
+- **The input sanitizer is not an effective defence.** It repairs naive
+  samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
+  MLP), about as often as a consistent attack.
+- **DRR is a secondary measure.** Report ASR before -> after first. DRR also
+  counts changes in detection before the attack, so it can exceed 1 or go
+  negative. Quote only the one-population DRR in `summary.json`; the `drr`
+  saved by `run_defense.py` and `run_defense_svm_mlp.py` mixes populations.
+- **Kernel SVM is subsampled** (`models.svm.train_subsample`: 200,000 of the
+  1,480,474 training rows) because an RBF SVM cannot train on millions of rows.
+  RF and XGBoost use the full data. Report the subsample size.
 - **Derived-feature recomputation (`src/schema.py`, `DERIVED`) uses only
   formulas verified against real CICIDS2017 rows**; anything unverified stays
   Tier C (immutable). A consistent attack writes Tier A only and recomputes

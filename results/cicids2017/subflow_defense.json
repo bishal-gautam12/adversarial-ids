@@ -1,0 +1,441 @@
+{
+ "config": {
+  "model": "XGBoost",
+  "rule": {
+   "Subflow Fwd Bytes": "scales with Total Length of Fwd Packet",
+   "Subflow Fwd Packets": "scales with Total Fwd Packet"
+  },
+  "frozen": [
+   "Subflow Bwd Bytes",
+   "Subflow Bwd Packets"
+  ],
+  "seed": 42,
+  "eval_seed": 42,
+  "n_adv_train": 100000,
+  "n_clean": 100000,
+  "k_gen": 5.0,
+  "k_eval": [
+   1.5,
+   5.0,
+   20.0
+  ],
+  "n_eval": 1000,
+  "n_draws": 1500,
+  "sample_composition": {
+   "Botnet": 99,
+   "DDoS": 101,
+   "DoS GoldenEye": 99,
+   "DoS Hulk": 98,
+   "DoS Slowhttptest": 91,
+   "DoS Slowloris": 101,
+   "FTP-Patator": 96,
+   "Infiltration - Portscan": 101,
+   "Portscan": 95,
+   "SSH-Patator": 95,
+   "rare": 24
+  },
+  "transfer": {
+   "surrogate": "saved MLP",
+   "k": 1.5,
+   "eps": 1.0,
+   "steps": 40,
+   "seed": 42,
+   "valid_rule_on": 1.0,
+   "valid_rule_off": 1.0
+  },
+  "fit_seconds": 5.3,
+  "importance": "gain, normalised to 1"
+ },
+ "checks": {
+  "search_flows_match_shortcut_defense": true,
+  "clean_rows_match_shortcut_defense": true,
+  "ablated_rule_on_reproduces_subflow_attacker_check": true
+ },
+ "generation": {
+  "n_searched": 100000,
+  "search_flows_sha1": "6f2c7dc6838a",
+  "n_found": 35225,
+  "found_fraction": 0.35225,
+  "n_valid": 35217,
+  "seconds": 3461.1,
+  "subflow_changed_fraction_of_evasions": 0.0731582682753726,
+  "clean_subset_sha1": "4e41cd425803",
+  "n_clean": 100000,
+  "augmented_rows": 135217,
+  "adversarial_share": 0.2604480205891271,
+  "frozen_rule_reference": {
+   "n_found": 35144,
+   "n_valid": 35135,
+   "adversarial_share": 0.25999925999926
+  }
+ },
+ "results": {
+  "hardened_subflow": {
+   "accuracy": 0.9986959863438394,
+   "precision": 1.0,
+   "recall": 0.9943120464076743,
+   "f1": 0.9971479119315498,
+   "false_alarms": 0,
+   "missed": 453,
+   "per_family": {
+    "Botnet": {
+     "n": 147,
+     "detection_rate": 0.9659863945578231
+    },
+    "DDoS": {
+     "n": 19943,
+     "detection_rate": 1.0
+    },
+    "DoS GoldenEye": {
+     "n": 1461,
+     "detection_rate": 0.9965776865160849
+    },
+    "DoS Hulk": {
+     "n": 32910,
+     "detection_rate": 0.999969614099058
+    },
+    "DoS Slowhttptest": {
+     "n": 350,
+     "detection_rate": 0.9914285714285714
+    },
+    "DoS Slowloris": {
+     "n": 815,
+     "detection_rate": 0.9852760736196319
+    },
+    "FTP-Patator": {
+     "n": 789,
+     "detection_rate": 1.0
+    },
+    "Infiltration - Portscan": {
+     "n": 5903,
+     "detection_rate": 0.9286803320345587
+    },
+    "Portscan": {
+     "n": 16694,
+     "detection_rate": 1.0
+    },
+    "SSH-Patator": {
+     "n": 599,
+     "detection_rate": 1.0
+    },
+    "rare": {
+     "n": 31,
+     "detection_rate": 0.8064516129032258
+    }
+   },
+   "importance": {
+    "tier_share": {
+     "A": 0.08627903885539404,
+     "B": 0.04041523764271553,
+     "C": 0.8733057235018904
+    },
+    "top10": [
+     [
+      "Subflow Fwd Bytes",
+      "C",
+      0.6000845777757758
+     ],
+     [
+      "Bwd Packet Length Std",
+      "C",
+      0.17731723939067545
+     ],
+     [
+      "Fwd IAT Min",
+      "A",
+      0.03659035485188744
+     ],
+     [
+      "Total Fwd Packet",
+      "A",
+      0.022298208438102804
+     ],
+     [
+      "Down/Up Ratio",
+      "B",
+      0.01907437215075015
+     ],
+     [
+      "Total Length of Bwd Packet",
+      "C",
+      0.01831791473433097
+     ],
+     [
+      "Bwd Packet Length Mean",
+      "B",
+      0.01471529467053743
+     ],
+     [
+      "Bwd IAT Max",
+      "C",
+      0.010325930581462854
+     ],
+     [
+      "Fwd Packet Length Min",
+      "A",
+      0.009071427018645148
+     ],
+     [
+      "Bwd IAT Total",
+      "C",
+      0.007987836973616519
+     ]
+    ]
+   },
+   "rule_on": {
+    "random_k1.5": {
+     "asr": 0.03771661569826707,
+     "evaded": 37,
+     "denominator": 981,
+     "ci95": [
+      0.02748553121531263,
+      0.05155418441002244
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.05504587155963303,
+     "evaded": 54,
+     "denominator": 981,
+     "ci95": [
+      0.04243187979388154,
+      0.07113115409908155
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.11518858307849134,
+     "evaded": 113,
+     "denominator": 981,
+     "ci95": [
+      0.09669422627380188,
+      0.1366850298421055
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 981,
+     "ci95": [
+      0.0,
+      0.0039007288075564635
+     ]
+    }
+   },
+   "rule_off": {
+    "random_k1.5": {
+     "asr": 0.03771661569826707,
+     "evaded": 37,
+     "denominator": 981,
+     "ci95": [
+      0.02748553121531263,
+      0.05155418441002244
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.047910295616717634,
+     "evaded": 47,
+     "denominator": 981,
+     "ci95": [
+      0.036218619407204694,
+      0.06312893049320568
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.06931702344546381,
+     "evaded": 68,
+     "denominator": 981,
+     "ci95": [
+      0.05504498480337068,
+      0.08694901707469783
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 981,
+     "ci95": [
+      0.0,
+      0.0039007288075564635
+     ]
+    }
+   }
+  },
+  "control": {
+   "rule_on": {
+    "random_k1.5": {
+     "asr": 0.4845360824742268,
+     "evaded": 470,
+     "denominator": 970,
+     "ci95": [
+      0.4532082688870528,
+      0.5159858998566114
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.6670103092783505,
+     "evaded": 647,
+     "denominator": 970,
+     "ci95": [
+      0.6367440306937561,
+      0.6959589468746697
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.6731958762886598,
+     "evaded": 653,
+     "denominator": 970,
+     "ci95": [
+      0.6430451639265174,
+      0.7019801461444429
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.177319587628866,
+     "evaded": 172,
+     "denominator": 970,
+     "ci95": [
+      0.15457009357497378,
+      0.20261489420948728
+     ]
+    }
+   }
+  },
+  "ablated": {
+   "rule_on": {
+    "random_k1.5": {
+     "asr": 0.5300713557594292,
+     "evaded": 520,
+     "denominator": 981,
+     "ci95": [
+      0.4987824565420347,
+      0.5611256545694376
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.6564729867482161,
+     "evaded": 644,
+     "denominator": 981,
+     "ci95": [
+      0.6261969898096624,
+      0.6855282663127433
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.691131498470948,
+     "evaded": 678,
+     "denominator": 981,
+     "ci95": [
+      0.6615200572592965,
+      0.7192518353983655
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.1926605504587156,
+     "evaded": 189,
+     "denominator": 981,
+     "ci95": [
+      0.16919837234275711,
+      0.21852042426372256
+     ]
+    }
+   }
+  },
+  "hardened_frozen": {
+   "rule_on": {
+    "subflow_importance": {
+     "Subflow Fwd Bytes": 0.534716846343518,
+     "Subflow Fwd Packets": 0.0,
+     "Subflow Bwd Bytes": 0.0019480139082126797,
+     "Subflow Bwd Packets": 0.0
+    },
+    "random_k1.5": {
+     "asr": 0.17520491803278687,
+     "evaded": 171,
+     "denominator": 976,
+     "ci95": [
+      0.15264168709562692,
+      0.20031495405943317
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.26331967213114754,
+     "evaded": 257,
+     "denominator": 976,
+     "ci95": [
+      0.23665422048566306,
+      0.29184099751692016
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.4293032786885246,
+     "evaded": 419,
+     "denominator": 976,
+     "ci95": [
+      0.39858626451429047,
+      0.4605746447592083
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.0030737704918032786,
+     "evaded": 3,
+     "denominator": 976,
+     "ci95": [
+      0.0010458791368219023,
+      0.00899819329284428
+     ]
+    }
+   },
+   "rule_off": {
+    "random_k1.5": {
+     "asr": 0.030737704918032786,
+     "evaded": 30,
+     "denominator": 976,
+     "ci95": [
+      0.021614302647109708,
+      0.04354071832770907
+     ]
+    },
+    "random_k5.0": {
+     "asr": 0.05122950819672131,
+     "evaded": 50,
+     "denominator": 976,
+     "ci95": [
+      0.039072856488135424,
+      0.06690508933494455
+     ]
+    },
+    "random_k20.0": {
+     "asr": 0.06864754098360656,
+     "evaded": 67,
+     "denominator": 976,
+     "ci95": [
+      0.054416215899645175,
+      0.0862612160444568
+     ]
+    },
+    "transfer_pgd_k1.5": {
+     "asr": 0.0020491803278688526,
+     "evaded": 2,
+     "denominator": 976,
+     "ci95": [
+      0.0005621273782013881,
+      0.007440798809051734
+     ]
+    }
+   },
+   "clean": {
+    "accuracy": 0.9985750844154536,
+    "recall": 0.993784686471962,
+    "false_alarms": 0,
+    "missed": 495
+   },
+   "note": "recorded: subflow_attacker_check.json (rule on), shortcut_defense.json (rule off)"
+  },
+  "control_share_rule_on": {
+   "random_k1.5": 0.0924846854923055,
+   "random_k5.0": -0.017520531189935327,
+   "random_k20.0": 0.031141319222698572,
+   "transfer_pgd_k1.5": 0.07962690230731469
+  }
+ },
+ "producer": "experiments/run_subflow_defense.py"
+}

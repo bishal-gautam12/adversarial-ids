@@ -13,6 +13,15 @@ proposal:
 
   DRR  = (acc_defended_attacked - acc_undefended_attacked)
          / (acc_clean - acc_undefended_attacked)                          (3.3)
+
+DRR is a secondary measure; report ASR before -> after (with intervals)
+first. All three accuracies must come from ONE population (the same
+evaluation flows, as in scripts/export_dashboard_summary.py); mixing
+full-test accuracy with attack-sample accuracy distorts it. Even then it is
+not a clean fraction: it also charges the defence for any change in
+detection BEFORE the attack, so it exceeds 1 when the hardened model detects
+more flows, and goes negative when it detects fewer and the attack evaded
+only a few flows (Random Forest, PGD transfer: ASR 1.6% -> 0.6%, DRR -0.50).
 """
 from typing import Dict, Optional
 

@@ -22,8 +22,27 @@ attack it identically. Three-way comparison:
   control ~ hardened   the adversarial samples contributed nothing; the
                        reported DRR is really "less training data"
   control ~ original   adversarial training is doing the work; DRR stands
+
+REPEATING WITH OTHER TRAINING SEEDS
+-----------------------------------
+    python experiments/run_control.py --seed 7     (after run_defense.py --seed 7)
+    python experiments/compare_tree_mlp_seeds.py   (compares seeds 42, 7, ...)
+
+--seed changes the control's clean subset and random_state; the evaluation
+sample and the random-search attack stay on seed 42. It reads
+models_adv/<model>_s7.joblib as the hardened model and writes
+<model>_control_s7.joblib and control_ablation_s7.json.
+
+NOTE ON THE SUBSET: the control draws its 100k rows as the FIRST draw of
+default_rng(seed), while run_defense.py draws the attack flows to perturb
+first and the clean rows after. So control and hardened are fitted on
+different random 100k clean rows of the same size, not the same rows. This
+is kept as it was for seed 42 so the seeds stay comparable; the fingerprints
+are printed and saved.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
+import argparse
+import hashlib
 import json
 import time
 
@@ -43,8 +62,22 @@ N_CLEAN     = 100000     # must match run_defense.py's N_CLEAN_MIX
 K_EVAL      = [1.5, 5.0, 20.0]
 N_EVAL      = 1000
 N_DRAWS     = 1500
-SEED        = 42
+ap = argparse.ArgumentParser(description="Size-matched clean control for the tree defence.")
+ap.add_argument("--seed", type=int, default=42, help="training seed (evaluation stays on 42)")
+args = ap.parse_args()
+SEED        = args.seed  # training randomness (control subset, random_state)
+EVAL_SEED   = 42         # evaluation sample and random-search attack: fixed
+DEFAULT_RUN = SEED == 42
+TAG         = "" if DEFAULT_RUN else f"_s{SEED}"
+OUT_JSON    = f"{R}/control_ablation{TAG}.json"
 # ---------------------------------------------------------------------------
+import os
+if not DEFAULT_RUN and os.path.exists(OUT_JSON):
+    raise SystemExit(f"{OUT_JSON} already exists; move it away to re-run seed {SEED}.")
+for _n in TARGETS:
+    if not os.path.exists(f"{R}/models_adv/{_n}{TAG}.joblib"):
+        raise SystemExit(f"missing {R}/models_adv/{_n}{TAG}.joblib: "
+                         f"run experiments/run_defense.py --seed {SEED} first.")
 
 names = json.load(open(f"{R}/processed/feature_names.json"))
 sc    = joblib.load(f"{R}/processed/scaler.joblib")
@@ -72,18 +105,22 @@ print("=" * 68)
 rng = np.random.default_rng(SEED)
 idx = rng.choice(len(Xtr), min(N_CLEAN, len(Xtr)), replace=False)
 Xc, yc = Xtr[idx], ytr[idx]
-print(f"  subset: {len(Xc):,} rows, {(yc==1).mean():.4f} attack fraction")
+subset_sha1 = hashlib.sha1(np.sort(idx).tobytes()).hexdigest()[:12]
+print(f"  subset: {len(Xc):,} rows, {(yc==1).mean():.4f} attack fraction, "
+      f"fingerprint {subset_sha1}")
 
 for name in TARGETS:
-    path = f"{R}/models_adv/{name}_control.joblib"
+    path = f"{R}/models_adv/{name}_control{TAG}.joblib"
     base = joblib.load(f"{R}/models/{name}.joblib")
     ctrl = clone(base)                   # same hyperparameters, fresh fit
+    if not DEFAULT_RUN:
+        ctrl.set_params(random_state=SEED)
     t0 = time.time()
     ctrl.fit(Xc, yc)
     joblib.dump(ctrl, path)
     import os
     print(f"  {name:14s} fitted in {time.time()-t0:>5.0f}s  "
-          f"({os.path.getsize(path)/1e6:.1f} MB) -> {name}_control.joblib")
+          f"({os.path.getsize(path)/1e6:.1f} MB) -> {os.path.basename(path)}")
 
 
 # ===========================================================================
@@ -109,15 +146,15 @@ print("\n" + "=" * 68)
 print("STAGE 2 — attack original / control / hardened")
 print("=" * 68)
 
-sel, _ = A.stratified_attack_sample(X, y, fam, n_total=N_EVAL, cap=120, seed=SEED)
+sel, _ = A.stratified_attack_sample(X, y, fam, n_total=N_EVAL, cap=120, seed=EVAL_SEED)
 xq, yq = X[sel], y[sel]
 
 out = {}
 for name in TARGETS:
     variants = {
         "original": joblib.load(f"{R}/models/{name}.joblib"),
-        "control":  joblib.load(f"{R}/models_adv/{name}_control.joblib"),
-        "hardened": joblib.load(f"{R}/models_adv/{name}.joblib"),
+        "control":  joblib.load(f"{R}/models_adv/{name}_control{TAG}.joblib"),
+        "hardened": joblib.load(f"{R}/models_adv/{name}{TAG}.joblib"),
     }
 
     print(f"\n  {name} — clean performance")
@@ -134,7 +171,7 @@ for name in TARGETS:
         line = f"    k={k:<5}"
         for tag, m in variants.items():
             w = A.SklearnModel(m, name)
-            found, evas = find_evasions(w, xq, yq, proj, N_DRAWS, SEED)
+            found, evas = find_evasions(w, xq, yq, proj, N_DRAWS, EVAL_SEED)
             valid, _ = C.validate(space.to_raw(evas), space.to_raw(xq), s, B)
             r = A.attack_success_rate(w, evas, xq, yq, valid & found)
             out[f"{name}_{tag}_k{k}"] = r
@@ -176,8 +213,10 @@ for name in TARGETS:
         print(f"    {share:.0%} from the smaller training set, the rest from")
         print( "    adversarial training. Report both contributions.")
 
-json.dump({"config": {"n_clean": N_CLEAN, "k_eval": K_EVAL, "seed": SEED,
-                      "n_eval": N_EVAL, "n_draws": N_DRAWS},
-           "results": out},
-          open(f"{R}/control_ablation.json", "w"), indent=2, default=float)
-print(f"\nwrote {R}/control_ablation.json")
+cfg_out = {"n_clean": N_CLEAN, "k_eval": K_EVAL, "seed": SEED,
+           "n_eval": N_EVAL, "n_draws": N_DRAWS}
+if not DEFAULT_RUN:
+    cfg_out.update({"eval_seed": EVAL_SEED, "control_subset_sha1": subset_sha1})
+json.dump({"config": cfg_out, "results": out},
+          open(OUT_JSON, "w"), indent=2, default=float)
+print(f"\nwrote {OUT_JSON}")
