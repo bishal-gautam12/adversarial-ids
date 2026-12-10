@@ -61,6 +61,9 @@ RUNNING
 Models go to results/cicids2017/models_ablation/ (reused if present, so an
 interrupted run resumes after the last finished fit); results to
 results/cicids2017/shortcut_ablation.json, which is never overwritten.
+
+experiments/run_shortcut_defense.py then repeats the tree defence (adversarial
+training and its control) on the ablated models.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
 import argparse

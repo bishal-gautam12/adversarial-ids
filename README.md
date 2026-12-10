@@ -34,6 +34,7 @@ them:
    (destination port, TCP initial windows, flag counts) the trees detect
    attacks as well as before, but random search evades the Random Forest on
    53.8% instead of 5.3% of flows at k = 1.5 (`shortcut_ablation.json`).
+   Adversarial training brings that back down to 1.0% (`shortcut_defense.json`).
 2. **Numbers in the report must come from real runs on CICIDS2017 / UNSW-NB15**,
    not from the synthetic demo, which only proves the pipeline works.
 3. **Constrained attacks may produce weak adversarial examples.** If the attack
@@ -153,6 +154,7 @@ adversarial-ids/
 │   ├── compare_svm_seeds.py      # SVM defence across training seeds -> svm_seed_summary.json
 │   ├── compare_tree_mlp_seeds.py # tree and MLP defences across training seeds -> tree_mlp_seed_summary.json
 │   ├── run_shortcut_ablation.py  # retrain without 16 shortcut features -> shortcut_ablation.json
+│   ├── run_shortcut_defense.py   # adversarial training of the ablated trees -> shortcut_defense.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
@@ -224,6 +226,7 @@ python experiments/run_defense_svm_mlp.py --seed 7 --only mlp   # -> defense_mlp
 #   (repeat the three lines with --seed 123)
 python experiments/compare_tree_mlp_seeds.py   # -> tree_mlp_seed_summary.json
 python experiments/run_shortcut_ablation.py    # -> models_ablation/, shortcut_ablation.json (~70 min)
+python experiments/run_shortcut_defense.py     # -> models_ablation/*_control, *_hardened, shortcut_defense.json (~70 min)
 python scripts/export_dashboard_summary.py # -> summary.json (dashboard input; reformats the files above,
                                            #    incl. the "Attack Simulation" tab from increase_only_check.json)
 python scripts/verify_results.py           # checks summary.json against y_test, the saved models and its sources
@@ -287,9 +290,13 @@ file, not from `config.yaml`.
   features (destination port, TCP initial window sizes, TCP flag counts), both
   trees detect attacks as well as before (recall 99.2%), but random search at
   k = 1.5 evades the Random Forest on 53.8% of flows instead of 5.3% and
-  XGBoost on 52.4% instead of 28.9%. The MLP is unaffected. The trees'
-  robustness holds only while these features are both informative and
-  immutable; report it that way.
+  XGBoost on 52.4% instead of 28.9%. The MLP is unaffected. Adversarial
+  training restores the ablated trees (random-search evasion 1.0-2.5% for
+  Random Forest, 3.1-6.9% for XGBoost at k = 1.5-20; `shortcut_defense.json`),
+  but the hardened XGBoost leans on Subflow Fwd Bytes, which the constraint
+  model freezes although padding would change it. Without adversarial
+  training, the trees' robustness holds only while these features are both
+  informative and immutable; report it that way.
 - **The input sanitizer is not an effective defence.** It repairs naive
   samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
   MLP), about as often as a consistent attack.
