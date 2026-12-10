@@ -57,6 +57,16 @@ Sections written (the keys dashboard/app.py reads):
                     hardening and retraining effects per seed. The robustness_table's
                     SVM rows are seed 42 only; this section shows how far they move.
 
+  tree_mlp_seed_variation
+                    the same for the Random Forest, XGBoost and MLP defences
+                    (tree_mlp_seed_summary.json, built by
+                    experiments/compare_tree_mlp_seeds.py from control_ablation*.json,
+                    defense_summary*.json, defense_svm_mlp_summary.json and
+                    defense_mlp_summary_s*.json). Same row layout plus `model`; the
+                    effects carry a three-way verdict, and control_share gives the
+                    part of the hardened model's gain the retrained control already
+                    gives, per seed.
+
 Budgets: the experiments bound perturbations by a relative multiplier k (each
 attacker-controlled feature within [x/k, x*k]), not an L-inf epsilon. k is put in
 the attack name and in `budget_k`; the dashboard's "Epsilon" column is left empty
@@ -353,6 +363,59 @@ def seed_variation_section(rdir):
     }
 
 
+def tree_mlp_seed_section(rdir):
+    if not os.path.exists(os.path.join(rdir, "tree_mlp_seed_summary.json")):
+        return None                     # optional: extra seeds may not have been run
+    d = _load(rdir, "tree_mlp_seed_summary.json")
+    rows = []
+    for model, by_seed in d["per_seed"].items():
+        for seed, variants in by_seed.items():
+            for variant, recs in variants.items():
+                for key, r in recs.items():
+                    atk, kpart = key.rsplit("_k", 1)
+                    rows.append({
+                        "model": model, "seed": int(seed), "variant": variant,
+                        "attack": atk, "budget_k": float(kpart),
+                        "asr": _num(r["asr"]), "n_evaded": r["evaded"],
+                        "n_detected": r["denominator"], "asr_ci95": r["ci95"],
+                        "source": r["source"],
+                    })
+    effects = []
+    for model, by_var in d["effects"].items():
+        for variant, label in (("hardened", "hardened - original"), ("control", "control - original")):
+            for key, e in by_var.get(variant, {}).items():
+                atk, kpart = key.rsplit("_k", 1)
+                effects.append({
+                    "model": model, "comparison": label, "attack": atk, "budget_k": float(kpart),
+                    "points_by_seed": e["points_by_seed"], "mean_points": e["mean"],
+                    "consistent": e["consistent"], "same_sign": e["same_sign"],
+                    "verdict": e["verdict"],
+                })
+    shares = []
+    for model, by_key in d["control_share"].items():
+        for key, by_seed in by_key.items():
+            atk, kpart = key.rsplit("_k", 1)
+            shares.append({"model": model, "attack": atk, "budget_k": float(kpart),
+                           "share_by_seed": by_seed})
+    return {
+        "title": "Tree and MLP defences across training seeds",
+        "description": ("The Random Forest, XGBoost and MLP adversarial training was repeated "
+                        "with different training seeds. Only the training randomness changes "
+                        "(which training attack flows are perturbed and which clean rows the "
+                        "hardened model and its control are trained on); the evaluation flows "
+                        "and attacks are identical, so each original model scores the same in "
+                        "every run. Trees: random search at k = 1.5, 5, 20, plus PGD transferred "
+                        "from the MLP at k = 1.5 (an attack the defence never saw; no control)."),
+        "seeds": d["seeds"],
+        "original_identical_across_runs": d["original_identical_across_runs"],
+        "rule": d["rule"],
+        "rows": rows,
+        "effects": effects,
+        "control_share": shares,
+        "source": "tree_mlp_seed_summary.json",
+    }
+
+
 # --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -382,6 +445,7 @@ def main():
         "robustness_table": robustness_rows(rdir),
         "attacker_simulation": simulation_section(rdir),
         "svm_seed_variation": seed_variation_section(rdir),
+        "tree_mlp_seed_variation": tree_mlp_seed_section(rdir),
         "provenance": {
             "generated_by": "scripts/export_dashboard_summary.py",
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -406,7 +470,8 @@ def main():
           f"{len(summary['attack_results'])} attack rows, "
           f"{len(summary['robustness_table'])} defence rows, "
           f"{len(sim['rows']) if sim else 0} simulation rows, "
-          f"{len(summary['svm_seed_variation']['rows']) if summary['svm_seed_variation'] else 0} SVM seed rows")
+          f"{len(summary['svm_seed_variation']['rows']) if summary['svm_seed_variation'] else 0} SVM seed rows, "
+          f"{len(summary['tree_mlp_seed_variation']['rows']) if summary['tree_mlp_seed_variation'] else 0} tree/MLP seed rows")
 
 
 if __name__ == "__main__":

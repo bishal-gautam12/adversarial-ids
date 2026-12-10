@@ -234,6 +234,53 @@ def level3(summary, rdir):
         check(bad == 0, f"{len(sv['effects'])} SVM seed effects recompute from the rows",
               f"{bad} mismatches" if bad else "")
 
+    tv = summary.get("tree_mlp_seed_variation")
+    if tv:
+        bad = 0
+        asr = {}
+        for r in tv["rows"]:
+            rec = _get(rdir, r["source"])
+            ok = (close(rec["asr"], r["asr"]) and rec["evaded"] == r["n_evaded"]
+                  and rec["denominator"] == r["n_detected"]
+                  and close(rec["asr"], rec["evaded"] / rec["denominator"]))
+            lo, hi = r["asr_ci95"]
+            ok &= lo - 1e-12 <= r["asr"] <= hi + 1e-12
+            if not ok:
+                bad += 1
+                print(f"        mismatch: {r['model']} seed {r['seed']} {r['variant']} {r['attack']} "
+                      f"k={r['budget_k']} <- {r['source']}")
+            asr[(r["model"], r["seed"], r["variant"], r["attack"], r["budget_k"])] = r["asr"]
+        check(bad == 0, f"{len(tv['rows'])} tree/MLP seed rows equal their source runs",
+              f"{bad} mismatches" if bad else "")
+        # each original model is shared by its runs, so it must score identically
+        for model in sorted({r["model"] for r in tv["rows"]}):
+            seeds = sorted({k[1] for k in asr if k[0] == model})
+            diff = [k for k, v in asr.items() if k[0] == model and k[2] == "original"
+                    and not close(v, asr[(model, seeds[0], "original", k[3], k[4])])]
+            check(not diff, f"original {model} identical across {len(seeds)} seed runs",
+                  f"{len(diff)} differences" if diff else "")
+        # effects and control shares recompute from the rows
+        bad = 0
+        for e in tv["effects"]:
+            var = e["comparison"].split(" ")[0]
+            pts = []
+            for s, p in e["points_by_seed"].items():
+                want = 100 * (asr[(e["model"], int(s), var, e["attack"], e["budget_k"])]
+                              - asr[(e["model"], int(s), "original", e["attack"], e["budget_k"])])
+                bad += not close(want, p)
+                pts.append(want)
+            same = all(x > 0 for x in pts) or all(x < 0 for x in pts)
+            bad += same != e["same_sign"] or (same and min(abs(x) for x in pts) >= 3.0) != e["consistent"]
+        for c in tv["control_share"]:
+            for s, share in c["share_by_seed"].items():
+                o, ctl, h = (asr[(c["model"], int(s), v, c["attack"], c["budget_k"])]
+                             for v in ("original", "control", "hardened"))
+                want = (o - ctl) / (o - h) if 100 * (o - h) >= 3.0 else None
+                bad += not close(want, share)
+        check(bad == 0, f"{len(tv['effects'])} tree/MLP seed effects and "
+              f"{len(tv['control_share'])} control shares recompute from the rows",
+              f"{bad} mismatches" if bad else "")
+
 
 # --------------------------------------------------------------------------- #
 def main():

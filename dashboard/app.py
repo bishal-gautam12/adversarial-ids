@@ -274,32 +274,50 @@ def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFra
     return pd.DataFrame(rows), pd.DataFrame(fam_rows)
 
 
-ATTACK_LABELS = {"pgd": "PGD", "jsma": "JSMA", "random": "Random search"}
+ATTACK_LABELS = {"pgd": "PGD", "jsma": "JSMA", "random": "Random search",
+                 "transfer_pgd": "Transfer PGD (unseen)"}
+SEED_SECTIONS = ("svm_seed_variation", "tree_mlp_seed_variation")
+VERDICTS = {"consistent": "Consistent (≥3 pts every seed)",
+            "same_sign": "Same direction, <3 pts in some seed",
+            "unstable": "Not consistent"}
 
 
-def seed_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Rows and hardening/retraining effects of the SVM multi-seed defence."""
-    sv = summary.get("svm_seed_variation") or {}
-    rows, effects = [], []
-    for item in sv.get("rows", []) if isinstance(sv, dict) else []:
-        ci = item.get("asr_ci95") or [None, None]
-        rows.append({
-            "Seed": item.get("seed"), "Variant": str(item.get("variant", "")).title(),
-            "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
-            "Budget k": finite(item.get("budget_k")), "ASR": finite(item.get("asr")),
-            "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
-            "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
-        })
-    for item in sv.get("effects", []) if isinstance(sv, dict) else []:
-        row = {"Comparison": item.get("comparison"),
-               "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
-               "Budget k": finite(item.get("budget_k"))}
-        for seed, points in (item.get("points_by_seed") or {}).items():
-            row[f"Seed {seed}"] = finite(points)
-        row["Mean"] = finite(item.get("mean_points"))
-        row["Same direction in every seed"] = "Yes" if item.get("consistent") else "No"
-        effects.append(row)
-    return pd.DataFrame(rows), pd.DataFrame(effects)
+def seed_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Rows, hardening/retraining effects and control shares of the multi-seed defences."""
+    rows, effects, shares = [], [], []
+    for section in SEED_SECTIONS:
+        sv = summary.get(section) or {}
+        if not isinstance(sv, dict):
+            continue
+        for item in sv.get("rows", []):
+            ci = item.get("asr_ci95") or [None, None]
+            rows.append({
+                "Model": item.get("model", "SVM"), "Seed": item.get("seed"),
+                "Variant": str(item.get("variant", "")).title(),
+                "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+                "Budget k": finite(item.get("budget_k")), "ASR": finite(item.get("asr")),
+                "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
+                "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
+            })
+        for item in sv.get("effects", []):
+            row = {"Model": item.get("model", "SVM"), "Comparison": item.get("comparison"),
+                   "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+                   "Budget k": finite(item.get("budget_k"))}
+            points = [finite(p) for p in (item.get("points_by_seed") or {}).values()]
+            for seed, p in (item.get("points_by_seed") or {}).items():
+                row[f"Seed {seed}"] = finite(p)
+            row["Mean"] = finite(item.get("mean_points"))
+            same = bool(points) and None not in points and (all(p > 0 for p in points) or all(p < 0 for p in points))
+            row["Across seeds"] = VERDICTS["consistent" if item.get("consistent") else "same_sign" if same else "unstable"]
+            effects.append(row)
+        for item in sv.get("control_share", []):
+            row = {"Model": item.get("model"),
+                   "Attack": ATTACK_LABELS.get(item.get("attack"), str(item.get("attack"))),
+                   "Budget k": finite(item.get("budget_k"))}
+            for seed, share in (item.get("share_by_seed") or {}).items():
+                row[f"Seed {seed}"] = finite(share)
+            shares.append(row)
+    return pd.DataFrame(rows), pd.DataFrame(effects), pd.DataFrame(shares)
 
 
 def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
@@ -457,7 +475,7 @@ clean_df = clean_frame(summary)
 attack_df = attack_frame(summary)
 defense_df = defense_frame(summary)
 sim_df, sim_family_df = simulation_frames(summary)
-seed_df, seed_effects_df = seed_frames(summary)
+seed_df, seed_effects_df, seed_share_df = seed_frames(summary)
 dataset_name = str(summary.get("dataset") or selected.parent.name).upper()
 status = str(summary.get("status", "recorded")).title()
 
@@ -673,12 +691,17 @@ with defense_tab:
         st.caption("ASR intervals are Wilson 95% intervals from the recorded counts. When the undefended and defended intervals overlap, the difference may be noise.")
 
     if not seed_df.empty:
-        seed_meta = summary.get("svm_seed_variation") or {}
-        seeds = sorted(int(s) for s in seed_df["Seed"].dropna().unique())
-        st.subheader("SVM Defence Across Training Seeds")
+        st.subheader("Defence Across Training Seeds")
+        seed_models = [m for m in ("RandomForest", "XGBoost", "MLP", "SVM") if m in set(seed_df["Model"])]
+        seed_model = st.radio("Model", seed_models, horizontal=True, key="seed_model")
+        seed_meta = summary.get("svm_seed_variation" if seed_model == "SVM" else "tree_mlp_seed_variation") or {}
+        model_df = seed_df[seed_df["Model"] == seed_model]
+        model_effects = seed_effects_df[seed_effects_df["Model"] == seed_model] if not seed_effects_df.empty else seed_effects_df
+        seeds = sorted(int(s) for s in model_df["Seed"].dropna().unique())
         st.caption(seed_meta.get("description", ""))
-        show_controls = st.toggle("Also show the retrained controls (same clean rows, no adversarial rows)", value=False)
-        plot = seed_df.copy()
+        show_controls = st.toggle("Also show the retrained controls (refitted the same way, without adversarial rows)",
+                                  value=False, key="seed_controls")
+        plot = model_df.copy()
         plot["Scenario"] = plot["Attack"] + " k=" + plot["Budget k"].map(lambda v: f"{v:g}")
         plot["Series"] = plot["Variant"] + " · seed " + plot["Seed"].astype(str)
         plot.loc[plot["Variant"] == "Original", "Series"] = "Original"
@@ -691,7 +714,8 @@ with defense_tab:
         for i, s in enumerate(seeds):
             color_map[f"Hardened · seed {s}"] = hardened_colors[i % len(hardened_colors)]
             color_map[f"Control · seed {s}"] = control_colors[i % len(control_colors)]
-        order = [f"{a} k={k:g}" for a in ATTACK_LABELS.values() for k in sorted(seed_df["Budget k"].dropna().unique())]
+        order = [f"{a} k={k:g}" for a in ATTACK_LABELS.values() for k in sorted(model_df["Budget k"].dropna().unique())]
+        order = [o for o in order if o in set(plot["Scenario"])]
         series_order = ["Original"] + [f"Control · seed {s}" for s in seeds] + [f"Hardened · seed {s}" for s in seeds]
         fig = px.bar(plot, x="Scenario", y="ASR", color="Series", barmode="group",
                      error_y=plot["CI High"] - plot["ASR"], error_y_minus=plot["ASR"] - plot["CI Low"],
@@ -701,22 +725,54 @@ with defense_tab:
         fig.update_xaxes(title="")
         st.plotly_chart(chart_layout(fig, 430), use_container_width=True, config={"displayModeBar": False})
 
-        hard = seed_effects_df[seed_effects_df["Comparison"] == "hardened - original"].drop(columns=["Comparison"])
+        label = lambda frame: ", ".join(f"{a} k={k:g}" for a, k in zip(frame["Attack"], frame["Budget k"])) or "none"
+        effect_cols = lambda frame: frame.dropna(axis=1, how="all").drop(columns=["Model", "Comparison"])
+        hard = model_effects[model_effects["Comparison"] == "hardened - original"] if not model_effects.empty else model_effects
         if not hard.empty:
-            consistent = hard[hard["Same direction in every seed"] == "Yes"]
-            unstable = hard[hard["Same direction in every seed"] == "No"]
-            label = lambda frame: ", ".join(f"{a} k={k:g}" for a, k in zip(frame["Attack"], frame["Budget k"])) or "none"
+            hard = effect_cols(hard)
+            parts = [f'changed {seed_model}\'s evasion in the same direction, by at least 3 points, every time for: '
+                     f'{label(hard[hard["Across seeds"] == VERDICTS["consistent"]])}']
+            small = hard[hard["Across seeds"] == VERDICTS["same_sign"]]
+            if not small.empty:
+                parts.append(f'in the same direction but by under 3 points in some seed for: {label(small)}')
+            parts.append(f'<b>not</b> in a stable direction for: {label(hard[hard["Across seeds"] == VERDICTS["unstable"]])}')
+            # direction alone hides how far the hardened model moves between seeds
+            spread = (model_df[model_df["Variant"] == "Hardened"].groupby(["Attack", "Budget k"])["ASR"]
+                      .agg(["min", "max"]).assign(gap=lambda f: f["max"] - f["min"]).sort_values("gap", ascending=False))
+            widest = ""
+            if not spread.empty:
+                (w_atk, w_k), w = next(iter(spread.iterrows()))
+                widest = (f' The hardened model\'s ASR varied most across seeds for {w_atk} k={w_k:g}: '
+                          f'{w["min"]:.1%} to {w["max"]:.1%}.')
             st.markdown(
-                f'<div class="note"><b>Across {len(seeds)} training seeds:</b> adversarial training changed the SVM\'s '
-                f'evasion in the same direction, by at least 3 points, every time for: {label(consistent)}. '
-                f'The effect was <b>not</b> stable for: {label(unstable)}. The main robustness table above uses seed 42 only; '
-                f'read single-seed SVM results with this spread in mind.</div>', unsafe_allow_html=True)
+                f'<div class="note"><b>Across {len(seeds)} training seeds,</b> adversarial training '
+                + "; ".join(parts) + '.' + widest + ' The main robustness table above uses seed 42 only; '
+                f'read single-seed results with this spread in mind.</div>', unsafe_allow_html=True)
             point_cols = [c for c in hard.columns if c.startswith("Seed ")] + ["Mean"]
             st.markdown("**Hardening effect, hardened − original, in percentage points** (negative = fewer evasions)")
             st.dataframe(hard, hide_index=True, use_container_width=True,
                          column_config={c: st.column_config.NumberColumn(c, format="%+.1f") for c in point_cols})
-        st.caption("Recorded results, not estimates · source: svm_seed_summary.json (experiments/compare_svm_seeds.py) · "
-                   f"original model identical across runs: {'yes' if seed_meta.get('original_identical_across_runs') else 'no'}")
+        ctrl = model_effects[model_effects["Comparison"] == "control - original"] if not model_effects.empty else model_effects
+        if show_controls and not ctrl.empty:
+            ctrl = effect_cols(ctrl)
+            point_cols = [c for c in ctrl.columns if c.startswith("Seed ")] + ["Mean"]
+            st.markdown("**Retraining effect, control − original, in percentage points** (what refitting without adversarial rows does)")
+            st.dataframe(ctrl, hide_index=True, use_container_width=True,
+                         column_config={c: st.column_config.NumberColumn(c, format="%+.1f") for c in point_cols})
+            share = seed_share_df[seed_share_df["Model"] == seed_model] if not seed_share_df.empty else seed_share_df
+            if not share.empty:
+                share = share.dropna(axis=1, how="all").drop(columns=["Model"])
+                st.markdown("**Share of the hardened model's gain that the control already gives**, "
+                            "(original − control) ÷ (original − hardened); empty where the gain is under 3 points")
+                st.dataframe(share, hide_index=True, use_container_width=True, column_config={
+                    c: st.column_config.NumberColumn(c, format="percent") for c in share.columns if c.startswith("Seed ")})
+        producer = ("svm_seed_summary.json (experiments/compare_svm_seeds.py)" if seed_model == "SVM"
+                    else "tree_mlp_seed_summary.json (experiments/compare_tree_mlp_seeds.py)")
+        identical = seed_meta.get("original_identical_across_runs")
+        if isinstance(identical, dict):
+            identical = identical.get(seed_model)
+        st.caption(f"Recorded results, not estimates · source: {producer} · "
+                   f"original model identical across runs: {'yes' if identical else 'no'}")
 
 with matrix_tab:
     st.subheader("Decision Matrix")
