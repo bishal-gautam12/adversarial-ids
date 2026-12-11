@@ -16,12 +16,14 @@ them with the standard two-sided budget.
   increase-only   - every Tier A feature may only grow (strictest; minima can
                     only rise).
 
-The budget clamp runs before projection, but the consistent projection's
-repair step can still lower a feature (for example, capping Fwd IAT Total so
-the flow's IAT ordering holds). So the realised flow is checked after the
-attack, and a sample counts as a success only if it is valid AND respects
-the direction rule. ASR uses the project-wide definition (evaded / detected
-before the attack).
+The consistent projection's repair step can lower a feature after the budget
+clamp (for example, capping Fwd IAT Total so the flow's IAT ordering holds).
+make_projector now pulls such a flow back inside the attacker's own budget,
+direction rule included, because RelativeBudget.within follows the
+subclass's clamp. The realised flow is still checked after the attack, as a
+guard: a sample counts as a success only if it is valid, inside the two-sided
+budget, AND respects the direction rule. ASR uses the project-wide definition
+(evaded / detected before the attack).
 
 Same sample, eps, steps and seed as experiments/run_attacks.py.
 Writes results/cicids2017/increase_only_check.json.
@@ -115,7 +117,8 @@ for attack in ("PGD", "FGSM"):
             else:
                 adv = A.fgsm(mlp, x0, y0, proj, eps=EPS)
             adv_raw = space.to_raw(adv)
-            valid, _ = C.validate(adv_raw, x0_raw, s, B)
+            # magnitude budget here; the direction rule is checked separately
+            valid, _ = C.validate(adv_raw, x0_raw, s, B, budget=C.RelativeBudget(s, k=k))
             dir_ok = direction_ok(adv_raw, GROW[label])
             ok = valid & dir_ok
             overall = A.attack_success_rate(mlp, adv, x0, y0, ok)

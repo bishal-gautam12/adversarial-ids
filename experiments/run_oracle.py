@@ -145,7 +145,7 @@ def run(name, model):
             if ev.any():
                 hit = idx[ev]
                 # count only evasions that are valid flows
-                v, _ = C.validate(space.to_raw(cand[hit]), x0_raw[hit], s, B)
+                v, _ = C.validate(space.to_raw(cand[hit]), x0_raw[hit], s, B, budget=budget)
                 hit = hit[v]
                 best[hit] = cand[hit]
                 found[hit] = True
@@ -153,7 +153,7 @@ def run(name, model):
         draws[method] = n
 
     # (no evasion found: nothing to validate, and inverse_transform rejects 0 rows)
-    v_all = C.validate(space.to_raw(best[found]), x0_raw[found], s, B)[0] if found.any() else None
+    v_all = C.validate(space.to_raw(best[found]), x0_raw[found], s, B, budget=budget)[0] if found.any() else None
     per_family = {}
     for f in np.unique(f0):
         m = f0 == f

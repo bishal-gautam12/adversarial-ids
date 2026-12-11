@@ -77,7 +77,7 @@ for i in range(60):                       # 3000 draws, same as the oracle
     if found.all():
         break
 
-valid, rep = C.validate(space.to_raw(best), space.to_raw(x0), s, B)
+valid, rep = C.validate(space.to_raw(best), space.to_raw(x0), s, B, budget=budget)
 print(f"  evasions found          : {found.sum()}/{len(x0)}")
 print(f"  validity over ALL rows  : {valid.mean():.4f}   <- what the oracle printed")
 print(f"  validity among FOUND    : {valid[found].mean():.4f}   <- the one that matters")
@@ -107,7 +107,7 @@ base = proj(x0, x0)
 results = {}
 for eps in (0.05, 0.1, 0.3, 0.5, 1.0, 2.0):
     adv = A.pgd(mlp, x0, y0, proj, eps=eps, steps=STEPS, seed=SEED)
-    r = A.evaluate_attack(mlp, adv, x0, y0, s, B, space, f0, n0, thr)
+    r = A.evaluate_attack(mlp, adv, x0, y0, s, B, space, f0, n0, thr, budget=budget)
     r["raw_evasion"] = float((mlp.predict(adv) != y0).mean())
     l2 = float(np.linalg.norm(adv - base, axis=1).mean())
     results[eps] = r["overall"]["asr"]
@@ -141,7 +141,7 @@ print(f"\nwrote {R}/eps_vs_k_check.json")
 
 
 base = proj(x0, x0)
-v, rep = C.validate(space.to_raw(base), space.to_raw(x0), s, B)
+v, rep = C.validate(space.to_raw(base), space.to_raw(x0), s, B, budget=budget)
 print(f"projected originals valid: {v.mean():.4f}")
 for k, r in rep.items():
     if r < 0.999: print(f"  {k}: {r:.4f}")

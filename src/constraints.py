@@ -484,12 +484,15 @@ def sanitize(x, schema: Schema, bounds: Bounds, squeeze_bits=None):
 # Validation
 # ---------------------------------------------------------------------------
 def validate(x, x_orig, schema: Schema, bounds: Bounds,
-             rtol=1e-4, atol=1e-6, verbose=False):
+             rtol=1e-4, atol=1e-6, verbose=False, budget=None):
     """Check that x is a legal perturbation of x_orig. Returns (mask, report).
 
     mask[i] is True if row i satisfies every constraint. The report gives the
     pass rate per check, so a failure tells you WHICH constraint broke rather
     than just that something did.
+
+    budget: a RelativeBudget. When given, every Tier A feature must also be
+    inside it (RelativeBudget.within). Without it the budget is not checked.
 
     Every adversarial sample must pass this before it is counted in an attack
     success rate. Counting invalid samples inflates ASR — that is precisely
@@ -553,6 +556,12 @@ def validate(x, x_orig, schema: Schema, bounds: Bounds,
         holds = np.asarray(pred(col), dtype=bool)
         report[f"ineq:{label}"] = float(holds.mean())
         ok &= holds
+
+    # 6. inside the attacker's relative budget
+    if budget is not None:
+        inb = budget.within(x, x_orig, bounds)
+        report["within_budget"] = float(inb.mean())
+        ok &= inb
 
     report["ALL"] = float(ok.mean())
 
@@ -664,6 +673,30 @@ class RelativeBudget:
             out[:, j] = np.clip(out[:, j], lo_, hi_)
 
         return out
+
+    def within(self, x_adv, x_orig, bounds: Bounds, rtol=1e-6, atol=1e-9):
+        """Rows whose every Tier A feature is inside the budget.
+
+        A value is inside if clamp() leaves it where it is, so a subclass
+        that narrows clamp() (an increase-only attacker, say) is checked
+        against its own rule. Integer features may sit half a unit outside:
+        clamp() allows one unit of slack and enforce_types() then rounds, so
+        a value at the limit can round 0.5 past it. The tolerance absorbs the
+        scaled/raw round trip.
+
+        Needed because clamping is not the last step of a projection: the
+        repair that follows can move a feature well past its limit (CICIDS2017:
+        adding packets forces Flow Duration up so Flow IAT Mean stays inside
+        the frozen Min/Max; UNSW-NB15: fewer packets cap the byte total).
+        """
+        x_adv = np.atleast_2d(np.asarray(x_adv, dtype=np.float64))
+        x_orig = np.atleast_2d(np.asarray(x_orig, dtype=np.float64))
+        cols = self.schema.cols(self.schema.tier_a)
+        a = x_adv[:, cols]
+        moved = np.abs(self.clamp(x_adv, x_orig, bounds)[:, cols] - a)
+        integer = set(_profile(self.schema).integer)
+        allow = np.array([0.5 if f in integer else 0.0 for f in self.schema.tier_a])
+        return (moved <= allow + atol + rtol * np.abs(a)).all(axis=1)
 
     def report(self, x_adv, x_orig):
         """Realised multiplier per Tier A feature. Put this in the thesis."""

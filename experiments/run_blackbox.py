@@ -133,7 +133,7 @@ for k in K_VALUES:
         adv = A.pgd(mlp, xt, yt, proj, eps=EPS, steps=STEPS, seed=SEED)
 
         raw_adv, raw_orig = space.to_raw(adv), space.to_raw(xt)
-        valid, _ = C.validate(raw_adv, raw_orig, s, B)
+        valid, _ = C.validate(raw_adv, raw_orig, s, B, budget=budget)
 
         # surrogate ASR, for reference
         r_mlp = A.attack_success_rate(mlp, adv, xt, yt, valid)
@@ -179,7 +179,7 @@ dt = time.time() - t0
 queries = smoke_target.n_queries - q0
 
 raw_s = space.to_raw(adv_s)
-valid_s, rep_s = C.validate(raw_s, space.to_raw(xs), s, B)
+valid_s, rep_s = C.validate(raw_s, space.to_raw(xs), s, B, budget=budget)
 print(f"  {len(xs)} samples in {dt:.1f}s  ({queries:,} queries, "
       f"{dt/len(xs):.2f}s per sample)")
 print(f"  validity: {valid_s.mean():.4f}")
@@ -226,13 +226,13 @@ for name, t in targets.items():
     for tag, init in (("unseeded", None), ("seeded", x_seed)):
         print(f"  {name} — {tag} ...")
         t0, q0 = time.time(), t.n_queries
-        proj = A.make_projector("consistent", s, B, space,
-                                budget=C.RelativeBudget(s, k=K_MAIN))
+        budget = C.RelativeBudget(s, k=K_MAIN)
+        proj = A.make_projector("consistent", s, B, space, budget=budget)
         adv = A.hopskipjump(t, xq, yq, proj, max_iter=10, max_eval=500,
                             init_eval=10, verbose=False, x_init=init)
 
         raw_adv = space.to_raw(adv)
-        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B)
+        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B, budget=budget)
         r = A.attack_success_rate(t, adv, xq, yq, valid)
         r["seconds"] = round(time.time() - t0, 1)
         r["queries"] = int(t.n_queries - q0)
@@ -292,11 +292,11 @@ if RUN_ZOO:
     for name, t in targets.items():
         print(f"\n  {name} ...")
         t0, q0 = time.time(), t.n_queries
-        proj = A.make_projector("consistent", s, B, space,
-                                budget=C.RelativeBudget(s, k=K_MAIN))
+        budget = C.RelativeBudget(s, k=K_MAIN)
+        proj = A.make_projector("consistent", s, B, space, budget=budget)
         adv = A.zoo(t, xq, yq, proj, max_iter=30, verbose=True)
         raw_adv = space.to_raw(adv)
-        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B)
+        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B, budget=budget)
         r = A.attack_success_rate(t, adv, xq, yq, valid)
         r["seconds"] = round(time.time() - t0, 1)
         r["queries"] = int(t.n_queries - q0)
