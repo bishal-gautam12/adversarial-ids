@@ -538,12 +538,18 @@ def evaluate_attack(model, x_adv_scaled, x_orig_scaled, y, schema, bounds,
 
 
 def evaluate_with_defense(model, x_adv_scaled, x_orig_scaled, y,
-                          schema, bounds, space, squeeze_bits=None):
+                          schema, bounds, space, squeeze_bits=None,
+                          budget=None):
     """ASR after the defender applies input sanitization.
 
     Expected result — this is the headline:
       naive attack      ASR collapses (inconsistent features are repaired)
       consistent attack ASR essentially unchanged (already a fixed point)
+
+    budget: the attack's RelativeBudget. The sanitizer's repair can move a
+    flow outside it, so with a budget the result also counts only sanitized
+    flows still inside ("in_budget"). "asr" stays the measure of the defence:
+    the model sees the sanitized flow wherever the repair put it.
     """
     raw_adv = space.to_raw(x_adv_scaled)
     raw_orig = space.to_raw(x_orig_scaled)
@@ -560,6 +566,10 @@ def evaluate_with_defense(model, x_adv_scaled, x_orig_scaled, y,
     r = attack_success_rate(model, x_san, x_orig_scaled, y, valid)
     r["sanitizer_displacement"] = moved
     r["valid_fraction"] = float(valid.mean())
+    if budget is not None:
+        inb = valid & budget.within(raw_san, raw_orig, bounds)
+        r["in_budget"] = attack_success_rate(model, x_san, x_orig_scaled, y, inb)
+        r["in_budget"]["valid_and_in_budget_fraction"] = float(inb.mean())
     return r
 
 

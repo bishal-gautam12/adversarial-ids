@@ -332,6 +332,15 @@ file, not from `config.yaml`.
   evades the no-TTL MLP on 63.4% of flows at k = 20 against 15.1% for the
   two-sided search. `run_oracle.py` (k = 1.5, with corner and axis draws)
   is not affected.
+- **Attack results use the budget-keeping projector.** Before commit
+  f935ee2 the projection's last repair could move a Tier A feature outside
+  the relative budget (on CICIDS2017, adding packets forced Flow Duration
+  up), and `validate()` did not check the budget, so such flows were counted:
+  CICIDS2017 PGD on the MLP at k = 1.5 was 44.6% then and is 36.0% now.
+  `make_projector` now keeps every flow inside the budget and
+  `validate(..., budget=)` checks it. The CICIDS2017 attack, oracle,
+  black-box, eps and increase-only results are re-run; the CICIDS2017
+  defences (`run_defense.py` onwards) are not yet.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 
@@ -351,8 +360,8 @@ file, not from `config.yaml`.
   tests stricter attacker models on the white-box attacks against the MLP. With
   **add-only** (totals and maxima may only grow; minima may move either way,
   since injected packets or gaps can lower them), PGD ASR changes by at most
-  3 points (44.6% -> 43.7% at k=1.5). With **increase-only** (every Tier A
-  feature may only grow) it falls to 31.7% at k=1.5 and 56.8% at k=20. So
+  3 points (36.0% -> 35.0% at k=1.5). With **increase-only** (every Tier A
+  feature may only grow) it falls to 26.4% at k=1.5 and 55.5% at k=20. So
   evasion does not depend on removing traffic, but part of it relies on
   lowering per-packet minima. On UNSW-NB15 all four Tier A features are
   totals or delays, so add-only is increase-only there;
@@ -390,7 +399,10 @@ file, not from `config.yaml`.
   informative and immutable; report it that way.
 - **The input sanitizer is not an effective defence.** It repairs naive
   samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
-  MLP), about as often as a consistent attack.
+  MLP), more often than a consistent attack at small budgets (36.0% at
+  k=1.5). Its repair moves about a fifth of them outside the attacker's
+  budget; counting only those inside, 31.9% evade at k=1.5
+  (`defended.in_budget` in `attack_summary.json`).
 - **DRR is a secondary measure.** Report ASR before -> after first. DRR also
   counts changes in detection before the attack, so it can exceed 1 or go
   negative. Quote only the one-population DRR in `summary.json`; the `drr`

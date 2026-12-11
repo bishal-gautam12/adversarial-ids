@@ -208,13 +208,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.512,
-      "valid_attack_success": 0.4975288303130148,
+      "raw_attack_success": 0.3852,
+      "valid_attack_success": 0.3669686985172982,
       "n_detected": 4856,
-      "n_evaded": 2416,
+      "n_evaded": 1782,
       "asr_ci95": [
-        0.48347323107757234,
-        0.5115883363611688
+        0.35352242477691875,
+        0.3806252890086499
       ],
       "source": "attack_summary.json:results.FGSM_consistent_k1.5"
     },
@@ -244,13 +244,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.4618,
-      "valid_attack_success": 0.4462520593080725,
+      "raw_attack_success": 0.3778,
+      "valid_attack_success": 0.3597611202635914,
       "n_detected": 4856,
-      "n_evaded": 2167,
+      "n_evaded": 1747,
       "asr_ci95": [
-        0.43231821418355226,
-        0.4602708776090691
+        0.3463780661899317,
+        0.37336588595863207
       ],
       "source": "attack_summary.json:results.PGD_consistent_k1.5"
     },
@@ -280,13 +280,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.2616,
-      "valid_attack_success": 0.2397034596375618,
+      "raw_attack_success": 0.2196,
+      "valid_attack_success": 0.19645799011532125,
       "n_detected": 4856,
-      "n_evaded": 1164,
+      "n_evaded": 954,
       "asr_ci95": [
-        0.2279049008077688,
-        0.2519135360729724
+        0.18552455998566358,
+        0.2078713070730488
       ],
       "source": "attack_summary.json:results.JSMA_consistent_k1.5"
     },
@@ -316,13 +316,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.6334,
-      "valid_attack_success": 0.6229406919275123,
+      "raw_attack_success": 0.6042,
+      "valid_attack_success": 0.5928747940691927,
       "n_detected": 4856,
-      "n_evaded": 3025,
+      "n_evaded": 2879,
       "asr_ci95": [
-        0.6092170123985946,
-        0.63647000752403
+        0.5789881042069787,
+        0.6066146528869973
       ],
       "source": "attack_summary.json:results.FGSM_consistent_k2.0"
     },
@@ -352,13 +352,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.5696,
-      "valid_attack_success": 0.5580724876441515,
+      "raw_attack_success": 0.4928,
+      "valid_attack_success": 0.47899505766062606,
       "n_detected": 4856,
-      "n_evaded": 2710,
+      "n_evaded": 2326,
       "asr_ci95": [
-        0.5440639217981713,
-        0.57198924339141
+        0.46496633782863117,
+        0.4930569854006692
       ],
       "source": "attack_summary.json:results.PGD_consistent_k2.0"
     },
@@ -388,13 +388,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.328,
-      "valid_attack_success": 0.30807248764415157,
+      "raw_attack_success": 0.2868,
+      "valid_attack_success": 0.2656507413509061,
       "n_detected": 4856,
-      "n_evaded": 1496,
+      "n_evaded": 1290,
       "asr_ci95": [
-        0.2952425062897717,
-        0.3212058981191292
+        0.25341660185881815,
+        0.2782553769151403
       ],
       "source": "attack_summary.json:results.JSMA_consistent_k2.0"
     },
@@ -460,13 +460,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.7378,
-      "valid_attack_success": 0.7302306425041186,
+      "raw_attack_success": 0.727,
+      "valid_attack_success": 0.7189044481054365,
       "n_detected": 4856,
-      "n_evaded": 3546,
+      "n_evaded": 3491,
       "asr_ci95": [
-        0.717568565483016,
-        0.7425287348075944
+        0.7060913735934017,
+        0.7313714441247724
       ],
       "source": "attack_summary.json:results.PGD_consistent_k5.0"
     },
@@ -496,13 +496,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.3724,
-      "valid_attack_success": 0.35378912685337727,
+      "raw_attack_success": 0.37,
+      "valid_attack_success": 0.3513179571663921,
       "n_detected": 4856,
-      "n_evaded": 1718,
+      "n_evaded": 1706,
       "asr_ci95": [
-        0.3404609531614678,
-        0.3673484536307206
+        0.3380131613100624,
+        0.36485781292086716
       ],
       "source": "attack_summary.json:results.JSMA_consistent_k5.0"
     },
@@ -568,13 +568,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.8588,
-      "valid_attack_success": 0.8546128500823723,
+      "raw_attack_success": 0.8472,
+      "valid_attack_success": 0.842668863261944,
       "n_detected": 4856,
-      "n_evaded": 4150,
+      "n_evaded": 4092,
       "asr_ci95": [
-        0.844418137363532,
-        0.8642469351771038
+        0.8321572164359127,
+        0.8526387653919726
       ],
       "source": "attack_summary.json:results.PGD_consistent_k20.0"
     },
@@ -677,12 +677,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.004466098254161592,
+      "valid_attack_success": 0.004263093788063338,
       "n_detected": 4926,
-      "n_evaded": 22,
+      "n_evaded": 21,
       "asr_ci95": [
-        0.002951247407075179,
-        0.006753242895412432
+        0.0027900701230704184,
+        0.006508727631405102
       ],
       "source": "blackbox_summary.json:transfer.RandomForest_consistent_k1.5"
     },
@@ -695,12 +695,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.0038383838383838384,
+      "valid_attack_success": 0.0032323232323232323,
       "n_detected": 4950,
-      "n_evaded": 19,
+      "n_evaded": 16,
       "asr_ci95": [
-        0.002458719588554689,
-        0.005987573890025652
+        0.001990626206853449,
+        0.005244486034119295
       ],
       "source": "blackbox_summary.json:transfer.XGBoost_consistent_k1.5"
     },
@@ -713,12 +713,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.09314775160599571,
+      "valid_attack_success": 0.09186295503211991,
       "n_detected": 4670,
-      "n_evaded": 435,
+      "n_evaded": 429,
       "asr_ci95": [
-        0.0851429849200688,
-        0.10182133154285969
+        0.08391096492341024,
+        0.10048587043361171
       ],
       "source": "blackbox_summary.json:transfer.SVM_consistent_k1.5"
     },
@@ -785,12 +785,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.3865205034510759,
+      "valid_attack_success": 0.3976857490864799,
       "n_detected": 4926,
-      "n_evaded": 1904,
+      "n_evaded": 1959,
       "asr_ci95": [
-        0.37301531448083286,
-        0.40020255118040865
+        0.384103028475239,
+        0.4114279273266675
       ],
       "source": "blackbox_summary.json:transfer.RandomForest_consistent_k20.0"
     },
@@ -803,12 +803,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.013535353535353536,
+      "valid_attack_success": 0.01292929292929293,
       "n_detected": 4950,
-      "n_evaded": 67,
+      "n_evaded": 64,
       "asr_ci95": [
-        0.010672747540783204,
-        0.0171524457395187
+        0.010138500412033376,
+        0.016475511630660925
       ],
       "source": "blackbox_summary.json:transfer.XGBoost_consistent_k20.0"
     },
@@ -821,12 +821,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.2462526766595289,
+      "valid_attack_success": 0.2576017130620985,
       "n_detected": 4670,
-      "n_evaded": 1150,
+      "n_evaded": 1203,
       "asr_ci95": [
-        0.23410790197654677,
-        0.25881457960691134
+        0.2452618376455802,
+        0.27034006037338565
       ],
       "source": "blackbox_summary.json:transfer.SVM_consistent_k20.0"
     },
@@ -839,12 +839,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.020202020202020204,
+      "valid_attack_success": 0.015151515151515152,
       "n_detected": 198,
-      "n_evaded": 4,
+      "n_evaded": 3,
       "asr_ci95": [
-        0.007883407186424475,
-        0.05078437983072165
+        0.0051659353880439615,
+        0.04359309149244053
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_unseeded"
     },
@@ -857,12 +857,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.020202020202020204,
+      "valid_attack_success": 0.015151515151515152,
       "n_detected": 198,
-      "n_evaded": 4,
+      "n_evaded": 3,
       "asr_ci95": [
-        0.007883407186424475,
-        0.05078437983072165
+        0.0051659353880439615,
+        0.04359309149244053
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_seeded"
     },
@@ -875,12 +875,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.10050251256281408,
+      "valid_attack_success": 0.09547738693467336,
       "n_detected": 199,
-      "n_evaded": 20,
+      "n_evaded": 19,
       "asr_ci95": [
-        0.06600484373320106,
-        0.15013228001261839
+        0.06197689352509503,
+        0.14430031982759
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_unseeded"
     },
@@ -893,12 +893,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.11557788944723618,
+      "valid_attack_success": 0.11055276381909548,
       "n_detected": 199,
-      "n_evaded": 23,
+      "n_evaded": 22,
       "asr_ci95": [
-        0.07826094530558433,
-        0.1674559096196381
+        0.07414855933400147,
+        0.16170838519808664
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_seeded"
     },
@@ -947,12 +947,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.0,
+      "valid_attack_success": 0.005050505050505051,
       "n_detected": 198,
-      "n_evaded": 0,
+      "n_evaded": 1,
       "asr_ci95": [
-        0.0,
-        0.01903274647049964
+        0.0008920722330250878,
+        0.02804943437413617
       ],
       "source": "blackbox_summary.json:query_based.ZOO_RandomForest"
     },
@@ -965,12 +965,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.005025125628140704,
+      "valid_attack_success": 0.0,
       "n_detected": 199,
-      "n_evaded": 1,
+      "n_evaded": 0,
       "asr_ci95": [
-        0.0008875866694877336,
-        0.02791123960677907
+        0.0,
+        0.018938915883132453
       ],
       "source": "blackbox_summary.json:query_based.ZOO_XGBoost"
     },
@@ -1863,7 +1863,7 @@
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-10T08:47:08Z",
+    "generated_utc": "2026-12-11T14:49:00Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."
@@ -1897,14 +1897,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2167,
-        "asr": 0.4462520593080725,
+        "n_evaded": 1747,
+        "asr": 0.3597611202635914,
         "asr_ci95": [
-          0.43231821418355226,
-          0.4602708776090691
+          0.3463780661899317,
+          0.37336588595863207
         ],
-        "asr_memorised": 0.552113855169527,
-        "asr_novel": 0.34373733279286584,
+        "asr_memorised": 0.4252825449979071,
+        "asr_novel": 0.2963113092825294,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -1934,8 +1934,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6666666666666666,
-            "evaded": 366,
+            "asr": 0.5428051001821493,
+            "evaded": 298,
             "detected": 549
           },
           "FTP-Patator": {
@@ -1944,13 +1944,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.5733041575492341,
-            "evaded": 262,
+            "asr": 0.26258205689277897,
+            "evaded": 120,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.4050179211469534,
-            "evaded": 226,
+            "asr": 0.02867383512544803,
+            "evaded": 16,
             "detected": 558
           },
           "SSH-Patator": {
@@ -1973,14 +1973,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2122,
-        "asr": 0.4369851729818781,
+        "n_evaded": 1700,
+        "asr": 0.3500823723228995,
         "asr_ci95": [
-          0.42308926130555463,
-          0.45098070838234633
+          0.3367894130852124,
+          0.36361234486508787
         ],
-        "asr_memorised": 0.5479280033486814,
-        "asr_novel": 0.32955006080259425,
+        "asr_memorised": 0.4202595228128924,
+        "asr_novel": 0.2821240372922578,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2010,8 +2010,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.5774134790528234,
-            "evaded": 317,
+            "asr": 0.453551912568306,
+            "evaded": 249,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2020,13 +2020,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.5886214442013129,
-            "evaded": 269,
+            "asr": 0.2735229759299781,
+            "evaded": 125,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.4050179211469534,
-            "evaded": 226,
+            "asr": 0.02867383512544803,
+            "evaded": 16,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2049,14 +2049,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1541,
-        "asr": 0.31733937397034595,
+        "n_evaded": 1281,
+        "asr": 0.26379736408566723,
         "asr_ci95": [
-          0.30439689119095276,
-          0.33057063532266856
+          0.25159245310127426,
+          0.2763757012517401
         ],
-        "asr_memorised": 0.3830054416073671,
-        "asr_novel": 0.25374949331171465,
+        "asr_memorised": 0.3428212641272499,
+        "asr_novel": 0.18727199027158492,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2086,8 +2086,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.39526411657559196,
-            "evaded": 217,
+            "asr": 0.018214936247723135,
+            "evaded": 10,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2096,13 +2096,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.21444201312910285,
-            "evaded": 98,
+            "asr": 0.12910284463894967,
+            "evaded": 59,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.02867383512544803,
-            "evaded": 16,
+            "asr": 0.0035842293906810036,
+            "evaded": 2,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2125,14 +2125,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2710,
-        "asr": 0.5580724876441515,
+        "n_evaded": 2326,
+        "asr": 0.47899505766062606,
         "asr_ci95": [
-          0.5440639217981713,
-          0.57198924339141
+          0.46496633782863117,
+          0.4930569854006692
         ],
-        "asr_memorised": 0.7057346169945584,
-        "asr_novel": 0.4150790433725172,
+        "asr_memorised": 0.5776475512766848,
+        "asr_novel": 0.38346169436562627,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2162,8 +2162,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.8324225865209471,
-            "evaded": 457,
+            "asr": 0.8123861566484517,
+            "evaded": 446,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2172,13 +2172,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8161925601750547,
-            "evaded": 373,
+            "asr": 0.5601750547045952,
+            "evaded": 256,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7885304659498208,
-            "evaded": 440,
+            "asr": 0.32974910394265233,
+            "evaded": 184,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2201,14 +2201,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2677,
-        "asr": 0.5512767710049423,
+        "n_evaded": 2291,
+        "asr": 0.4717874794069193,
         "asr_ci95": [
-          0.5372525744291902,
-          0.5652199012169296
+          0.4577744351071808,
+          0.48584512648511474
         ],
-        "asr_memorised": 0.6998744244453746,
-        "asr_novel": 0.40737738143494123,
+        "asr_memorised": 0.5709501883633319,
+        "asr_novel": 0.3757600324280503,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2238,8 +2238,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.7959927140255009,
-            "evaded": 437,
+            "asr": 0.7723132969034608,
+            "evaded": 424,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2248,13 +2248,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8293216630196937,
-            "evaded": 379,
+            "asr": 0.5733041575492341,
+            "evaded": 262,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7885304659498208,
-            "evaded": 440,
+            "asr": 0.32974910394265233,
+            "evaded": 184,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2277,14 +2277,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1806,
-        "asr": 0.37191103789126856,
+        "n_evaded": 1548,
+        "asr": 0.3187808896210873,
         "asr_ci95": [
-          0.3584232992799725,
-          0.38560127962811375
+          0.3058214477523387,
+          0.3320268310886835
         ],
-        "asr_memorised": 0.46211804102134785,
-        "asr_novel": 0.28455614106201865,
+        "asr_memorised": 0.37505232314776055,
+        "asr_novel": 0.26428860964734496,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2314,8 +2314,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.5664845173041895,
-            "evaded": 311,
+            "asr": 0.4444444444444444,
+            "evaded": 244,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2324,13 +2324,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.45295404814004375,
-            "evaded": 207,
+            "asr": 0.13566739606126915,
+            "evaded": 62,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.1111111111111111,
-            "evaded": 62,
+            "asr": 0.02867383512544803,
+            "evaded": 16,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2353,14 +2353,14 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3546,
-        "asr": 0.7302306425041186,
+        "n_evaded": 3491,
+        "asr": 0.7189044481054365,
         "asr_ci95": [
-          0.717568565483016,
-          0.7425287348075944
+          0.7060913735934017,
+          0.7313714441247724
         ],
-        "asr_memorised": 0.833821682712432,
-        "asr_novel": 0.6299148763680583,
+        "asr_memorised": 0.8116366680619506,
+        "asr_novel": 0.6291041751114714,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2380,13 +2380,13 @@
             "detected": 563
           },
           "DoS Hulk": {
-            "asr": 0.5380530973451327,
-            "evaded": 304,
+            "asr": 0.536283185840708,
+            "evaded": 303,
             "detected": 565
           },
           "DoS Slowhttptest": {
-            "asr": 0.8923076923076924,
-            "evaded": 290,
+            "asr": 0.8892307692307693,
+            "evaded": 289,
             "detected": 325
           },
           "DoS Slowloris": {
@@ -2400,13 +2400,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8205689277899344,
-            "evaded": 375,
+            "asr": 0.7067833698030634,
+            "evaded": 323,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.8369175627240143,
-            "evaded": 467,
+            "asr": 0.8351254480286738,
+            "evaded": 466,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2429,14 +2429,14 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3420,
-        "asr": 0.7042833607907742,
+        "n_evaded": 3369,
+        "asr": 0.6937808896210873,
         "asr_ci95": [
-          0.6912899781848642,
-          0.7169537802125289
+          0.6806677797756953,
+          0.706587640236348
         ],
-        "asr_memorised": 0.8158225198827962,
-        "asr_novel": 0.5962707742197001,
+        "asr_memorised": 0.7948932607785685,
+        "asr_novel": 0.5958654235914066,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2476,13 +2476,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8336980306345733,
-            "evaded": 381,
+            "asr": 0.7242888402625821,
+            "evaded": 331,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.8369175627240143,
-            "evaded": 467,
+            "asr": 0.8351254480286738,
+            "evaded": 466,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2505,14 +2505,14 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2020,
-        "asr": 0.4159802306425041,
+        "n_evaded": 1938,
+        "asr": 0.39909390444810544,
         "asr_ci95": [
-          0.40218866034335954,
-          0.4299046325738417
+          0.38540496167378485,
+          0.412942375408148
         ],
-        "asr_memorised": 0.4989535370447886,
-        "asr_novel": 0.33563032022699635,
+        "asr_memorised": 0.46630389284219337,
+        "asr_novel": 0.33400891771382246,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2552,13 +2552,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.5667396061269147,
-            "evaded": 259,
+            "asr": 0.40919037199124725,
+            "evaded": 187,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.21505376344086022,
-            "evaded": 120,
+            "asr": 0.1971326164874552,
+            "evaded": 110,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2581,14 +2581,14 @@
         "budget_k": 20.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 4150,
-        "asr": 0.8546128500823723,
+        "n_evaded": 4092,
+        "asr": 0.842668863261944,
         "asr_ci95": [
-          0.844418137363532,
-          0.8642469351771038
+          0.8321572164359127,
+          0.8526387653919726
         ],
-        "asr_memorised": 0.8794474675596484,
-        "asr_novel": 0.8305634373733279,
+        "asr_memorised": 0.8560066973629133,
+        "asr_novel": 0.8297527361167409,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2628,13 +2628,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8205689277899344,
-            "evaded": 375,
+            "asr": 0.6914660831509847,
+            "evaded": 316,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7992831541218638,
-            "evaded": 446,
+            "asr": 0.8010752688172043,
+            "evaded": 447,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2657,14 +2657,14 @@
         "budget_k": 20.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 4017,
-        "asr": 0.8272240527182867,
+        "n_evaded": 3964,
+        "asr": 0.8163097199341022,
         "asr_ci95": [
-          0.816333099723303,
-          0.8375976785967146
+          0.8051696285372523,
+          0.8269497393038725
         ],
-        "asr_memorised": 0.8635412306404353,
-        "asr_novel": 0.792055127685448,
+        "asr_memorised": 0.8417748011720385,
+        "asr_novel": 0.7916497770571544,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2704,13 +2704,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8315098468271335,
-            "evaded": 380,
+            "asr": 0.7133479212253829,
+            "evaded": 326,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7992831541218638,
-            "evaded": 446,
+            "asr": 0.8010752688172043,
+            "evaded": 447,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2733,14 +2733,14 @@
         "budget_k": 20.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2759,
-        "asr": 0.568163097199341,
+        "n_evaded": 2697,
+        "asr": 0.5553953871499177,
         "asr_ci95": [
-          0.5541826301660351,
-          0.582035801315353
+          0.5413803482994949,
+          0.5693228482820564
         ],
-        "asr_memorised": 0.6052741732942654,
-        "asr_novel": 0.5322253749493312,
+        "asr_memorised": 0.5805776475512767,
+        "asr_novel": 0.5310093230644507,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2780,8 +2780,8 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.6083150984682714,
-            "evaded": 278,
+            "asr": 0.4726477024070022,
+            "evaded": 216,
             "detected": 457
           },
           "Portscan": {
@@ -2809,14 +2809,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2416,
-        "asr": 0.4975288303130148,
+        "n_evaded": 1782,
+        "asr": 0.3669686985172982,
         "asr_ci95": [
-          0.48347323107757234,
-          0.5115883363611688
+          0.35352242477691875,
+          0.3806252890086499
         ],
-        "asr_memorised": 0.6375052323147761,
-        "asr_novel": 0.36197811106607214,
+        "asr_memorised": 0.4277940560904144,
+        "asr_novel": 0.3080664775030401,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2846,8 +2846,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6648451730418944,
-            "evaded": 365,
+            "asr": 0.581056466302368,
+            "evaded": 319,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2856,13 +2856,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.811816192560175,
-            "evaded": 371,
+            "asr": 0.26914660831509846,
+            "evaded": 123,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.6272401433691757,
-            "evaded": 350,
+            "asr": 0.017921146953405017,
+            "evaded": 10,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2885,14 +2885,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2422,
-        "asr": 0.49876441515650743,
+        "n_evaded": 1788,
+        "asr": 0.36820428336079075,
         "asr_ci95": [
-          0.48470771054966794,
-          0.5128230731697027
+          0.3547475002695575,
+          0.3818694297966405
         ],
-        "asr_memorised": 0.6375052323147761,
-        "asr_novel": 0.36441021483583297,
+        "asr_memorised": 0.4277940560904144,
+        "asr_novel": 0.310498581272801,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2922,8 +2922,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6648451730418944,
-            "evaded": 365,
+            "asr": 0.581056466302368,
+            "evaded": 319,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2932,13 +2932,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8161925601750547,
-            "evaded": 373,
+            "asr": 0.2735229759299781,
+            "evaded": 125,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.6272401433691757,
-            "evaded": 350,
+            "asr": 0.017921146953405017,
+            "evaded": 10,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2961,14 +2961,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1371,
-        "asr": 0.282331136738056,
+        "n_evaded": 1141,
+        "asr": 0.2349670510708402,
         "asr_ci95": [
-          0.26984632142780934,
-          0.2951600771346458
+          0.22325437508262502,
+          0.2470987327223701
         ],
-        "asr_memorised": 0.31854332356634574,
-        "asr_novel": 0.24726388325901905,
+        "asr_memorised": 0.28756802009208876,
+        "asr_novel": 0.18402918524523712,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2998,8 +2998,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.43169398907103823,
-            "evaded": 237,
+            "asr": 0.056466302367941715,
+            "evaded": 31,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3008,13 +3008,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.17067833698030635,
-            "evaded": 78,
+            "asr": 0.14660831509846828,
+            "evaded": 67,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.023297491039426525,
-            "evaded": 13,
+            "asr": 0.0,
+            "evaded": 0,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3037,14 +3037,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3025,
-        "asr": 0.6229406919275123,
+        "n_evaded": 2879,
+        "asr": 0.5928747940691927,
         "asr_ci95": [
-          0.6092170123985946,
-          0.63647000752403
+          0.5789881042069787,
+          0.6066146528869973
         ],
-        "asr_memorised": 0.806613645876936,
-        "asr_novel": 0.4450749898662343,
+        "asr_memorised": 0.7563834240267895,
+        "asr_novel": 0.43453587353060397,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -3074,8 +3074,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.9234972677595629,
-            "evaded": 507,
+            "asr": 0.9216757741347905,
+            "evaded": 506,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3084,13 +3084,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.962800875273523,
-            "evaded": 440,
+            "asr": 0.7089715536105032,
+            "evaded": 324,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.9874551971326165,
-            "evaded": 551,
+            "asr": 0.9354838709677419,
+            "evaded": 522,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3113,14 +3113,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3014,
-        "asr": 0.6206754530477759,
+        "n_evaded": 2868,
+        "asr": 0.5906095551894563,
         "asr_ci95": [
-          0.606937579688341,
-          0.6342225437197964
+          0.5767127778680683,
+          0.6043630827114206
         ],
-        "asr_memorised": 0.8057764755127669,
-        "asr_novel": 0.441426834211593,
+        "asr_memorised": 0.7555462536626203,
+        "asr_novel": 0.4308877178759627,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -3150,8 +3150,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.9234972677595629,
-            "evaded": 507,
+            "asr": 0.9216757741347905,
+            "evaded": 506,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3160,13 +3160,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.9649890590809628,
-            "evaded": 441,
+            "asr": 0.7111597374179431,
+            "evaded": 325,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.9874551971326165,
-            "evaded": 551,
+            "asr": 0.9354838709677419,
+            "evaded": 522,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3189,14 +3189,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1674,
-        "asr": 0.3447281713344316,
+        "n_evaded": 1513,
+        "asr": 0.31157331136738053,
         "asr_ci95": [
-          0.331487648771397,
-          0.35821417196284255
+          0.2987001174287442,
+          0.3247443997752733
         ],
-        "asr_memorised": 0.4077019673503558,
-        "asr_novel": 0.2837454398054317,
+        "asr_memorised": 0.35412306404353283,
+        "asr_novel": 0.27036886907174706,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -3226,8 +3226,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6120218579234973,
-            "evaded": 336,
+            "asr": 0.4918032786885246,
+            "evaded": 270,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3236,13 +3236,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.3063457330415755,
-            "evaded": 140,
+            "asr": 0.175054704595186,
+            "evaded": 80,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.08602150537634409,
-            "evaded": 48,
+            "asr": 0.023297491039426525,
+            "evaded": 13,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3417,13 +3417,13 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1951,
-        "asr": 0.40177100494233936,
+        "n_evaded": 1942,
+        "asr": 0.3999176276771005,
         "asr_ci95": [
-          0.3880646634583197,
-          0.41563264223164353
+          0.38622328587323945,
+          0.4137701953957797
         ],
-        "asr_memorised": 0.45207199665131853,
+        "asr_memorised": 0.44830473001255755,
         "asr_novel": 0.3530603972436157,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
@@ -3469,8 +3469,8 @@
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.1935483870967742,
-            "evaded": 108,
+            "asr": 0.1774193548387097,
+            "evaded": 99,
             "detected": 558
           },
           "SSH-Patator": {

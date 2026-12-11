@@ -173,10 +173,10 @@ def run_one(attack_name, mode, x0, y0, f0, n0, thr, k=None, **kw):
         raise ValueError(attack_name)
 
     r = A.evaluate_attack(mlp, adv, x0, y0, s, B, space, f0, n0, thr, budget=budget)
-    # The defended count validates the SANITIZED flow, which the defender
-    # produced, so the attacker's budget is not applied to it; the flow the
-    # attacker sent is inside the budget by construction (make_projector).
-    d = A.evaluate_with_defense(mlp, adv, x0, y0, s, B, space)
+    # The defended ASR counts every valid SANITIZED flow: the defender's
+    # repair produced it, so the attacker's budget does not limit it. The
+    # flows still inside the budget are counted separately ("in_budget").
+    d = A.evaluate_with_defense(mlp, adv, x0, y0, s, B, space, budget=budget)
 
     r["defended"] = d
     r["flow_iat_order"] = float(flow_iat_order(adv).mean()) if HAS_IAT else None
