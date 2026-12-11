@@ -101,18 +101,18 @@
   },
   "query_based": {
     "HopSkipJump_RandomForest_unseeded": {
-      "asr": 0.05172413793103448,
-      "evaded": 9,
+      "asr": 0.05747126436781609,
+      "evaded": 10,
       "denominator": 174,
-      "seconds": 1214.8,
-      "queries": 24741,
+      "seconds": 755.7,
+      "queries": 25312,
       "valid_fraction": 1.0,
-      "frac_moved": 0.07,
+      "frac_moved": 0.08,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Analysis": {
-          "asr": 0.058823529411764705,
-          "evaded": 1,
+          "asr": 0.0,
+          "evaded": 0,
           "denominator": 17,
           "n": 30
         },
@@ -147,8 +147,8 @@
           "n": 22
         },
         "Reconnaissance": {
-          "asr": 0.19230769230769232,
-          "evaded": 5,
+          "asr": 0.2692307692307692,
+          "evaded": 7,
           "denominator": 26,
           "n": 26
         },
@@ -167,18 +167,18 @@
       }
     },
     "HopSkipJump_RandomForest_seeded": {
-      "asr": 0.06896551724137931,
-      "evaded": 12,
+      "asr": 0.08045977011494253,
+      "evaded": 14,
       "denominator": 174,
-      "seconds": 834.2,
-      "queries": 25858,
+      "seconds": 1090.2,
+      "queries": 26559,
       "valid_fraction": 1.0,
-      "frac_moved": 0.09,
+      "frac_moved": 0.1,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Analysis": {
-          "asr": 0.0,
-          "evaded": 0,
+          "asr": 0.058823529411764705,
+          "evaded": 1,
           "denominator": 17,
           "n": 30
         },
@@ -213,8 +213,8 @@
           "n": 22
         },
         "Reconnaissance": {
-          "asr": 0.23076923076923078,
-          "evaded": 6,
+          "asr": 0.2692307692307692,
+          "evaded": 7,
           "denominator": 26,
           "n": 26
         },
@@ -236,10 +236,10 @@
       "asr": 0.010309278350515464,
       "evaded": 2,
       "denominator": 194,
-      "seconds": 41.4,
-      "queries": 22183,
+      "seconds": 69.4,
+      "queries": 22465,
       "valid_fraction": 1.0,
-      "frac_moved": 0.02,
+      "frac_moved": 0.025,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Analysis": {
@@ -302,10 +302,10 @@
       "asr": 0.010309278350515464,
       "evaded": 2,
       "denominator": 194,
-      "seconds": 40.8,
-      "queries": 22390,
+      "seconds": 68.4,
+      "queries": 22653,
       "valid_fraction": 1.0,
-      "frac_moved": 0.02,
+      "frac_moved": 0.025,
       "median_max_rel_change": 0.0,
       "per_family": {
         "Analysis": {
@@ -368,7 +368,7 @@
       "asr": 0.0,
       "evaded": 0,
       "denominator": 200,
-      "seconds": 68.7,
+      "seconds": 51.8,
       "queries": 21200,
       "valid_fraction": 1.0,
       "frac_moved": 0.0,
@@ -434,7 +434,7 @@
       "asr": 0.0,
       "evaded": 0,
       "denominator": 200,
-      "seconds": 84.7,
+      "seconds": 51.4,
       "queries": 21400,
       "valid_fraction": 1.0,
       "frac_moved": 0.0,
@@ -497,26 +497,26 @@
       }
     },
     "ZOO_RandomForest": {
-      "asr": 0.05172413793103448,
-      "evaded": 9,
+      "asr": 0.04597701149425287,
+      "evaded": 8,
       "denominator": 174,
-      "seconds": 1657.3,
-      "queries": 28786,
+      "seconds": 2013.5,
+      "queries": 28984,
       "valid_fraction": 1.0
     },
     "ZOO_XGBoost": {
       "asr": 0.0,
       "evaded": 0,
       "denominator": 194,
-      "seconds": 78.7,
-      "queries": 27499,
+      "seconds": 130.2,
+      "queries": 27400,
       "valid_fraction": 1.0
     },
     "ZOO_SVM": {
       "asr": 0.0,
       "evaded": 0,
       "denominator": 200,
-      "seconds": 95.0,
+      "seconds": 134.2,
       "queries": 27400,
       "valid_fraction": 1.0
     }

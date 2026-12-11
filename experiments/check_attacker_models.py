@@ -51,10 +51,13 @@ The candidate TTLs are the sttl values of the training data except 0, which
 no IP packet arrives with. dttl, set by the destination, stays frozen. The
 rule's agreement with the test set is recorded as a check.
 
-A success must be valid (C.validate against the flow with its new TTL) and,
-for increase-only, no Tier A feature may end below its original value after
-the projection (its repair step can lower one). ASR uses the project-wide
-definition (valid evasions / flows detected before the attack).
+A success must be valid and inside the two-sided budget (C.validate with
+budget=, against the flow with its new TTL) and, for increase-only, no Tier A
+feature may end below its original value. The projector keeps both: when its
+repair step moves a feature outside the attacker's budget (or below the
+original, for increase-only), make_projector pulls the flow back inside, so
+the realised checks are guards. ASR uses the project-wide definition (valid
+evasions / flows detected before the attack).
 
 RUNNING
 -------
@@ -197,18 +200,26 @@ def load(name, variant):
 # ---------------------------------------------------------------------------
 # Attacker models
 # ---------------------------------------------------------------------------
-class IncreaseOnly:
+class IncreaseOnly(C.RelativeBudget):
     """No Tier A feature below its original value; with k, also at most k
-    times it (plus RelativeBudget's one-unit slack)."""
+    times it (plus RelativeBudget's one-unit slack). A RelativeBudget, so the
+    projector's within() check follows this clamp."""
 
     def __init__(self, k):
-        self.rel = C.RelativeBudget(s, k=k) if k else None
+        super().__init__(s, k=k if k else 1.0)
+        self.limited = bool(k)
 
     def clamp(self, x_adv, x_orig, bounds):
-        out = (self.rel.clamp(x_adv, x_orig, bounds) if self.rel
+        out = (super().clamp(x_adv, x_orig, bounds) if self.limited
                else np.array(x_adv, dtype=np.float64, copy=True))
         out[:, ACOLS] = np.maximum(out[:, ACOLS], np.asarray(x_orig, dtype=np.float64)[:, ACOLS])
         return out
+
+
+def two_sided(k):
+    """The magnitude budget every success is validated against (the
+    direction rule of increase-only is checked separately)."""
+    return C.RelativeBudget(s, k=k) if k else None
 
 
 _PROJ = {}
@@ -458,7 +469,7 @@ for attack in ("PGD", "FGSM"):
                 adv = A.pgd(mlp, x0, y0, proj, eps=EPS, steps=STEPS, seed=SEED)
             else:
                 adv = A.fgsm(mlp, x0, y0, proj, eps=EPS)
-            valid, _ = C.validate(space.to_raw(adv), space.to_raw(x0), s, B)
+            valid, _ = C.validate(space.to_raw(adv), space.to_raw(x0), s, B, budget=two_sided(k))
             dir_ok = direction_ok(adv, x0)
             ok = valid & (dir_ok if d == "increase" else True)
             ev = (mlp.predict(adv) != y0) & ok
@@ -503,7 +514,8 @@ for name in MODELS:
                 if not len(rows):
                     continue
                 cand = projector(K_EVAL[0], "both")(xv[a][rows], xv[a][rows])   # Tier A unchanged
-                valid, _ = C.validate(space.to_raw(cand), space.to_raw(xv[a][rows]), s, B)
+                valid, _ = C.validate(space.to_raw(cand), space.to_raw(xv[a][rows]), s, B,
+                                      budget=two_sided(K_EVAL[0]))
                 hit_rows = rows[valid & (w.predict(cand) != yq[rows]) & det[rows]]
                 ev_t0[hit_rows] = True
                 if len(hit_rows):
@@ -522,7 +534,7 @@ for name in MODELS:
                 t = time.time()
                 proj = projector(k, d)
                 found, best = find_evasions(w, xq, yq, proj, N_DRAWS, SEED, increase=(d == "increase"))
-                valid, _ = C.validate(space.to_raw(best), space.to_raw(xq), s, B)
+                valid, _ = C.validate(space.to_raw(best), space.to_raw(xq), s, B, budget=two_sided(k))
                 ev_r = found & valid & (w.predict(best) != yq)
                 r = c[f"random_{d}_k{k}"] = summarise(ev_r, det, fq)
                 r["found_valid"] = float(valid[found].mean()) if found.any() else None
@@ -530,14 +542,14 @@ for name in MODELS:
                 ev_p = None
                 if name == "MLP":
                     adv = A.pgd(w, xq, yq, proj, eps=EPS, steps=STEPS, seed=SEED)
-                    valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B)
+                    valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B, budget=two_sided(k))
                     ev_p = valid & (w.predict(adv) != yq) & (direction_ok(adv, xq) if d == "increase" else True)
                     r = c[f"pgd_{d}_k{k}"] = summarise(ev_p, det, fq)
                     line += f"  pgd {pct(r)} ({r['evaded']})"
                 if variant == "original":
                     f_t, b_t, r_t, u_t = find_evasions_ttl(w, xq, yq, proj, N_DRAWS, SEED + 1, allowed, xv,
                                                            d == "increase")
-                    v_t, _ = C.validate(space.to_raw(b_t), space.to_raw(r_t), s, B)
+                    v_t, _ = C.validate(space.to_raw(b_t), space.to_raw(r_t), s, B, budget=two_sided(k))
                     ev_tr = f_t & v_t & (w.predict(b_t) != yq)
                     union = ev_r | ev_t0 | ev_tr
                     r = c[f"ttl+random_{d}_k{k}"] = summarise(union, det, fq)
@@ -558,7 +570,8 @@ for name in MODELS:
                                 continue
                             base = xv[a][rows]
                             adv = A.pgd(w, base, yq[rows], proj, eps=EPS, steps=STEPS, seed=SEED)
-                            valid, _ = C.validate(space.to_raw(adv), space.to_raw(base), s, B)
+                            valid, _ = C.validate(space.to_raw(adv), space.to_raw(base), s, B,
+                                                  budget=two_sided(k))
                             ok = valid & (w.predict(adv) != yq[rows]) & det[rows]
                             if d == "increase":
                                 ok &= direction_ok(adv, xq[rows])

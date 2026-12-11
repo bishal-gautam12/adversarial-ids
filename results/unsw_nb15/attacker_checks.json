@@ -244,7 +244,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 0.0,
-   "seconds": 2.7
+   "seconds": 4.4
   },
   "PGD_increase_k1.5": {
    "asr": 0.0,
@@ -304,7 +304,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 1.0,
-   "seconds": 2.7
+   "seconds": 3.2
   },
   "PGD_both_k2.0": {
    "asr": 0.0,
@@ -364,7 +364,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 0.0,
-   "seconds": 2.7
+   "seconds": 4.0
   },
   "PGD_increase_k2.0": {
    "asr": 0.0,
@@ -424,7 +424,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 1.0,
-   "seconds": 2.8
+   "seconds": 3.4
   },
   "PGD_both_k5.0": {
    "asr": 0.0002738975623116954,
@@ -484,7 +484,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 0.0,
-   "seconds": 2.9
+   "seconds": 3.1
   },
   "PGD_increase_k5.0": {
    "asr": 0.0002738975623116954,
@@ -544,7 +544,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 1.0,
-   "seconds": 2.7
+   "seconds": 3.1
   },
   "PGD_both_k20.0": {
    "asr": 0.007395234182415777,
@@ -604,7 +604,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 0.0,
-   "seconds": 2.6
+   "seconds": 3.0
   },
   "PGD_increase_k20.0": {
    "asr": 0.007121336620104081,
@@ -664,7 +664,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 1.0,
-   "seconds": 2.7
+   "seconds": 3.5
   },
   "PGD_both_kNone": {
    "asr": 0.3998904409750753,
@@ -724,7 +724,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 0.0,
-   "seconds": 1.9
+   "seconds": 2.5
   },
   "PGD_increase_kNone": {
    "asr": 0.41002465078060807,
@@ -784,7 +784,7 @@
    },
    "valid_fraction": 1.0,
    "direction_ok_fraction": 1.0,
-   "seconds": 2.6
+   "seconds": 3.2
   },
   "FGSM_both_k1.5": {
    "asr": 0.0,

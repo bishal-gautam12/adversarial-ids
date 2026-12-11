@@ -136,15 +136,7 @@
   },
   "importance": "RandomForest: mean decrease in impurity; XGBoost: gain (both normalised to 1)",
   "per_family_attack_counts": "[evaded, detected before the attack] per attack category",
-  "fit_seconds": {
-   "XGBoost_full": 36.4,
-   "RandomForest_no_ttl": 313.7,
-   "XGBoost_no_ttl": 50.1,
-   "MLP_no_ttl": 602.4,
-   "RandomForest_no_ttl_tcp": 171.6,
-   "XGBoost_no_ttl_tcp": 24.4,
-   "MLP_no_ttl_tcp": 479.3
-  }
+  "fit_seconds": {}
  },
  "checks": {
   "transfer_set_valid": true,
@@ -428,12 +420,12 @@
      "found_valid": 1.0
     },
     "transfer_k1.5": {
-     "asr": 0.08624929071306979,
-     "evaded": 1368,
+     "asr": 0.08637538616732866,
+     "evaded": 1370,
      "denominator": 15861,
      "ci95": [
-      0.08197985510686516,
-      0.0907191020639395
+      0.08210303097365712,
+      0.09084805603877169
      ],
      "per_family": {
       "Analysis": [
@@ -453,7 +445,7 @@
        6041
       ],
       "Fuzzers": [
-       949,
+       951,
        2319
       ],
       "Generic": [
@@ -748,12 +740,12 @@
      "found_valid": 1.0
     },
     "transfer_k1.5": {
-     "asr": 0.35199444584700834,
-     "evaded": 5577,
+     "asr": 0.3520575612219137,
+     "evaded": 5578,
      "denominator": 15844,
      "ci95": [
-      0.344594426688693,
-      0.3594662196519419
+      0.34465722238482466,
+      0.3595296241066245
      ],
      "per_family": {
       "Analysis": [
@@ -773,7 +765,7 @@
        6032
       ],
       "Fuzzers": [
-       1269,
+       1270,
        2311
       ],
       "Generic": [
@@ -1068,12 +1060,12 @@
      "found_valid": 1.0
     },
     "transfer_k1.5": {
-     "asr": 0.3537723946505173,
-     "evaded": 5608,
+     "asr": 0.3538354781731012,
+     "evaded": 5609,
      "denominator": 15852,
      "ci95": [
-      0.3463652850078223,
-      0.3612503612029723
+      0.34642805309561653,
+      0.36131372959222263
      ],
      "per_family": {
       "Analysis": [
@@ -1093,7 +1085,7 @@
        6042
       ],
       "Fuzzers": [
-       1255,
+       1256,
        2309
       ],
       "Generic": [

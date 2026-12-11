@@ -342,7 +342,8 @@ x_t, y_t, f_t = Xte[att], yte[att], fam[att]
 t = time.time()
 adv_t = A.pgd(load("MLP", "original")[0], x_t, y_t, projectors[K_TRANSFER],
               eps=PGD_EPS, steps=PGD_STEPS, seed=EVAL_SEED)
-valid_t, rep_t = C.validate(space.to_raw(adv_t), space.to_raw(x_t), s, B)
+valid_t, rep_t = C.validate(space.to_raw(adv_t), space.to_raw(x_t), s, B,
+                            budget=C.RelativeBudget(s, k=K_TRANSFER))
 print(f"{stamp()}  transfer set: PGD on the saved MLP, k={K_TRANSFER}, {len(att):,} attack flows, "
       f"valid {valid_t.mean():.4f} [{time.time() - t:.0f}s]", flush=True)
 
@@ -376,7 +377,7 @@ for name in MODELS:
             for k in K_EVAL:
                 t = time.time()
                 found, evas = find_evasions(w, xq, yq, projectors[k], N_DRAWS, EVAL_SEED)
-                valid, _ = C.validate(space.to_raw(evas), space.to_raw(xq), s, B)
+                valid, _ = C.validate(space.to_raw(evas), space.to_raw(xq), s, B, budget=C.RelativeBudget(s, k=k))
                 r = c[f"random_k{k}"] = asr(w, evas, xq, yq, valid & found, fq)
                 r["found_valid"] = float(valid[found].mean()) if found.any() else None
                 print(f"{stamp()}    random k={k:<5} ASR {100 * r['asr']:5.1f}% "
@@ -390,16 +391,17 @@ for name in MODELS:
                 t = time.time()
                 proj = projectors[k]
                 raw_base = space.to_raw(proj(xq, xq))
+                budget = C.RelativeBudget(s, k=k)
                 adv = A.pgd(w, xq, yq, proj, eps=PGD_EPS, steps=PGD_STEPS, seed=EVAL_SEED)
-                valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B)
+                valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B, budget=budget)
                 r = c[f"pgd_k{k}"] = asr(w, adv, xq, yq, valid, fq)
                 rel = np.abs(space.to_raw(adv) - raw_base) / np.maximum(np.abs(raw_base), 1e-9)
                 r["moved"] = float((rel > 0.01).any(axis=1).mean())
                 adv = A.jsma(w, xq, yq, proj, s, theta=0.1, max_features=6)
-                valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B)
+                valid, _ = C.validate(space.to_raw(adv), space.to_raw(xq), s, B, budget=budget)
                 c[f"jsma_k{k}"] = asr(w, adv, xq, yq, valid, fq)
                 found, evas = find_evasions(w, xq, yq, proj, N_DRAWS, EVAL_SEED)
-                valid, _ = C.validate(space.to_raw(evas), space.to_raw(xq), s, B)
+                valid, _ = C.validate(space.to_raw(evas), space.to_raw(xq), s, B, budget=budget)
                 r = c[f"random_k{k}"] = asr(w, evas, xq, yq, valid & found, fq)
                 r["found_valid"] = float(valid[found].mean()) if found.any() else None
                 print(f"{stamp()}    k={k:<5} " + "   ".join(

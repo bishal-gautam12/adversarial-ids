@@ -115,7 +115,7 @@
      "rate": 0.0
     }
    },
-   "seconds": 16.1
+   "seconds": 17.1
   },
   "RandomForest": {
    "oracle_asr": 0.43103448275862066,
@@ -188,7 +188,7 @@
      "rate": 0.16666666666666666
     }
    },
-   "seconds": 155.7
+   "seconds": 250.9
   },
   "XGBoost": {
    "oracle_asr": 0.08762886597938144,
@@ -261,7 +261,7 @@
      "rate": 0.0
     }
    },
-   "seconds": 13.7
+   "seconds": 22.3
   },
   "SVM": {
    "oracle_asr": 0.0,
@@ -334,7 +334,7 @@
      "rate": 0.0
     }
    },
-   "seconds": 226.4
+   "seconds": 435.7
   }
  }
 }

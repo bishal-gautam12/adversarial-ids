@@ -307,7 +307,7 @@ file, not from `config.yaml`.
   0-0.74% of flows at k = 1.5-20 (40% without a budget); random search at
   k = 1.5 evades the Random Forest on 43.1% of flows, XGBoost on 8.8% and
   the MLP and SVM on none; transfer from the MLP evades the Random Forest on
-  8.2% (k = 1.5) and 48.2% (k = 20); HopSkipJump and ZOO evade at most 6.9%.
+  8.2% (k = 1.5) and 48.2% (k = 20); HopSkipJump and ZOO evade at most 8.0%.
   TTL ablation (`experiments/run_ttl_ablation.py` -> `ttl_ablation.json`):
   retrained without sttl, dttl and ct_state_ttl, the Random Forest, XGBoost
   and MLP keep almost the same recall and false alarms, but random search at
@@ -340,7 +340,9 @@ file, not from `config.yaml`.
   `make_projector` now keeps every flow inside the budget and
   `validate(..., budget=)` checks it. The CICIDS2017 attack, oracle,
   black-box, eps and increase-only results are re-run; the CICIDS2017
-  defences (`run_defense.py` onwards) are not yet.
+  defences (`run_defense.py` onwards) are not yet. On UNSW-NB15 the leak
+  was rare: the re-run attack, oracle, TTL-ablation, attacker-check and
+  black-box results differ from the old ones by at most two flows.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 
