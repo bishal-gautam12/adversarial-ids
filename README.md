@@ -167,6 +167,7 @@ adversarial-ids/
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   ├── audit_unsw.py             # audit of the original UNSW-NB15 files -> results/unsw_nb15/audit.json
 │   ├── unsw_clean_breakdown.py   # UNSW-NB15 clean errors by source TTL -> clean_breakdown.json
+│   ├── run_ttl_ablation.py       # UNSW-NB15: retrain without the TTL (and TCP header) features -> ttl_ablation.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -228,6 +229,7 @@ python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only novelty --writ
 python experiments/run_attacks.py  --dataset unsw_nb15   # -> results/unsw_nb15/attack_summary.json
 python experiments/run_oracle.py   --dataset unsw_nb15   # -> feasible_box_oracle.json
 python experiments/run_blackbox.py --dataset unsw_nb15   # -> blackbox_summary.json (~70 min)
+python experiments/run_ttl_ablation.py                   # -> models_ablation/, ttl_ablation.json (~45 min)
 ```
 
 `run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
@@ -303,7 +305,13 @@ file, not from `config.yaml`.
   k = 1.5 evades the Random Forest on 43.1% of flows, XGBoost on 8.8% and
   the MLP and SVM on none; transfer from the MLP evades the Random Forest on
   8.2% (k = 1.5) and 48.2% (k = 20); HopSkipJump and ZOO evade at most 6.9%.
-  Defences have not been run on UNSW-NB15 yet.
+  TTL ablation (`experiments/run_ttl_ablation.py` -> `ttl_ablation.json`):
+  retrained without sttl, dttl and ct_state_ttl, the Random Forest, XGBoost
+  and MLP keep almost the same recall and false alarms, but random search at
+  k = 1.5 then evades the Random Forest on 61.3% of flows (43.2% with them),
+  XGBoost on 24.9% (8.3%) and the MLP on 10.1% (0%); also dropping swin,
+  dwin, stcpb and dtcpb changes little. Defences have not been run on
+  UNSW-NB15 yet.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 
