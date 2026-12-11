@@ -168,6 +168,7 @@ adversarial-ids/
 │   ├── audit_unsw.py             # audit of the original UNSW-NB15 files -> results/unsw_nb15/audit.json
 │   ├── unsw_clean_breakdown.py   # UNSW-NB15 clean errors by source TTL -> clean_breakdown.json
 │   ├── run_ttl_ablation.py       # UNSW-NB15: retrain without the TTL (and TCP header) features -> ttl_ablation.json
+│   ├── check_attacker_models.py  # UNSW-NB15: increase-only attacker; attacker that sets its TTL -> attacker_checks.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -230,10 +231,12 @@ python experiments/run_attacks.py  --dataset unsw_nb15   # -> results/unsw_nb15/
 python experiments/run_oracle.py   --dataset unsw_nb15   # -> feasible_box_oracle.json
 python experiments/run_blackbox.py --dataset unsw_nb15   # -> blackbox_summary.json (~70 min)
 python experiments/run_ttl_ablation.py                   # -> models_ablation/, ttl_ablation.json (~45 min)
+python experiments/check_attacker_models.py              # -> attacker_checks.json (~40 min; needs models_ablation/)
 ```
 
 `run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
 for a tiny test run, and refuse to overwrite their result file without `--force`.
+`check_attacker_models.py` (UNSW-NB15 only) takes the same two options.
 
 **Stages 6-8 — attacks and defences**, in dependency order:
 
@@ -310,8 +313,25 @@ file, not from `config.yaml`.
   and MLP keep almost the same recall and false alarms, but random search at
   k = 1.5 then evades the Random Forest on 61.3% of flows (43.2% with them),
   XGBoost on 24.9% (8.3%) and the MLP on 10.1% (0%); also dropping swin,
-  dwin, stcpb and dtcpb changes little. Defences have not been run on
-  UNSW-NB15 yet.
+  dwin, stcpb and dtcpb changes little. Attacker checks
+  (`experiments/check_attacker_models.py` -> `attacker_checks.json`): an
+  attacker that sets its own TTL evades the saved Random Forest on 98.8% of
+  flows, XGBoost on 100% and the MLP on 30.8% by changing sttl alone (about
+  30% each if it keeps to (state, sttl, dttl) combinations seen in
+  training). An attacker that may not shrink any Tier A feature evades the
+  Random Forest by random search on 21.0% of flows at k = 1.5 (43.2%
+  two-sided) but on 69.0% at k = 20 (65.5%), and PGD on the MLP as often as
+  before (1,497 vs 1,460 flows without a budget). Defences have not been
+  run on UNSW-NB15 yet.
+- **Random search understates evasion at k = 5 and 20.** Its step
+  (x * (1 + n), n ~ N(0, 0.02-0.6)), shared by the experiments/ scripts,
+  reaches x/k but rarely scales a feature up by more than about 3x, so at
+  large budgets it mostly explores decreases. Its ASR there is a lower bound
+  (comparisons within one script use the same search). On UNSW-NB15 the
+  increase-only search of `check_attacker_models.py`, which reaches x*k,
+  evades the no-TTL MLP on 63.4% of flows at k = 20 against 15.1% for the
+  two-sided search. `run_oracle.py` (k = 1.5, with corner and axis draws)
+  is not affected.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 
@@ -334,7 +354,10 @@ file, not from `config.yaml`.
   3 points (44.6% -> 43.7% at k=1.5). With **increase-only** (every Tier A
   feature may only grow) it falls to 31.7% at k=1.5 and 56.8% at k=20. So
   evasion does not depend on removing traffic, but part of it relies on
-  lowering per-packet minima.
+  lowering per-packet minima. On UNSW-NB15 all four Tier A features are
+  totals or delays, so add-only is increase-only there;
+  `check_attacker_models.py` finds PGD on the MLP unchanged by it but
+  random-search evasion of the trees 30-60% lower at k = 1.5.
 - **Black-box constraint handling is post-hoc projection + honest
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make

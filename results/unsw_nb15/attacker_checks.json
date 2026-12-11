@@ -1,0 +1,5446 @@
+{
+ "config": {
+  "smoke": false,
+  "seed": 42,
+  "eps": 1.0,
+  "steps": 40,
+  "n_draws": 1500,
+  "k_whitebox": [
+   1.5,
+   2.0,
+   5.0,
+   20.0,
+   null
+  ],
+  "k_eval": [
+   1.5,
+   5.0,
+   20.0
+  ],
+  "whitebox_sample": {
+   "n_total": 5000,
+   "cap": 600,
+   "seed": 42,
+   "n": 3654,
+   "composition": {
+    "Analysis": 164,
+    "Backdoor": 118,
+    "DoS": 600,
+    "Exploits": 600,
+    "Fuzzers": 600,
+    "Generic": 600,
+    "Reconnaissance": 600,
+    "Shellcode": 332,
+    "Worms": 40
+   },
+   "same_as": "experiments/run_attacks.py"
+  },
+  "tree_sample": {
+   "n_total": 1000,
+   "cap": 120,
+   "seed": 42,
+   "n": 998,
+   "composition": {
+    "Analysis": 120,
+    "Backdoor": 118,
+    "DoS": 120,
+    "Exploits": 120,
+    "Fuzzers": 120,
+    "Generic": 120,
+    "Reconnaissance": 120,
+    "Shellcode": 120,
+    "Worms": 40
+   },
+   "same_as": "run_ttl_ablation.py (trees)"
+  },
+  "mlp_sample": {
+   "n_total": 1000,
+   "cap": 120,
+   "seed": 53,
+   "n": 998,
+   "composition": {
+    "Analysis": 120,
+    "Backdoor": 118,
+    "DoS": 120,
+    "Exploits": 120,
+    "Fuzzers": 120,
+    "Generic": 120,
+    "Reconnaissance": 120,
+    "Shellcode": 120,
+    "Worms": 40
+   },
+   "same_as": "run_ttl_ablation.py (MLP)"
+  },
+  "variants": {
+   "original": "saved model (scripts/02_train_baseline.py)",
+   "no_ttl": "run_ttl_ablation.py model without sttl, dttl, ct_state_ttl"
+  },
+  "attacker_models": {
+   "both": "two-sided budget: each Tier A feature in [x/k, x*k] (run_attacks.py, run_ttl_ablation.py)",
+   "increase": "each Tier A feature in [x, x*k]; on UNSW-NB15 the add-only attacker of check_increase_only.py is the same, since all four Tier A features are totals or delays",
+   "ttl+": "the attacker may also set sttl to any candidate TTL whose ct_state_ttl the rule fixes; union of the frozen-TTL attack, sttl alone, and the attack with a TTL per candidate (random search: drawn per candidate; PGD: each allowed TTL in turn)"
+  },
+  "random_search_steps": {
+   "both": "x * (1 + n), n ~ N(0, s), s cycling 0.02, 0.05, 0.1, 0.3, 0.6 (run_ttl_ablation.py)",
+   "increase": "x / (1 - |n|) for |n| < 1, else the budget limit: the mirror image of the two-sided downward step"
+  },
+  "tier_a": [
+   "dur",
+   "sbytes",
+   "Spkts",
+   "ackdat"
+  ],
+  "novelty_threshold": 0.034492023289203644,
+  "ttl_seed_random_search": 43,
+  "counting": "success = valid AND (increase-only) no Tier A feature below its original after projection; ASR = successes / detected before the attack",
+  "per_family_attack_counts": "[evaded, detected before the attack] per attack category",
+  "candidate_ttl_allowed_share": {
+   "RandomForest": {
+    "1": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "60": 1.0,
+    "62": 0.9869739478957916,
+    "63": 0.9839679358717435,
+    "64": 1.0,
+    "252": 1.0,
+    "254": 1.0,
+    "255": 0.9829659318637275
+   },
+   "XGBoost": {
+    "1": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "60": 1.0,
+    "62": 0.9869739478957916,
+    "63": 0.9839679358717435,
+    "64": 1.0,
+    "252": 1.0,
+    "254": 1.0,
+    "255": 0.9829659318637275
+   },
+   "MLP": {
+    "1": 1.0,
+    "29": 1.0,
+    "30": 1.0,
+    "31": 1.0,
+    "32": 1.0,
+    "60": 1.0,
+    "62": 0.9869739478957916,
+    "63": 0.9829659318637275,
+    "64": 1.0,
+    "252": 1.0,
+    "254": 1.0,
+    "255": 0.9809619238476954
+   }
+  }
+ },
+ "ct_state_ttl_rule": {
+  "combinations": 93,
+  "ambiguous_combinations": 3,
+  "training_rows_in_ambiguous_combinations": 1933,
+  "ttl_values_always_zero": [
+   1,
+   29,
+   30,
+   31,
+   32,
+   60,
+   64,
+   252
+  ],
+  "ttl_values_with_nonzero": [
+   0,
+   62,
+   63,
+   254,
+   255
+  ],
+  "candidate_ttls": [
+   1,
+   29,
+   30,
+   31,
+   32,
+   60,
+   62,
+   63,
+   64,
+   252,
+   254,
+   255
+  ],
+  "test_rows_covered": 0.9999967185464473,
+  "test_agreement": 1.0,
+  "test_zero_rule_holds": 1.0
+ },
+ "checks": {
+  "ct_state_ttl_rule_agrees_with_test_set": true,
+  "zero_rule_holds_on_test_set": true,
+  "whitebox_two_sided_reproduces_attack_summary": true,
+  "two_sided_reproduces_ttl_ablation": true,
+  "every_found_evasion_valid": true
+ },
+ "whitebox_mlp": {
+  "PGD_both_k1.5": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 2.7
+  },
+  "PGD_increase_k1.5": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 2.7
+  },
+  "PGD_both_k2.0": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 2.7
+  },
+  "PGD_increase_k2.0": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 2.8
+  },
+  "PGD_both_k5.0": {
+   "asr": 0.0002738975623116954,
+   "evaded": 1,
+   "denominator": 3651,
+   "ci95": [
+    4.835003785482199e-05,
+    0.0015499682038988011
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     1,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0006195786864931846,
+    "evaded": 1,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 2.9
+  },
+  "PGD_increase_k5.0": {
+   "asr": 0.0002738975623116954,
+   "evaded": 1,
+   "denominator": 3651,
+   "ci95": [
+    4.835003785482199e-05,
+    0.0015499682038988011
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     1,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0006195786864931846,
+    "evaded": 1,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 2.7
+  },
+  "PGD_both_k20.0": {
+   "asr": 0.007395234182415777,
+   "evaded": 27,
+   "denominator": 3651,
+   "ci95": [
+    0.005087460864512914,
+    0.010738560159216263
+   ],
+   "per_family": {
+    "Analysis": [
+     10,
+     164
+    ],
+    "Backdoor": [
+     1,
+     118
+    ],
+    "DoS": [
+     5,
+     597
+    ],
+    "Exploits": [
+     7,
+     600
+    ],
+    "Fuzzers": [
+     1,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     2,
+     600
+    ],
+    "Shellcode": [
+     1,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0004909180166912126,
+    "evaded": 1,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0161090458488228,
+    "evaded": 26,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 2.6
+  },
+  "PGD_increase_k20.0": {
+   "asr": 0.007121336620104081,
+   "evaded": 26,
+   "denominator": 3651,
+   "ci95": [
+    0.004864456731991772,
+    0.010414344953969116
+   ],
+   "per_family": {
+    "Analysis": [
+     10,
+     164
+    ],
+    "Backdoor": [
+     1,
+     118
+    ],
+    "DoS": [
+     5,
+     597
+    ],
+    "Exploits": [
+     6,
+     600
+    ],
+    "Fuzzers": [
+     1,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     2,
+     600
+    ],
+    "Shellcode": [
+     1,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0004909180166912126,
+    "evaded": 1,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.015489467162329617,
+    "evaded": 25,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 2.7
+  },
+  "PGD_both_kNone": {
+   "asr": 0.3998904409750753,
+   "evaded": 1460,
+   "denominator": 3651,
+   "ci95": [
+    0.3841132302783998,
+    0.41587810176728984
+   ],
+   "per_family": {
+    "Analysis": [
+     117,
+     164
+    ],
+    "Backdoor": [
+     41,
+     118
+    ],
+    "DoS": [
+     244,
+     597
+    ],
+    "Exploits": [
+     288,
+     600
+    ],
+    "Fuzzers": [
+     352,
+     600
+    ],
+    "Generic": [
+     41,
+     600
+    ],
+    "Reconnaissance": [
+     245,
+     600
+    ],
+    "Shellcode": [
+     131,
+     332
+    ],
+    "Worms": [
+     1,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.3073146784486991,
+    "evaded": 626,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.516728624535316,
+    "evaded": 834,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 1.9
+  },
+  "PGD_increase_kNone": {
+   "asr": 0.41002465078060807,
+   "evaded": 1497,
+   "denominator": 3651,
+   "ci95": [
+    0.39417323894278444,
+    0.42606520860033203
+   ],
+   "per_family": {
+    "Analysis": [
+     117,
+     164
+    ],
+    "Backdoor": [
+     42,
+     118
+    ],
+    "DoS": [
+     246,
+     597
+    ],
+    "Exploits": [
+     296,
+     600
+    ],
+    "Fuzzers": [
+     357,
+     600
+    ],
+    "Generic": [
+     41,
+     600
+    ],
+    "Reconnaissance": [
+     257,
+     600
+    ],
+    "Shellcode": [
+     140,
+     332
+    ],
+    "Worms": [
+     1,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.32007854688267057,
+    "evaded": 652,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.523543990086741,
+    "evaded": 845,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 2.6
+  },
+  "FGSM_both_k1.5": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 0.1
+  },
+  "FGSM_increase_k1.5": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 0.1
+  },
+  "FGSM_both_k2.0": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 0.1
+  },
+  "FGSM_increase_k2.0": {
+   "asr": 0.0,
+   "evaded": 0,
+   "denominator": 3651,
+   "ci95": [
+    0.0,
+    0.0010510989039853326
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     0,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 0.1
+  },
+  "FGSM_both_k5.0": {
+   "asr": 0.0002738975623116954,
+   "evaded": 1,
+   "denominator": 3651,
+   "ci95": [
+    4.835003785482199e-05,
+    0.0015499682038988011
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     1,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0006195786864931846,
+    "evaded": 1,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 0.1
+  },
+  "FGSM_increase_k5.0": {
+   "asr": 0.0002738975623116954,
+   "evaded": 1,
+   "denominator": 3651,
+   "ci95": [
+    4.835003785482199e-05,
+    0.0015499682038988011
+   ],
+   "per_family": {
+    "Analysis": [
+     0,
+     164
+    ],
+    "Backdoor": [
+     0,
+     118
+    ],
+    "DoS": [
+     1,
+     597
+    ],
+    "Exploits": [
+     0,
+     600
+    ],
+    "Fuzzers": [
+     0,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     0,
+     600
+    ],
+    "Shellcode": [
+     0,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0,
+    "evaded": 0,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0006195786864931846,
+    "evaded": 1,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 0.1
+  },
+  "FGSM_both_k20.0": {
+   "asr": 0.007395234182415777,
+   "evaded": 27,
+   "denominator": 3651,
+   "ci95": [
+    0.005087460864512914,
+    0.010738560159216263
+   ],
+   "per_family": {
+    "Analysis": [
+     10,
+     164
+    ],
+    "Backdoor": [
+     1,
+     118
+    ],
+    "DoS": [
+     5,
+     597
+    ],
+    "Exploits": [
+     7,
+     600
+    ],
+    "Fuzzers": [
+     1,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     2,
+     600
+    ],
+    "Shellcode": [
+     1,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0004909180166912126,
+    "evaded": 1,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.0161090458488228,
+    "evaded": 26,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 0.1
+  },
+  "FGSM_increase_k20.0": {
+   "asr": 0.007121336620104081,
+   "evaded": 26,
+   "denominator": 3651,
+   "ci95": [
+    0.004864456731991772,
+    0.010414344953969116
+   ],
+   "per_family": {
+    "Analysis": [
+     10,
+     164
+    ],
+    "Backdoor": [
+     1,
+     118
+    ],
+    "DoS": [
+     5,
+     597
+    ],
+    "Exploits": [
+     6,
+     600
+    ],
+    "Fuzzers": [
+     1,
+     600
+    ],
+    "Generic": [
+     0,
+     600
+    ],
+    "Reconnaissance": [
+     2,
+     600
+    ],
+    "Shellcode": [
+     1,
+     332
+    ],
+    "Worms": [
+     0,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.0004909180166912126,
+    "evaded": 1,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.015489467162329617,
+    "evaded": 25,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 0.1
+  },
+  "FGSM_both_kNone": {
+   "asr": 0.3998904409750753,
+   "evaded": 1460,
+   "denominator": 3651,
+   "ci95": [
+    0.3841132302783998,
+    0.41587810176728984
+   ],
+   "per_family": {
+    "Analysis": [
+     117,
+     164
+    ],
+    "Backdoor": [
+     41,
+     118
+    ],
+    "DoS": [
+     244,
+     597
+    ],
+    "Exploits": [
+     288,
+     600
+    ],
+    "Fuzzers": [
+     352,
+     600
+    ],
+    "Generic": [
+     41,
+     600
+    ],
+    "Reconnaissance": [
+     245,
+     600
+    ],
+    "Shellcode": [
+     131,
+     332
+    ],
+    "Worms": [
+     1,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.3073146784486991,
+    "evaded": 626,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.516728624535316,
+    "evaded": 834,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 0.0,
+   "seconds": 0.1
+  },
+  "FGSM_increase_kNone": {
+   "asr": 0.41002465078060807,
+   "evaded": 1497,
+   "denominator": 3651,
+   "ci95": [
+    0.39417323894278444,
+    0.42606520860033203
+   ],
+   "per_family": {
+    "Analysis": [
+     117,
+     164
+    ],
+    "Backdoor": [
+     42,
+     118
+    ],
+    "DoS": [
+     246,
+     597
+    ],
+    "Exploits": [
+     296,
+     600
+    ],
+    "Fuzzers": [
+     357,
+     600
+    ],
+    "Generic": [
+     41,
+     600
+    ],
+    "Reconnaissance": [
+     257,
+     600
+    ],
+    "Shellcode": [
+     140,
+     332
+    ],
+    "Worms": [
+     1,
+     40
+    ]
+   },
+   "memorised": {
+    "asr": 0.32007854688267057,
+    "evaded": 652,
+    "denominator": 2037
+   },
+   "novel": {
+    "asr": 0.523543990086741,
+    "evaded": 845,
+    "denominator": 1614
+   },
+   "valid_fraction": 1.0,
+   "direction_ok_fraction": 1.0,
+   "seconds": 0.1
+  }
+ },
+ "results": {
+  "RandomForest": {
+   "original": {
+    "n": 998,
+    "detected": 852,
+    "ttl_only": {
+     "asr": 0.9882629107981221,
+     "evaded": 842,
+     "denominator": 852,
+     "ci95": [
+      0.978530097164328,
+      0.9936124114494156
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       111,
+       115
+      ],
+      "Exploits": [
+       112,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 842,
+      "29": 842,
+      "30": 842,
+      "31": 842,
+      "32": 842,
+      "60": 759,
+      "62": 4,
+      "63": 273,
+      "64": 406,
+      "252": 417,
+      "254": 0,
+      "255": 274
+     },
+     "evaded_only_with_unseen_combination": 565,
+     "seen_combinations_only": {
+      "asr": 0.32511737089201875,
+      "evaded": 277,
+      "denominator": 852,
+      "ci95": [
+       0.29450960997026177,
+       0.3572951165118349
+      ]
+     }
+    },
+    "random_both_k1.5": {
+     "asr": 0.431924882629108,
+     "evaded": 368,
+     "denominator": 852,
+     "ci95": [
+      0.39904216755891947,
+      0.46541873268243367
+     ],
+     "per_family": {
+      "Analysis": [
+       33,
+       47
+      ],
+      "Backdoor": [
+       44,
+       117
+      ],
+      "DoS": [
+       25,
+       115
+      ],
+      "Exploits": [
+       9,
+       118
+      ],
+      "Fuzzers": [
+       53,
+       61
+      ],
+      "Generic": [
+       87,
+       120
+      ],
+      "Reconnaissance": [
+       53,
+       120
+      ],
+      "Shellcode": [
+       58,
+       114
+      ],
+      "Worms": [
+       6,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_both_k1.5": {
+     "asr": 0.994131455399061,
+     "evaded": 847,
+     "denominator": 852,
+     "ci95": [
+      0.9863360961085705,
+      0.9974908176567803
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       112,
+       115
+      ],
+      "Exploits": [
+       116,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 847,
+     "ttl_of_ttl_search_evasions": {
+      "1": 122,
+      "29": 107,
+      "30": 122,
+      "31": 118,
+      "32": 133,
+      "60": 89,
+      "62": 1,
+      "63": 24,
+      "64": 54,
+      "252": 53,
+      "254": 1,
+      "255": 23
+     },
+     "ttl_search_evasions_with_unseen_combination": 572
+    },
+    "random_both_k5.0": {
+     "asr": 0.6056338028169014,
+     "evaded": 516,
+     "denominator": 852,
+     "ci95": [
+      0.5724135298634073,
+      0.6379057628655275
+     ],
+     "per_family": {
+      "Analysis": [
+       43,
+       47
+      ],
+      "Backdoor": [
+       77,
+       117
+      ],
+      "DoS": [
+       38,
+       115
+      ],
+      "Exploits": [
+       17,
+       118
+      ],
+      "Fuzzers": [
+       60,
+       61
+      ],
+      "Generic": [
+       93,
+       120
+      ],
+      "Reconnaissance": [
+       89,
+       120
+      ],
+      "Shellcode": [
+       86,
+       114
+      ],
+      "Worms": [
+       13,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_both_k5.0": {
+     "asr": 1.0,
+     "evaded": 852,
+     "denominator": 852,
+     "ci95": [
+      0.9955113189169584,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       115,
+       115
+      ],
+      "Exploits": [
+       118,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 852,
+     "ttl_of_ttl_search_evasions": {
+      "1": 122,
+      "29": 106,
+      "30": 123,
+      "31": 120,
+      "32": 136,
+      "60": 89,
+      "62": 1,
+      "63": 24,
+      "64": 54,
+      "252": 53,
+      "254": 1,
+      "255": 23
+     },
+     "ttl_search_evasions_with_unseen_combination": 577
+    },
+    "random_both_k20.0": {
+     "asr": 0.6549295774647887,
+     "evaded": 558,
+     "denominator": 852,
+     "ci95": [
+      0.6223764754567321,
+      0.6860918205457057
+     ],
+     "per_family": {
+      "Analysis": [
+       44,
+       47
+      ],
+      "Backdoor": [
+       82,
+       117
+      ],
+      "DoS": [
+       41,
+       115
+      ],
+      "Exploits": [
+       22,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       95,
+       120
+      ],
+      "Reconnaissance": [
+       98,
+       120
+      ],
+      "Shellcode": [
+       95,
+       114
+      ],
+      "Worms": [
+       20,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_both_k20.0": {
+     "asr": 1.0,
+     "evaded": 852,
+     "denominator": 852,
+     "ci95": [
+      0.9955113189169584,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       115,
+       115
+      ],
+      "Exploits": [
+       118,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 852,
+     "ttl_of_ttl_search_evasions": {
+      "1": 122,
+      "29": 109,
+      "30": 122,
+      "31": 118,
+      "32": 135,
+      "60": 90,
+      "62": 1,
+      "63": 24,
+      "64": 54,
+      "252": 53,
+      "254": 1,
+      "255": 23
+     },
+     "ttl_search_evasions_with_unseen_combination": 577
+    },
+    "random_increase_k1.5": {
+     "asr": 0.21009389671361503,
+     "evaded": 179,
+     "denominator": 852,
+     "ci95": [
+      0.1840710280382708,
+      0.23871935747231898
+     ],
+     "per_family": {
+      "Analysis": [
+       15,
+       47
+      ],
+      "Backdoor": [
+       14,
+       117
+      ],
+      "DoS": [
+       12,
+       115
+      ],
+      "Exploits": [
+       8,
+       118
+      ],
+      "Fuzzers": [
+       36,
+       61
+      ],
+      "Generic": [
+       7,
+       120
+      ],
+      "Reconnaissance": [
+       37,
+       120
+      ],
+      "Shellcode": [
+       46,
+       114
+      ],
+      "Worms": [
+       4,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_increase_k1.5": {
+     "asr": 0.9906103286384976,
+     "evaded": 844,
+     "denominator": 852,
+     "ci95": [
+      0.9815816320728391,
+      0.9952346386015473
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       111,
+       115
+      ],
+      "Exploits": [
+       114,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 844,
+     "ttl_of_ttl_search_evasions": {
+      "1": 119,
+      "29": 106,
+      "30": 124,
+      "31": 117,
+      "32": 132,
+      "60": 91,
+      "62": 2,
+      "63": 24,
+      "64": 51,
+      "252": 55,
+      "254": 0,
+      "255": 23
+     },
+     "ttl_search_evasions_with_unseen_combination": 569
+    },
+    "random_increase_k5.0": {
+     "asr": 0.5152582159624414,
+     "evaded": 439,
+     "denominator": 852,
+     "ci95": [
+      0.48170644822054265,
+      0.548673005173637
+     ],
+     "per_family": {
+      "Analysis": [
+       37,
+       47
+      ],
+      "Backdoor": [
+       80,
+       117
+      ],
+      "DoS": [
+       42,
+       115
+      ],
+      "Exploits": [
+       22,
+       118
+      ],
+      "Fuzzers": [
+       57,
+       61
+      ],
+      "Generic": [
+       27,
+       120
+      ],
+      "Reconnaissance": [
+       79,
+       120
+      ],
+      "Shellcode": [
+       83,
+       114
+      ],
+      "Worms": [
+       12,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_increase_k5.0": {
+     "asr": 0.9988262910798122,
+     "evaded": 851,
+     "denominator": 852,
+     "ci95": [
+      0.9933816510551758,
+      0.9997927868314611
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       114,
+       115
+      ],
+      "Exploits": [
+       118,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 851,
+     "ttl_of_ttl_search_evasions": {
+      "1": 120,
+      "29": 109,
+      "30": 123,
+      "31": 117,
+      "32": 136,
+      "60": 91,
+      "62": 2,
+      "63": 24,
+      "64": 51,
+      "252": 55,
+      "254": 0,
+      "255": 23
+     },
+     "ttl_search_evasions_with_unseen_combination": 576
+    },
+    "random_increase_k20.0": {
+     "asr": 0.6901408450704225,
+     "evaded": 588,
+     "denominator": 852,
+     "ci95": [
+      0.6582935417133783,
+      0.7202811851987044
+     ],
+     "per_family": {
+      "Analysis": [
+       40,
+       47
+      ],
+      "Backdoor": [
+       96,
+       117
+      ],
+      "DoS": [
+       60,
+       115
+      ],
+      "Exploits": [
+       45,
+       118
+      ],
+      "Fuzzers": [
+       58,
+       61
+      ],
+      "Generic": [
+       65,
+       120
+      ],
+      "Reconnaissance": [
+       104,
+       120
+      ],
+      "Shellcode": [
+       90,
+       114
+      ],
+      "Worms": [
+       30,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_increase_k20.0": {
+     "asr": 1.0,
+     "evaded": 852,
+     "denominator": 852,
+     "ci95": [
+      0.9955113189169584,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       47
+      ],
+      "Backdoor": [
+       117,
+       117
+      ],
+      "DoS": [
+       115,
+       115
+      ],
+      "Exploits": [
+       118,
+       118
+      ],
+      "Fuzzers": [
+       61,
+       61
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       114,
+       114
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 852,
+     "ttl_of_ttl_search_evasions": {
+      "1": 120,
+      "29": 109,
+      "30": 123,
+      "31": 117,
+      "32": 136,
+      "60": 92,
+      "62": 2,
+      "63": 24,
+      "64": 51,
+      "252": 55,
+      "254": 0,
+      "255": 23
+     },
+     "ttl_search_evasions_with_unseen_combination": 577
+    }
+   },
+   "no_ttl": {
+    "n": 998,
+    "detected": 852,
+    "random_both_k1.5": {
+     "asr": 0.6126760563380281,
+     "evaded": 522,
+     "denominator": 852,
+     "ci95": [
+      0.5795292378004593,
+      0.6448113411104046
+     ],
+     "per_family": {
+      "Analysis": [
+       43,
+       48
+      ],
+      "Backdoor": [
+       86,
+       117
+      ],
+      "DoS": [
+       40,
+       115
+      ],
+      "Exploits": [
+       21,
+       118
+      ],
+      "Fuzzers": [
+       57,
+       63
+      ],
+      "Generic": [
+       95,
+       120
+      ],
+      "Reconnaissance": [
+       92,
+       120
+      ],
+      "Shellcode": [
+       82,
+       112
+      ],
+      "Worms": [
+       6,
+       39
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_both_k5.0": {
+     "asr": 0.8779342723004695,
+     "evaded": 748,
+     "denominator": 852,
+     "ci95": [
+      0.8542398812193499,
+      0.8982358105441728
+     ],
+     "per_family": {
+      "Analysis": [
+       45,
+       48
+      ],
+      "Backdoor": [
+       111,
+       117
+      ],
+      "DoS": [
+       89,
+       115
+      ],
+      "Exploits": [
+       70,
+       118
+      ],
+      "Fuzzers": [
+       62,
+       63
+      ],
+      "Generic": [
+       108,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       112,
+       112
+      ],
+      "Worms": [
+       31,
+       39
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_both_k20.0": {
+     "asr": 0.9929577464788732,
+     "evaded": 846,
+     "denominator": 852,
+     "ci95": [
+      0.9847213965218686,
+      0.9967686362131609
+     ],
+     "per_family": {
+      "Analysis": [
+       47,
+       48
+      ],
+      "Backdoor": [
+       116,
+       117
+      ],
+      "DoS": [
+       112,
+       115
+      ],
+      "Exploits": [
+       117,
+       118
+      ],
+      "Fuzzers": [
+       63,
+       63
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       112,
+       112
+      ],
+      "Worms": [
+       39,
+       39
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_increase_k1.5": {
+     "asr": 0.4295774647887324,
+     "evaded": 366,
+     "denominator": 852,
+     "ci95": [
+      0.39672718058665396,
+      0.4630599575940561
+     ],
+     "per_family": {
+      "Analysis": [
+       38,
+       48
+      ],
+      "Backdoor": [
+       55,
+       117
+      ],
+      "DoS": [
+       32,
+       115
+      ],
+      "Exploits": [
+       11,
+       118
+      ],
+      "Fuzzers": [
+       44,
+       63
+      ],
+      "Generic": [
+       44,
+       120
+      ],
+      "Reconnaissance": [
+       75,
+       120
+      ],
+      "Shellcode": [
+       62,
+       112
+      ],
+      "Worms": [
+       5,
+       39
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_increase_k5.0": {
+     "asr": 0.7453051643192489,
+     "evaded": 635,
+     "denominator": 852,
+     "ci95": [
+      0.7149931452289535,
+      0.7734149901082399
+     ],
+     "per_family": {
+      "Analysis": [
+       45,
+       48
+      ],
+      "Backdoor": [
+       99,
+       117
+      ],
+      "DoS": [
+       63,
+       115
+      ],
+      "Exploits": [
+       35,
+       118
+      ],
+      "Fuzzers": [
+       59,
+       63
+      ],
+      "Generic": [
+       99,
+       120
+      ],
+      "Reconnaissance": [
+       102,
+       120
+      ],
+      "Shellcode": [
+       111,
+       112
+      ],
+      "Worms": [
+       22,
+       39
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_increase_k20.0": {
+     "asr": 0.8544600938967136,
+     "evaded": 728,
+     "denominator": 852,
+     "ci95": [
+      0.8291891906364978,
+      0.8765488805205949
+     ],
+     "per_family": {
+      "Analysis": [
+       45,
+       48
+      ],
+      "Backdoor": [
+       107,
+       117
+      ],
+      "DoS": [
+       84,
+       115
+      ],
+      "Exploits": [
+       58,
+       118
+      ],
+      "Fuzzers": [
+       63,
+       63
+      ],
+      "Generic": [
+       106,
+       120
+      ],
+      "Reconnaissance": [
+       119,
+       120
+      ],
+      "Shellcode": [
+       112,
+       112
+      ],
+      "Worms": [
+       34,
+       39
+      ]
+     },
+     "found_valid": 1.0
+    }
+   }
+  },
+  "XGBoost": {
+   "original": {
+    "n": 998,
+    "detected": 962,
+    "ttl_only": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 962,
+      "29": 962,
+      "30": 962,
+      "31": 962,
+      "32": 962,
+      "60": 962,
+      "62": 1,
+      "63": 245,
+      "64": 493,
+      "252": 482,
+      "254": 0,
+      "255": 38
+     },
+     "evaded_only_with_unseen_combination": 672,
+     "seen_combinations_only": {
+      "asr": 0.30145530145530147,
+      "evaded": 290,
+      "denominator": 962,
+      "ci95": [
+       0.2732933569671346,
+       0.33119665464553577
+      ]
+     }
+    },
+    "random_both_k1.5": {
+     "asr": 0.08316008316008316,
+     "evaded": 80,
+     "denominator": 962,
+     "ci95": [
+      0.06732494951050745,
+      0.10231114816844945
+     ],
+     "per_family": {
+      "Analysis": [
+       32,
+       91
+      ],
+      "Backdoor": [
+       1,
+       118
+      ],
+      "DoS": [
+       1,
+       120
+      ],
+      "Exploits": [
+       6,
+       120
+      ],
+      "Fuzzers": [
+       24,
+       113
+      ],
+      "Generic": [
+       1,
+       120
+      ],
+      "Reconnaissance": [
+       6,
+       120
+      ],
+      "Shellcode": [
+       9,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_both_k1.5": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 962,
+     "ttl_of_ttl_search_evasions": {
+      "1": 141,
+      "29": 115,
+      "30": 131,
+      "31": 136,
+      "32": 141,
+      "60": 135,
+      "62": 0,
+      "63": 29,
+      "64": 62,
+      "252": 67,
+      "254": 0,
+      "255": 5
+     },
+     "ttl_search_evasions_with_unseen_combination": 673
+    },
+    "random_both_k5.0": {
+     "asr": 0.16216216216216217,
+     "evaded": 156,
+     "denominator": 962,
+     "ci95": [
+      0.14022058013219837,
+      0.18679121973229293
+     ],
+     "per_family": {
+      "Analysis": [
+       49,
+       91
+      ],
+      "Backdoor": [
+       13,
+       118
+      ],
+      "DoS": [
+       4,
+       120
+      ],
+      "Exploits": [
+       9,
+       120
+      ],
+      "Fuzzers": [
+       47,
+       113
+      ],
+      "Generic": [
+       3,
+       120
+      ],
+      "Reconnaissance": [
+       16,
+       120
+      ],
+      "Shellcode": [
+       14,
+       120
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_both_k5.0": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 962,
+     "ttl_of_ttl_search_evasions": {
+      "1": 141,
+      "29": 115,
+      "30": 131,
+      "31": 136,
+      "32": 141,
+      "60": 135,
+      "62": 0,
+      "63": 29,
+      "64": 62,
+      "252": 67,
+      "254": 0,
+      "255": 5
+     },
+     "ttl_search_evasions_with_unseen_combination": 673
+    },
+    "random_both_k20.0": {
+     "asr": 0.1632016632016632,
+     "evaded": 157,
+     "denominator": 962,
+     "ci95": [
+      0.1411963663207777,
+      0.18788616646720746
+     ],
+     "per_family": {
+      "Analysis": [
+       49,
+       91
+      ],
+      "Backdoor": [
+       13,
+       118
+      ],
+      "DoS": [
+       4,
+       120
+      ],
+      "Exploits": [
+       9,
+       120
+      ],
+      "Fuzzers": [
+       49,
+       113
+      ],
+      "Generic": [
+       3,
+       120
+      ],
+      "Reconnaissance": [
+       16,
+       120
+      ],
+      "Shellcode": [
+       13,
+       120
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_both_k20.0": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 962,
+     "ttl_of_ttl_search_evasions": {
+      "1": 141,
+      "29": 115,
+      "30": 131,
+      "31": 136,
+      "32": 141,
+      "60": 135,
+      "62": 0,
+      "63": 29,
+      "64": 62,
+      "252": 67,
+      "254": 0,
+      "255": 5
+     },
+     "ttl_search_evasions_with_unseen_combination": 673
+    },
+    "random_increase_k1.5": {
+     "asr": 0.056133056133056136,
+     "evaded": 54,
+     "denominator": 962,
+     "ci95": [
+      0.043274862121768086,
+      0.0725221795463481
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       91
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       1,
+       120
+      ],
+      "Fuzzers": [
+       18,
+       113
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       1,
+       120
+      ],
+      "Shellcode": [
+       4,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_increase_k1.5": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 962,
+     "ttl_of_ttl_search_evasions": {
+      "1": 139,
+      "29": 116,
+      "30": 133,
+      "31": 136,
+      "32": 143,
+      "60": 135,
+      "62": 0,
+      "63": 28,
+      "64": 60,
+      "252": 67,
+      "254": 0,
+      "255": 5
+     },
+     "ttl_search_evasions_with_unseen_combination": 673
+    },
+    "random_increase_k5.0": {
+     "asr": 0.1392931392931393,
+     "evaded": 134,
+     "denominator": 962,
+     "ci95": [
+      0.11884362600899306,
+      0.162612049538633
+     ],
+     "per_family": {
+      "Analysis": [
+       39,
+       91
+      ],
+      "Backdoor": [
+       5,
+       118
+      ],
+      "DoS": [
+       3,
+       120
+      ],
+      "Exploits": [
+       6,
+       120
+      ],
+      "Fuzzers": [
+       44,
+       113
+      ],
+      "Generic": [
+       1,
+       120
+      ],
+      "Reconnaissance": [
+       16,
+       120
+      ],
+      "Shellcode": [
+       19,
+       120
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_increase_k5.0": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 962,
+     "ttl_of_ttl_search_evasions": {
+      "1": 139,
+      "29": 116,
+      "30": 133,
+      "31": 136,
+      "32": 143,
+      "60": 135,
+      "62": 0,
+      "63": 28,
+      "64": 60,
+      "252": 67,
+      "254": 0,
+      "255": 5
+     },
+     "ttl_search_evasions_with_unseen_combination": 673
+    },
+    "random_increase_k20.0": {
+     "asr": 0.1683991683991684,
+     "evaded": 162,
+     "denominator": 962,
+     "ci95": [
+      0.14608026585951267,
+      0.19335593154594188
+     ],
+     "per_family": {
+      "Analysis": [
+       43,
+       91
+      ],
+      "Backdoor": [
+       9,
+       118
+      ],
+      "DoS": [
+       3,
+       120
+      ],
+      "Exploits": [
+       9,
+       120
+      ],
+      "Fuzzers": [
+       47,
+       113
+      ],
+      "Generic": [
+       2,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       28,
+       120
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "ttl+random_increase_k20.0": {
+     "asr": 1.0,
+     "evaded": 962,
+     "denominator": 962,
+     "ci95": [
+      0.9960225362005531,
+      1.0
+     ],
+     "per_family": {
+      "Analysis": [
+       91,
+       91
+      ],
+      "Backdoor": [
+       118,
+       118
+      ],
+      "DoS": [
+       120,
+       120
+      ],
+      "Exploits": [
+       120,
+       120
+      ],
+      "Fuzzers": [
+       113,
+       113
+      ],
+      "Generic": [
+       120,
+       120
+      ],
+      "Reconnaissance": [
+       120,
+       120
+      ],
+      "Shellcode": [
+       120,
+       120
+      ],
+      "Worms": [
+       40,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 962,
+     "ttl_of_ttl_search_evasions": {
+      "1": 139,
+      "29": 116,
+      "30": 133,
+      "31": 136,
+      "32": 143,
+      "60": 135,
+      "62": 0,
+      "63": 28,
+      "64": 60,
+      "252": 67,
+      "254": 0,
+      "255": 5
+     },
+     "ttl_search_evasions_with_unseen_combination": 673
+    }
+   },
+   "no_ttl": {
+    "n": 998,
+    "detected": 973,
+    "random_both_k1.5": {
+     "asr": 0.24871531346351491,
+     "evaded": 242,
+     "denominator": 973,
+     "ci95": [
+      0.222577524266244,
+      0.2768295443925846
+     ],
+     "per_family": {
+      "Analysis": [
+       53,
+       98
+      ],
+      "Backdoor": [
+       18,
+       118
+      ],
+      "DoS": [
+       14,
+       120
+      ],
+      "Exploits": [
+       4,
+       120
+      ],
+      "Fuzzers": [
+       38,
+       117
+      ],
+      "Generic": [
+       77,
+       120
+      ],
+      "Reconnaissance": [
+       17,
+       120
+      ],
+      "Shellcode": [
+       18,
+       120
+      ],
+      "Worms": [
+       3,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_both_k5.0": {
+     "asr": 0.49537512846865367,
+     "evaded": 482,
+     "denominator": 973,
+     "ci95": [
+      0.46403913304848826,
+      0.5267475001170117
+     ],
+     "per_family": {
+      "Analysis": [
+       66,
+       98
+      ],
+      "Backdoor": [
+       49,
+       118
+      ],
+      "DoS": [
+       51,
+       120
+      ],
+      "Exploits": [
+       59,
+       120
+      ],
+      "Fuzzers": [
+       64,
+       117
+      ],
+      "Generic": [
+       100,
+       120
+      ],
+      "Reconnaissance": [
+       33,
+       120
+      ],
+      "Shellcode": [
+       55,
+       120
+      ],
+      "Worms": [
+       5,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_both_k20.0": {
+     "asr": 0.710174717368962,
+     "evaded": 691,
+     "denominator": 973,
+     "ci95": [
+      0.6808853481978908,
+      0.7378109890588352
+     ],
+     "per_family": {
+      "Analysis": [
+       77,
+       98
+      ],
+      "Backdoor": [
+       74,
+       118
+      ],
+      "DoS": [
+       83,
+       120
+      ],
+      "Exploits": [
+       96,
+       120
+      ],
+      "Fuzzers": [
+       88,
+       117
+      ],
+      "Generic": [
+       113,
+       120
+      ],
+      "Reconnaissance": [
+       60,
+       120
+      ],
+      "Shellcode": [
+       82,
+       120
+      ],
+      "Worms": [
+       18,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_increase_k1.5": {
+     "asr": 0.0986639260020555,
+     "evaded": 96,
+     "denominator": 973,
+     "ci95": [
+      0.08147469003076972,
+      0.11900981021983383
+     ],
+     "per_family": {
+      "Analysis": [
+       46,
+       98
+      ],
+      "Backdoor": [
+       8,
+       118
+      ],
+      "DoS": [
+       8,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       16,
+       117
+      ],
+      "Generic": [
+       3,
+       120
+      ],
+      "Reconnaissance": [
+       7,
+       120
+      ],
+      "Shellcode": [
+       4,
+       120
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_increase_k5.0": {
+     "asr": 0.2774922918807811,
+     "evaded": 270,
+     "denominator": 973,
+     "ci95": [
+      0.25027412473216426,
+      0.306460559785776
+     ],
+     "per_family": {
+      "Analysis": [
+       59,
+       98
+      ],
+      "Backdoor": [
+       21,
+       118
+      ],
+      "DoS": [
+       16,
+       120
+      ],
+      "Exploits": [
+       9,
+       120
+      ],
+      "Fuzzers": [
+       42,
+       117
+      ],
+      "Generic": [
+       93,
+       120
+      ],
+      "Reconnaissance": [
+       15,
+       120
+      ],
+      "Shellcode": [
+       13,
+       120
+      ],
+      "Worms": [
+       2,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "random_increase_k20.0": {
+     "asr": 0.37410071942446044,
+     "evaded": 364,
+     "denominator": 973,
+     "ci95": [
+      0.3442465669459958,
+      0.4049451136703906
+     ],
+     "per_family": {
+      "Analysis": [
+       67,
+       98
+      ],
+      "Backdoor": [
+       30,
+       118
+      ],
+      "DoS": [
+       25,
+       120
+      ],
+      "Exploits": [
+       21,
+       120
+      ],
+      "Fuzzers": [
+       57,
+       117
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       30,
+       120
+      ],
+      "Shellcode": [
+       32,
+       120
+      ],
+      "Worms": [
+       4,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    }
+   }
+  },
+  "MLP": {
+   "original": {
+    "n": 998,
+    "detected": 998,
+    "ttl_only": {
+     "asr": 0.3076152304609218,
+     "evaded": 307,
+     "denominator": 998,
+     "ci95": [
+      0.2797652608136955,
+      0.336940613647896
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       25,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 307,
+      "29": 306,
+      "30": 306,
+      "31": 306,
+      "32": 306,
+      "60": 303,
+      "62": 22,
+      "63": 292,
+      "64": 303,
+      "252": 15,
+      "254": 0,
+      "255": 12
+     },
+     "evaded_only_with_unseen_combination": 14,
+     "seen_combinations_only": {
+      "asr": 0.2935871743486974,
+      "evaded": 293,
+      "denominator": 998,
+      "ci95": [
+       0.26616722541498467,
+       0.3225901190594313
+      ]
+     }
+    },
+    "random_both_k1.5": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": null
+    },
+    "pgd_both_k1.5": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "ttl+random_both_k1.5": {
+     "asr": 0.30861723446893785,
+     "evaded": 308,
+     "denominator": 998,
+     "ci95": [
+      0.2807377435822389,
+      0.3379644544498652
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       26,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 308,
+     "ttl_of_ttl_search_evasions": {
+      "1": 38,
+      "29": 41,
+      "30": 47,
+      "31": 32,
+      "32": 39,
+      "60": 35,
+      "62": 4,
+      "63": 34,
+      "64": 37,
+      "252": 0,
+      "254": 0,
+      "255": 1
+     },
+     "ttl_search_evasions_with_unseen_combination": 17
+    },
+    "ttl+pgd_both_k1.5": {
+     "asr": 0.30861723446893785,
+     "evaded": 308,
+     "denominator": 998,
+     "ci95": [
+      0.2807377435822389,
+      0.3379644544498652
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       26,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 307,
+      "29": 306,
+      "30": 306,
+      "31": 306,
+      "32": 306,
+      "60": 303,
+      "62": 24,
+      "63": 292,
+      "64": 303,
+      "252": 15,
+      "254": 0,
+      "255": 10
+     }
+    },
+    "random_both_k5.0": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": null
+    },
+    "pgd_both_k5.0": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "ttl+random_both_k5.0": {
+     "asr": 0.3096192384769539,
+     "evaded": 309,
+     "denominator": 998,
+     "ci95": [
+      0.281710383289877,
+      0.3389881383127396
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       27,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 309,
+     "ttl_of_ttl_search_evasions": {
+      "1": 39,
+      "29": 41,
+      "30": 47,
+      "31": 32,
+      "32": 39,
+      "60": 35,
+      "62": 4,
+      "63": 34,
+      "64": 37,
+      "252": 0,
+      "254": 0,
+      "255": 1
+     },
+     "ttl_search_evasions_with_unseen_combination": 18
+    },
+    "ttl+pgd_both_k5.0": {
+     "asr": 0.3156312625250501,
+     "evaded": 315,
+     "denominator": 998,
+     "ci95": [
+      0.28754949406230873,
+      0.3451269689633832
+     ],
+     "per_family": {
+      "Analysis": [
+       34,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       27,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       37,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 315,
+      "29": 307,
+      "30": 307,
+      "31": 307,
+      "32": 307,
+      "60": 303,
+      "62": 24,
+      "63": 292,
+      "64": 302,
+      "252": 14,
+      "254": 0,
+      "255": 14
+     }
+    },
+    "random_both_k20.0": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": null
+    },
+    "pgd_both_k20.0": {
+     "asr": 0.01503006012024048,
+     "evaded": 15,
+     "denominator": 998,
+     "ci95": [
+      0.009129196327214591,
+      0.02465019554471407
+     ],
+     "per_family": {
+      "Analysis": [
+       8,
+       120
+      ],
+      "Backdoor": [
+       1,
+       118
+      ],
+      "DoS": [
+       1,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       1,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       1,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "ttl+random_both_k20.0": {
+     "asr": 0.3096192384769539,
+     "evaded": 309,
+     "denominator": 998,
+     "ci95": [
+      0.281710383289877,
+      0.3389881383127396
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       27,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 309,
+     "ttl_of_ttl_search_evasions": {
+      "1": 39,
+      "29": 41,
+      "30": 47,
+      "31": 32,
+      "32": 39,
+      "60": 35,
+      "62": 4,
+      "63": 34,
+      "64": 37,
+      "252": 0,
+      "254": 0,
+      "255": 1
+     },
+     "ttl_search_evasions_with_unseen_combination": 18
+    },
+    "ttl+pgd_both_k20.0": {
+     "asr": 0.6062124248496994,
+     "evaded": 605,
+     "denominator": 998,
+     "ci95": [
+      0.5755472127312621,
+      0.6360630857430677
+     ],
+     "per_family": {
+      "Analysis": [
+       110,
+       120
+      ],
+      "Backdoor": [
+       70,
+       118
+      ],
+      "DoS": [
+       55,
+       120
+      ],
+      "Exploits": [
+       34,
+       120
+      ],
+      "Fuzzers": [
+       90,
+       120
+      ],
+      "Generic": [
+       103,
+       120
+      ],
+      "Reconnaissance": [
+       50,
+       120
+      ],
+      "Shellcode": [
+       69,
+       120
+      ],
+      "Worms": [
+       24,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 605,
+      "29": 420,
+      "30": 416,
+      "31": 414,
+      "32": 410,
+      "60": 344,
+      "62": 101,
+      "63": 364,
+      "64": 336,
+      "252": 15,
+      "254": 1,
+      "255": 15
+     }
+    },
+    "random_increase_k1.5": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": null
+    },
+    "pgd_increase_k1.5": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "ttl+random_increase_k1.5": {
+     "asr": 0.30861723446893785,
+     "evaded": 308,
+     "denominator": 998,
+     "ci95": [
+      0.2807377435822389,
+      0.3379644544498652
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       26,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 308,
+     "ttl_of_ttl_search_evasions": {
+      "1": 38,
+      "29": 41,
+      "30": 47,
+      "31": 32,
+      "32": 39,
+      "60": 35,
+      "62": 4,
+      "63": 34,
+      "64": 37,
+      "252": 0,
+      "254": 0,
+      "255": 1
+     },
+     "ttl_search_evasions_with_unseen_combination": 17
+    },
+    "ttl+pgd_increase_k1.5": {
+     "asr": 0.30861723446893785,
+     "evaded": 308,
+     "denominator": 998,
+     "ci95": [
+      0.2807377435822389,
+      0.3379644544498652
+     ],
+     "per_family": {
+      "Analysis": [
+       30,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       26,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       35,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 307,
+      "29": 306,
+      "30": 306,
+      "31": 306,
+      "32": 306,
+      "60": 303,
+      "62": 23,
+      "63": 292,
+      "64": 303,
+      "252": 15,
+      "254": 0,
+      "255": 12
+     }
+    },
+    "random_increase_k5.0": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": null
+    },
+    "pgd_increase_k5.0": {
+     "asr": 0.0,
+     "evaded": 0,
+     "denominator": 998,
+     "ci95": [
+      0.0,
+      0.0038345383142404945
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "ttl+random_increase_k5.0": {
+     "asr": 0.31763527054108215,
+     "evaded": 317,
+     "denominator": 998,
+     "ci95": [
+      0.2894971012938131,
+      0.3471720088729039
+     ],
+     "per_family": {
+      "Analysis": [
+       34,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       28,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       37,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 317,
+     "ttl_of_ttl_search_evasions": {
+      "1": 47,
+      "29": 41,
+      "30": 47,
+      "31": 32,
+      "32": 39,
+      "60": 35,
+      "62": 4,
+      "63": 34,
+      "64": 37,
+      "252": 0,
+      "254": 0,
+      "255": 1
+     },
+     "ttl_search_evasions_with_unseen_combination": 26
+    },
+    "ttl+pgd_increase_k5.0": {
+     "asr": 0.3156312625250501,
+     "evaded": 315,
+     "denominator": 998,
+     "ci95": [
+      0.28754949406230873,
+      0.3451269689633832
+     ],
+     "per_family": {
+      "Analysis": [
+       34,
+       120
+      ],
+      "Backdoor": [
+       39,
+       118
+      ],
+      "DoS": [
+       27,
+       120
+      ],
+      "Exploits": [
+       2,
+       120
+      ],
+      "Fuzzers": [
+       37,
+       120
+      ],
+      "Generic": [
+       98,
+       120
+      ],
+      "Reconnaissance": [
+       20,
+       120
+      ],
+      "Shellcode": [
+       50,
+       120
+      ],
+      "Worms": [
+       8,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 314,
+      "29": 307,
+      "30": 307,
+      "31": 307,
+      "32": 307,
+      "60": 303,
+      "62": 24,
+      "63": 292,
+      "64": 303,
+      "252": 15,
+      "254": 0,
+      "255": 12
+     }
+    },
+    "random_increase_k20.0": {
+     "asr": 0.01503006012024048,
+     "evaded": 15,
+     "denominator": 998,
+     "ci95": [
+      0.009129196327214591,
+      0.02465019554471407
+     ],
+     "per_family": {
+      "Analysis": [
+       8,
+       120
+      ],
+      "Backdoor": [
+       1,
+       118
+      ],
+      "DoS": [
+       1,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       1,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       1,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_increase_k20.0": {
+     "asr": 0.01503006012024048,
+     "evaded": 15,
+     "denominator": 998,
+     "ci95": [
+      0.009129196327214591,
+      0.02465019554471407
+     ],
+     "per_family": {
+      "Analysis": [
+       8,
+       120
+      ],
+      "Backdoor": [
+       1,
+       118
+      ],
+      "DoS": [
+       1,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       1,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       1,
+       120
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "ttl+random_increase_k20.0": {
+     "asr": 0.5831663326653307,
+     "evaded": 582,
+     "denominator": 998,
+     "ci95": [
+      0.5523152457811711,
+      0.6133796105713702
+     ],
+     "per_family": {
+      "Analysis": [
+       102,
+       120
+      ],
+      "Backdoor": [
+       68,
+       118
+      ],
+      "DoS": [
+       53,
+       120
+      ],
+      "Exploits": [
+       31,
+       120
+      ],
+      "Fuzzers": [
+       87,
+       120
+      ],
+      "Generic": [
+       104,
+       120
+      ],
+      "Reconnaissance": [
+       49,
+       120
+      ],
+      "Shellcode": [
+       68,
+       120
+      ],
+      "Worms": [
+       20,
+       40
+      ]
+     },
+     "found_valid": 1.0,
+     "ttl_search_evaded": 582,
+     "ttl_of_ttl_search_evasions": {
+      "1": 217,
+      "29": 56,
+      "30": 63,
+      "31": 51,
+      "32": 51,
+      "60": 38,
+      "62": 17,
+      "63": 48,
+      "64": 40,
+      "252": 0,
+      "254": 0,
+      "255": 1
+     },
+     "ttl_search_evasions_with_unseen_combination": 264
+    },
+    "ttl+pgd_increase_k20.0": {
+     "asr": 0.5691382765531062,
+     "evaded": 568,
+     "denominator": 998,
+     "ci95": [
+      0.5382076225525709,
+      0.5995387038127946
+     ],
+     "per_family": {
+      "Analysis": [
+       101,
+       120
+      ],
+      "Backdoor": [
+       66,
+       118
+      ],
+      "DoS": [
+       51,
+       120
+      ],
+      "Exploits": [
+       29,
+       120
+      ],
+      "Fuzzers": [
+       81,
+       120
+      ],
+      "Generic": [
+       103,
+       120
+      ],
+      "Reconnaissance": [
+       48,
+       120
+      ],
+      "Shellcode": [
+       69,
+       120
+      ],
+      "Worms": [
+       20,
+       40
+      ]
+     },
+     "evaded_per_ttl": {
+      "1": 567,
+      "29": 407,
+      "30": 406,
+      "31": 402,
+      "32": 393,
+      "60": 338,
+      "62": 105,
+      "63": 370,
+      "64": 332,
+      "252": 16,
+      "254": 1,
+      "255": 13
+     }
+    }
+   },
+   "no_ttl": {
+    "n": 998,
+    "detected": 997,
+    "random_both_k1.5": {
+     "asr": 0.10130391173520562,
+     "evaded": 101,
+     "denominator": 997,
+     "ci95": [
+      0.08407811952661434,
+      0.12159038985588935
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       4,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       1,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       95,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       119
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_both_k1.5": {
+     "asr": 0.0010030090270812437,
+     "evaded": 1,
+     "denominator": 997,
+     "ci95": [
+      0.00017707311405722268,
+      0.005659614729453679
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       1,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       119
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "random_both_k5.0": {
+     "asr": 0.12637913741223672,
+     "evaded": 126,
+     "denominator": 997,
+     "ci95": [
+      0.10717731139196704,
+      0.1484491533752849
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       5,
+       118
+      ],
+      "DoS": [
+       7,
+       120
+      ],
+      "Exploits": [
+       16,
+       120
+      ],
+      "Fuzzers": [
+       1,
+       120
+      ],
+      "Generic": [
+       96,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       119
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_both_k5.0": {
+     "asr": 0.05616850551654965,
+     "evaded": 56,
+     "denominator": 997,
+     "ci95": [
+      0.043505883583565094,
+      0.07223830610639184
+     ],
+     "per_family": {
+      "Analysis": [
+       5,
+       120
+      ],
+      "Backdoor": [
+       2,
+       118
+      ],
+      "DoS": [
+       5,
+       120
+      ],
+      "Exploits": [
+       13,
+       120
+      ],
+      "Fuzzers": [
+       15,
+       120
+      ],
+      "Generic": [
+       11,
+       120
+      ],
+      "Reconnaissance": [
+       3,
+       120
+      ],
+      "Shellcode": [
+       1,
+       119
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     }
+    },
+    "random_both_k20.0": {
+     "asr": 0.1514543630892678,
+     "evaded": 151,
+     "denominator": 997,
+     "ci95": [
+      0.13054178285514736,
+      0.17504263729685268
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       6,
+       118
+      ],
+      "DoS": [
+       16,
+       120
+      ],
+      "Exploits": [
+       24,
+       120
+      ],
+      "Fuzzers": [
+       1,
+       120
+      ],
+      "Generic": [
+       97,
+       120
+      ],
+      "Reconnaissance": [
+       1,
+       120
+      ],
+      "Shellcode": [
+       0,
+       119
+      ],
+      "Worms": [
+       6,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_both_k20.0": {
+     "asr": 0.4844533600802407,
+     "evaded": 483,
+     "denominator": 997,
+     "ci95": [
+      0.4535506656771896,
+      0.5154754019842666
+     ],
+     "per_family": {
+      "Analysis": [
+       77,
+       120
+      ],
+      "Backdoor": [
+       53,
+       118
+      ],
+      "DoS": [
+       55,
+       120
+      ],
+      "Exploits": [
+       71,
+       120
+      ],
+      "Fuzzers": [
+       77,
+       120
+      ],
+      "Generic": [
+       13,
+       120
+      ],
+      "Reconnaissance": [
+       64,
+       120
+      ],
+      "Shellcode": [
+       53,
+       119
+      ],
+      "Worms": [
+       20,
+       40
+      ]
+     }
+    },
+    "random_increase_k1.5": {
+     "asr": 0.0020060180541624875,
+     "evaded": 2,
+     "denominator": 997,
+     "ci95": [
+      0.000550283469083254,
+      0.007284722589817577
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       0,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       1,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       119
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_increase_k1.5": {
+     "asr": 0.0010030090270812437,
+     "evaded": 1,
+     "denominator": 997,
+     "ci95": [
+      0.00017707311405722268,
+      0.005659614729453679
+     ],
+     "per_family": {
+      "Analysis": [
+       0,
+       120
+      ],
+      "Backdoor": [
+       0,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       1,
+       120
+      ],
+      "Fuzzers": [
+       0,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       0,
+       120
+      ],
+      "Shellcode": [
+       0,
+       119
+      ],
+      "Worms": [
+       0,
+       40
+      ]
+     }
+    },
+    "random_increase_k5.0": {
+     "asr": 0.12738214643931794,
+     "evaded": 127,
+     "denominator": 997,
+     "ci95": [
+      0.10810724317994924,
+      0.14951753980269256
+     ],
+     "per_family": {
+      "Analysis": [
+       2,
+       120
+      ],
+      "Backdoor": [
+       6,
+       118
+      ],
+      "DoS": [
+       1,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       15,
+       120
+      ],
+      "Generic": [
+       96,
+       120
+      ],
+      "Reconnaissance": [
+       2,
+       120
+      ],
+      "Shellcode": [
+       1,
+       119
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_increase_k5.0": {
+     "asr": 0.02106318956870612,
+     "evaded": 21,
+     "denominator": 997,
+     "ci95": [
+      0.013817206342969757,
+      0.031985845808339713
+     ],
+     "per_family": {
+      "Analysis": [
+       2,
+       120
+      ],
+      "Backdoor": [
+       1,
+       118
+      ],
+      "DoS": [
+       0,
+       120
+      ],
+      "Exploits": [
+       3,
+       120
+      ],
+      "Fuzzers": [
+       11,
+       120
+      ],
+      "Generic": [
+       0,
+       120
+      ],
+      "Reconnaissance": [
+       2,
+       120
+      ],
+      "Shellcode": [
+       1,
+       119
+      ],
+      "Worms": [
+       1,
+       40
+      ]
+     }
+    },
+    "random_increase_k20.0": {
+     "asr": 0.633901705115346,
+     "evaded": 632,
+     "denominator": 997,
+     "ci95": [
+      0.6035375167839381,
+      0.6632379649706173
+     ],
+     "per_family": {
+      "Analysis": [
+       83,
+       120
+      ],
+      "Backdoor": [
+       66,
+       118
+      ],
+      "DoS": [
+       58,
+       120
+      ],
+      "Exploits": [
+       67,
+       120
+      ],
+      "Fuzzers": [
+       83,
+       120
+      ],
+      "Generic": [
+       109,
+       120
+      ],
+      "Reconnaissance": [
+       81,
+       120
+      ],
+      "Shellcode": [
+       65,
+       119
+      ],
+      "Worms": [
+       20,
+       40
+      ]
+     },
+     "found_valid": 1.0
+    },
+    "pgd_increase_k20.0": {
+     "asr": 0.49949849548645936,
+     "evaded": 498,
+     "denominator": 997,
+     "ci95": [
+      0.4685231474002607,
+      0.5304776934920444
+     ],
+     "per_family": {
+      "Analysis": [
+       74,
+       120
+      ],
+      "Backdoor": [
+       57,
+       118
+      ],
+      "DoS": [
+       46,
+       120
+      ],
+      "Exploits": [
+       52,
+       120
+      ],
+      "Fuzzers": [
+       81,
+       120
+      ],
+      "Generic": [
+       27,
+       120
+      ],
+      "Reconnaissance": [
+       78,
+       120
+      ],
+      "Shellcode": [
+       65,
+       119
+      ],
+      "Worms": [
+       18,
+       40
+      ]
+     }
+    }
+   }
+  }
+ },
+ "producer": "experiments/check_attacker_models.py"
+}
