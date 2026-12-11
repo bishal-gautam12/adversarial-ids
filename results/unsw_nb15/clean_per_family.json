@@ -1,0 +1,154 @@
+{
+  "RandomForest": {
+    "Fuzzers": {
+      "n": 4102,
+      "detection_rate": 0.5653339834227207
+    },
+    "Exploits": {
+      "n": 6234,
+      "detection_rate": 0.9690407443054219
+    },
+    "DoS": {
+      "n": 1064,
+      "detection_rate": 0.9652255639097744
+    },
+    "Reconnaissance": {
+      "n": 2026,
+      "detection_rate": 0.9990128331688055
+    },
+    "Generic": {
+      "n": 3925,
+      "detection_rate": 0.9943949044585987
+    },
+    "Shellcode": {
+      "n": 332,
+      "detection_rate": 0.9668674698795181
+    },
+    "Backdoor": {
+      "n": 118,
+      "detection_rate": 0.9915254237288136
+    },
+    "Worms": {
+      "n": 40,
+      "detection_rate": 1.0
+    },
+    "Analysis": {
+      "n": 164,
+      "detection_rate": 0.42073170731707316
+    }
+  },
+  "XGBoost": {
+    "Fuzzers": {
+      "n": 4102,
+      "detection_rate": 0.9629449049244271
+    },
+    "Exploits": {
+      "n": 6234,
+      "detection_rate": 0.9963105550208534
+    },
+    "DoS": {
+      "n": 1064,
+      "detection_rate": 0.9990601503759399
+    },
+    "Reconnaissance": {
+      "n": 2026,
+      "detection_rate": 1.0
+    },
+    "Generic": {
+      "n": 3925,
+      "detection_rate": 0.9989808917197452
+    },
+    "Shellcode": {
+      "n": 332,
+      "detection_rate": 0.9939759036144579
+    },
+    "Backdoor": {
+      "n": 118,
+      "detection_rate": 1.0
+    },
+    "Worms": {
+      "n": 40,
+      "detection_rate": 1.0
+    },
+    "Analysis": {
+      "n": 164,
+      "detection_rate": 0.75
+    }
+  },
+  "SVM": {
+    "Fuzzers": {
+      "n": 4102,
+      "detection_rate": 1.0
+    },
+    "Exploits": {
+      "n": 6234,
+      "detection_rate": 0.9993583573949311
+    },
+    "DoS": {
+      "n": 1064,
+      "detection_rate": 0.9971804511278195
+    },
+    "Reconnaissance": {
+      "n": 2026,
+      "detection_rate": 1.0
+    },
+    "Generic": {
+      "n": 3925,
+      "detection_rate": 0.9997452229299363
+    },
+    "Shellcode": {
+      "n": 332,
+      "detection_rate": 1.0
+    },
+    "Backdoor": {
+      "n": 118,
+      "detection_rate": 1.0
+    },
+    "Worms": {
+      "n": 40,
+      "detection_rate": 1.0
+    },
+    "Analysis": {
+      "n": 164,
+      "detection_rate": 1.0
+    }
+  },
+  "MLP": {
+    "Fuzzers": {
+      "n": 4102,
+      "detection_rate": 1.0
+    },
+    "Exploits": {
+      "n": 6234,
+      "detection_rate": 0.9995187680461982
+    },
+    "DoS": {
+      "n": 1064,
+      "detection_rate": 0.9971804511278195
+    },
+    "Reconnaissance": {
+      "n": 2026,
+      "detection_rate": 1.0
+    },
+    "Generic": {
+      "n": 3925,
+      "detection_rate": 0.9997452229299363
+    },
+    "Shellcode": {
+      "n": 332,
+      "detection_rate": 1.0
+    },
+    "Backdoor": {
+      "n": 118,
+      "detection_rate": 1.0
+    },
+    "Worms": {
+      "n": 40,
+      "detection_rate": 1.0
+    },
+    "Analysis": {
+      "n": 164,
+      "detection_rate": 1.0
+    }
+  }
+}

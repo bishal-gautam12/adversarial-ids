@@ -137,8 +137,8 @@ adversarial-ids/
 │   ├── 00_make_session_split.py  # an ALTERNATIVE split generator (not the saved split; see below)
 │   ├── 00_make_unsw_split.py     # UNSW-NB15 split: by time within each capture day; test rows seen in train dropped
 │   ├── 01_preprocess.py          # stage 1-2
-│   ├── 02_train_baseline.py      # stage 3-4
-│   ├── 03_evaluate_clean.py      # stage 5
+│   ├── 02_train_baseline.py      # stage 3-4 (--dataset, --only <model>)
+│   ├── 03_evaluate_clean.py      # stage 5 (--dataset) -> summary.json, clean_summary.json
 │   ├── run_all.py                # stages 1-5 in one command
 │   ├── build_eval_artifacts.py   # bounds, novelty, families, clean_per_family (+ checks)
 │   ├── export_dashboard_summary.py  # experiment JSONs -> results/<dataset>/summary.json
@@ -166,6 +166,7 @@ adversarial-ids/
 │   ├── run_subflow_defense.py    # re-harden the ablated XGBoost under the Subflow rule -> subflow_defense.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
 │   ├── audit_unsw.py             # audit of the original UNSW-NB15 files -> results/unsw_nb15/audit.json
+│   ├── unsw_clean_breakdown.py   # UNSW-NB15 clean errors by source TTL -> clean_breakdown.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -219,6 +220,10 @@ python scripts/00_make_unsw_split.py                # -> results/unsw_nb15/split
 python scripts/01_preprocess.py --dataset unsw_nb15 # -> results/unsw_nb15/processed/ (~1 min)
 python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only bounds --write
 python scripts/validate_constraints_unsw.py         # -> results/unsw_nb15/constraint_validation.json
+python scripts/02_train_baseline.py --dataset unsw_nb15   # -> results/unsw_nb15/models/ (--only SVM etc. trains one model)
+python scripts/03_evaluate_clean.py --dataset unsw_nb15   # -> clean_summary.json, summary.json
+python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only clean_per_family --write
+python experiments/unsw_clean_breakdown.py         # -> results/unsw_nb15/clean_breakdown.json (~6 min)
 ```
 
 **Stages 6-8 — attacks and defences**, in dependency order:
@@ -274,9 +279,17 @@ file, not from `config.yaml`.
   `feature_importance_tiers.png`.
 - UNSW-NB15 is in progress. Done: the loader for the four original files,
   the audit (`experiments/audit_unsw.py`), the split
-  (`scripts/00_make_unsw_split.py`), preprocessing and the constraint model
+  (`scripts/00_make_unsw_split.py`), preprocessing, the constraint model
   (the UNSW_NB15 profile in `schema.py`, checked by
-  `scripts/validate_constraints_unsw.py`). Models, attacks and defences have
+  `scripts/validate_constraints_unsw.py`) and the four baseline models with
+  their clean evaluation (`clean_summary.json`, `clean_per_family.json`,
+  `experiments/unsw_clean_breakdown.py` -> `clean_breakdown.json`). Clean
+  accuracy is 98.9-99.4%, but unlike CICIDS2017 the models raise false
+  alarms (0.26-1.13% of benign flows). All errors but at most 20 per model
+  fall on flows whose source TTL (sttl) is 62, 254 or 255, the slice that
+  holds 99.98% of the test attacks; inside it ROC-AUC is 0.81-0.94 and
+  XGBoost, SVM and MLP flag 65-76% of its benign flows. XGBoost puts 97% of
+  its importance on sttl, dttl and ct_state_ttl. Attacks and defences have
   not been run on it yet; the `experiments/` drivers still read
   `results/cicids2017`.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
