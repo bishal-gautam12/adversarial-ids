@@ -149,9 +149,9 @@ adversarial-ids/
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
 ├── experiments/             # stages 6-8: every attack/defence number comes from here
-│   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep
-│   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM
-│   ├── run_oracle.py             # feasible-box random-search oracle, all four models
+│   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep (--dataset)
+│   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM (--dataset)
+│   ├── run_oracle.py             # feasible-box random-search oracle, all four models (--dataset)
 │   ├── check_eps_vs_k.py         # oracle validity + is eps or k the binding budget?
 │   ├── run_defense.py            # adversarial training: RandomForest, XGBoost
 │   ├── run_control.py            # control: same data, no adversarial rows (trees)
@@ -224,7 +224,14 @@ python scripts/02_train_baseline.py --dataset unsw_nb15   # -> results/unsw_nb15
 python scripts/03_evaluate_clean.py --dataset unsw_nb15   # -> clean_summary.json, summary.json
 python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only clean_per_family --write
 python experiments/unsw_clean_breakdown.py         # -> results/unsw_nb15/clean_breakdown.json (~6 min)
+python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only novelty --write   # (~1 min)
+python experiments/run_attacks.py  --dataset unsw_nb15   # -> results/unsw_nb15/attack_summary.json
+python experiments/run_oracle.py   --dataset unsw_nb15   # -> feasible_box_oracle.json
+python experiments/run_blackbox.py --dataset unsw_nb15   # -> blackbox_summary.json (~70 min)
 ```
+
+`run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
+for a tiny test run, and refuse to overwrite their result file without `--force`.
 
 **Stages 6-8 — attacks and defences**, in dependency order:
 
@@ -289,9 +296,14 @@ file, not from `config.yaml`.
   fall on flows whose source TTL (sttl) is 62, 254 or 255, the slice that
   holds 99.98% of the test attacks; inside it ROC-AUC is 0.81-0.94 and
   XGBoost, SVM and MLP flag 65-76% of its benign flows. XGBoost puts 97% of
-  its importance on sttl, dttl and ct_state_ttl. Attacks and defences have
-  not been run on it yet; the `experiments/` drivers still read
-  `results/cicids2017`.
+  its importance on sttl, dttl and ct_state_ttl. Attacks (`run_attacks.py`,
+  `run_oracle.py`, `run_blackbox.py` with `--dataset unsw_nb15`): naive
+  attacks give no valid flow; consistent white-box attacks evade the MLP on
+  0-0.74% of flows at k = 1.5-20 (40% without a budget); random search at
+  k = 1.5 evades the Random Forest on 43.1% of flows, XGBoost on 8.8% and
+  the MLP and SVM on none; transfer from the MLP evades the Random Forest on
+  8.2% (k = 1.5) and 48.2% (k = 20); HopSkipJump and ZOO evade at most 6.9%.
+  Defences have not been run on UNSW-NB15 yet.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 

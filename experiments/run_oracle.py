@@ -26,10 +26,17 @@ Methods, tried in this order; a flow is credited to the first that evades:
 Every counted evasion must pass C.validate(); ASR = valid evasions divided by
 flows the model detected before the attack (the project-wide definition).
 
-Writes results/cicids2017/feasible_box_oracle.json.
+    python experiments/run_oracle.py                         # CICIDS2017
+    python experiments/run_oracle.py --dataset unsw_nb15
+    python experiments/run_oracle.py --dataset unsw_nb15 --smoke DIR   # tiny, writes under DIR
+
+Writes results/<dataset>/feasible_box_oracle.json (refused if it exists,
+unless --force).
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
+import argparse
 import json
+import os
 import time
 import numpy as np
 import joblib
@@ -40,11 +47,24 @@ from src import constraints as C
 from src import attacks as A
 from src.models_neural import MLP
 
-R = "results/cicids2017"
+ap = argparse.ArgumentParser(description="Random-search oracle inside the feasible box.")
+ap.add_argument("--dataset", default="cicids2017", choices=["cicids2017", "unsw_nb15"])
+ap.add_argument("--smoke", metavar="DIR", help="tiny settings to test the code path; writes only under DIR")
+ap.add_argument("--force", action="store_true", help="overwrite an existing feasible_box_oracle.json")
+args = ap.parse_args()
+
+R = f"results/{args.dataset}"
 K, SEED, N, CAP = 1.5, 42, 200, 40
 N_RANDOM, N_CORNERS, N_AXIS = 3000, 512, 40
 SCALES = [0.02, 0.05, 0.1, 0.3, 0.6]
 BATCH = 50                       # draws per round, as in the original
+OUT = f"{R}/feasible_box_oracle.json"
+if args.smoke:
+    N, N_RANDOM, N_CORNERS, N_AXIS = 20, 100, 20, 5
+    os.makedirs(args.smoke, exist_ok=True)
+    OUT = os.path.join(args.smoke, "feasible_box_oracle.json")
+if os.path.exists(OUT) and not args.force:
+    raise SystemExit(f"{OUT} already exists; pass --force to overwrite it.")
 
 names = json.load(open(f"{R}/processed/feature_names.json"))
 sc    = joblib.load(f"{R}/processed/scaler.joblib")
@@ -132,7 +152,8 @@ def run(name, model):
         by_method[method] = int(found.sum() - hits_before)
         draws[method] = n
 
-    v_all, _ = C.validate(space.to_raw(best[found]), x0_raw[found], s, B)
+    # (no evasion found: nothing to validate, and inverse_transform rejects 0 rows)
+    v_all = C.validate(space.to_raw(best[found]), x0_raw[found], s, B)[0] if found.any() else None
     per_family = {}
     for f in np.unique(f0):
         m = f0 == f
@@ -160,7 +181,7 @@ print(f"\nfeasible-box oracle: k={K}, {N_RANDOM} random + {N_CORNERS} corner + "
       f"{N_AXIS}x{len(acols)} axis draws per flow\n")
 results = {name: run(name, m) for name, m in models.items()}
 
-old_path = f"{R}/feasible_box_oracle.json"
+old_path = OUT
 try:
     old = json.load(open(old_path))["results"]
     print("\n  compared with the previous file (earlier constraint model):")
@@ -173,6 +194,7 @@ except (OSError, KeyError, ValueError):
 
 json.dump({
     "config": {
+        "dataset": args.dataset, "smoke": bool(args.smoke),
         "n_samples": int(len(x0)), "k": K, "seed": SEED,
         "n_random": N_RANDOM, "n_corners": N_CORNERS, "n_axis_steps": N_AXIS,
         "total_draws_per_flow": N_RANDOM + N_CORNERS + N_AXIS * len(acols),

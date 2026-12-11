@@ -9,8 +9,10 @@ seed: 42
 # unsw_nb15. Start with 'synthetic' to verify your install end-to-end.
 # UNSW-NB15 (Stage 9) is in progress: loader, split, preprocessing, the
 # constraint model (src/schema.py UNSW_NB15 profile) and the four baseline
-# models (scripts/02_train_baseline.py --dataset unsw_nb15) are done; the
-# experiments/ attack and defence drivers still read results/cicids2017.
+# models (scripts/02_train_baseline.py --dataset unsw_nb15) are done.
+# experiments/run_attacks.py, run_oracle.py and run_blackbox.py take
+# --dataset unsw_nb15 (default cicids2017); the defence drivers still read
+# results/cicids2017.
 dataset: synthetic
 
 paths:

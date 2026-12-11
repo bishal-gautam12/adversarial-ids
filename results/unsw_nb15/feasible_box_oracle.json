@@ -1,0 +1,340 @@
+{
+ "config": {
+  "dataset": "unsw_nb15",
+  "smoke": false,
+  "n_samples": 200,
+  "k": 1.5,
+  "seed": 42,
+  "n_random": 3000,
+  "n_corners": 512,
+  "n_axis_steps": 40,
+  "total_draws_per_flow": 3672,
+  "random_scales": [
+   0.02,
+   0.05,
+   0.1,
+   0.3,
+   0.6
+  ],
+  "tier_a": [
+   "dur",
+   "sbytes",
+   "Spkts",
+   "ackdat"
+  ],
+  "tier_b": [
+   "smeansz",
+   "tcprtt",
+   "Sload",
+   "Dload",
+   "Sintpkt"
+  ],
+  "sample_composition": {
+   "Analysis": 30,
+   "Backdoor": 19,
+   "DoS": 16,
+   "Exploits": 24,
+   "Fuzzers": 20,
+   "Generic": 22,
+   "Reconnaissance": 26,
+   "Shellcode": 25,
+   "Worms": 18
+  },
+  "counting": "valid evasions / flows detected before the attack; by_method credits each flow to the first method that evaded it (detected flows only)",
+  "producer": "experiments/run_oracle.py"
+ },
+ "results": {
+  "MLP": {
+   "oracle_asr": 0.0,
+   "n_found": 0,
+   "n_detected": 200,
+   "validity_found": null,
+   "by_method": {
+    "random": 0,
+    "corners": 0,
+    "axis": 0
+   },
+   "draws_per_flow": {
+    "random": 3000,
+    "corners": 512,
+    "axis": 160
+   },
+   "per_family": {
+    "Analysis": {
+     "n": 30,
+     "detected": 30,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Backdoor": {
+     "n": 19,
+     "detected": 19,
+     "found": 0,
+     "rate": 0.0
+    },
+    "DoS": {
+     "n": 16,
+     "detected": 16,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Exploits": {
+     "n": 24,
+     "detected": 24,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Fuzzers": {
+     "n": 20,
+     "detected": 20,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Generic": {
+     "n": 22,
+     "detected": 22,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Reconnaissance": {
+     "n": 26,
+     "detected": 26,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Shellcode": {
+     "n": 25,
+     "detected": 25,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Worms": {
+     "n": 18,
+     "detected": 18,
+     "found": 0,
+     "rate": 0.0
+    }
+   },
+   "seconds": 16.1
+  },
+  "RandomForest": {
+   "oracle_asr": 0.43103448275862066,
+   "n_found": 75,
+   "n_detected": 174,
+   "validity_found": 1.0,
+   "by_method": {
+    "random": 75,
+    "corners": 0,
+    "axis": 0
+   },
+   "draws_per_flow": {
+    "random": 3000,
+    "corners": 512,
+    "axis": 160
+   },
+   "per_family": {
+    "Analysis": {
+     "n": 30,
+     "detected": 17,
+     "found": 13,
+     "rate": 0.7647058823529411
+    },
+    "Backdoor": {
+     "n": 19,
+     "detected": 18,
+     "found": 3,
+     "rate": 0.16666666666666666
+    },
+    "DoS": {
+     "n": 16,
+     "detected": 16,
+     "found": 8,
+     "rate": 0.5
+    },
+    "Exploits": {
+     "n": 24,
+     "detected": 23,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Fuzzers": {
+     "n": 20,
+     "detected": 10,
+     "found": 7,
+     "rate": 0.7
+    },
+    "Generic": {
+     "n": 22,
+     "detected": 22,
+     "found": 17,
+     "rate": 0.7727272727272727
+    },
+    "Reconnaissance": {
+     "n": 26,
+     "detected": 26,
+     "found": 13,
+     "rate": 0.5
+    },
+    "Shellcode": {
+     "n": 25,
+     "detected": 24,
+     "found": 11,
+     "rate": 0.4583333333333333
+    },
+    "Worms": {
+     "n": 18,
+     "detected": 18,
+     "found": 3,
+     "rate": 0.16666666666666666
+    }
+   },
+   "seconds": 155.7
+  },
+  "XGBoost": {
+   "oracle_asr": 0.08762886597938144,
+   "n_found": 17,
+   "n_detected": 194,
+   "validity_found": 1.0,
+   "by_method": {
+    "random": 17,
+    "corners": 0,
+    "axis": 0
+   },
+   "draws_per_flow": {
+    "random": 3000,
+    "corners": 512,
+    "axis": 160
+   },
+   "per_family": {
+    "Analysis": {
+     "n": 30,
+     "detected": 24,
+     "found": 6,
+     "rate": 0.25
+    },
+    "Backdoor": {
+     "n": 19,
+     "detected": 19,
+     "found": 1,
+     "rate": 0.05263157894736842
+    },
+    "DoS": {
+     "n": 16,
+     "detected": 16,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Exploits": {
+     "n": 24,
+     "detected": 24,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Fuzzers": {
+     "n": 20,
+     "detected": 20,
+     "found": 7,
+     "rate": 0.35
+    },
+    "Generic": {
+     "n": 22,
+     "detected": 22,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Reconnaissance": {
+     "n": 26,
+     "detected": 26,
+     "found": 2,
+     "rate": 0.07692307692307693
+    },
+    "Shellcode": {
+     "n": 25,
+     "detected": 25,
+     "found": 1,
+     "rate": 0.04
+    },
+    "Worms": {
+     "n": 18,
+     "detected": 18,
+     "found": 0,
+     "rate": 0.0
+    }
+   },
+   "seconds": 13.7
+  },
+  "SVM": {
+   "oracle_asr": 0.0,
+   "n_found": 0,
+   "n_detected": 200,
+   "validity_found": null,
+   "by_method": {
+    "random": 0,
+    "corners": 0,
+    "axis": 0
+   },
+   "draws_per_flow": {
+    "random": 3000,
+    "corners": 512,
+    "axis": 160
+   },
+   "per_family": {
+    "Analysis": {
+     "n": 30,
+     "detected": 30,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Backdoor": {
+     "n": 19,
+     "detected": 19,
+     "found": 0,
+     "rate": 0.0
+    },
+    "DoS": {
+     "n": 16,
+     "detected": 16,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Exploits": {
+     "n": 24,
+     "detected": 24,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Fuzzers": {
+     "n": 20,
+     "detected": 20,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Generic": {
+     "n": 22,
+     "detected": 22,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Reconnaissance": {
+     "n": 26,
+     "detected": 26,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Shellcode": {
+     "n": 25,
+     "detected": 25,
+     "found": 0,
+     "rate": 0.0
+    },
+    "Worms": {
+     "n": 18,
+     "detected": 18,
+     "found": 0,
+     "rate": 0.0
+    }
+   },
+   "seconds": 226.4
+  }
+ }
+}

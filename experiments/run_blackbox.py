@@ -1,7 +1,13 @@
 """
 run_blackbox.py — black-box attack driver.
 
-Run from the repo root:   python experiments/run_blackbox.py
+Run from the repo root:
+    python experiments/run_blackbox.py                        # CICIDS2017
+    python experiments/run_blackbox.py --dataset unsw_nb15
+    python experiments/run_blackbox.py --dataset unsw_nb15 --smoke DIR  # tiny, writes under DIR
+
+Writes results/<dataset>/blackbox_summary.json (refused if it exists, unless
+--force).
 
 The realistic attacker cannot see inside the deployed model. Three settings,
 cheapest first:
@@ -23,7 +29,9 @@ vectors. Query-based attacks against it are slow. N_QUERY starts small on
 purpose; scale it only after seeing the timing Stage 3 prints.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
+import argparse
 import json
+import os
 import time
 
 import numpy as np
@@ -35,8 +43,14 @@ from src import constraints as C
 from src import attacks as A
 from src.models_neural import MLP
 
+ap = argparse.ArgumentParser(description="Transfer and query-based black-box attacks.")
+ap.add_argument("--dataset", default="cicids2017", choices=["cicids2017", "unsw_nb15"])
+ap.add_argument("--smoke", metavar="DIR", help="tiny settings to test the code path; writes only under DIR")
+ap.add_argument("--force", action="store_true", help="overwrite an existing blackbox_summary.json")
+args = ap.parse_args()
+
 # ---------------------------------------------------------------------------
-R          = "results/cicids2017"
+R          = f"results/{args.dataset}"
 N_TRANSFER = 5000      # transfer is cheap
 N_QUERY    = 200       # query-based; raise ONLY after checking Stage 3 timing
 EPS        = 0.1
@@ -46,6 +60,13 @@ K_MAIN     = 1.5       # headline budget
 K_VALUES   = [1.5, 20.0]
 RUN_ZOO    = True     # turn on once HopSkipJump timing is known
 # ---------------------------------------------------------------------------
+OUT = f"{R}/blackbox_summary.json"
+if args.smoke:
+    N_TRANSFER, N_QUERY, STEPS, K_VALUES = 60, 4, 5, [1.5]
+    os.makedirs(args.smoke, exist_ok=True)
+    OUT = os.path.join(args.smoke, "blackbox_summary.json")
+if os.path.exists(OUT) and not args.force:
+    raise SystemExit(f"{OUT} already exists; pass --force to overwrite it.")
 
 np.random.seed(SEED)
 torch.manual_seed(SEED)
@@ -78,8 +99,11 @@ targets = {}
 for name in ("RandomForest", "XGBoost", "SVM"):
     targets[name] = A.SklearnModel(joblib.load(f"{R}/models/{name}.joblib"), name)
 
-j = s.idx["ICMP Code"]
-assert B.lo[j] <= B.hi[j], "bounds.joblib is STALE — rebuild before running."
+if "ICMP Code" in s.idx:
+    j = s.idx["ICMP Code"]
+    assert B.lo[j] <= B.hi[j], "bounds.joblib is STALE — rebuild before running."
+assert (B.lo <= B.hi).all(), "bounds.joblib has lo > hi somewhere; rebuild it."
+print(f"  dataset   : {args.dataset}")
 print(f"  surrogate : MLP        targets: {list(targets)}")
 print(f"  tiers     : A={len(s.tier_a)} B={len(s.tier_b)} C={len(s.tier_c)}")
 
@@ -287,6 +311,7 @@ else:
 # ============================ 5. persist ==================================
 out = {
     "config": {
+        "dataset": args.dataset, "smoke": bool(args.smoke),
         "n_transfer": N_TRANSFER, "n_query": N_QUERY,
         "eps": EPS, "steps": STEPS, "seed": SEED,
         "k_main": K_MAIN, "k_values": K_VALUES, "ran_zoo": RUN_ZOO,
@@ -299,8 +324,7 @@ out = {
     "transfer": transfer_results,
     "query_based": query_results,
 }
-path = f"{R}/blackbox_summary.json"
-json.dump(out, open(path, "w"), indent=2, default=float)
-print(f"\nwrote {path}")
+json.dump(out, open(OUT, "w"), indent=2, default=float)
+print(f"\nwrote {OUT}")
 
 

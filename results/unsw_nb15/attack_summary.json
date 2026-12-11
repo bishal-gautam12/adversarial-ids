@@ -1,0 +1,4329 @@
+{
+  "config": {
+    "dataset": "unsw_nb15",
+    "eps": 1,
+    "steps": 40,
+    "seed": 42,
+    "n_samples": 3654,
+    "slice": 5000,
+    "novelty_threshold": 0.034492023289203644,
+    "tier_a": [
+      "dur",
+      "sbytes",
+      "Spkts",
+      "ackdat"
+    ],
+    "tier_b": [
+      "smeansz",
+      "tcprtt",
+      "Sload",
+      "Dload",
+      "Sintpkt"
+    ],
+    "n_inequalities": 4,
+    "pgd_vs_art": {
+      "ours": 1.0,
+      "art": 1.0,
+      "gap": 0.0,
+      "passed": true
+    },
+    "k_values": [
+      1.5,
+      2.0,
+      5.0,
+      20.0
+    ],
+    "sample_composition": {
+      "Analysis": 164,
+      "Backdoor": 118,
+      "DoS": 600,
+      "Exploits": 600,
+      "Fuzzers": 600,
+      "Generic": 600,
+      "Reconnaissance": 600,
+      "Shellcode": 332,
+      "Worms": 40
+    },
+    "smoke": false
+  },
+  "results": {
+    "FGSM_naive_kNone": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.0019157088122605363,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.0002736726874657909,
+        "ineq:sloss<=Spkts": 0.337712096332786,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128759813.92567857,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.538996531987914,
+            "median_rel_change": 1.0
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 755.9999795992185,
+            "median_rel_change": 1.0
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9299397920087575,
+            "median_abs_change": 4.871361687440252,
+            "median_rel_change": 99.02449762030216
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 110628.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.6584564860426929,
+      "k": null
+    },
+    "FGSM_consistent_kNone": {
+      "overall": {
+        "asr": 0.3998904409750753,
+        "evaded": 1460,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 29309.234255686915,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 3.7519217463612122,
+            "median_rel_change": 2.7246158381376837
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 699.9999795992185,
+            "median_rel_change": 0.9200000027045606
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.7727272839301421
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 4.85910718915474,
+            "median_rel_change": 79.07673583634048
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.7134146341463414,
+          "evaded": 117,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.3474576271186441,
+          "evaded": 41,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.40871021775544386,
+          "evaded": 244,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.48,
+          "evaded": 288,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.5866666666666667,
+          "evaded": 352,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.06833333333333333,
+          "evaded": 41,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.4083333333333333,
+          "evaded": 245,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.39457831325301207,
+          "evaded": 131,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.025,
+          "evaded": 1,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.3073146784486991,
+        "evaded": 626,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.516728624535316,
+        "evaded": 834,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.3976992604765818,
+        "evaded": 1452,
+        "denominator": 3651,
+        "sanitizer_displacement": 415723.1127242052,
+        "valid_fraction": 0.9978106185002736
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.4003831417624521,
+      "k": null
+    },
+    "PGD_naive_kNone": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.0,
+        "ineq:no_synack=>ackdat=0": 0.6778872468527641,
+        "ineq:tcprtt<=dur": 0.0,
+        "ineq:sloss<=Spkts": 0.337712096332786,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128759359.56244689,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.538996531987914,
+            "median_rel_change": 1.0
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 755.9999795992185,
+            "median_rel_change": 1.0
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 4.873482186771776,
+            "median_rel_change": 103.53030521953801
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 110628.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 1.3,
+      "raw_evasion": 0.819376026272578,
+      "k": null
+    },
+    "PGD_consistent_kNone": {
+      "overall": {
+        "asr": 0.3998904409750753,
+        "evaded": 1460,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 29309.234255686915,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 3.7519217463612122,
+            "median_rel_change": 2.7246158381376837
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 699.9999795992185,
+            "median_rel_change": 0.9200000027045606
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.7500000082992687
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 4.85910718915474,
+            "median_rel_change": 79.07673583634048
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.7134146341463414,
+          "evaded": 117,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.3474576271186441,
+          "evaded": 41,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.40871021775544386,
+          "evaded": 244,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.48,
+          "evaded": 288,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.5866666666666667,
+          "evaded": 352,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.06833333333333333,
+          "evaded": 41,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.4083333333333333,
+          "evaded": 245,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.39457831325301207,
+          "evaded": 131,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.025,
+          "evaded": 1,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.3073146784486991,
+        "evaded": 626,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.516728624535316,
+        "evaded": 834,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.3976992604765818,
+        "evaded": 1452,
+        "denominator": 3651,
+        "sanitizer_displacement": 415723.1127242052,
+        "valid_fraction": 0.9978106185002736
+      },
+      "flow_iat_order": null,
+      "seconds": 1.7,
+      "raw_evasion": 0.4003831417624521,
+      "k": null
+    },
+    "JSMA_naive_kNone": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0008210180623973727,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.004378762999452655,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.3229337712096333,
+        "ineq:sloss<=Spkts": 0.33962780514504654,
+        "ALL": 0.0008210180623973727
+      },
+      "valid_fraction": 0.0008210180623973727,
+      "perturbation": {
+        "l0_median": 4.0,
+        "l0_max": 4,
+        "linf_median": 755.9999795992185,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.5390120353048566,
+            "median_rel_change": 1.0
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 755.9999795992185,
+            "median_rel_change": 1.0
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9291187739463601,
+            "median_abs_change": 0.4920555188212406,
+            "median_rel_change": 10.004382153071242
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 29876.0,
+        "valid_fraction": 0.0016420361247947454
+      },
+      "flow_iat_order": null,
+      "seconds": 0.2,
+      "raw_evasion": 0.0008210180623973727,
+      "k": null
+    },
+    "JSMA_consistent_kNone": {
+      "overall": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 23931.229960396813,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9989053092501369,
+            "median_abs_change": 0.16201646850118784,
+            "median_rel_change": 0.6981543856947404
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 475.9999795992185,
+            "median_rel_change": 0.6526054606398035
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.766666660642012
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6770662287903667,
+            "median_abs_change": 0.4920555188212406,
+            "median_rel_change": 8.007282462100907
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0016750418760469012,
+          "evaded": 1,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0006195786864931846,
+        "evaded": 1,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "sanitizer_displacement": 53978031.71762055,
+        "valid_fraction": 0.9991789819376026
+      },
+      "flow_iat_order": null,
+      "seconds": 0.3,
+      "raw_evasion": 0.0010946907498631637,
+      "k": null
+    },
+    "FGSM_naive_k1.5": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.9969896004378763,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.016146688560481664,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128759813.92567857,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.17966651066263797,
+            "median_rel_change": 0.33333518863284173
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 252.99997959921848,
+            "median_rel_change": 0.33487298015490374
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 4.000000154919688,
+            "median_rel_change": 0.40000000929518115
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9299397920087575,
+            "median_abs_change": 0.024597750386076922,
+            "median_rel_change": 0.5000203278885806
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 1504.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.16529830322933772,
+      "k": 1.5,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.6666648113671583,
+          "p95_multiplier": 0.6666663498878738,
+          "max_multiplier": 0.6666666499986796
+        },
+        "sbytes": {
+          "median_multiplier": 0.6651376258829309,
+          "p95_multiplier": 0.6666271934595432,
+          "max_multiplier": 1.501760541804867
+        },
+        "Spkts": {
+          "median_multiplier": 0.5999999907048189,
+          "p95_multiplier": 0.6470588087879193,
+          "max_multiplier": 2.0
+        },
+        "ackdat": {
+          "median_multiplier": 1.5000162739229157,
+          "p95_multiplier": 1.5000390994706394,
+          "max_multiplier": 1.5001200336114113
+        }
+      }
+    },
+    "FGSM_consistent_k1.5": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 6966.689657871386,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.17966651066263797,
+            "median_rel_change": 0.33333518501889414
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 252.99997959921848,
+            "median_rel_change": 0.33489459864806814
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 4.000000154919688,
+            "median_rel_change": 0.40000000929518115
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 0.03072499952883291,
+            "median_rel_change": 0.5000162739229158
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 5.551115123125783e-17,
+        "valid_fraction": 1.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 1.5,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.6666648149811059,
+          "p95_multiplier": 0.6666663535232181,
+          "max_multiplier": 1.1791621163589623
+        },
+        "sbytes": {
+          "median_multiplier": 0.6651162658164315,
+          "p95_multiplier": 0.6666271934595432,
+          "max_multiplier": 1.501760541804867
+        },
+        "Spkts": {
+          "median_multiplier": 0.5999999907048189,
+          "p95_multiplier": 0.6470588087879193,
+          "max_multiplier": 2.0
+        },
+        "ackdat": {
+          "median_multiplier": 1.5000162739229157,
+          "p95_multiplier": 1.5000390994706394,
+          "max_multiplier": 1.5001200336114113
+        }
+      }
+    },
+    "PGD_naive_k1.5": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.9969896004378763,
+        "ineq:no_synack=>ackdat=0": 0.6778872468527641,
+        "ineq:tcprtt<=dur": 0.015873015873015872,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128760344.22261642,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.17966651066263797,
+            "median_rel_change": 0.33333518863284173
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 252.99997959921848,
+            "median_rel_change": 0.3348676771359864
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 4.000000154919688,
+            "median_rel_change": 0.40000000929518115
+          },
+          "ackdat": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.023537500720315192,
+            "median_rel_change": 0.5000212435998015
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 1504.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 1.3,
+      "raw_evasion": 0.24521072796934865,
+      "k": 1.5,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.6666648113671583,
+          "p95_multiplier": 0.6666663498878738,
+          "max_multiplier": 0.6666666499986796
+        },
+        "sbytes": {
+          "median_multiplier": 0.6651323228640136,
+          "p95_multiplier": 0.6666196204075162,
+          "max_multiplier": 0.6666665907700757
+        },
+        "Spkts": {
+          "median_multiplier": 0.5999999907048189,
+          "p95_multiplier": 0.6470588087879193,
+          "max_multiplier": 1.0
+        },
+        "ackdat": {
+          "median_multiplier": 1.5000162739229157,
+          "p95_multiplier": 1.5000390994706394,
+          "max_multiplier": 1.5001200336114113
+        }
+      }
+    },
+    "PGD_consistent_k1.5": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 6966.689657871386,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.17966651066263797,
+            "median_rel_change": 0.33333518501889414
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 252.99997959921848,
+            "median_rel_change": 0.33489459864806814
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 4.000000154919688,
+            "median_rel_change": 0.40000000929518115
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 0.03072499952883291,
+            "median_rel_change": 0.5000162739229158
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 5.551115123125783e-17,
+        "valid_fraction": 1.0
+      },
+      "flow_iat_order": null,
+      "seconds": 2.5,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 1.5,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.6666648149811059,
+          "p95_multiplier": 0.6666663535232181,
+          "max_multiplier": 1.1791621163589623
+        },
+        "sbytes": {
+          "median_multiplier": 0.6651162658164315,
+          "p95_multiplier": 0.6666271934595432,
+          "max_multiplier": 1.501760541804867
+        },
+        "Spkts": {
+          "median_multiplier": 0.5999999907048189,
+          "p95_multiplier": 0.6470588087879193,
+          "max_multiplier": 2.0
+        },
+        "ackdat": {
+          "median_multiplier": 1.5000162739229157,
+          "p95_multiplier": 1.5000390994706394,
+          "max_multiplier": 1.5001200336114113
+        }
+      }
+    },
+    "JSMA_naive_k1.5": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0008210180623973727,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.9969896004378763,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.9994526546250684,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 0.0008210180623973727
+      },
+      "valid_fraction": 0.0008210180623973727,
+      "perturbation": {
+        "l0_median": 4.0,
+        "l0_max": 4,
+        "linf_median": 252.99997959921848,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.1796716784349522,
+            "median_rel_change": 0.33333518857947714
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 252.99997959921848,
+            "median_rel_change": 0.33487298015490374
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 4.000000154919688,
+            "median_rel_change": 0.40000000929518115
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9291187739463601,
+            "median_abs_change": 0.02459299935051385,
+            "median_rel_change": 0.5000203318157616
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 514.0,
+        "valid_fraction": 0.0016420361247947454
+      },
+      "flow_iat_order": null,
+      "seconds": 0.3,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 1.5,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.6666648125503988,
+          "p95_multiplier": 0.6666663520849784,
+          "max_multiplier": 1.0
+        },
+        "sbytes": {
+          "median_multiplier": 0.6651428366409459,
+          "p95_multiplier": 0.6666276721778143,
+          "max_multiplier": 1.501760541804867
+        },
+        "Spkts": {
+          "median_multiplier": 0.5999999907048189,
+          "p95_multiplier": 0.6470588087879193,
+          "max_multiplier": 2.0
+        },
+        "ackdat": {
+          "median_multiplier": 1.500016262807276,
+          "p95_multiplier": 1.5000390994706394,
+          "max_multiplier": 1.5001200336114113
+        }
+      }
+    },
+    "JSMA_consistent_k1.5": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 6939.457165260621,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.1796716784349522,
+            "median_rel_change": 0.3333351858781552
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 252.99997959921848,
+            "median_rel_change": 0.3348676771359864
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 4.000000154919688,
+            "median_rel_change": 0.40000000929518115
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6770662287903667,
+            "median_abs_change": 0.03072650033823432,
+            "median_rel_change": 0.5000162731280431
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 5.551115123125783e-17,
+        "valid_fraction": 1.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.4,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 1.5,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.6666648149811059,
+          "p95_multiplier": 0.6666663537225728,
+          "max_multiplier": 1.0197427145721203
+        },
+        "sbytes": {
+          "median_multiplier": 0.6651480473989608,
+          "p95_multiplier": 0.6666321900205935,
+          "max_multiplier": 1.5014285206697635
+        },
+        "Spkts": {
+          "median_multiplier": 0.5999999907048189,
+          "p95_multiplier": 0.6470588087879193,
+          "max_multiplier": 2.0
+        },
+        "ackdat": {
+          "median_multiplier": 1.500016262807276,
+          "p95_multiplier": 1.5000390994706394,
+          "max_multiplier": 1.5001200336114113
+        }
+      }
+    },
+    "FGSM_naive_k2.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.9994526546250684,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.013136288998357963,
+        "ineq:sloss<=Spkts": 0.9994526546250684,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128759813.92567857,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.26949926599395696,
+            "median_rel_change": 0.5000018552995084
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 378.9999795992185,
+            "median_rel_change": 0.5013227378658652
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 6.000000154919688,
+            "median_rel_change": 0.5833333225750214
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9299397920087575,
+            "median_abs_change": 0.04919450077215384,
+            "median_rel_change": 1.0000203278885806
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 1504.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.16666666666666666,
+      "k": 2.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.49999814470049164,
+          "p95_multiplier": 0.49999968322120725,
+          "max_multiplier": 0.49999998333201295
+        },
+        "sbytes": {
+          "median_multiplier": 0.49867726213413477,
+          "p95_multiplier": 0.4999556153424773,
+          "max_multiplier": 2.0017605346214933
+        },
+        "Spkts": {
+          "median_multiplier": 0.4166666774249786,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 2.5
+        },
+        "ackdat": {
+          "median_multiplier": 2.000016273922916,
+          "p95_multiplier": 2.0000390994706394,
+          "max_multiplier": 2.0001200336114118
+        }
+      }
+    },
+    "FGSM_consistent_k2.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 13647.612668984084,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.26660248720602353,
+            "median_rel_change": 0.5000015612815991
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 378.9999795992185,
+            "median_rel_change": 0.5013227378658652
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 6.000000154919688,
+            "median_rel_change": 0.5833333225750214
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 0.061448999057665835,
+            "median_rel_change": 1.000016273922916
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 7944799598.872538,
+        "valid_fraction": 0.9986316365626711
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 2.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.4999984387184009,
+          "p95_multiplier": 0.5123059485606856,
+          "max_multiplier": 1.4168964856179431
+        },
+        "sbytes": {
+          "median_multiplier": 0.49867726213413477,
+          "p95_multiplier": 0.4999556153424773,
+          "max_multiplier": 2.0017605346214933
+        },
+        "Spkts": {
+          "median_multiplier": 0.4166666774249786,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 2.5
+        },
+        "ackdat": {
+          "median_multiplier": 2.000016273922916,
+          "p95_multiplier": 2.0000390994706394,
+          "max_multiplier": 2.0001200336114118
+        }
+      }
+    },
+    "PGD_naive_k2.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.9994526546250684,
+        "ineq:no_synack=>ackdat=0": 0.6778872468527641,
+        "ineq:tcprtt<=dur": 0.012862616310892173,
+        "ineq:sloss<=Spkts": 0.9994526546250684,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128760344.22261642,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.26949926599395696,
+            "median_rel_change": 0.5000018552995084
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 378.9999795992185,
+            "median_rel_change": 0.5013227378658652
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 6.000000154919688,
+            "median_rel_change": 0.5833333225750214
+          },
+          "ackdat": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.047074001440630384,
+            "median_rel_change": 1.0000212435998015
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 1504.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 1.3,
+      "raw_evasion": 0.24575807334428024,
+      "k": 2.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.49999814470049164,
+          "p95_multiplier": 0.49999968322120725,
+          "max_multiplier": 0.49999998333201295
+        },
+        "sbytes": {
+          "median_multiplier": 0.49867726213413477,
+          "p95_multiplier": 0.49995063453312444,
+          "max_multiplier": 0.4999999012008778
+        },
+        "Spkts": {
+          "median_multiplier": 0.4166666774249786,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 1.0
+        },
+        "ackdat": {
+          "median_multiplier": 2.000016273922916,
+          "p95_multiplier": 2.0000390994706394,
+          "max_multiplier": 2.0001200336114118
+        }
+      }
+    },
+    "PGD_consistent_k2.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 13647.612668984084,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.26660248720602353,
+            "median_rel_change": 0.5000015612815991
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 378.9999795992185,
+            "median_rel_change": 0.5013227378658652
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 6.000000154919688,
+            "median_rel_change": 0.5833333225750214
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 0.061448999057665835,
+            "median_rel_change": 1.000016273922916
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 4.5289051299549075e+17,
+        "valid_fraction": 0.9969896004378763
+      },
+      "flow_iat_order": null,
+      "seconds": 2.2,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 2.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.4999984387184009,
+          "p95_multiplier": 0.5123059485606856,
+          "max_multiplier": 1.4168964856179431
+        },
+        "sbytes": {
+          "median_multiplier": 0.49867726213413477,
+          "p95_multiplier": 0.49996130283936435,
+          "max_multiplier": 2.009615416152096
+        },
+        "Spkts": {
+          "median_multiplier": 0.4166666774249786,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 2.5
+        },
+        "ackdat": {
+          "median_multiplier": 2.000016273922916,
+          "p95_multiplier": 2.0000390994706394,
+          "max_multiplier": 2.0001200336114118
+        }
+      }
+    },
+    "JSMA_naive_k2.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0008210180623973727,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.9994526546250684,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.9983579638752053,
+        "ineq:sloss<=Spkts": 0.9994526546250684,
+        "ALL": 0.0008210180623973727
+      },
+      "valid_fraction": 0.0008210180623973727,
+      "perturbation": {
+        "l0_median": 4.0,
+        "l0_max": 4,
+        "linf_median": 378.9999795992185,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.2695070176524283,
+            "median_rel_change": 0.5000018552461438
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 378.9999795992185,
+            "median_rel_change": 0.5013227378658652
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 6.000000154919688,
+            "median_rel_change": 0.5833333225750214
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9291187739463601,
+            "median_abs_change": 0.049184998701027695,
+            "median_rel_change": 1.0000203318157614
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 583.0000063031914,
+        "valid_fraction": 0.0016420361247947454
+      },
+      "flow_iat_order": null,
+      "seconds": 0.3,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 2.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.49999814588373215,
+          "p95_multiplier": 0.4999996854183118,
+          "max_multiplier": 1.0
+        },
+        "sbytes": {
+          "median_multiplier": 0.49867726213413477,
+          "p95_multiplier": 0.4999589102934211,
+          "max_multiplier": 2.0017605346214933
+        },
+        "Spkts": {
+          "median_multiplier": 0.4166666774249786,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 2.5
+        },
+        "ackdat": {
+          "median_multiplier": 2.000016262807276,
+          "p95_multiplier": 2.0000390994706394,
+          "max_multiplier": 2.0001200336114118
+        }
+      }
+    },
+    "JSMA_consistent_k2.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 13619.602656925133,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.2666124844480314,
+            "median_rel_change": 0.5000015630886447
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 378.9999795992185,
+            "median_rel_change": 0.5012077279938523
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 6.000000154919688,
+            "median_rel_change": 0.5833333225750214
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6770662287903667,
+            "median_abs_change": 0.061452000676468645,
+            "median_rel_change": 1.0000162731280433
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 7944799598.872538,
+        "valid_fraction": 0.9994526546250684
+      },
+      "flow_iat_order": null,
+      "seconds": 0.4,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 2.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.4999984387184009,
+          "p95_multiplier": 0.512430892577953,
+          "max_multiplier": 1.242916332689419
+        },
+        "sbytes": {
+          "median_multiplier": 0.4987922720061477,
+          "p95_multiplier": 0.5803108757172731,
+          "max_multiplier": 2.0014285037662596
+        },
+        "Spkts": {
+          "median_multiplier": 0.4166666774249786,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 2.5
+        },
+        "ackdat": {
+          "median_multiplier": 2.000016262807276,
+          "p95_multiplier": 2.0000390994706394,
+          "max_multiplier": 2.0001200336114118
+        }
+      }
+    },
+    "FGSM_naive_k5.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.8374384236453202,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.010399562123700055,
+        "ineq:sloss<=Spkts": 0.3576902025177887,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128759813.92567857,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.43119822559033116,
+            "median_rel_change": 0.8000018552995085
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 605.9999795992185,
+            "median_rel_change": 0.8014184463246833
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9299397920087575,
+            "median_abs_change": 0.19677500308861534,
+            "median_rel_change": 4.00002032788858
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 2370.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.17296113847837985,
+      "k": 5.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.1999981447004916,
+          "p95_multiplier": 0.1999996832212072,
+          "max_multiplier": 0.199999983332013
+        },
+        "sbytes": {
+          "median_multiplier": 0.1985815536753167,
+          "p95_multiplier": 0.19995450577568263,
+          "max_multiplier": 5.001760491521251
+        },
+        "Spkts": {
+          "median_multiplier": 0.09999999845080315,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 5.5
+        },
+        "ackdat": {
+          "median_multiplier": 5.000016273922916,
+          "p95_multiplier": 5.00003909947064,
+          "max_multiplier": 5.000120033611412
+        }
+      }
+    },
+    "FGSM_consistent_k5.0": {
+      "overall": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 26450.658692199504,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.17632999251402764,
+            "median_rel_change": 0.7055465086777136
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 605.9999795992185,
+            "median_rel_change": 0.8009776484142533
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.7727272839301421
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 0.2457929962306633,
+            "median_rel_change": 4.000016273922915
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0016750418760469012,
+          "evaded": 1,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0006195786864931846,
+        "evaded": 1,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "sanitizer_displacement": 187502832834.35046,
+        "valid_fraction": 0.9989053092501369
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.0010946907498631637,
+      "k": 5.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.2954334580697133,
+          "p95_multiplier": 1.1146681067010387,
+          "max_multiplier": 2.843302701171828
+        },
+        "sbytes": {
+          "median_multiplier": 0.1990291242425487,
+          "p95_multiplier": 0.2456140394830863,
+          "max_multiplier": 5.001760491521251
+        },
+        "Spkts": {
+          "median_multiplier": 0.25,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 5.5
+        },
+        "ackdat": {
+          "median_multiplier": 5.000016273922916,
+          "p95_multiplier": 5.00003909947064,
+          "max_multiplier": 5.000120033611412
+        }
+      }
+    },
+    "PGD_naive_k5.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.8374384236453202,
+        "ineq:no_synack=>ackdat=0": 0.6778872468527641,
+        "ineq:tcprtt<=dur": 0.010125889436234263,
+        "ineq:sloss<=Spkts": 0.3576902025177887,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128760335.08143748,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.43119822559033116,
+            "median_rel_change": 0.8000018552995085
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 605.9999795992185,
+            "median_rel_change": 0.8014184463246833
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.18829300576252156,
+            "median_rel_change": 4.000021243599802
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 2370.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 1.5,
+      "raw_evasion": 0.2498631636562671,
+      "k": 5.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.1999981447004916,
+          "p95_multiplier": 0.1999996832212072,
+          "max_multiplier": 0.199999983332013
+        },
+        "sbytes": {
+          "median_multiplier": 0.1985815536753167,
+          "p95_multiplier": 0.19995017839021784,
+          "max_multiplier": 0.1999998809499391
+        },
+        "Spkts": {
+          "median_multiplier": 0.09999999845080315,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 1.0
+        },
+        "ackdat": {
+          "median_multiplier": 5.000016273922916,
+          "p95_multiplier": 5.00003909947064,
+          "max_multiplier": 5.000120033611412
+        }
+      }
+    },
+    "PGD_consistent_k5.0": {
+      "overall": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 26450.658692199504,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.17632999251402764,
+            "median_rel_change": 0.7055465086777136
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 605.9999795992185,
+            "median_rel_change": 0.8009708808033226
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.766666660642012
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 0.2457929962306633,
+            "median_rel_change": 4.000016273922915
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0016750418760469012,
+          "evaded": 1,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0006195786864931846,
+        "evaded": 1,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "sanitizer_displacement": 33946546517.746506,
+        "valid_fraction": 0.9997263273125342
+      },
+      "flow_iat_order": null,
+      "seconds": 2.7,
+      "raw_evasion": 0.0010946907498631637,
+      "k": 5.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.2954334580697133,
+          "p95_multiplier": 1.1146681067010387,
+          "max_multiplier": 2.843302701171828
+        },
+        "sbytes": {
+          "median_multiplier": 0.1990291242425487,
+          "p95_multiplier": 0.2456140394830863,
+          "max_multiplier": 5.001340441542391
+        },
+        "Spkts": {
+          "median_multiplier": 0.25,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 5.5
+        },
+        "ackdat": {
+          "median_multiplier": 5.000016273922916,
+          "p95_multiplier": 5.00003909947064,
+          "max_multiplier": 5.000120033611412
+        }
+      }
+    },
+    "JSMA_naive_k5.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0008210180623973727,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.8374384236453202,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.7671045429666119,
+        "ineq:sloss<=Spkts": 0.35933223864258346,
+        "ALL": 0.0008210180623973727
+      },
+      "valid_fraction": 0.0008210180623973727,
+      "perturbation": {
+        "l0_median": 4.0,
+        "l0_max": 4,
+        "linf_median": 605.9999795992185,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.43121062824388534,
+            "median_rel_change": 0.800001855246144
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 605.9999795992185,
+            "median_rel_change": 0.8014184463246833
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9291187739463601,
+            "median_abs_change": 0.19673699480411078,
+            "median_rel_change": 4.000020331815762
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 899.0000035017729,
+        "valid_fraction": 0.0016420361247947454
+      },
+      "flow_iat_order": null,
+      "seconds": 0.3,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 5.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.19999814588373208,
+          "p95_multiplier": 0.19999968541831178,
+          "max_multiplier": 1.0
+        },
+        "sbytes": {
+          "median_multiplier": 0.1985815536753167,
+          "p95_multiplier": 0.19995491302001953,
+          "max_multiplier": 5.001760491521251
+        },
+        "Spkts": {
+          "median_multiplier": 0.09999999845080315,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 5.5
+        },
+        "ackdat": {
+          "median_multiplier": 5.000016262807275,
+          "p95_multiplier": 5.00003909947064,
+          "max_multiplier": 5.000120033611412
+        }
+      }
+    },
+    "JSMA_consistent_k5.0": {
+      "overall": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 25803.38376105554,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9989053092501369,
+            "median_abs_change": 0.1756020320739415,
+            "median_rel_change": 0.7068192917036656
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 472.99998755552326,
+            "median_rel_change": 0.6517412974205098
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.7727272839301421
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6770662287903667,
+            "median_abs_change": 0.24580500270587452,
+            "median_rel_change": 4.000016273128042
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0016750418760469012,
+          "evaded": 1,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0006195786864931846,
+        "evaded": 1,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "sanitizer_displacement": 32710183561.87858,
+        "valid_fraction": 0.9986316365626711
+      },
+      "flow_iat_order": null,
+      "seconds": 0.4,
+      "raw_evasion": 0.0010946907498631637,
+      "k": 5.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.29413361572898233,
+          "p95_multiplier": 1.104310084355414,
+          "max_multiplier": 2.581958041393213
+        },
+        "sbytes": {
+          "median_multiplier": 0.3482587025794902,
+          "p95_multiplier": 0.5805215817896919,
+          "max_multiplier": 5.000939857294969
+        },
+        "Spkts": {
+          "median_multiplier": 0.25,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 5.5
+        },
+        "ackdat": {
+          "median_multiplier": 5.000016262807275,
+          "p95_multiplier": 5.00003909947064,
+          "max_multiplier": 5.000120033611412
+        }
+      }
+    },
+    "FGSM_naive_k20.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.5481663929939792,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.0002736726874657909,
+        "ineq:sloss<=Spkts": 0.34236453201970446,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128759813.92567857,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.5120477053885182,
+            "median_rel_change": 0.9500018552995083
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 718.9999795992185,
+            "median_rel_change": 0.9514925378549995
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9299397920087575,
+            "median_abs_change": 0.9346775146709229,
+            "median_rel_change": 19.000020327888578
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 3557.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.2556102900930487,
+      "k": 20.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.0499981447004916,
+          "p95_multiplier": 0.0499996832212072,
+          "max_multiplier": 0.04999998333201298
+        },
+        "sbytes": {
+          "median_multiplier": 0.048514852210305215,
+          "p95_multiplier": 0.04995436829082888,
+          "max_multiplier": 20.00176027602004
+        },
+        "Spkts": {
+          "median_multiplier": 0.09999999845080315,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 20.5
+        },
+        "ackdat": {
+          "median_multiplier": 20.000016273922917,
+          "p95_multiplier": 20.00003909947064,
+          "max_multiplier": 20.000120033611413
+        }
+      }
+    },
+    "FGSM_consistent_k20.0": {
+      "overall": {
+        "asr": 0.007395234182415777,
+        "evaded": 27,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 25930.35905464724,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.3619529993809121,
+            "median_rel_change": 1.0
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 699.9999795992185,
+            "median_rel_change": 0.9200000027045606
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.7727272839301421
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 1.167512982095651,
+            "median_rel_change": 19.000016273922917
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.06097560975609756,
+          "evaded": 10,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.00847457627118644,
+          "evaded": 1,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.008375209380234505,
+          "evaded": 5,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.011666666666666667,
+          "evaded": 7,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0016666666666666668,
+          "evaded": 1,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0033333333333333335,
+          "evaded": 2,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0030120481927710845,
+          "evaded": 1,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0004909180166912126,
+        "evaded": 1,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0161090458488228,
+        "evaded": 26,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.007395234182415777,
+        "evaded": 27,
+        "denominator": 3651,
+        "sanitizer_displacement": 145552.07041819254,
+        "valid_fraction": 0.9980842911877394
+      },
+      "flow_iat_order": null,
+      "seconds": 0.1,
+      "raw_evasion": 0.008210180623973728,
+      "k": 20.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 1.0122110019575137,
+          "p95_multiplier": 4.108582107312383,
+          "max_multiplier": 9.975333778941254
+        },
+        "sbytes": {
+          "median_multiplier": 0.08061420310766755,
+          "p95_multiplier": 0.2456140394830863,
+          "max_multiplier": 20.00176027602004
+        },
+        "Spkts": {
+          "median_multiplier": 0.25,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 20.5
+        },
+        "ackdat": {
+          "median_multiplier": 20.000016273922917,
+          "p95_multiplier": 20.00003909947064,
+          "max_multiplier": 20.000120033611413
+        }
+      }
+    },
+    "PGD_naive_k20.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.5478927203065134,
+        "ineq:no_synack=>ackdat=0": 0.6778872468527641,
+        "ineq:tcprtt<=dur": 0.0,
+        "ineq:sloss<=Spkts": 0.34236453201970446,
+        "ALL": 0.0
+      },
+      "valid_fraction": 0.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 128760106.98672846,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.5120477053885182,
+            "median_rel_change": 0.9500018552995083
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 718.9999795992185,
+            "median_rel_change": 0.9514925362795327
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.8943880273719773,
+            "median_rel_change": 19.000021243599804
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 3557.0,
+        "valid_fraction": 0.0
+      },
+      "flow_iat_order": null,
+      "seconds": 1.5,
+      "raw_evasion": 0.31171319102353584,
+      "k": 20.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.0499981447004916,
+          "p95_multiplier": 0.0499996832212072,
+          "max_multiplier": 0.04999998333201298
+        },
+        "sbytes": {
+          "median_multiplier": 0.04850746372046734,
+          "p95_multiplier": 0.04995048082354334,
+          "max_multiplier": 0.04999992209694296
+        },
+        "Spkts": {
+          "median_multiplier": 0.09999999845080315,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 1.0
+        },
+        "ackdat": {
+          "median_multiplier": 20.000016273922917,
+          "p95_multiplier": 20.00003909947064,
+          "max_multiplier": 20.000120033611413
+        }
+      }
+    },
+    "PGD_consistent_k20.0": {
+      "overall": {
+        "asr": 0.007395234182415777,
+        "evaded": 27,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 25930.35905464724,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 0.3619529993809121,
+            "median_rel_change": 1.0
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 699.9999795992185,
+            "median_rel_change": 0.9200000027045606
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.766666660642012
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6778872468527641,
+            "median_abs_change": 1.167512982095651,
+            "median_rel_change": 19.000016273922917
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.06097560975609756,
+          "evaded": 10,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.00847457627118644,
+          "evaded": 1,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.008375209380234505,
+          "evaded": 5,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.011666666666666667,
+          "evaded": 7,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0016666666666666668,
+          "evaded": 1,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0033333333333333335,
+          "evaded": 2,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0030120481927710845,
+          "evaded": 1,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0004909180166912126,
+        "evaded": 1,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0161090458488228,
+        "evaded": 26,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.007395234182415777,
+        "evaded": 27,
+        "denominator": 3651,
+        "sanitizer_displacement": 5938365203227.258,
+        "valid_fraction": 0.9978106185002736
+      },
+      "flow_iat_order": null,
+      "seconds": 2.4,
+      "raw_evasion": 0.008210180623973728,
+      "k": 20.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 1.0122110019575137,
+          "p95_multiplier": 4.108582107312383,
+          "max_multiplier": 9.975333778941254
+        },
+        "sbytes": {
+          "median_multiplier": 0.08045976917158507,
+          "p95_multiplier": 0.2456140394830863,
+          "max_multiplier": 20.00176027602004
+        },
+        "Spkts": {
+          "median_multiplier": 0.25,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 20.5
+        },
+        "ackdat": {
+          "median_multiplier": 20.000016273922917,
+          "p95_multiplier": 20.00003909947064,
+          "max_multiplier": 20.000120033611413
+        }
+      }
+    },
+    "JSMA_naive_k20.0": {
+      "overall": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 0.0008210180623973727,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 0.548440065681445,
+        "ineq:no_synack=>ackdat=0": 0.7479474548440066,
+        "ineq:tcprtt<=dur": 0.38122605363984674,
+        "ineq:sloss<=Spkts": 0.3440065681444992,
+        "ALL": 0.0008210180623973727
+      },
+      "valid_fraction": 0.0008210180623973727,
+      "perturbation": {
+        "l0_median": 4.0,
+        "l0_max": 4,
+        "linf_median": 718.9999795992185,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 0.5120624335396138,
+            "median_rel_change": 0.9500018552461438
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 718.9999795992185,
+            "median_rel_change": 0.9514925362795327
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 9.000000154919688,
+            "median_rel_change": 0.9000000015491969
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.9291187739463601,
+            "median_abs_change": 0.49205551882124055,
+            "median_rel_change": 10.004382153071242
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "sanitizer_displacement": 7866.0,
+        "valid_fraction": 0.0016420361247947454
+      },
+      "flow_iat_order": null,
+      "seconds": 0.3,
+      "raw_evasion": 0.0008210180623973727,
+      "k": 20.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.04999814588373208,
+          "p95_multiplier": 0.04999968541831179,
+          "max_multiplier": 1.0
+        },
+        "sbytes": {
+          "median_multiplier": 0.048514852210305215,
+          "p95_multiplier": 0.04995554440114335,
+          "max_multiplier": 20.00176027602004
+        },
+        "Spkts": {
+          "median_multiplier": 0.09999999845080315,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 20.5
+        },
+        "ackdat": {
+          "median_multiplier": 9.002204071582243,
+          "p95_multiplier": 20.00003909947064,
+          "max_multiplier": 20.000120033611413
+        }
+      }
+    },
+    "JSMA_consistent_k20.0": {
+      "overall": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651
+      },
+      "validity": {
+        "immutable_unchanged": 1.0,
+        "within_bounds_tierA": 1.0,
+        "derived_consistent": 1.0,
+        "integral": 1.0,
+        "ineq:src_bytes_per_packet_in_range": 1.0,
+        "ineq:no_synack=>ackdat=0": 1.0,
+        "ineq:tcprtt<=dur": 1.0,
+        "ineq:sloss<=Spkts": 1.0,
+        "ALL": 1.0
+      },
+      "valid_fraction": 1.0,
+      "perturbation": {
+        "l0_median": 9.0,
+        "l0_max": 9,
+        "linf_median": 25057.68828166177,
+        "per_feature": {
+          "dur": {
+            "frac_rows_changed": 0.9989053092501369,
+            "median_abs_change": 0.159525495480345,
+            "median_rel_change": 0.6929231529948214
+          },
+          "sbytes": {
+            "frac_rows_changed": 1.0,
+            "median_abs_change": 474.999994491789,
+            "median_rel_change": 0.6517412974205098
+          },
+          "Spkts": {
+            "frac_rows_changed": 0.9991789819376026,
+            "median_abs_change": 8.000000154919688,
+            "median_rel_change": 0.766666660642012
+          },
+          "ackdat": {
+            "frac_rows_changed": 0.6770662287903667,
+            "median_abs_change": 0.4920555188212406,
+            "median_rel_change": 8.007282462100907
+          }
+        }
+      },
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 164,
+          "n": 164
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 118,
+          "n": 118
+        },
+        "DoS": {
+          "asr": 0.0016750418760469012,
+          "evaded": 1,
+          "denominator": 597,
+          "n": 600
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 600,
+          "n": 600
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 332,
+          "n": 332
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 40,
+          "n": 40
+        }
+      },
+      "memorised": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 2037,
+        "n": 2037
+      },
+      "novel": {
+        "asr": 0.0006195786864931846,
+        "evaded": 1,
+        "denominator": 1614,
+        "n": 1617
+      },
+      "defended": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "sanitizer_displacement": 4211.954044512509,
+        "valid_fraction": 0.9997263273125342
+      },
+      "flow_iat_order": null,
+      "seconds": 0.5,
+      "raw_evasion": 0.0010946907498631637,
+      "k": 20.0,
+      "budget_realised": {
+        "dur": {
+          "median_multiplier": 0.474622486113159,
+          "p95_multiplier": 2.207790673992373,
+          "max_multiplier": 4.031935519650228
+        },
+        "sbytes": {
+          "median_multiplier": 0.3482587025794902,
+          "p95_multiplier": 0.5826476643849311,
+          "max_multiplier": 2.148571355934657
+        },
+        "Spkts": {
+          "median_multiplier": 0.25,
+          "p95_multiplier": 0.5,
+          "max_multiplier": 20.5
+        },
+        "ackdat": {
+          "median_multiplier": 9.002204071582243,
+          "p95_multiplier": 20.00003909947064,
+          "max_multiplier": 20.000120033611413
+        }
+      }
+    }
+  }
+}

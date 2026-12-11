@@ -1,0 +1,524 @@
+{
+  "config": {
+    "dataset": "unsw_nb15",
+    "smoke": false,
+    "n_transfer": 5000,
+    "n_query": 200,
+    "eps": 0.1,
+    "steps": 40,
+    "seed": 42,
+    "k_main": 1.5,
+    "k_values": [
+      1.5,
+      20.0
+    ],
+    "ran_zoo": true,
+    "transfer_composition": {
+      "Analysis": 164,
+      "Backdoor": 118,
+      "DoS": 600,
+      "Exploits": 600,
+      "Fuzzers": 600,
+      "Generic": 600,
+      "Reconnaissance": 600,
+      "Shellcode": 332,
+      "Worms": 40
+    },
+    "query_composition": {
+      "Analysis": 30,
+      "Backdoor": 19,
+      "DoS": 16,
+      "Exploits": 24,
+      "Fuzzers": 20,
+      "Generic": 22,
+      "Reconnaissance": 26,
+      "Shellcode": 25,
+      "Worms": 18
+    },
+    "note": "Query-based attacks use a small stratified subsample because each sample costs thousands of model queries. The subsample size is reported so the ASR is reproducible."
+  },
+  "transfer": {
+    "RandomForest_naive_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3243
+    },
+    "XGBoost_naive_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3589
+    },
+    "SVM_naive_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3651
+    },
+    "RandomForest_consistent_k1.5": {
+      "asr": 0.08233117483811286,
+      "evaded": 267,
+      "denominator": 3243
+    },
+    "XGBoost_consistent_k1.5": {
+      "asr": 0.0027862914460852605,
+      "evaded": 10,
+      "denominator": 3589
+    },
+    "SVM_consistent_k1.5": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3651
+    },
+    "RandomForest_naive_k20.0": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3243
+    },
+    "XGBoost_naive_k20.0": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3589
+    },
+    "SVM_naive_k20.0": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 3651
+    },
+    "RandomForest_consistent_k20.0": {
+      "asr": 0.48226950354609927,
+      "evaded": 1564,
+      "denominator": 3243
+    },
+    "XGBoost_consistent_k20.0": {
+      "asr": 0.03677904708832544,
+      "evaded": 132,
+      "denominator": 3589
+    },
+    "SVM_consistent_k20.0": {
+      "asr": 0.0002738975623116954,
+      "evaded": 1,
+      "denominator": 3651
+    }
+  },
+  "query_based": {
+    "HopSkipJump_RandomForest_unseeded": {
+      "asr": 0.05172413793103448,
+      "evaded": 9,
+      "denominator": 174,
+      "seconds": 1214.8,
+      "queries": 24741,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.07,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Analysis": {
+          "asr": 0.058823529411764705,
+          "evaded": 1,
+          "denominator": 17,
+          "n": 30
+        },
+        "Backdoor": {
+          "asr": 0.05555555555555555,
+          "evaded": 1,
+          "denominator": 18,
+          "n": 19
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 16,
+          "n": 16
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 24
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 10,
+          "n": 20
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 22,
+          "n": 22
+        },
+        "Reconnaissance": {
+          "asr": 0.19230769230769232,
+          "evaded": 5,
+          "denominator": 26,
+          "n": 26
+        },
+        "Shellcode": {
+          "asr": 0.08333333333333333,
+          "evaded": 2,
+          "denominator": 24,
+          "n": 25
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        }
+      }
+    },
+    "HopSkipJump_RandomForest_seeded": {
+      "asr": 0.06896551724137931,
+      "evaded": 12,
+      "denominator": 174,
+      "seconds": 834.2,
+      "queries": 25858,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.09,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 17,
+          "n": 30
+        },
+        "Backdoor": {
+          "asr": 0.05555555555555555,
+          "evaded": 1,
+          "denominator": 18,
+          "n": 19
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 16,
+          "n": 16
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 23,
+          "n": 24
+        },
+        "Fuzzers": {
+          "asr": 0.3,
+          "evaded": 3,
+          "denominator": 10,
+          "n": 20
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 22,
+          "n": 22
+        },
+        "Reconnaissance": {
+          "asr": 0.23076923076923078,
+          "evaded": 6,
+          "denominator": 26,
+          "n": 26
+        },
+        "Shellcode": {
+          "asr": 0.08333333333333333,
+          "evaded": 2,
+          "denominator": 24,
+          "n": 25
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        }
+      }
+    },
+    "HopSkipJump_XGBoost_unseeded": {
+      "asr": 0.010309278350515464,
+      "evaded": 2,
+      "denominator": 194,
+      "seconds": 41.4,
+      "queries": 22183,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.02,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Analysis": {
+          "asr": 0.041666666666666664,
+          "evaded": 1,
+          "denominator": 24,
+          "n": 30
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 16,
+          "n": 16
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "Fuzzers": {
+          "asr": 0.05,
+          "evaded": 1,
+          "denominator": 20,
+          "n": 20
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 22,
+          "n": 22
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 26,
+          "n": 26
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 25,
+          "n": 25
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        }
+      }
+    },
+    "HopSkipJump_XGBoost_seeded": {
+      "asr": 0.010309278350515464,
+      "evaded": 2,
+      "denominator": 194,
+      "seconds": 40.8,
+      "queries": 22390,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.02,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Analysis": {
+          "asr": 0.041666666666666664,
+          "evaded": 1,
+          "denominator": 24,
+          "n": 30
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 16,
+          "n": 16
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "Fuzzers": {
+          "asr": 0.05,
+          "evaded": 1,
+          "denominator": 20,
+          "n": 20
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 22,
+          "n": 22
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 26,
+          "n": 26
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 25,
+          "n": 25
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        }
+      }
+    },
+    "HopSkipJump_SVM_unseeded": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 200,
+      "seconds": 68.7,
+      "queries": 21200,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.0,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 30,
+          "n": 30
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 16,
+          "n": 16
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 20,
+          "n": 20
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 22,
+          "n": 22
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 26,
+          "n": 26
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 25,
+          "n": 25
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        }
+      }
+    },
+    "HopSkipJump_SVM_seeded": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 200,
+      "seconds": 84.7,
+      "queries": 21400,
+      "valid_fraction": 1.0,
+      "frac_moved": 0.0,
+      "median_max_rel_change": 0.0,
+      "per_family": {
+        "Analysis": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 30,
+          "n": 30
+        },
+        "Backdoor": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 19,
+          "n": 19
+        },
+        "DoS": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 16,
+          "n": 16
+        },
+        "Exploits": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 24,
+          "n": 24
+        },
+        "Fuzzers": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 20,
+          "n": 20
+        },
+        "Generic": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 22,
+          "n": 22
+        },
+        "Reconnaissance": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 26,
+          "n": 26
+        },
+        "Shellcode": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 25,
+          "n": 25
+        },
+        "Worms": {
+          "asr": 0.0,
+          "evaded": 0,
+          "denominator": 18,
+          "n": 18
+        }
+      }
+    },
+    "ZOO_RandomForest": {
+      "asr": 0.05172413793103448,
+      "evaded": 9,
+      "denominator": 174,
+      "seconds": 1657.3,
+      "queries": 28786,
+      "valid_fraction": 1.0
+    },
+    "ZOO_XGBoost": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 194,
+      "seconds": 78.7,
+      "queries": 27499,
+      "valid_fraction": 1.0
+    },
+    "ZOO_SVM": {
+      "asr": 0.0,
+      "evaded": 0,
+      "denominator": 200,
+      "seconds": 95.0,
+      "queries": 27400,
+      "valid_fraction": 1.0
+    }
+  }
+}
