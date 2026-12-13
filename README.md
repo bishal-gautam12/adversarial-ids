@@ -33,13 +33,13 @@ them:
    ablation shows how much rides on it: without 16 Tier C features
    (destination port, TCP initial windows, flag counts) the trees detect
    attacks as well as before, but random search evades the Random Forest on
-   53.8% instead of 5.3% of flows at k = 1.5 (`shortcut_ablation.json`).
-   Adversarial training brings that back down to 1.0% (`shortcut_defense.json`).
+   53.5% instead of 5.2% of flows at k = 1.5 (`shortcut_ablation.json`).
+   Adversarial training brings that back down to 1.4% (`shortcut_defense.json`).
    Freezing the Subflow features matters too: when the forward Subflow
    features follow the attacker's padding, the hardened XGBoost without the
-   shortcut features is evaded on 17.5-42.9% instead of 3.1-6.9% of flows
+   shortcut features is evaded on 17.9-41.7% instead of 3.4-6.8% of flows
    (`subflow_attacker_check.json`). Re-hardening it with evasions found under
-   the same rule brings that back to 3.8-11.5% (`subflow_defense.json`).
+   the same rule brings that back to 3.7-8.0% (`subflow_defense.json`).
 2. **Numbers in the report must come from real runs on CICIDS2017 / UNSW-NB15**,
    not from the synthetic demo, which only proves the pipeline works.
 3. **Constrained attacks may produce weak adversarial examples.** If the attack
@@ -353,15 +353,17 @@ file, not from `config.yaml`.
   evades the no-TTL MLP on 63.4% of flows at k = 20 against 15.1% for the
   two-sided search. `run_oracle.py` (k = 1.5, with corner and axis draws)
   is not affected.
-- **Attack results use the budget-keeping projector.** Before commit
+- **All results use the budget-keeping projector.** Before commit
   f935ee2 the projection's last repair could move a Tier A feature outside
   the relative budget (on CICIDS2017, adding packets forced Flow Duration
   up), and `validate()` did not check the budget, so such flows were counted:
   CICIDS2017 PGD on the MLP at k = 1.5 was 44.6% then and is 36.0% now.
   `make_projector` now keeps every flow inside the budget and
-  `validate(..., budget=)` checks it. The CICIDS2017 attack, oracle,
-  black-box, eps and increase-only results are re-run; the CICIDS2017
-  defences (`run_defense.py` onwards) are not yet. On UNSW-NB15 the leak
+  `validate(..., budget=)` checks it. Every CICIDS2017 result is re-run
+  with it, the defences (`run_defense.py` onwards) included. The seed-42
+  defence results moved by at most 11 points, mostly at k = 1.5, and none
+  of their conclusions changed; the seed 7 and 123 results moved more (see
+  the seed bullet below). On UNSW-NB15 the leak
   was rare: the re-run attack, oracle, TTL-ablation, attacker-check and
   black-box results differ from the old ones by at most two flows.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
@@ -398,25 +400,30 @@ file, not from `config.yaml`.
   with training seeds 7, 42 and 123 (`svm_seed_summary.json`,
   `tree_mlp_seed_summary.json`); the robustness table in `summary.json` is seed
   42 only. The tree results are stable (hardened 0.2-3.0% at every budget). For
-  the MLP, PGD and JSMA stay below 3.2%, but random search after hardening ranges
-  from 12.4% to 35.1% at k = 5, and seed 42 was the most favourable seed. For the
-  SVM, the effect on PGD and JSMA even changes direction between seeds.
+  the MLP, PGD and JSMA stay at or below 1.2%, and random search after hardening
+  ranges from 12.7% to 17.4% at k = 5. For the SVM, hardening lowers
+  random-search evasion in every seed (by 19-40 points on average) and raises
+  JSMA evasion at k = 5 and 20 in every seed (by 16-20 points); its effect on
+  PGD is not consistent (it changes direction at k = 5 and 20). Before the
+  projector fix the seeds disagreed more (hardened-MLP random search 12.4-35.1%
+  at k = 5, hardened-SVM PGD 0.2-29.3% at k = 1.5); do not quote those numbers.
 - **Tree robustness depends on shortcut features.** Retrained without 16 Tier C
   features (destination port, TCP initial window sizes, TCP flag counts), both
   trees detect attacks as well as before (recall 99.2%), but random search at
-  k = 1.5 evades the Random Forest on 53.8% of flows instead of 5.3% and
-  XGBoost on 52.4% instead of 28.9%. The MLP is unaffected. Adversarial
-  training restores the ablated trees (random-search evasion 1.0-2.5% for
-  Random Forest, 3.1-6.9% for XGBoost at k = 1.5-20; `shortcut_defense.json`),
-  but the hardened XGBoost leans on Subflow Fwd Bytes (53.5% of its
+  k = 1.5 evades the Random Forest on 53.5% of flows instead of 5.2% and
+  XGBoost on 52.4% instead of 28.1%. The MLP changes by at most 5.4 points.
+  Adversarial
+  training restores the ablated trees (random-search evasion 1.4-2.3% for
+  Random Forest, 3.4-6.8% for XGBoost at k = 1.5-20; `shortcut_defense.json`),
+  but the hardened XGBoost leans on Subflow Fwd Bytes (53.2% of its
   importance), which the constraint model freezes although padding would
   change it. When the forward Subflow features scale with the attacker's
-  forward totals, random search evades that model on 17.5%, 26.3% and 42.9%
+  forward totals, random search evades that model on 17.9%, 26.2% and 41.7%
   of flows at k = 1.5, 5 and 20 (`subflow_attacker_check.json`); the other
-  hardened trees, including both full-feature ones, stay at or below 4.0%,
+  hardened trees, including both full-feature ones, stay at or below 3.8%,
   and transfer attacks are unchanged. Re-hardened with evasions generated
-  under the same rule, the XGBoost is evaded on 3.8%, 5.5% and 11.5% with the
-  rule and 3.8-6.9% without it (`subflow_defense.json`), so adversarial
+  under the same rule, the XGBoost is evaded on 3.7%, 5.5% and 8.0% with the
+  rule and 3.7-7.4% without it (`subflow_defense.json`), so adversarial
   training recovers when it sees the attacker it is tested against. Without adversarial
   training, the trees' robustness holds only while these features are both
   informative and immutable; report it that way.

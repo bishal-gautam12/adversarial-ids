@@ -49,30 +49,30 @@
           "precision": 1.0
         },
         "pgd_k1.5": {
-          "asr": 0.475,
-          "evaded": 456,
+          "asr": 0.40208333333333335,
+          "evaded": 386,
           "denominator": 960,
           "moved": 1.0
         },
         "jsma_k1.5": {
-          "asr": 0.22083333333333333,
-          "evaded": 212,
+          "asr": 0.18541666666666667,
+          "evaded": 178,
           "denominator": 960
         },
         "random_k1.5": {
-          "asr": 0.5447916666666667,
-          "evaded": 523,
+          "asr": 0.5239583333333333,
+          "evaded": 503,
           "denominator": 960
         },
         "pgd_k5.0": {
-          "asr": 0.7833333333333333,
-          "evaded": 752,
+          "asr": 0.7739583333333333,
+          "evaded": 743,
           "denominator": 960,
           "moved": 1.0
         },
         "jsma_k5.0": {
-          "asr": 0.3177083333333333,
-          "evaded": 305,
+          "asr": 0.31666666666666665,
+          "evaded": 304,
           "denominator": 960
         },
         "random_k5.0": {
@@ -81,8 +81,8 @@
           "denominator": 960
         },
         "pgd_k20.0": {
-          "asr": 0.8979166666666667,
-          "evaded": 862,
+          "asr": 0.8822916666666667,
+          "evaded": 847,
           "denominator": 960,
           "moved": 1.0
         },
@@ -99,56 +99,56 @@
       },
       "hardened": {
         "clean": {
-          "accuracy": 0.9977402853861234,
-          "recall": 0.990143391677758,
+          "accuracy": 0.9976999847433281,
+          "recall": 0.9899676050325206,
           "precision": 1.0
         },
         "pgd_k1.5": {
-          "asr": 0.02063983488132095,
-          "evaded": 20,
+          "asr": 0.01238390092879257,
+          "evaded": 12,
           "denominator": 969,
           "moved": 1.0
         },
         "jsma_k1.5": {
-          "asr": 0.006191950464396285,
-          "evaded": 6,
+          "asr": 0.0030959752321981426,
+          "evaded": 3,
           "denominator": 969
         },
         "random_k1.5": {
-          "asr": 0.15273477812177502,
-          "evaded": 148,
+          "asr": 0.033023735810113516,
+          "evaded": 32,
           "denominator": 969
         },
         "pgd_k5.0": {
-          "asr": 0.03199174406604747,
-          "evaded": 31,
+          "asr": 0.006191950464396285,
+          "evaded": 6,
           "denominator": 969,
           "moved": 1.0
         },
         "jsma_k5.0": {
-          "asr": 0.006191950464396285,
-          "evaded": 6,
+          "asr": 0.005159958720330237,
+          "evaded": 5,
           "denominator": 969
         },
         "random_k5.0": {
-          "asr": 0.3508771929824561,
-          "evaded": 340,
+          "asr": 0.12693498452012383,
+          "evaded": 123,
           "denominator": 969
         },
         "pgd_k20.0": {
-          "asr": 0.02476780185758514,
-          "evaded": 24,
+          "asr": 0.0010319917440660474,
+          "evaded": 1,
           "denominator": 969,
           "moved": 1.0
         },
         "jsma_k20.0": {
-          "asr": 0.0041279669762641896,
-          "evaded": 4,
+          "asr": 0.005159958720330237,
+          "evaded": 5,
           "denominator": 969
         },
         "random_k20.0": {
-          "asr": 0.36119711042311664,
-          "evaded": 350,
+          "asr": 0.13622291021671826,
+          "evaded": 132,
           "denominator": 969
         }
       },
@@ -159,24 +159,24 @@
           "precision": 1.0
         },
         "pgd_k1.5": {
-          "asr": 0.2892819979188345,
-          "evaded": 278,
+          "asr": 0.25390218522372526,
+          "evaded": 244,
           "denominator": 961,
           "moved": 1.0
         },
         "jsma_k1.5": {
-          "asr": 0.06555671175858481,
-          "evaded": 63,
+          "asr": 0.02497398543184183,
+          "evaded": 24,
           "denominator": 961
         },
         "random_k1.5": {
-          "asr": 0.5598335067637877,
-          "evaded": 538,
+          "asr": 0.5390218522372529,
+          "evaded": 518,
           "denominator": 961
         },
         "pgd_k5.0": {
-          "asr": 0.7221644120707597,
-          "evaded": 694,
+          "asr": 0.7159209157127991,
+          "evaded": 688,
           "denominator": 961,
           "moved": 1.0
         },
@@ -191,8 +191,8 @@
           "denominator": 961
         },
         "pgd_k20.0": {
-          "asr": 0.7918834547346514,
-          "evaded": 761,
+          "asr": 0.7866805411030177,
+          "evaded": 756,
           "denominator": 961,
           "moved": 1.0
         },
@@ -207,25 +207,25 @@
           "denominator": 961
         }
       },
-      "DRR_pgd_k1.5": 0.9586020301553685,
+      "DRR_pgd_k1.5": 0.9715486658756173,
       "generation_log": [
         {
           "round": 1,
-          "evaded_current_model": 0.59245,
-          "valid_fraction": 0.99995,
-          "pool_size": 19999
+          "evaded_current_model": 0.5861,
+          "valid_fraction": 0.9999,
+          "pool_size": 19998
         },
         {
           "round": 2,
-          "evaded_current_model": 0.23415,
+          "evaded_current_model": 0.29995,
           "valid_fraction": 0.99985,
-          "pool_size": 39996
+          "pool_size": 39995
         },
         {
           "round": 3,
-          "evaded_current_model": 0.002,
+          "evaded_current_model": 0.0035,
           "valid_fraction": 0.99985,
-          "pool_size": 59993
+          "pool_size": 59992
         }
       ]
     }
