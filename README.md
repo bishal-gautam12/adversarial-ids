@@ -169,6 +169,7 @@ adversarial-ids/
 │   ├── unsw_clean_breakdown.py   # UNSW-NB15 clean errors by source TTL -> clean_breakdown.json
 │   ├── run_ttl_ablation.py       # UNSW-NB15: retrain without the TTL (and TCP header) features -> ttl_ablation.json
 │   ├── check_attacker_models.py  # UNSW-NB15: increase-only attacker; attacker that sets its TTL -> attacker_checks.json
+│   ├── run_unsw_defense.py       # UNSW-NB15: adversarial training of the trees, with control -> defense_summary.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -232,11 +233,14 @@ python experiments/run_oracle.py   --dataset unsw_nb15   # -> feasible_box_oracl
 python experiments/run_blackbox.py --dataset unsw_nb15   # -> blackbox_summary.json (~70 min)
 python experiments/run_ttl_ablation.py                   # -> models_ablation/, ttl_ablation.json (~45 min)
 python experiments/check_attacker_models.py              # -> attacker_checks.json (~40 min; needs models_ablation/)
+python experiments/run_unsw_defense.py                   # -> models_adv/, defense_summary.json (~3 h; needs models_ablation/)
 ```
 
 `run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
 for a tiny test run, and refuse to overwrite their result file without `--force`.
-`check_attacker_models.py` (UNSW-NB15 only) takes the same two options.
+`check_attacker_models.py` (UNSW-NB15 only) takes the same two options. `run_unsw_defense.py`
+(UNSW-NB15 only) takes `--smoke DIR` and `--seed`, reuses saved pools and models, and never
+overwrites its summary.
 
 **Stages 6-8 — attacks and defences**, in dependency order:
 
@@ -321,8 +325,20 @@ file, not from `config.yaml`.
   training). An attacker that may not shrink any Tier A feature evades the
   Random Forest by random search on 21.0% of flows at k = 1.5 (43.2%
   two-sided) but on 69.0% at k = 20 (65.5%), and PGD on the MLP as often as
-  before (1,497 vs 1,460 flows without a budget). Defences have not been
-  run on UNSW-NB15 yet.
+  before (1,497 vs 1,460 flows without a budget). Defences
+  (`experiments/run_unsw_defense.py` -> `defense_summary.json`): adversarial
+  training on random-search evasions found at k = 5 (a search that reaches
+  both ends of the budget), against a control fitted on the same 100,000
+  clean rows. At k = 20 it cuts random-search evasion of XGBoost from 21.8%
+  to 6.9% (no-TTL model: 78.4% to 7.1%) with no rise in false alarms, and of
+  the Random Forest from 81.7% to 1.2% (no-TTL: 99.5% to 4.8%); transfer
+  from the MLP falls to at most 2 flows. The control does not help (XGBoost
+  26.6% at k = 20). The Random Forest's gain is not free: its false alarms
+  rise from 0.26% to 1.03% of benign flows, and in the mixed-TTL slice from
+  17% to 69%, about where XGBoost already was, so it largely buys robustness
+  by flagging most of that slice. Only the search the models were trained
+  on and MLP transfer are tested; an attacker who adapts to the hardened
+  model is not.
 - **Random search understates evasion at k = 5 and 20.** Its step
   (x * (1 + n), n ~ N(0, 0.02-0.6)), shared by the experiments/ scripts,
   reaches x/k but rarely scales a feature up by more than about 3x, so at
