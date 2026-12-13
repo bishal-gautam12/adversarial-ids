@@ -170,6 +170,7 @@ adversarial-ids/
 │   ├── run_ttl_ablation.py       # UNSW-NB15: retrain without the TTL (and TCP header) features -> ttl_ablation.json
 │   ├── check_attacker_models.py  # UNSW-NB15: increase-only attacker; attacker that sets its TTL -> attacker_checks.json
 │   ├── run_unsw_defense.py       # UNSW-NB15: adversarial training of the trees, with control -> defense_summary.json
+│   ├── check_unsw_rf_threshold.py  # UNSW-NB15: control Random Forest at the hardened one's false alarms -> rf_threshold_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -234,13 +235,14 @@ python experiments/run_blackbox.py --dataset unsw_nb15   # -> blackbox_summary.j
 python experiments/run_ttl_ablation.py                   # -> models_ablation/, ttl_ablation.json (~45 min)
 python experiments/check_attacker_models.py              # -> attacker_checks.json (~40 min; needs models_ablation/)
 python experiments/run_unsw_defense.py                   # -> models_adv/, defense_summary.json (~3 h; needs models_ablation/)
+python experiments/check_unsw_rf_threshold.py            # -> rf_threshold_check.json (~20 min; needs models_adv/)
 ```
 
 `run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
 for a tiny test run, and refuse to overwrite their result file without `--force`.
 `check_attacker_models.py` (UNSW-NB15 only) takes the same two options. `run_unsw_defense.py`
 (UNSW-NB15 only) takes `--smoke DIR` and `--seed`, reuses saved pools and models, and never
-overwrites its summary.
+overwrites its summary; `check_unsw_rf_threshold.py` takes `--smoke DIR` and never overwrites either.
 
 **Stages 6-8 — attacks and defences**, in dependency order:
 
@@ -335,10 +337,13 @@ file, not from `config.yaml`.
   from the MLP falls to at most 2 flows. The control does not help (XGBoost
   26.6% at k = 20). The Random Forest's gain is not free: its false alarms
   rise from 0.26% to 1.03% of benign flows, and in the mixed-TTL slice from
-  17% to 69%, about where XGBoost already was, so it largely buys robustness
-  by flagging most of that slice. Only the search the models were trained
-  on and MLP transfer are tested; an attacker who adapts to the hardened
-  model is not.
+  17% to 69%, about where XGBoost already was. Flagging that much explains
+  part of the gain (`experiments/check_unsw_rf_threshold.py` ->
+  `rf_threshold_check.json`): the control with its threshold lowered to the
+  same false alarms is evaded on 4.0% of flows at k = 1.5 (hardened 1.2%)
+  but on 24.0% at k = 20 (1.2%), and without the TTL features on 11.3% and
+  68.6% (1.3% and 4.8%). Only the search the models were trained on and MLP
+  transfer are tested; an attacker who adapts to the hardened model is not.
 - **Random search understates evasion at k = 5 and 20.** Its step
   (x * (1 + n), n ~ N(0, 0.02-0.6)), shared by the experiments/ scripts,
   reaches x/k but rarely scales a feature up by more than about 3x, so at
