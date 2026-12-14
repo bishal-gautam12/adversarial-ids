@@ -1,6 +1,7 @@
 """Export recorded experiment results into the dashboard's summary.json.
 
-    python scripts/export_dashboard_summary.py            # results/cicids2017/summary.json
+    python scripts/export_dashboard_summary.py                       # results/cicids2017/summary.json
+    python scripts/export_dashboard_summary.py --dataset unsw_nb15   # results/unsw_nb15/summary.json
 
 The dashboard (dashboard/app.py) reads ONE file per dataset,
 results/<dataset>/summary.json. The experiments write several files in their own
@@ -71,6 +72,31 @@ Budgets: the experiments bound perturbations by a relative multiplier k (each
 attacker-controlled feature within [x/k, x*k]), not an L-inf epsilon. k is put in
 the attack name and in `budget_k`; the dashboard's "Epsilon" column is left empty
 rather than show k under the wrong name.
+
+UNSW-NB15 (--dataset unsw_nb15) writes the same sections in the same row formats
+from that dataset's files:
+
+  attack_results    white-box and black-box rows as above (attack_summary.json,
+                    blackbox_summary.json); random search on the original Random
+                    Forest, XGBoost and MLP from ttl_ablation.json, which uses the same
+                    one-sided step, x * (1 + n), as the CICIDS2017 rows. The SVM has
+                    no random-search run on this dataset beyond the feasible-box
+                    oracle (feasible_box_oracle.json, shown in the cross-dataset view).
+  robustness_table  the adversarially trained trees (defense_summary.json, variant
+                    "original"): random search at k = 1.5, 5, 20 on 998 flows and PGD
+                    transferred from the MLP at k = 1.5. This search uses the two-sided
+                    step, x / (1 - n) upward, so its rows are named
+                    random_search_two_sided: their undefended ASR is not the
+                    attack_results random-search ASR. No MLP or SVM defence was run.
+  attacker_simulation
+                    attacker_checks.json: white-box PGD and FGSM on the MLP and random
+                    search on the three models, each under "both directions" and
+                    "add-only (= increase-only)" (all four Tier A features are totals
+                    or delays, so the two attackers are the same here), and random
+                    search also with the attacker choosing its own TTL. The records
+                    keep per-family counts as [evaded, detected]; the exporter turns
+                    them into the CICIDS2017 {asr, evaded, detected} form.
+  seed sections     none: the UNSW-NB15 defences were run with one training seed.
 """
 import _bootstrap  # noqa: F401
 
@@ -78,6 +104,7 @@ import argparse
 import json
 import math
 import os
+import re
 from datetime import datetime, timezone
 
 from src.config import load_config, results_dir
@@ -122,7 +149,8 @@ def _counts(rec):
 
 
 # --------------------------------------------------------------------------- #
-def attack_rows(rdir):
+def _mlp_and_blackbox_rows(rdir):
+    """White-box rows on the MLP, then transfer and query-based rows (both datasets)."""
     rows = []
 
     # White-box on the MLP: FGSM / PGD / JSMA x naive / consistent x budget.
@@ -170,6 +198,11 @@ def attack_rows(rdir):
             "raw_attack_success": None, "valid_attack_success": _num(v["asr"]), **_counts(v),
             "source": f"blackbox_summary.json:query_based.{key}",
         })
+    return rows
+
+
+def attack_rows(rdir):
+    rows = _mlp_and_blackbox_rows(rdir)
 
     # Random search inside the feasible box, against the UNDEFENDED models.
     sweep = _load(rdir, "hardened_budget_sweep.json")
@@ -316,6 +349,7 @@ def simulation_section(rdir):
         "settings": {"eps": cfg["eps"], "steps": cfg["steps"], "seed": cfg["seed"],
                      "n_samples": cfg["n_samples"], "k_values": cfg["k_values"],
                      "reproduces_attack_summary": cfg["reproduces_attack_summary"]},
+        "source": "increase_only_check.json (experiments/check_increase_only.py)",
         "rows": rows,
     }
 
@@ -417,11 +451,155 @@ def tree_mlp_seed_section(rdir):
 
 
 # --------------------------------------------------------------------------- #
+# UNSW-NB15: same row formats, that dataset's experiment files (see docstring).
+def _sample_size(composition):
+    return sum(composition.values())
+
+
+def unsw_attack_rows(rdir):
+    rows = _mlp_and_blackbox_rows(rdir)
+
+    # Random search against the original models (one-sided step, as on CICIDS2017).
+    t = _load(rdir, "ttl_ablation.json")
+    tc = t["config"]
+    n = {"RandomForest": _sample_size(tc["tree_sample_composition"]),
+         "XGBoost": _sample_size(tc["tree_sample_composition"]),
+         "MLP": _sample_size(tc["mlp_sample_composition"])}
+    for model in ("RandomForest", "XGBoost", "MLP"):
+        for k in KS:
+            key = f"random_k{k}"
+            v = t["results"][model]["original"].get(key)
+            if v is not None:
+                rows.append(_random_row(model, k, v, n[model],
+                                        f"ttl_ablation.json:results.{model}.original.{key}"))
+    return rows
+
+
+def unsw_robustness_rows(rdir):
+    ds = _load(rdir, "defense_summary.json")
+    cfg = ds["config"]
+    n_tree = _sample_size(cfg["tree_sample_composition"])
+    tr = cfg["transfer"]
+    rows = []
+    for model in ("RandomForest", "XGBoost"):
+        r = ds["results"].get(model, {}).get("original")
+        if not r or "hardened" not in r:
+            continue
+        und, hard = r["undefended"], r["hardened"]
+        cost = und["accuracy"] - hard["accuracy"]
+        for k in KS:
+            key = f"random_k{k}"
+            if key in und and key in hard:
+                rows.append(_defense_row(
+                    model, "random_search_two_sided", k, und[key], hard[key], n_tree, cost,
+                    f"defense_summary.json:results.{model}.original.{{undefended,hardened}}.{key}",
+                    "black-box (random search in feasible box, two-sided step) -- "
+                    "attack used to train the defence"))
+        key = f"transfer_k{tr['k']}"
+        if key in und and key in hard:
+            rows.append(_defense_row(
+                model, "pgd_transfer_consistent", tr["k"], und[key], hard[key], tr["n_flows"], cost,
+                f"defense_summary.json:results.{model}.original.{{undefended,hardened}}.{key}",
+                "black-box (transfer from MLP surrogate) -- not seen in training"))
+    return rows
+
+
+UNSW_ATTACKER_LABELS = {          # (record key's mode, TTL chosen by the attacker)
+    ("both", False): "both directions",
+    ("increase", False): "add-only (= increase-only)",
+    ("both", True): "both directions + TTL choice",
+    ("increase", True): "add-only + TTL choice",
+}
+
+
+def _unsw_sim_row(model, attack, attacker_model, k, n, v, source):
+    return {
+        "model": model, "attack": attack, "attacker_model": attacker_model,
+        "budget_k": k, "n_attacked": n,
+        "n_detected": v["denominator"], "n_evaded": v["evaded"],
+        "asr": _num(v["asr"]), "asr_ci95": wilson(v["evaded"], v["denominator"]),
+        "asr_memorised": _num(v["memorised"]["asr"]) if "memorised" in v else None,
+        "asr_novel": _num(v["novel"]["asr"]) if "novel" in v else None,
+        "valid_fraction": _num(v.get("valid_fraction")),
+        "direction_ok_fraction": _num(v.get("direction_ok_fraction")),
+        # recorded as [evaded, detected before the attack] per attack category
+        "per_family": {f: {"asr": e / det if det else None, "evaded": e, "detected": det}
+                       for f, (e, det) in v["per_family"].items()},
+        "source": source,
+    }
+
+
+def unsw_simulation_section(rdir):
+    if not os.path.exists(os.path.join(rdir, "attacker_checks.json")):
+        return None                     # optional: the check may not have been run
+    d = _load(rdir, "attacker_checks.json")
+    cfg = d["config"]
+    n_wb = cfg["whitebox_sample"]["n"]
+    rows = []
+    for key, v in d["whitebox_mlp"].items():
+        atk, mode, kpart = key.split("_")          # e.g. PGD, increase, k1.5
+        if kpart == "kNone":
+            continue                    # no budget: the attacker-model rule is all that binds
+        rows.append(_unsw_sim_row("MLP", atk, UNSW_ATTACKER_LABELS[(mode, False)],
+                                  float(kpart[1:]), n_wb, v,
+                                  f"attacker_checks.json:whitebox_mlp.{key}"))
+    for model, variants in d["results"].items():
+        n = cfg["mlp_sample" if model == "MLP" else "tree_sample"]["n"]
+        for key, v in variants["original"].items():
+            m = re.fullmatch(r"(ttl\+)?random_(both|increase)_k([\d.]+)", key)
+            if m:
+                rows.append(_unsw_sim_row(model, "Random search",
+                                          UNSW_ATTACKER_LABELS[(m.group(2), bool(m.group(1)))],
+                                          float(m.group(3)), n, v,
+                                          f"attacker_checks.json:results.{model}.original.{key}"))
+    tier_a = ", ".join(cfg["tier_a"])
+    return {
+        "title": "Attacker-model simulation (white-box MLP; random search on RF, XGBoost, MLP)",
+        "description": (f"The white-box PGD and FGSM attacks on the MLP ({n_wb:,} flows) and the "
+                        f"random search against the original Random Forest, XGBoost and MLP "
+                        f"({cfg['tree_sample']['n']:,} flows each, {cfg['n_draws']:,} draws) were re-run "
+                        "with the attacker restricted in which direction it may change each "
+                        "feature, and for random search also with the attacker choosing its own "
+                        "TTL. A sample counts as an evasion only if the final flow is valid and "
+                        "obeys the rule. Runs without a budget (no k) are recorded but not shown."),
+        "attacker_models": {
+            "both directions": f"Standard budget: each Tier A feature ({tier_a}) may move anywhere "
+                               "in [x/k, x*k].",
+            "add-only (= increase-only)": "Each Tier A feature may only grow, within [x, x*k]. All "
+                                          "four are totals or delays, so on UNSW-NB15 the add-only "
+                                          "and the increase-only attacker are the same.",
+            "both directions + TTL choice": "As both directions, and the attacker may also set its "
+                                            "source TTL (sttl) to any candidate value whose "
+                                            "ct_state_ttl the dataset's rule fixes (random search only).",
+            "add-only + TTL choice": "As add-only, with the same TTL choice (random search only).",
+        },
+        "attacker_models_recorded": cfg["attacker_models"],
+        "settings": {"eps": cfg["eps"], "steps": cfg["steps"], "seed": cfg["seed"],
+                     "n_samples": n_wb, "n_draws": cfg["n_draws"],
+                     "n_samples_random_search": {"trees": cfg["tree_sample"]["n"],
+                                                 "MLP": cfg["mlp_sample"]["n"]},
+                     "random_search_steps": cfg["random_search_steps"],
+                     "k_values": [k for k in cfg["k_whitebox"] if k is not None],
+                     "reproduces_attack_summary": d["checks"]["whitebox_two_sided_reproduces_attack_summary"],
+                     "reproduces_ttl_ablation": d["checks"]["two_sided_reproduces_ttl_ablation"]},
+        "source": "attacker_checks.json (experiments/check_attacker_models.py)",
+        "rows": rows,
+    }
+
+
+BUILDERS = {    # dataset -> (attack_results, robustness_table, attacker_simulation)
+    "cicids2017": (attack_rows, robustness_rows, simulation_section),
+    "unsw_nb15": (unsw_attack_rows, unsw_robustness_rows, unsw_simulation_section),
+}
+
+
+# --------------------------------------------------------------------------- #
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dataset", default="cicids2017")
+    ap.add_argument("--dataset", default="cicids2017", choices=sorted(BUILDERS))
     args = ap.parse_args()
+    build_attacks, build_defence, build_simulation = BUILDERS[args.dataset]
 
     cfg = load_config()
     rdir = results_dir(cfg, args.dataset)
@@ -441,9 +619,9 @@ def main():
         "seed": cfg["seed"],
         "split": clean.get("split"),
         "clean_metrics": clean["clean"],
-        "attack_results": attack_rows(rdir),
-        "robustness_table": robustness_rows(rdir),
-        "attacker_simulation": simulation_section(rdir),
+        "attack_results": build_attacks(rdir),
+        "robustness_table": build_defence(rdir),
+        "attacker_simulation": build_simulation(rdir),
         "svm_seed_variation": seed_variation_section(rdir),
         "tree_mlp_seed_variation": tree_mlp_seed_section(rdir),
         "provenance": {
@@ -459,6 +637,13 @@ def main():
                          f"evaded on fewer than {MIN_EVADED} flows (DRR undefined in practice)."),
         },
     })
+    if args.dataset == "unsw_nb15":
+        summary["provenance"]["random_search_step"] = (
+            "attack_results random-search rows use the one-sided step x * (1 + n) "
+            "(ttl_ablation.json), as on CICIDS2017. robustness_table's random_search_two_sided "
+            "rows use the defence run's two-sided step (defense_summary.json), which reaches "
+            "the upper budget limit and finds more evasions at k = 5 and 20, so the two "
+            "undefended ASRs differ (results/cross_dataset/comparison.json: random_search_step).")
     # The pipeline's own "clean" key would shadow nothing (the dashboard reads
     # clean_metrics first) but would duplicate it; drop it to keep one source.
     summary.pop("clean", None)

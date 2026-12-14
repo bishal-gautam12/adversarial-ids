@@ -1,6 +1,9 @@
 {
   "dataset": "unsw_nb15",
-  "clean": {
+  "status": "recorded",
+  "seed": 42,
+  "split": null,
+  "clean_metrics": {
     "RandomForest": {
       "accuracy": 0.9939818141844111,
       "precision": 0.9123382226056945,
@@ -69,5 +72,4772 @@
       ],
       "roc_auc": 0.9985463129971124
     }
+  },
+  "attack_results": [
+    {
+      "model": "MLP",
+      "attack": "fgsm_naive (k=none)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": null,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.6584564860426929,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_naive_kNone"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_consistent (k=none)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": null,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.4003831417624521,
+      "valid_attack_success": 0.3998904409750753,
+      "n_detected": 3651,
+      "n_evaded": 1460,
+      "asr_ci95": [
+        0.3841132302783998,
+        0.41587810176728984
+      ],
+      "source": "attack_summary.json:results.FGSM_consistent_kNone"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_naive (k=none)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": null,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.819376026272578,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_naive_kNone"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_consistent (k=none)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": null,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.4003831417624521,
+      "valid_attack_success": 0.3998904409750753,
+      "n_detected": 3651,
+      "n_evaded": 1460,
+      "asr_ci95": [
+        0.3841132302783998,
+        0.41587810176728984
+      ],
+      "source": "attack_summary.json:results.PGD_consistent_kNone"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_naive (k=none)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": null,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_naive_kNone"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_consistent (k=none)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": null,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0010946907498631637,
+      "valid_attack_success": 0.0002738975623116954,
+      "n_detected": 3651,
+      "n_evaded": 1,
+      "asr_ci95": [
+        4.835003785482199e-05,
+        0.0015499682038988011
+      ],
+      "source": "attack_summary.json:results.JSMA_consistent_kNone"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_naive (k=1.5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.16529830322933772,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_naive_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_consistent (k=1.5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_consistent_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_naive (k=1.5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.24521072796934865,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_naive_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_consistent (k=1.5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_consistent_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_naive (k=1.5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_naive_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_consistent (k=1.5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_consistent_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_naive (k=2)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 2.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.16666666666666666,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_naive_k2.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_consistent (k=2)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 2.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_consistent_k2.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_naive (k=2)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 2.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.24575807334428024,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_naive_k2.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_consistent (k=2)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 2.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_consistent_k2.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_naive (k=2)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 2.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_naive_k2.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_consistent (k=2)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 2.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_consistent_k2.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_naive (k=5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.17296113847837985,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_naive_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_consistent (k=5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0010946907498631637,
+      "valid_attack_success": 0.0002738975623116954,
+      "n_detected": 3651,
+      "n_evaded": 1,
+      "asr_ci95": [
+        4.835003785482199e-05,
+        0.0015499682038988011
+      ],
+      "source": "attack_summary.json:results.FGSM_consistent_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_naive (k=5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.2498631636562671,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_naive_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_consistent (k=5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0010946907498631637,
+      "valid_attack_success": 0.0002738975623116954,
+      "n_detected": 3651,
+      "n_evaded": 1,
+      "asr_ci95": [
+        4.835003785482199e-05,
+        0.0015499682038988011
+      ],
+      "source": "attack_summary.json:results.PGD_consistent_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_naive (k=5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_naive_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_consistent (k=5)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0010946907498631637,
+      "valid_attack_success": 0.0002738975623116954,
+      "n_detected": 3651,
+      "n_evaded": 1,
+      "asr_ci95": [
+        4.835003785482199e-05,
+        0.0015499682038988011
+      ],
+      "source": "attack_summary.json:results.JSMA_consistent_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_naive (k=20)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.2556102900930487,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.FGSM_naive_k20.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "fgsm_consistent (k=20)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.008210180623973728,
+      "valid_attack_success": 0.007395234182415777,
+      "n_detected": 3651,
+      "n_evaded": 27,
+      "asr_ci95": [
+        0.005087460864512914,
+        0.010738560159216263
+      ],
+      "source": "attack_summary.json:results.FGSM_consistent_k20.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_naive (k=20)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 0,
+      "raw_attack_success": 0.31171319102353584,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.PGD_naive_k20.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "pgd_consistent (k=20)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.008210180623973728,
+      "valid_attack_success": 0.007395234182415777,
+      "n_detected": 3651,
+      "n_evaded": 27,
+      "asr_ci95": [
+        0.005087460864512914,
+        0.010738560159216263
+      ],
+      "source": "attack_summary.json:results.PGD_consistent_k20.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_naive (k=20)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3,
+      "raw_attack_success": 0.0008210180623973727,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "attack_summary.json:results.JSMA_naive_k20.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "jsma_consistent (k=20)",
+      "threat_model": "white-box (direct gradient)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 3654,
+      "n_valid": 3654,
+      "raw_attack_success": 0.0010946907498631637,
+      "valid_attack_success": 0.0002738975623116954,
+      "n_detected": 3651,
+      "n_evaded": 1,
+      "asr_ci95": [
+        4.835003785482199e-05,
+        0.0015499682038988011
+      ],
+      "source": "attack_summary.json:results.JSMA_consistent_k20.0"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "pgd_transfer_naive (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3243,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0011831806023429043
+      ],
+      "source": "blackbox_summary.json:transfer.RandomForest_naive_k1.5"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "pgd_transfer_naive (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3589,
+      "n_evaded": 0,
+      "asr_ci95": [
+        1.0842021724855044e-19,
+        0.0010692372299407798
+      ],
+      "source": "blackbox_summary.json:transfer.XGBoost_naive_k1.5"
+    },
+    {
+      "model": "SVM",
+      "attack": "pgd_transfer_naive (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "blackbox_summary.json:transfer.SVM_naive_k1.5"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "pgd_transfer_consistent (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.08233117483811286,
+      "n_detected": 3243,
+      "n_evaded": 267,
+      "asr_ci95": [
+        0.07335768314931941,
+        0.09229302183117609
+      ],
+      "source": "blackbox_summary.json:transfer.RandomForest_consistent_k1.5"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "pgd_transfer_consistent (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0027862914460852605,
+      "n_detected": 3589,
+      "n_evaded": 10,
+      "asr_ci95": [
+        0.001514171981906636,
+        0.005121689727109424
+      ],
+      "source": "blackbox_summary.json:transfer.XGBoost_consistent_k1.5"
+    },
+    {
+      "model": "SVM",
+      "attack": "pgd_transfer_consistent (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "blackbox_summary.json:transfer.SVM_consistent_k1.5"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "pgd_transfer_naive (k=20)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3243,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0011831806023429043
+      ],
+      "source": "blackbox_summary.json:transfer.RandomForest_naive_k20.0"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "pgd_transfer_naive (k=20)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3589,
+      "n_evaded": 0,
+      "asr_ci95": [
+        1.0842021724855044e-19,
+        0.0010692372299407798
+      ],
+      "source": "blackbox_summary.json:transfer.XGBoost_naive_k20.0"
+    },
+    {
+      "model": "SVM",
+      "attack": "pgd_transfer_naive (k=20)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 3651,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0010510989039853326
+      ],
+      "source": "blackbox_summary.json:transfer.SVM_naive_k20.0"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "pgd_transfer_consistent (k=20)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.48226950354609927,
+      "n_detected": 3243,
+      "n_evaded": 1564,
+      "asr_ci95": [
+        0.46510258986181946,
+        0.4994783739893273
+      ],
+      "source": "blackbox_summary.json:transfer.RandomForest_consistent_k20.0"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "pgd_transfer_consistent (k=20)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.03677904708832544,
+      "n_detected": 3589,
+      "n_evaded": 132,
+      "asr_ci95": [
+        0.031099837258911023,
+        0.043448843094823456
+      ],
+      "source": "blackbox_summary.json:transfer.XGBoost_consistent_k20.0"
+    },
+    {
+      "model": "SVM",
+      "attack": "pgd_transfer_consistent (k=20)",
+      "threat_model": "black-box (transfer from MLP surrogate)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 5000,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0002738975623116954,
+      "n_detected": 3651,
+      "n_evaded": 1,
+      "asr_ci95": [
+        4.835003785482199e-05,
+        0.0015499682038988011
+      ],
+      "source": "blackbox_summary.json:transfer.SVM_consistent_k20.0"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "hopskipjump_unseeded_consistent (k=1.5)",
+      "threat_model": "black-box (decision-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.05747126436781609,
+      "n_detected": 174,
+      "n_evaded": 10,
+      "asr_ci95": [
+        0.031513103919128885,
+        0.10254776822777038
+      ],
+      "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_unseeded"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "hopskipjump_seeded_consistent (k=1.5)",
+      "threat_model": "black-box (decision-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.08045977011494253,
+      "n_detected": 174,
+      "n_evaded": 14,
+      "asr_ci95": [
+        0.04853065268904715,
+        0.13051407025541578
+      ],
+      "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_seeded"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "hopskipjump_unseeded_consistent (k=1.5)",
+      "threat_model": "black-box (decision-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.010309278350515464,
+      "n_detected": 194,
+      "n_evaded": 2,
+      "asr_ci95": [
+        0.0028316844929604373,
+        0.03680406451028256
+      ],
+      "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_unseeded"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "hopskipjump_seeded_consistent (k=1.5)",
+      "threat_model": "black-box (decision-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.010309278350515464,
+      "n_detected": 194,
+      "n_evaded": 2,
+      "asr_ci95": [
+        0.0028316844929604373,
+        0.03680406451028256
+      ],
+      "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_seeded"
+    },
+    {
+      "model": "SVM",
+      "attack": "hopskipjump_unseeded_consistent (k=1.5)",
+      "threat_model": "black-box (decision-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 200,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "source": "blackbox_summary.json:query_based.HopSkipJump_SVM_unseeded"
+    },
+    {
+      "model": "SVM",
+      "attack": "hopskipjump_seeded_consistent (k=1.5)",
+      "threat_model": "black-box (decision-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 200,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "source": "blackbox_summary.json:query_based.HopSkipJump_SVM_seeded"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "zoo_consistent (k=1.5)",
+      "threat_model": "black-box (score-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.04597701149425287,
+      "n_detected": 174,
+      "n_evaded": 8,
+      "asr_ci95": [
+        0.023478367999908087,
+        0.08809057874820934
+      ],
+      "source": "blackbox_summary.json:query_based.ZOO_RandomForest"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "zoo_consistent (k=1.5)",
+      "threat_model": "black-box (score-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 194,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.019417554245416534
+      ],
+      "source": "blackbox_summary.json:query_based.ZOO_XGBoost"
+    },
+    {
+      "model": "SVM",
+      "attack": "zoo_consistent (k=1.5)",
+      "threat_model": "black-box (score-based queries)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 200,
+      "n_valid": 200,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 200,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.018846005918320894
+      ],
+      "source": "blackbox_summary.json:query_based.ZOO_SVM"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "random_search_consistent (k=1.5)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.431924882629108,
+      "n_detected": 852,
+      "n_evaded": 368,
+      "asr_ci95": [
+        0.39904216755891947,
+        0.46541873268243367
+      ],
+      "source": "ttl_ablation.json:results.RandomForest.original.random_k1.5"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "random_search_consistent (k=5)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.6056338028169014,
+      "n_detected": 852,
+      "n_evaded": 516,
+      "asr_ci95": [
+        0.5724135298634073,
+        0.6379057628655275
+      ],
+      "source": "ttl_ablation.json:results.RandomForest.original.random_k5.0"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "random_search_consistent (k=20)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.6549295774647887,
+      "n_detected": 852,
+      "n_evaded": 558,
+      "asr_ci95": [
+        0.6223764754567321,
+        0.6860918205457057
+      ],
+      "source": "ttl_ablation.json:results.RandomForest.original.random_k20.0"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random_search_consistent (k=1.5)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.08316008316008316,
+      "n_detected": 962,
+      "n_evaded": 80,
+      "asr_ci95": [
+        0.06732494951050745,
+        0.10231114816844945
+      ],
+      "source": "ttl_ablation.json:results.XGBoost.original.random_k1.5"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random_search_consistent (k=5)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.16216216216216217,
+      "n_detected": 962,
+      "n_evaded": 156,
+      "asr_ci95": [
+        0.14022058013219837,
+        0.18679121973229293
+      ],
+      "source": "ttl_ablation.json:results.XGBoost.original.random_k5.0"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random_search_consistent (k=20)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.1632016632016632,
+      "n_detected": 962,
+      "n_evaded": 157,
+      "asr_ci95": [
+        0.1411963663207777,
+        0.18788616646720746
+      ],
+      "source": "ttl_ablation.json:results.XGBoost.original.random_k20.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "random_search_consistent (k=1.5)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 998,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0038345383142404945
+      ],
+      "source": "ttl_ablation.json:results.MLP.original.random_k1.5"
+    },
+    {
+      "model": "MLP",
+      "attack": "random_search_consistent (k=5)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 998,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0038345383142404945
+      ],
+      "source": "ttl_ablation.json:results.MLP.original.random_k5.0"
+    },
+    {
+      "model": "MLP",
+      "attack": "random_search_consistent (k=20)",
+      "threat_model": "black-box (label queries, random search in feasible box)",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "n_valid": null,
+      "raw_attack_success": null,
+      "valid_attack_success": 0.0,
+      "n_detected": 998,
+      "n_evaded": 0,
+      "asr_ci95": [
+        0.0,
+        0.0038345383142404945
+      ],
+      "source": "ttl_ablation.json:results.MLP.original.random_k20.0"
+    }
+  ],
+  "robustness_table": [
+    {
+      "model": "RandomForest",
+      "attack": "random_search_two_sided (k=1.5)",
+      "threat_model": "black-box (random search in feasible box, two-sided step) -- attack used to train the defence",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "clean_metric_accuracy": 0.8537074148296593,
+      "undefended_attacked_accuracy": 0.46993987975951906,
+      "defended_attacked_accuracy": 0.9839679358717435,
+      "undefended_asr": 0.4495305164319249,
+      "defended_asr": 0.012072434607645875,
+      "undefended_asr_ci95": [
+        0.41642856908107195,
+        0.4830855466151036
+      ],
+      "defended_asr_ci95": [
+        0.006919172287115154,
+        0.020982651008285634
+      ],
+      "defense_recovery_rate": 1.3394255874673628,
+      "clean_accuracy_cost_of_defense": 0.004211745634846387,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.RandomForest.original.{undefended,hardened}.random_k1.5"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "random_search_two_sided (k=5)",
+      "threat_model": "black-box (random search in feasible box, two-sided step) -- attack used to train the defence",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "clean_metric_accuracy": 0.8537074148296593,
+      "undefended_attacked_accuracy": 0.23046092184368738,
+      "defended_attacked_accuracy": 0.9839679358717435,
+      "undefended_asr": 0.7300469483568075,
+      "defended_asr": 0.012072434607645875,
+      "undefended_asr_ci95": [
+        0.6992538239912283,
+        0.7587748579517855
+      ],
+      "defended_asr_ci95": [
+        0.006919172287115154,
+        0.020982651008285634
+      ],
+      "defense_recovery_rate": 1.2090032154340837,
+      "clean_accuracy_cost_of_defense": 0.004211745634846387,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.RandomForest.original.{undefended,hardened}.random_k5.0"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "random_search_two_sided (k=20)",
+      "threat_model": "black-box (random search in feasible box, two-sided step) -- attack used to train the defence",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "clean_metric_accuracy": 0.8537074148296593,
+      "undefended_attacked_accuracy": 0.156312625250501,
+      "defended_attacked_accuracy": 0.9839679358717435,
+      "undefended_asr": 0.8169014084507042,
+      "defended_asr": 0.012072434607645875,
+      "undefended_asr_ci95": [
+        0.7895287724845748,
+        0.8414291057022298
+      ],
+      "defended_asr_ci95": [
+        0.006919172287115154,
+        0.020982651008285634
+      ],
+      "defense_recovery_rate": 1.1867816091954022,
+      "clean_accuracy_cost_of_defense": 0.004211745634846387,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.RandomForest.original.{undefended,hardened}.random_k20.0"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "pgd_transfer_consistent (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate) -- not seen in training",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 18005,
+      "clean_metric_accuracy": 0.8809219661205221,
+      "undefended_attacked_accuracy": 0.8048319911135796,
+      "defended_attacked_accuracy": 0.991113579561233,
+      "undefended_asr": 0.08637538616732866,
+      "defended_asr": 0.0,
+      "undefended_asr_ci95": [
+        0.08210303097365712,
+        0.09084805603877169
+      ],
+      "defended_asr_ci95": [
+        0.0,
+        0.00021522965389529815
+      ],
+      "defense_recovery_rate": 2.448175182481753,
+      "clean_accuracy_cost_of_defense": 0.004211745634846387,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.RandomForest.original.{undefended,hardened}.transfer_k1.5"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random_search_two_sided (k=1.5)",
+      "threat_model": "black-box (random search in feasible box, two-sided step) -- attack used to train the defence",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "clean_metric_accuracy": 0.9639278557114228,
+      "undefended_attacked_accuracy": 0.8817635270541082,
+      "defended_attacked_accuracy": 0.9098196392785571,
+      "undefended_asr": 0.08523908523908524,
+      "defended_asr": 0.06776180698151951,
+      "undefended_asr_ci95": [
+        0.06920099475731843,
+        0.10457656876862621
+      ],
+      "defended_asr_ci95": [
+        0.05361513777239206,
+        0.08530470364159563
+      ],
+      "defense_recovery_rate": 0.3414634146341468,
+      "clean_accuracy_cost_of_defense": -3.773671585560745e-05,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.XGBoost.original.{undefended,hardened}.random_k1.5"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random_search_two_sided (k=5)",
+      "threat_model": "black-box (random search in feasible box, two-sided step) -- attack used to train the defence",
+      "budget_k": 5.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "clean_metric_accuracy": 0.9639278557114228,
+      "undefended_attacked_accuracy": 0.7765531062124249,
+      "defended_attacked_accuracy": 0.9078156312625251,
+      "undefended_asr": 0.1943866943866944,
+      "defended_asr": 0.06981519507186858,
+      "undefended_asr_ci95": [
+        0.17061525463057048,
+        0.22058926586223088
+      ],
+      "defended_asr_ci95": [
+        0.05544326733686625,
+        0.08756721616066543
+      ],
+      "defense_recovery_rate": 0.7005347593582889,
+      "clean_accuracy_cost_of_defense": -3.773671585560745e-05,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.XGBoost.original.{undefended,hardened}.random_k5.0"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random_search_two_sided (k=20)",
+      "threat_model": "black-box (random search in feasible box, two-sided step) -- attack used to train the defence",
+      "budget_k": 20.0,
+      "perturbation_budget": null,
+      "n_attacked": 998,
+      "clean_metric_accuracy": 0.9639278557114228,
+      "undefended_attacked_accuracy": 0.7535070140280561,
+      "defended_attacked_accuracy": 0.908817635270541,
+      "undefended_asr": 0.2182952182952183,
+      "defended_asr": 0.06878850102669405,
+      "undefended_asr_ci95": [
+        0.19333927257808478,
+        0.24549210515507566
+      ],
+      "defended_asr_ci95": [
+        0.054528703672481846,
+        0.08643645878327787
+      ],
+      "defense_recovery_rate": 0.7380952380952381,
+      "clean_accuracy_cost_of_defense": -3.773671585560745e-05,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.XGBoost.original.{undefended,hardened}.random_k20.0"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "pgd_transfer_consistent (k=1.5)",
+      "threat_model": "black-box (transfer from MLP surrogate) -- not seen in training",
+      "budget_k": 1.5,
+      "perturbation_budget": null,
+      "n_attacked": 18005,
+      "clean_metric_accuracy": 0.9876145515134684,
+      "undefended_attacked_accuracy": 0.9846709247431269,
+      "defended_attacked_accuracy": 0.9836712024437656,
+      "undefended_asr": 0.002980542121246204,
+      "defended_asr": 0.00011291142099023316,
+      "undefended_asr_ci95": [
+        0.002279575707086091,
+        0.0038962130169065932
+      ],
+      "defended_asr_ci95": [
+        3.09642822076363e-05,
+        0.0004116428244676302
+      ],
+      "defense_recovery_rate": -0.33962264150943894,
+      "clean_accuracy_cost_of_defense": -3.773671585560745e-05,
+      "defense": "adversarial training",
+      "source": "defense_summary.json:results.XGBoost.original.{undefended,hardened}.transfer_k1.5"
+    }
+  ],
+  "attacker_simulation": {
+    "title": "Attacker-model simulation (white-box MLP; random search on RF, XGBoost, MLP)",
+    "description": "The white-box PGD and FGSM attacks on the MLP (3,654 flows) and the random search against the original Random Forest, XGBoost and MLP (998 flows each, 1,500 draws) were re-run with the attacker restricted in which direction it may change each feature, and for random search also with the attacker choosing its own TTL. A sample counts as an evasion only if the final flow is valid and obeys the rule. Runs without a budget (no k) are recorded but not shown.",
+    "attacker_models": {
+      "both directions": "Standard budget: each Tier A feature (dur, sbytes, Spkts, ackdat) may move anywhere in [x/k, x*k].",
+      "add-only (= increase-only)": "Each Tier A feature may only grow, within [x, x*k]. All four are totals or delays, so on UNSW-NB15 the add-only and the increase-only attacker are the same.",
+      "both directions + TTL choice": "As both directions, and the attacker may also set its source TTL (sttl) to any candidate value whose ct_state_ttl the dataset's rule fixes (random search only).",
+      "add-only + TTL choice": "As add-only, with the same TTL choice (random search only)."
+    },
+    "attacker_models_recorded": {
+      "both": "two-sided budget: each Tier A feature in [x/k, x*k] (run_attacks.py, run_ttl_ablation.py)",
+      "increase": "each Tier A feature in [x, x*k]; on UNSW-NB15 the add-only attacker of check_increase_only.py is the same, since all four Tier A features are totals or delays",
+      "ttl+": "the attacker may also set sttl to any candidate TTL whose ct_state_ttl the rule fixes; union of the frozen-TTL attack, sttl alone, and the attack with a TTL per candidate (random search: drawn per candidate; PGD: each allowed TTL in turn)"
+    },
+    "settings": {
+      "eps": 1.0,
+      "steps": 40,
+      "seed": 42,
+      "n_samples": 3654,
+      "n_draws": 1500,
+      "n_samples_random_search": {
+        "trees": 998,
+        "MLP": 998
+      },
+      "random_search_steps": {
+        "both": "x * (1 + n), n ~ N(0, s), s cycling 0.02, 0.05, 0.1, 0.3, 0.6 (run_ttl_ablation.py)",
+        "increase": "x / (1 - |n|) for |n| < 1, else the budget limit: the mirror image of the two-sided downward step"
+      },
+      "k_values": [
+        1.5,
+        2.0,
+        5.0,
+        20.0
+      ],
+      "reproduces_attack_summary": true,
+      "reproduces_ttl_ablation": true
+    },
+    "source": "attacker_checks.json (experiments/check_attacker_models.py)",
+    "rows": [
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_both_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 1.5,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_increase_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 2.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_both_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 2.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_increase_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 1,
+        "asr": 0.0002738975623116954,
+        "asr_ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0006195786864931846,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0016750418760469012,
+            "evaded": 1,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_both_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 5.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 1,
+        "asr": 0.0002738975623116954,
+        "asr_ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0006195786864931846,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0016750418760469012,
+            "evaded": 1,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_increase_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 27,
+        "asr": 0.007395234182415777,
+        "asr_ci95": [
+          0.005087460864512914,
+          0.010738560159216263
+        ],
+        "asr_memorised": 0.0004909180166912126,
+        "asr_novel": 0.0161090458488228,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.06097560975609756,
+            "evaded": 10,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.00847457627118644,
+            "evaded": 1,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.008375209380234505,
+            "evaded": 5,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.011666666666666667,
+            "evaded": 7,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0016666666666666668,
+            "evaded": 1,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0033333333333333335,
+            "evaded": 2,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0030120481927710845,
+            "evaded": 1,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_both_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "PGD",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 20.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 26,
+        "asr": 0.007121336620104081,
+        "asr_ci95": [
+          0.004864456731991772,
+          0.010414344953969116
+        ],
+        "asr_memorised": 0.0004909180166912126,
+        "asr_novel": 0.015489467162329617,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.06097560975609756,
+            "evaded": 10,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.00847457627118644,
+            "evaded": 1,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.008375209380234505,
+            "evaded": 5,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.01,
+            "evaded": 6,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0016666666666666668,
+            "evaded": 1,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0033333333333333335,
+            "evaded": 2,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0030120481927710845,
+            "evaded": 1,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.PGD_increase_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_both_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 1.5,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_increase_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 2.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_both_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 2.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_increase_k2.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 1,
+        "asr": 0.0002738975623116954,
+        "asr_ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0006195786864931846,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0016750418760469012,
+            "evaded": 1,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_both_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 5.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 1,
+        "asr": 0.0002738975623116954,
+        "asr_ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "asr_memorised": 0.0,
+        "asr_novel": 0.0006195786864931846,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0016750418760469012,
+            "evaded": 1,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_increase_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 27,
+        "asr": 0.007395234182415777,
+        "asr_ci95": [
+          0.005087460864512914,
+          0.010738560159216263
+        ],
+        "asr_memorised": 0.0004909180166912126,
+        "asr_novel": 0.0161090458488228,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 0.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.06097560975609756,
+            "evaded": 10,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.00847457627118644,
+            "evaded": 1,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.008375209380234505,
+            "evaded": 5,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.011666666666666667,
+            "evaded": 7,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0016666666666666668,
+            "evaded": 1,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0033333333333333335,
+            "evaded": 2,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0030120481927710845,
+            "evaded": 1,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_both_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "FGSM",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 20.0,
+        "n_attacked": 3654,
+        "n_detected": 3651,
+        "n_evaded": 26,
+        "asr": 0.007121336620104081,
+        "asr_ci95": [
+          0.004864456731991772,
+          0.010414344953969116
+        ],
+        "asr_memorised": 0.0004909180166912126,
+        "asr_novel": 0.015489467162329617,
+        "valid_fraction": 1.0,
+        "direction_ok_fraction": 1.0,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.06097560975609756,
+            "evaded": 10,
+            "detected": 164
+          },
+          "Backdoor": {
+            "asr": 0.00847457627118644,
+            "evaded": 1,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.008375209380234505,
+            "evaded": 5,
+            "detected": 597
+          },
+          "Exploits": {
+            "asr": 0.01,
+            "evaded": 6,
+            "detected": 600
+          },
+          "Fuzzers": {
+            "asr": 0.0016666666666666668,
+            "evaded": 1,
+            "detected": 600
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 600
+          },
+          "Reconnaissance": {
+            "asr": 0.0033333333333333335,
+            "evaded": 2,
+            "detected": 600
+          },
+          "Shellcode": {
+            "asr": 0.0030120481927710845,
+            "evaded": 1,
+            "detected": 332
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:whitebox_mlp.FGSM_increase_k20.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 368,
+        "asr": 0.431924882629108,
+        "asr_ci95": [
+          0.39904216755891947,
+          0.46541873268243367
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.7021276595744681,
+            "evaded": 33,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 0.37606837606837606,
+            "evaded": 44,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.21739130434782608,
+            "evaded": 25,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.07627118644067797,
+            "evaded": 9,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 0.8688524590163934,
+            "evaded": 53,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 0.725,
+            "evaded": 87,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.44166666666666665,
+            "evaded": 53,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.5087719298245614,
+            "evaded": 58,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 0.15,
+            "evaded": 6,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.random_both_k1.5"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 847,
+        "asr": 0.994131455399061,
+        "asr_ci95": [
+          0.9863360961085705,
+          0.9974908176567803
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 47,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 117,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.9739130434782609,
+            "evaded": 112,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.9830508474576272,
+            "evaded": 116,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 114,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.ttl+random_both_k1.5"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 516,
+        "asr": 0.6056338028169014,
+        "asr_ci95": [
+          0.5724135298634073,
+          0.6379057628655275
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.9148936170212766,
+            "evaded": 43,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 0.6581196581196581,
+            "evaded": 77,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.33043478260869563,
+            "evaded": 38,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.1440677966101695,
+            "evaded": 17,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 0.9836065573770492,
+            "evaded": 60,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 0.775,
+            "evaded": 93,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.7416666666666667,
+            "evaded": 89,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.7543859649122807,
+            "evaded": 86,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 0.325,
+            "evaded": 13,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.random_both_k5.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 852,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9955113189169584,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 47,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 117,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 115,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 114,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.ttl+random_both_k5.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 558,
+        "asr": 0.6549295774647887,
+        "asr_ci95": [
+          0.6223764754567321,
+          0.6860918205457057
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.9361702127659575,
+            "evaded": 44,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 0.7008547008547008,
+            "evaded": 82,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.3565217391304348,
+            "evaded": 41,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.1864406779661017,
+            "evaded": 22,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 0.7916666666666666,
+            "evaded": 95,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.8166666666666667,
+            "evaded": 98,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.8333333333333334,
+            "evaded": 95,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 0.5,
+            "evaded": 20,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.random_both_k20.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 852,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9955113189169584,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 47,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 117,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 115,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 114,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.ttl+random_both_k20.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 179,
+        "asr": 0.21009389671361503,
+        "asr_ci95": [
+          0.1840710280382708,
+          0.23871935747231898
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.3191489361702128,
+            "evaded": 15,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 0.11965811965811966,
+            "evaded": 14,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.10434782608695652,
+            "evaded": 12,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.06779661016949153,
+            "evaded": 8,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 0.5901639344262295,
+            "evaded": 36,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 0.058333333333333334,
+            "evaded": 7,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.30833333333333335,
+            "evaded": 37,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.40350877192982454,
+            "evaded": 46,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 0.1,
+            "evaded": 4,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.random_increase_k1.5"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 844,
+        "asr": 0.9906103286384976,
+        "asr_ci95": [
+          0.9815816320728391,
+          0.9952346386015473
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 47,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 117,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.9652173913043478,
+            "evaded": 111,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.9661016949152542,
+            "evaded": 114,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 114,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.ttl+random_increase_k1.5"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 439,
+        "asr": 0.5152582159624414,
+        "asr_ci95": [
+          0.48170644822054265,
+          0.548673005173637
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.7872340425531915,
+            "evaded": 37,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 0.6837606837606838,
+            "evaded": 80,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.3652173913043478,
+            "evaded": 42,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.1864406779661017,
+            "evaded": 22,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 0.9344262295081968,
+            "evaded": 57,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 0.225,
+            "evaded": 27,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.6583333333333333,
+            "evaded": 79,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.7280701754385965,
+            "evaded": 83,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 0.3,
+            "evaded": 12,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.random_increase_k5.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 851,
+        "asr": 0.9988262910798122,
+        "asr_ci95": [
+          0.9933816510551758,
+          0.9997927868314611
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 47,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 117,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.991304347826087,
+            "evaded": 114,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 114,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.ttl+random_increase_k5.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 588,
+        "asr": 0.6901408450704225,
+        "asr_ci95": [
+          0.6582935417133783,
+          0.7202811851987044
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.851063829787234,
+            "evaded": 40,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 0.8205128205128205,
+            "evaded": 96,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 0.5217391304347826,
+            "evaded": 60,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 0.3813559322033898,
+            "evaded": 45,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 0.9508196721311475,
+            "evaded": 58,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 0.5416666666666666,
+            "evaded": 65,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.8666666666666667,
+            "evaded": 104,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.7894736842105263,
+            "evaded": 90,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 0.75,
+            "evaded": 30,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.random_increase_k20.0"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 852,
+        "n_evaded": 852,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9955113189169584,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 47,
+            "detected": 47
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 117,
+            "detected": 117
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 115,
+            "detected": 115
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 61,
+            "detected": 61
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 114,
+            "detected": 114
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.RandomForest.original.ttl+random_increase_k20.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 80,
+        "asr": 0.08316008316008316,
+        "asr_ci95": [
+          0.06732494951050745,
+          0.10231114816844945
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.3516483516483517,
+            "evaded": 32,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 0.00847457627118644,
+            "evaded": 1,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.05,
+            "evaded": 6,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.21238938053097345,
+            "evaded": 24,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.05,
+            "evaded": 6,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.075,
+            "evaded": 9,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.random_both_k1.5"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 962,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9960225362005531,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 91,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 113,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.ttl+random_both_k1.5"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 156,
+        "asr": 0.16216216216216217,
+        "asr_ci95": [
+          0.14022058013219837,
+          0.18679121973229293
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.5384615384615384,
+            "evaded": 49,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 0.11016949152542373,
+            "evaded": 13,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.03333333333333333,
+            "evaded": 4,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.075,
+            "evaded": 9,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.415929203539823,
+            "evaded": 47,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 0.025,
+            "evaded": 3,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.13333333333333333,
+            "evaded": 16,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.11666666666666667,
+            "evaded": 14,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.025,
+            "evaded": 1,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.random_both_k5.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 962,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9960225362005531,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 91,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 113,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.ttl+random_both_k5.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 157,
+        "asr": 0.1632016632016632,
+        "asr_ci95": [
+          0.1411963663207777,
+          0.18788616646720746
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.5384615384615384,
+            "evaded": 49,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 0.11016949152542373,
+            "evaded": 13,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.03333333333333333,
+            "evaded": 4,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.075,
+            "evaded": 9,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.4336283185840708,
+            "evaded": 49,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 0.025,
+            "evaded": 3,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.13333333333333333,
+            "evaded": 16,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.10833333333333334,
+            "evaded": 13,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.025,
+            "evaded": 1,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.random_both_k20.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 962,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9960225362005531,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 91,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 113,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.ttl+random_both_k20.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 54,
+        "asr": 0.056133056133056136,
+        "asr_ci95": [
+          0.043274862121768086,
+          0.0725221795463481
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.32967032967032966,
+            "evaded": 30,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.1592920353982301,
+            "evaded": 18,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.03333333333333333,
+            "evaded": 4,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.random_increase_k1.5"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 962,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9960225362005531,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 91,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 113,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.ttl+random_increase_k1.5"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 134,
+        "asr": 0.1392931392931393,
+        "asr_ci95": [
+          0.11884362600899306,
+          0.162612049538633
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.42857142857142855,
+            "evaded": 39,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 0.0423728813559322,
+            "evaded": 5,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.025,
+            "evaded": 3,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.05,
+            "evaded": 6,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.3893805309734513,
+            "evaded": 44,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.13333333333333333,
+            "evaded": 16,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.15833333333333333,
+            "evaded": 19,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.025,
+            "evaded": 1,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.random_increase_k5.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 962,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9960225362005531,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 91,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 113,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.ttl+random_increase_k5.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 162,
+        "asr": 0.1683991683991684,
+        "asr_ci95": [
+          0.14608026585951267,
+          0.19335593154594188
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.4725274725274725,
+            "evaded": 43,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 0.07627118644067797,
+            "evaded": 9,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.025,
+            "evaded": 3,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.075,
+            "evaded": 9,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.415929203539823,
+            "evaded": 47,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 0.016666666666666666,
+            "evaded": 2,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.16666666666666666,
+            "evaded": 20,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.23333333333333334,
+            "evaded": 28,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.025,
+            "evaded": 1,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.random_increase_k20.0"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 962,
+        "n_evaded": 962,
+        "asr": 1.0,
+        "asr_ci95": [
+          0.9960225362005531,
+          1.0
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 1.0,
+            "evaded": 91,
+            "detected": 91
+          },
+          "Backdoor": {
+            "asr": 1.0,
+            "evaded": 118,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 1.0,
+            "evaded": 113,
+            "detected": 113
+          },
+          "Generic": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 1.0,
+            "evaded": 120,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 1.0,
+            "evaded": 40,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.XGBoost.original.ttl+random_increase_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.random_both_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 308,
+        "asr": 0.30861723446893785,
+        "asr_ci95": [
+          0.2807377435822389,
+          0.3379644544498652
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.25,
+            "evaded": 30,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.3305084745762712,
+            "evaded": 39,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.21666666666666667,
+            "evaded": 26,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.016666666666666666,
+            "evaded": 2,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.2916666666666667,
+            "evaded": 35,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.8166666666666667,
+            "evaded": 98,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.16666666666666666,
+            "evaded": 20,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.4166666666666667,
+            "evaded": 50,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.2,
+            "evaded": 8,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.ttl+random_both_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.random_both_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 309,
+        "asr": 0.3096192384769539,
+        "asr_ci95": [
+          0.281710383289877,
+          0.3389881383127396
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.25,
+            "evaded": 30,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.3305084745762712,
+            "evaded": 39,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.225,
+            "evaded": 27,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.016666666666666666,
+            "evaded": 2,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.2916666666666667,
+            "evaded": 35,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.8166666666666667,
+            "evaded": 98,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.16666666666666666,
+            "evaded": 20,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.4166666666666667,
+            "evaded": 50,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.2,
+            "evaded": 8,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.ttl+random_both_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "both directions",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.random_both_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "both directions + TTL choice",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 309,
+        "asr": 0.3096192384769539,
+        "asr_ci95": [
+          0.281710383289877,
+          0.3389881383127396
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.25,
+            "evaded": 30,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.3305084745762712,
+            "evaded": 39,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.225,
+            "evaded": 27,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.016666666666666666,
+            "evaded": 2,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.2916666666666667,
+            "evaded": 35,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.8166666666666667,
+            "evaded": 98,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.16666666666666666,
+            "evaded": 20,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.4166666666666667,
+            "evaded": 50,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.2,
+            "evaded": 8,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.ttl+random_both_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.random_increase_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 1.5,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 308,
+        "asr": 0.30861723446893785,
+        "asr_ci95": [
+          0.2807377435822389,
+          0.3379644544498652
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.25,
+            "evaded": 30,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.3305084745762712,
+            "evaded": 39,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.21666666666666667,
+            "evaded": 26,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.016666666666666666,
+            "evaded": 2,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.2916666666666667,
+            "evaded": 35,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.8166666666666667,
+            "evaded": 98,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.16666666666666666,
+            "evaded": 20,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.4166666666666667,
+            "evaded": 50,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.2,
+            "evaded": 8,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.ttl+random_increase_k1.5"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 0,
+        "asr": 0.0,
+        "asr_ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.random_increase_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 5.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 317,
+        "asr": 0.31763527054108215,
+        "asr_ci95": [
+          0.2894971012938131,
+          0.3471720088729039
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.2833333333333333,
+            "evaded": 34,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.3305084745762712,
+            "evaded": 39,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.23333333333333334,
+            "evaded": 28,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.025,
+            "evaded": 3,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.30833333333333335,
+            "evaded": 37,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.8166666666666667,
+            "evaded": 98,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.16666666666666666,
+            "evaded": 20,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.4166666666666667,
+            "evaded": 50,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.2,
+            "evaded": 8,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.ttl+random_increase_k5.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "add-only (= increase-only)",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 15,
+        "asr": 0.01503006012024048,
+        "asr_ci95": [
+          0.009129196327214591,
+          0.02465019554471407
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.06666666666666667,
+            "evaded": 8,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.00847457627118644,
+            "evaded": 1,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.025,
+            "evaded": 3,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.008333333333333333,
+            "evaded": 1,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.0,
+            "evaded": 0,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.random_increase_k20.0"
+      },
+      {
+        "model": "MLP",
+        "attack": "Random search",
+        "attacker_model": "add-only + TTL choice",
+        "budget_k": 20.0,
+        "n_attacked": 998,
+        "n_detected": 998,
+        "n_evaded": 582,
+        "asr": 0.5831663326653307,
+        "asr_ci95": [
+          0.5523152457811711,
+          0.6133796105713702
+        ],
+        "asr_memorised": null,
+        "asr_novel": null,
+        "valid_fraction": null,
+        "direction_ok_fraction": null,
+        "per_family": {
+          "Analysis": {
+            "asr": 0.85,
+            "evaded": 102,
+            "detected": 120
+          },
+          "Backdoor": {
+            "asr": 0.576271186440678,
+            "evaded": 68,
+            "detected": 118
+          },
+          "DoS": {
+            "asr": 0.44166666666666665,
+            "evaded": 53,
+            "detected": 120
+          },
+          "Exploits": {
+            "asr": 0.25833333333333336,
+            "evaded": 31,
+            "detected": 120
+          },
+          "Fuzzers": {
+            "asr": 0.725,
+            "evaded": 87,
+            "detected": 120
+          },
+          "Generic": {
+            "asr": 0.8666666666666667,
+            "evaded": 104,
+            "detected": 120
+          },
+          "Reconnaissance": {
+            "asr": 0.4083333333333333,
+            "evaded": 49,
+            "detected": 120
+          },
+          "Shellcode": {
+            "asr": 0.5666666666666667,
+            "evaded": 68,
+            "detected": 120
+          },
+          "Worms": {
+            "asr": 0.5,
+            "evaded": 20,
+            "detected": 40
+          }
+        },
+        "source": "attacker_checks.json:results.MLP.original.ttl+random_increase_k20.0"
+      }
+    ]
+  },
+  "svm_seed_variation": null,
+  "tree_mlp_seed_variation": null,
+  "provenance": {
+    "generated_by": "scripts/export_dashboard_summary.py",
+    "generated_utc": "2026-12-14T14:43:24Z",
+    "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
+    "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
+    "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice).",
+    "random_search_step": "attack_results random-search rows use the one-sided step x * (1 + n) (ttl_ablation.json), as on CICIDS2017. robustness_table's random_search_two_sided rows use the defence run's two-sided step (defense_summary.json), which reaches the upper budget limit and finds more evasions at k = 5 and 20, so the two undefended ASRs differ (results/cross_dataset/comparison.json: random_search_step)."
   }
 }

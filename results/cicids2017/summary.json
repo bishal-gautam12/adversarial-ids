@@ -1863,7 +1863,7 @@
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-13T21:31:31Z",
+    "generated_utc": "2026-12-14T14:43:24Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."
@@ -1889,6 +1889,7 @@
       ],
       "reproduces_attack_summary": true
     },
+    "source": "increase_only_check.json (experiments/check_increase_only.py)",
     "rows": [
       {
         "model": "MLP",

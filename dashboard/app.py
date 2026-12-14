@@ -20,10 +20,16 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from plotly.subplots import make_subplots
 
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT / "results"
+CROSS_PATH = RESULTS_DIR / "cross_dataset" / "comparison.json"
+DATASET_LABELS = {"cicids2017": "CICIDS2017", "unsw_nb15": "UNSW-NB15"}
+# Two-series palette, dark-surface steps; validated with the dataviz palette
+# checker against the page background #080d18 (CVD ΔE 27.5, contrast ≥ 3:1).
+DATASET_COLORS = {"CICIDS2017": "#338ced", "UNSW-NB15": "#e76624"}
 MODEL_NAMES = {
     "rf": "Random Forest",
     "randomforest": "Random Forest",
@@ -109,13 +115,25 @@ def percent(value: Any, digits: int = 1) -> str:
     return "N/A" if number is None else f"{number:.{digits}%}"
 
 
+def in_percent(value: Any) -> float | None:
+    """0.9981 -> 99.81, for tables that need more decimals than the percent preset."""
+    number = finite(value)
+    return None if number is None else 100 * number
+
+
 def model_label(value: Any) -> str:
     raw = str(value)
     return MODEL_NAMES.get(raw.lower(), raw)
 
 
 def prettify_attack(value: Any) -> str:
-    return str(value).replace("_", " ").replace("(", " (").strip().title().replace("Pgd", "PGD").replace("Fgsm", "FGSM").replace("Jsma", "JSMA")
+    text = " ".join(str(value).replace("_", " ").replace("(", " (").split()).title()
+    return text.replace("Pgd", "PGD").replace("Fgsm", "FGSM").replace("Jsma", "JSMA").replace("(K=", "(k=")
+
+
+def points(value: float) -> str:
+    """Signed percentage-point change, one decimal, without a '-0.0'."""
+    return f"{round(value, 1) + 0.0:+.1f}"
 
 
 @st.cache_data(show_spinner=False)
@@ -242,8 +260,29 @@ def defense_frame(summary: dict[str, Any]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-SIM_ORDER = ["both directions", "add-only", "increase-only"]
-SIM_COLORS = {"both directions": "#64748B", "add-only": "#F97316", "increase-only": "#2DD4BF"}
+# CICIDS2017 records three attacker models; on UNSW-NB15 add-only and
+# increase-only coincide, and random search also lets the attacker pick its TTL.
+SIM_ORDER = ["both directions", "add-only", "increase-only", "add-only (= increase-only)",
+             "both directions + TTL choice", "add-only + TTL choice"]
+SIM_COLORS = {"both directions": "#64748B", "add-only": "#F97316", "increase-only": "#2DD4BF",
+              "add-only (= increase-only)": "#F97316", "both directions + TTL choice": "#A78BFA",
+              "add-only + TTL choice": "#FBBF24"}
+SIM_MODELS = {"RandomForest": "Random Forest", "XGBoost": "XGBoost", "MLP": "MLP", "SVM": "SVM"}
+SIM_ATTACKS = ["PGD", "FGSM", "JSMA", "Random search"]
+
+
+def sim_scenario(attack: Any, model: Any) -> str:
+    """'PGD · MLP', 'Random search · Random Forest': attack and the model it targets."""
+    name = str(attack)
+    name = name.upper() if name.lower() in ("pgd", "fgsm", "jsma") else name
+    return f"{name} · {SIM_MODELS.get(str(model), str(model))}"
+
+
+def scenario_sort_key(label: str) -> tuple[int, int]:
+    attack, _, model = label.partition(" · ")
+    models = list(SIM_MODELS.values())
+    return (SIM_ATTACKS.index(attack) if attack in SIM_ATTACKS else len(SIM_ATTACKS),
+            models.index(model) if model in models else len(models))
 
 
 def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -253,7 +292,7 @@ def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFra
     for item in sim.get("rows", []) if isinstance(sim, dict) else []:
         ci = item.get("asr_ci95") or [None, None]
         base = {
-            "Attack": str(item.get("attack", "")).upper(),
+            "Attack": sim_scenario(item.get("attack", ""), item.get("model", "MLP")),
             "Attacker Model": item.get("attacker_model", "Not recorded"),
             "Budget k": finite(item.get("budget_k")),
         }
@@ -262,6 +301,7 @@ def simulation_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFra
             "Valid ASR": finite(item.get("asr")),
             "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
             "Evaded": item.get("n_evaded"), "Detected Before": item.get("n_detected"),
+            "Attack Flows": item.get("n_attacked"),
             "Novel-Flow ASR": finite(item.get("asr_novel")),
             "Memorised-Flow ASR": finite(item.get("asr_memorised")),
             "Validity Rate": finite(item.get("valid_fraction")),
@@ -320,14 +360,93 @@ def seed_frames(summary: dict[str, Any]) -> tuple[pd.DataFrame, pd.DataFrame, pd
     return pd.DataFrame(rows), pd.DataFrame(effects), pd.DataFrame(shares)
 
 
+CROSS_BLOCKS = {
+    "random_search": "Random search (1,000 flows)",
+    "query_vs_oracle": "Query attacks vs oracle (k = 1.5)",
+    "transfer": "PGD transferred from the MLP",
+    "whitebox_mlp": "White-box on the MLP",
+}
+VARIANT_COLORS = {"Original": "#94A3B8", "Control": "#A78BFA", "Hardened": "#2DD4BF"}
+
+
+def k_text(k: Any) -> str:
+    return "no budget" if finite(k) is None else f"k = {float(k):g}"
+
+
+def cross_label(block: str, item: dict[str, Any]) -> str:
+    model = SIM_MODELS.get(str(item.get("model")), str(item.get("model", "")))
+    if block == "whitebox_mlp":
+        return f"{item.get('attack')} · {k_text(item.get('k'))}"
+    if block == "transfer":
+        return f"{model} · {item.get('variant')} · {k_text(item.get('k'))}"
+    if block == "query_vs_oracle":
+        return f"{model} · {item.get('attack')}"
+    return f"{model} · {k_text(item.get('k'))}"
+
+
+def asr_record(rec: Any) -> dict[str, Any]:
+    rec = rec if isinstance(rec, dict) else {}
+    ci = rec.get("ci95") or [None, None]
+    return {"ASR": finite(rec.get("asr")), "CI Low": finite(ci[0]), "CI High": finite(ci[1]),
+            "Evaded": rec.get("evaded"), "Detected Before": rec.get("denominator")}
+
+
+def cross_frames(comparison: dict[str, Any], block: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Long (one row per setting x dataset) and wide (one row per setting) views of a block."""
+    long_rows, wide_rows = [], []
+    for item in comparison.get(block, []) if isinstance(comparison.get(block), list) else []:
+        label = cross_label(block, item)
+        wide = {"Setting": label}
+        for ds, name in DATASET_LABELS.items():
+            rec = asr_record(item.get(ds))
+            long_rows.append({"Setting": label, "Dataset": name, **rec,
+                              "Source": (item.get(ds) or {}).get("source", "")})
+            wide[name] = rec["ASR"]
+        ci = item.get("diff_ci95_points") or [None, None]
+        wide.update({
+            "Difference (pts)": finite(item.get("diff_points")),
+            "Difference 95% CI": (f"{ci[0]:+.1f} to {ci[1]:+.1f}" if None not in ci else "—"),
+            "Verdict": item.get("verdict", ""), "Comparable": item.get("comparable", ""),
+            "Note": item.get("note", ""),
+        })
+        wide_rows.append(wide)
+    return pd.DataFrame(long_rows), pd.DataFrame(wide_rows)
+
+
+def ranking_text(groups: Any) -> str:
+    """[['RandomForest'], ['SVM', 'MLP']] -> 'Random Forest > SVM = MLP'."""
+    return " > ".join(" = ".join(SIM_MODELS.get(m, m) for m in group) for group in groups or [])
+
+
+def cross_dot_chart(long_df: pd.DataFrame, order: list[str]) -> go.Figure:
+    """One row per setting, a dot per dataset with its Wilson 95% interval."""
+    fig = go.Figure()
+    for name, color in DATASET_COLORS.items():
+        part = long_df[long_df["Dataset"] == name]
+        fig.add_trace(go.Scatter(
+            x=part["ASR"], y=part["Setting"], mode="markers", name=name, offsetgroup=name, orientation="h",
+            marker=dict(color=color, size=10, line=dict(color="#080d18", width=2)),
+            error_x=dict(type="data", symmetric=False, array=part["CI High"] - part["ASR"],
+                         arrayminus=part["ASR"] - part["CI Low"], color=color, thickness=1.5, width=0),
+            customdata=part[["Evaded", "Detected Before", "CI Low", "CI High"]].to_numpy(dtype=object),
+            hovertemplate=("%{y}<br><b>" + name + "</b>: %{x:.1%} · %{customdata[0]} of %{customdata[1]} "
+                           "detected flows evaded<br>95% CI %{customdata[2]:.1%}–%{customdata[3]:.1%}<extra></extra>")))
+    fig.update_layout(scattermode="group", scattergap=0.55,
+                      legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0))
+    fig.update_yaxes(categoryorder="array", categoryarray=list(reversed(order)), title="")
+    fig.update_xaxes(tickformat=".0%", range=[-0.03, 1.03], title="Valid attack success rate (95% CI)")
+    return chart_layout(fig, max(300, 46 * len(order) + 90))
+
+
 def chart_layout(fig: go.Figure, height: int = 390) -> go.Figure:
     fig.update_layout(
         height=height, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#cbd5e1"), margin=dict(l=10, r=10, t=35, b=20),
         legend_title_text="", hoverlabel=dict(bgcolor="#101a2d"),
     )
-    fig.update_xaxes(gridcolor="#1e293b", zerolinecolor="#334155")
-    fig.update_yaxes(gridcolor="#1e293b", zerolinecolor="#334155")
+    # automargin: long category labels and axis titles get room instead of being clipped
+    fig.update_xaxes(gridcolor="#1e293b", zerolinecolor="#334155", automargin=True)
+    fig.update_yaxes(gridcolor="#1e293b", zerolinecolor="#334155", automargin=True)
     return fig
 
 
@@ -437,7 +556,7 @@ with st.sidebar:
         selected = st.selectbox(
             "Experiment Dataset",
             summaries,
-            format_func=lambda path: path.parent.name.replace("_", " ").upper(),
+            format_func=lambda path: DATASET_LABELS.get(path.parent.name, path.parent.name.replace("_", " ").upper()),
             help="Each option maps to results/<dataset>/summary.json.",
         )
     else:
@@ -503,8 +622,9 @@ k3.metric("Largest ASR Drop",
           f'{best_defense["Model"]} · {best_defense["Evaluation Attack"]}: {percent(best_defense["Undefended ASR"])} → {percent(best_defense["Defended ASR"])}' if best_defense is not None else "No defense metrics")
 k4.metric("Mean Attack Validity", percent(validity), "Constraint-compliant samples")
 
-overview_tab, baseline_tab, attack_tab, simulation_tab, defense_tab, matrix_tab, operations_tab = st.tabs([
-    "Executive Overview", "Baseline Models", "Attack Evaluation", "Attack Simulation", "Defense Evaluation", "Evaluation Matrix", "NIDS Operations"
+overview_tab, baseline_tab, attack_tab, simulation_tab, defense_tab, cross_tab, matrix_tab, operations_tab = st.tabs([
+    "Executive Overview", "Baseline Models", "Attack Evaluation", "Attack Simulation", "Defense Evaluation", "Cross-Dataset",
+    "Evaluation Matrix", "NIDS Operations"
 ])
 
 with overview_tab:
@@ -590,13 +710,15 @@ with simulation_tab:
     sim_meta = summary.get("attacker_simulation") or {}
     st.caption(sim_meta.get("description", "How much does evasion depend on which way the attacker may change each feature?"))
     if sim_df.empty:
-        st.info("No simulation records were found. Run `experiments/check_increase_only.py`, then `scripts/export_dashboard_summary.py`.")
+        st.info("No simulation records were found. Run the attacker-model check (`experiments/check_increase_only.py` for CICIDS2017, "
+                "`experiments/check_attacker_models.py` for UNSW-NB15), then `scripts/export_dashboard_summary.py --dataset <name>`.")
     else:
-        models_present = [m for m in SIM_ORDER if m in set(sim_df["Attacker Model"])]
-        k_values = sorted(sim_df["Budget k"].dropna().unique())
         controls, explain = st.columns([1, 2])
         with controls:
-            sim_attack = st.radio("Attack", sorted(sim_df["Attack"].unique(), reverse=True), horizontal=True)
+            sim_attack = st.radio("Attack · target model", sorted(sim_df["Attack"].unique(), key=scenario_sort_key), horizontal=True)
+            view = sim_df[sim_df["Attack"] == sim_attack]
+            models_present = [m for m in SIM_ORDER if m in set(view["Attacker Model"])]
+            k_values = sorted(view["Budget k"].dropna().unique())
             sim_k = st.select_slider("Attacker budget k", options=k_values, value=k_values[0],
                                      format_func=lambda v: f"k = {v:g}",
                                      help="Each attacker-controlled feature stays within [x/k, x·k] of its original value.")
@@ -604,7 +726,6 @@ with simulation_tab:
             descriptions = sim_meta.get("attacker_models", {})
             st.markdown("".join(f"<p class='definition'><b>{m}</b> — {descriptions.get(m, '')}</p>" for m in models_present), unsafe_allow_html=True)
 
-        view = sim_df[sim_df["Attack"] == sim_attack]
         at_k = view[view["Budget k"] == sim_k].set_index("Attacker Model")
         standard = at_k["Valid ASR"].get("both directions") if "both directions" in at_k.index else None
         cards = st.columns(len(models_present))
@@ -612,8 +733,8 @@ with simulation_tab:
             if model not in at_k.index:
                 continue
             row = at_k.loc[model]
-            delta = None if standard is None or model == "both directions" else f"{(row['Valid ASR'] - standard) * 100:+.1f} pts vs standard"
-            card.metric(f"{model.title()} · {sim_attack} · k={sim_k:g}", percent(row["Valid ASR"]), delta,
+            delta = None if standard is None or model == "both directions" else f"{points((row['Valid ASR'] - standard) * 100)} pts vs standard"
+            card.metric(f"{model[0].upper() + model[1:]} · k={sim_k:g}", percent(row["Valid ASR"]), delta,
                         delta_color="inverse",
                         help=f"{row['Evaded']} of {row['Detected Before']} detected attack flows evaded "
                              f"(95% CI {percent(row['CI Low'])}–{percent(row['CI High'])}).")
@@ -654,9 +775,24 @@ with simulation_tab:
                         if abs(add_gap) < 5 else "so removing traffic does matter at this setting")
             st.markdown(
                 f'<div class="note"><b>Reading this selection:</b> limiting the attacker to adding traffic changes {sim_attack} '
-                f'success by {add_gap:+.1f} points at k = {sim_k:g}, {add_text}. '
-                f'Also forbidding minima from falling (increase-only) changes it by {inc_gap:+.1f} points: the part lost comes '
+                f'success by {points(add_gap)} points at k = {sim_k:g}, {add_text}. '
+                f'Also forbidding minima from falling (increase-only) changes it by {points(inc_gap)} points: the part lost comes '
                 f'from lowering per-packet minima, which an attacker can do by injecting small packets or short gaps.</div>',
+                unsafe_allow_html=True)
+        add_only_same = "add-only (= increase-only)"     # UNSW-NB15: the two attackers coincide
+        if standard is not None and add_only_same in at_k.index:
+            add_gap = (at_k.loc[add_only_same, "Valid ASR"] - standard) * 100
+            add_text = ("so evasion here does not depend on lowering a total or a delay"
+                        if abs(add_gap) < 5 else "so lowering a total or a delay does matter at this setting")
+            ttl_text = ""
+            if "both directions + TTL choice" in at_k.index:
+                ttl_value = at_k.loc["both directions + TTL choice", "Valid ASR"]
+                ttl_text = (f' Letting the attacker also choose its source TTL, a value the sender sets, changes it by '
+                            f'{points((ttl_value - standard) * 100)} points, to {percent(ttl_value)}.')
+            st.markdown(
+                f'<div class="note"><b>Reading this selection:</b> limiting the attacker to adding traffic changes {sim_attack} '
+                f'success by {points(add_gap)} points at k = {sim_k:g}, {add_text}. All four Tier A features are totals or delays, '
+                f'so this is also the increase-only attacker.{ttl_text}</div>',
                 unsafe_allow_html=True)
 
         table = view.sort_values(["Budget k", "Attacker Model"]).drop(columns=["Source"])
@@ -664,17 +800,27 @@ with simulation_tab:
             c: st.column_config.NumberColumn(c, format="percent") for c in
             ["Valid ASR", "CI Low", "CI High", "Novel-Flow ASR", "Memorised-Flow ASR", "Validity Rate", "Direction Rule Held"]})
         settings = sim_meta.get("settings", {})
-        st.caption(f"Recorded results, not estimates · {settings.get('n_samples', '?')} attack flows, eps={settings.get('eps')}, "
-                   f"{settings.get('steps')} steps, seed {settings.get('seed')} · standard-budget rows reproduce the white-box results: "
-                   f"{'yes' if settings.get('reproduces_attack_summary') else 'no'} · source: increase_only_check.json")
+        reproduces = [settings[key] for key in ("reproduces_attack_summary", "reproduces_ttl_ablation") if key in settings]
+        n_random = settings.get("n_samples_random_search")
+        random_text = (f" · random search: {n_random.get('trees')} flows per model, {settings.get('n_draws')} draws"
+                       if isinstance(n_random, dict) else "")
+        st.caption(f"Recorded results, not estimates · white-box: {settings.get('n_samples', '?')} attack flows, eps={settings.get('eps')}, "
+                   f"{settings.get('steps')} steps, seed {settings.get('seed')}{random_text} · standard-budget rows reproduce the main attack results: "
+                   f"{'yes' if reproduces and all(reproduces) else 'no'} · source: {sim_meta.get('source', 'not recorded')}")
         st.download_button("Download Simulation Results", sim_df.to_csv(index=False).encode("utf-8"),
                            file_name=f"{dataset_name.lower()}_attacker_simulation.csv", mime="text/csv")
 
 with defense_tab:
     st.subheader("Defense Recovery & Robustness")
+    negative_drr = (defense_df[(defense_df["DRR"] < 0) & (defense_df["Defended ASR"] < defense_df["Undefended ASR"])]
+                    if not defense_df.empty and {"DRR", "Defended ASR", "Undefended ASR"} <= set(defense_df.columns) else pd.DataFrame())
+    negative_text = (" (here: " + "; ".join(negative_drr["Model"] + ", " + negative_drr["Evaluation Attack"]) + ")"
+                     if not negative_drr.empty else "")
     st.caption("Main measure: ASR before vs after the defence, with 95% intervals (table below). Robustness normalizes attacked accuracy by clean accuracy. "
                "DRR is secondary: it also counts changes in detection before the attack, so it exceeds 100% when the hardened model detects more flows "
-               "and can be negative even when ASR falls (Random Forest, PGD transfer). It is left empty when the undefended model was evaded on fewer than 10 flows.")
+               f"and can be negative even when ASR falls{negative_text}. It is left empty when the undefended model was evaded on fewer than 10 flows.")
+    if summary.get("provenance", {}).get("random_search_step"):
+        st.caption("Random-search step: " + summary["provenance"]["random_search_step"])
     if defense_df.empty:
         st.info("No defense records were found.")
     else:
@@ -773,6 +919,167 @@ with defense_tab:
             identical = identical.get(seed_model)
         st.caption(f"Recorded results, not estimates · source: {producer} · "
                    f"original model identical across runs: {'yes' if identical else 'no'}")
+
+with cross_tab:
+    st.subheader("CICIDS2017 vs UNSW-NB15")
+    comparison: dict[str, Any] | None = None
+    if CROSS_PATH.exists():
+        try:
+            comparison = read_summary(str(CROSS_PATH), CROSS_PATH.stat().st_mtime_ns)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            st.error(f"Could not load {CROSS_PATH.relative_to(ROOT)}: {exc}")
+    if comparison is None:
+        st.info("No cross-dataset comparison was found. Run `python experiments/compare_datasets.py`: it reads both "
+                "datasets' recorded result files and writes `results/cross_dataset/comparison.json`.")
+    else:
+        st.caption("Same models, attacks, budgets and evaluation code on both datasets. This tab does not depend on the dataset "
+                   "chosen in the sidebar. Differences are UNSW-NB15 minus CICIDS2017, in percentage points, with Newcombe 95% "
+                   "intervals; like the Wilson intervals on each rate, they cover evaluation-sample noise only, not training-seed "
+                   "noise or the many other ways the two datasets differ.")
+
+        headlines = comparison.get("headlines") or []
+        if headlines:
+            st.markdown("**Findings checked against the recorded numbers**")
+            st.markdown("\n".join(f"- {'✔ holds' if h.get('holds') else '✘ does not hold'}: {h.get('claim', '')}"
+                                  for h in headlines))
+
+        setup = pd.DataFrame([{
+            "Dataset": DATASET_LABELS.get(s.get("dataset"), s.get("dataset")),
+            "Training Rows": s.get("train_rows"), "Test Rows": s.get("test_rows"),
+            "Test Attack Flows": s.get("test_attacks"), "Attack Share": finite(s.get("test_attack_share")),
+            "Attack Families": s.get("attack_families"), "Features": s.get("n_features"),
+            "Tier A (attacker-controlled)": s.get("n_tier_a"), "Tier B (derived)": s.get("n_tier_b"),
+        } for s in comparison.get("setup", []) if isinstance(s, dict)])
+        if not setup.empty:
+            st.markdown("#### Datasets")
+            styled_table(setup, ["Attack Share"])
+
+        st.markdown("#### Attack Success Side by Side")
+        block = st.radio("Comparison", list(CROSS_BLOCKS), format_func=CROSS_BLOCKS.get, horizontal=True, key="cross_block")
+        long_df, wide_df = cross_frames(comparison, block)
+        if long_df.empty:
+            st.info("This block is not in the comparison file.")
+        else:
+            order = list(dict.fromkeys(long_df["Setting"]))
+            st.plotly_chart(cross_dot_chart(long_df, order), use_container_width=True, config={"displayModeBar": False})
+            table = wide_df.drop(columns=[c for c in ("Note",) if c in wide_df and not wide_df[c].astype(bool).any()])
+            st.dataframe(table, hide_index=True, use_container_width=True, column_config={
+                **{name: st.column_config.NumberColumn(f"{name} ASR", format="percent") for name in DATASET_COLORS},
+                "Difference (pts)": st.column_config.NumberColumn("Difference (pts)", format="%+.1f")})
+            if block == "random_search":
+                step = comparison.get("random_search_step") or {}
+                step_rows = [{"Model": SIM_MODELS.get(r.get("model"), r.get("model")), "Budget k": finite(r.get("k")),
+                              "One-sided step ASR": finite((r.get("one_sided_step") or {}).get("asr")),
+                              "Two-sided step ASR": finite((r.get("two_sided_step") or {}).get("asr")),
+                              "Difference (pts)": finite(r.get("diff_points"))} for r in step.get("rows", [])]
+                if step_rows:
+                    st.markdown("**The random-search step matters on UNSW-NB15.** The rows above use the one-sided step "
+                                "x·(1 + n) on both datasets. The UNSW-NB15 defence was evaluated with the two-sided step, "
+                                "which reaches the upper budget limit; on the same flows it finds more evasions:")
+                    st.dataframe(pd.DataFrame(step_rows), hide_index=True, use_container_width=True, column_config={
+                        "One-sided step ASR": st.column_config.NumberColumn(format="percent"),
+                        "Two-sided step ASR": st.column_config.NumberColumn(format="percent"),
+                        "Difference (pts)": st.column_config.NumberColumn(format="%+.1f")})
+            st.download_button("Download This Comparison", long_df.to_csv(index=False).encode("utf-8"),
+                               file_name=f"cross_dataset_{block}.csv", mime="text/csv")
+
+        ranking = comparison.get("ranking") or []
+        if ranking:
+            st.markdown("#### Which Model Is Easiest to Evade?")
+            st.dataframe(pd.DataFrame([{
+                "Setting": r.get("setting"),
+                "CICIDS2017 (most → least evaded)": ranking_text((r.get("cicids2017") or {}).get("most_to_least_evaded")),
+                "UNSW-NB15 (most → least evaded)": ranking_text((r.get("unsw_nb15") or {}).get("most_to_least_evaded")),
+                "Same Order": "yes" if r.get("same_order") else "no",
+            } for r in ranking]), hide_index=True, use_container_width=True)
+            st.caption("Ordered by point estimate; models with equal ASR share a place (=). "
+                       "Check the intervals above before reading close values as a difference.")
+
+        shortcut = comparison.get("shortcut_ablation") or {}
+        evasion_rows = [r for r in shortcut.get("rows", []) if "original" in (r.get("cicids2017") or {})]
+        if evasion_rows:
+            st.markdown("#### Removing the Shortcut Features")
+            dropped = shortcut.get("dropped") or {}
+            st.caption(" · ".join(f"{DATASET_LABELS[ds]}: {d.get('n')} features removed ({', '.join(d.get('features', []))})"
+                                  for ds, d in dropped.items() if ds in DATASET_LABELS))
+            attack_names = {"pgd": "PGD", "jsma": "JSMA", "random": "random search"}
+            labels = [f"{SIM_MODELS.get(r.get('model'), r.get('model'))} · "
+                      f"{attack_names.get(r.get('attack'), r.get('attack'))} · {k_text(r.get('k'))}" for r in evasion_rows]
+            fig = make_subplots(rows=1, cols=2, shared_yaxes=True, horizontal_spacing=0.03,
+                                subplot_titles=list(DATASET_COLORS))
+            for col, (ds, name) in enumerate(DATASET_LABELS.items(), start=1):
+                color = DATASET_COLORS[name]
+                orig = [finite((r.get(ds) or {}).get("original", {}).get("asr")) for r in evasion_rows]
+                abl = [finite((r.get(ds) or {}).get("ablated", {}).get("asr")) for r in evasion_rows]
+                xs, ys = [], []
+                for label, o, a in zip(labels, orig, abl):
+                    xs += [o, a, None]
+                    ys += [label, label, None]
+                fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", line=dict(color=color, width=2),
+                                         showlegend=False, hoverinfo="skip"), 1, col)
+                fig.add_trace(go.Scatter(x=orig, y=labels, mode="markers", name="Original model", legendgroup="original",
+                                         showlegend=col == 1, marker=dict(symbol="circle-open", size=10, color=color, line=dict(width=2)),
+                                         hovertemplate="%{y}<br>" + name + ", original: %{x:.1%}<extra></extra>"), 1, col)
+                fig.add_trace(go.Scatter(x=abl, y=labels, mode="markers", name="Shortcut features removed", legendgroup="ablated",
+                                         showlegend=col == 1, marker=dict(symbol="circle", size=10, color=color),
+                                         hovertemplate="%{y}<br>" + name + ", shortcut features removed: %{x:.1%}<extra></extra>"), 1, col)
+            fig.update_xaxes(tickformat=".0%", range=[-0.03, 1.03])
+            fig.update_yaxes(categoryorder="array", categoryarray=list(reversed(labels)))
+            fig.update_layout(legend=dict(orientation="h", yanchor="bottom", y=1.06, x=0))
+            st.plotly_chart(chart_layout(fig, 40 * len(labels) + 130), use_container_width=True, config={"displayModeBar": False})
+            st.caption("Hollow dot: original model · filled dot: retrained without the shortcut features. Same retraining settings on "
+                       "both datasets, but different features were removed, so compare the direction of the change, not its size.")
+
+        tree = comparison.get("tree_defence") or {}
+        if tree.get("rows"):
+            st.markdown("#### Adversarial Training of the Trees")
+            plot_rows = []
+            for r in tree["rows"]:
+                for ds, name in DATASET_LABELS.items():
+                    for variant in ("original", "control", "hardened"):
+                        rec = asr_record((r.get(ds) or {}).get(variant))
+                        plot_rows.append({"Dataset": name, "Setting": f"{SIM_MODELS.get(r.get('model'), r.get('model')).replace(' ', '<br>')}<br>{k_text(r.get('k'))}",
+                                          "Variant": variant.title(), **rec})
+            tree_df = pd.DataFrame(plot_rows)
+            fig = px.bar(tree_df, x="Setting", y="ASR", color="Variant", barmode="group", facet_col="Dataset",
+                         error_y=tree_df["CI High"] - tree_df["ASR"], error_y_minus=tree_df["ASR"] - tree_df["CI Low"],
+                         color_discrete_map=VARIANT_COLORS, category_orders={"Dataset": list(DATASET_COLORS), "Variant": list(VARIANT_COLORS)},
+                         hover_data=["Evaded", "Detected Before"])
+            fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
+            fig.update_yaxes(tickformat=".0%", range=[0, 1], title="")
+            fig.update_yaxes(title="Random-search ASR", col=1)
+            fig.update_xaxes(title="", tickangle=0)
+            st.plotly_chart(chart_layout(fig, 420), use_container_width=True, config={"displayModeBar": False})
+            notes = list(dict.fromkeys(r.get("note") for r in tree["rows"] if r.get("note")))
+            st.caption("Control: the same model refitted on the same clean rows without the adversarial ones. " + " ".join(notes))
+            clean_rows = []
+            for r in tree.get("clean", []):
+                for ds, name in DATASET_LABELS.items():
+                    rec = r.get(ds) or {}
+                    clean_rows.append({
+                        "Model": SIM_MODELS.get(r.get("model"), r.get("model")), "Dataset": name,
+                        # in percent: the differences are hundredths of a point
+                        **{f"Accuracy · {v}": in_percent((rec.get(v) or {}).get("accuracy")) for v in ("original", "control", "hardened")},
+                        **{f"False alarms · {v}": (rec.get(v) or {}).get("false_alarms") for v in ("original", "control", "hardened")},
+                    })
+            if clean_rows:
+                st.markdown("**Clean cost of the defence** (full test set)")
+                clean_df_cross = pd.DataFrame(clean_rows)
+                st.dataframe(clean_df_cross, hide_index=True, use_container_width=True, column_config={
+                    c: st.column_config.NumberColumn(c, format="%.3f%%") for c in clean_df_cross.columns if c.startswith("Accuracy")})
+
+        only = comparison.get("one_dataset_only") or {}
+        if only:
+            st.markdown("#### Run on One Dataset Only")
+            columns = st.columns(len(only))
+            for column, (ds, items) in zip(columns, only.items()):
+                with column:
+                    st.markdown(f"**{DATASET_LABELS.get(ds, ds)}**")
+                    st.markdown("\n".join(f"- {item}" for item in items))
+
+        with st.expander("How the comparison is computed"):
+            st.code(comparison.get("derived", "not recorded"), language=None)
+            st.caption(f"Source: {CROSS_PATH.relative_to(ROOT)} · producer: {comparison.get('producer', 'not recorded')}")
 
 with matrix_tab:
     st.subheader("Decision Matrix")
@@ -928,6 +1235,12 @@ with st.expander("Experiment Provenance & Limitations"):
         "- Dashboard rankings are descriptive summaries of recorded runs, not statistical significance tests.\n"
         "- Synthetic or manually prepared summaries must not be presented as real CICIDS2017 or UNSW-NB15 experiment results."
     )
+    provenance = summary.get("provenance") or {}
+    notes = [(key, provenance[key]) for key in ("rule", "budget", "drr_rule", "random_search_step") if provenance.get(key)]
+    if notes:
+        st.markdown("**Recorded with this summary** "
+                    f"(by `{provenance.get('generated_by', 'not recorded')}`, {provenance.get('generated_utc', 'time not recorded')}):")
+        st.markdown("\n".join(f"- {text}" for _, text in notes))
 
 st.divider()
 st.caption("Aegis · Adversarial NIDS Evaluation Console · Offline experiment replay")

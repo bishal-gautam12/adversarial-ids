@@ -121,6 +121,29 @@ def _expand(source):
     return [source[:m.start()] + opt + source[m.end():] for opt in m.group(1).split(",")]
 
 
+# UNSW-NB15's attacker_checks.json names the attacker model in the record key
+# (PGD_increase_k1.5, ttl+random_both_k5.0) instead of inside the record.
+UNSW_ATTACKER_KEYS = {("both", ""): "both directions",
+                      ("increase", ""): "add-only (= increase-only)",
+                      ("both", "ttl+"): "both directions + TTL choice",
+                      ("increase", "ttl+"): "add-only + TTL choice"}
+
+
+def _sim_identity(row, rec):
+    """(attacker model, k) the source record stands for, read from the record
+    itself or, for UNSW-NB15, from its key; also checks the key's attack/model."""
+    if "attacker_model" in rec:
+        return rec["attacker_model"], rec["k"]
+    m = re.search(r"(?:whitebox_mlp\.(PGD|FGSM)_|results\.(\w+)\.original\.(ttl\+)?random_)"
+                  r"(both|increase)_k([\d.]+)$", row["source"])
+    if not m:
+        return None
+    atk, model, ttl, mode, k = m.groups()
+    if (atk or "Random search") != row["attack"] or (model or "MLP") != row["model"]:
+        return None
+    return UNSW_ATTACKER_KEYS[(mode, ttl or "")], float(k)
+
+
 def level3(summary, rdir):
     print("\n[3] traceability of attack, defence and simulation rows")
     bad = 0
@@ -171,33 +194,42 @@ def level3(summary, rdir):
         bad = 0
         for r in sim["rows"]:
             rec = _get(rdir, r["source"])
-            o = rec["overall"]
+            o = rec.get("overall", rec)             # CICIDS2017 nests the counts; UNSW-NB15 does not
             ok = (close(o["asr"], r["asr"]) and o["evaded"] == r["n_evaded"]
                   and o["denominator"] == r["n_detected"]
-                  and close(o["asr"], o["evaded"] / o["denominator"])
-                  and close(rec["novel"]["asr"], r["asr_novel"])
-                  and close(rec["memorised"]["asr"], r["asr_memorised"])
-                  and rec["attacker_model"] == r["attacker_model"] and rec["k"] == r["budget_k"])
+                  and close(o["asr"], o["evaded"] / o["denominator"]))
+            for split, col in (("novel", "asr_novel"), ("memorised", "asr_memorised")):
+                ok &= close(rec[split]["asr"], r[col]) if split in rec else r[col] is None
+            ok &= (r["attacker_model"], r["budget_k"]) == _sim_identity(r, rec)
             lo, hi = r["asr_ci95"]
             ok &= lo <= r["asr"] <= hi
             for f, pf in r["per_family"].items():
-                ok &= close(rec["per_family"][f]["asr"], pf["asr"])
+                fam = rec["per_family"][f]
+                if isinstance(fam, list):           # [evaded, detected before the attack]
+                    ok &= fam == [pf["evaded"], pf["detected"]] and (
+                        close(fam[0] / fam[1], pf["asr"]) if fam[1] else pf["asr"] is None)
+                else:
+                    ok &= close(fam["asr"], pf["asr"])
             if not ok:
                 bad += 1
                 print(f"        mismatch: {r['attack']} {r['attacker_model']} k={r['budget_k']} <- {r['source']}")
         check(bad == 0, f"{len(sim['rows'])} simulation rows equal their sources",
               f"{bad} mismatches" if bad else "")
-        # the standard attacker model must agree with the main white-box rows
+        # the standard attacker model must agree with the main attack rows: white-box
+        # rows with attack_summary.json, random-search rows with the random-search rows
         main = {r["source"].split("results.")[1]: r["valid_attack_success"]
                 for r in summary["attack_results"] if r["source"].startswith("attack_summary.json")}
+        rand = {(r["model"], r["budget_k"]): r["valid_attack_success"]
+                for r in summary["attack_results"] if r["attack"].startswith("random_search")}
         bad = 0
         for r in sim["rows"]:
             if r["attacker_model"] == "both directions":
-                ref = main.get(f"{r['attack']}_consistent_k{r['budget_k']}")
+                ref = (rand.get((r["model"], r["budget_k"])) if r["attack"] == "Random search"
+                       else main.get(f"{r['attack']}_consistent_k{r['budget_k']}"))
                 if ref is None or not close(ref, r["asr"]):
                     bad += 1
         n_std = sum(r["attacker_model"] == "both directions" for r in sim["rows"])
-        check(bad == 0, f"{n_std} standard-budget simulation rows equal the white-box attack rows",
+        check(bad == 0, f"{n_std} standard-budget simulation rows equal the main attack rows",
               f"{bad} mismatches" if bad else "")
 
     sv = summary.get("svm_seed_variation")

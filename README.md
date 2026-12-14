@@ -175,7 +175,8 @@ adversarial-ids/
 │   ├── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │   └── compare_datasets.py       # CICIDS2017 vs UNSW-NB15 side by side, from recorded results -> results/cross_dataset/comparison.json
 │
-├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
+├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json and
+│                            #   results/cross_dataset/comparison.json)
 ├── notebooks/               # scratch notebooks
 ├── tests/smoke_test.py      # stages 1-5 on synthetic data + metric formula checks
 │
@@ -238,10 +239,14 @@ python experiments/run_ttl_ablation.py                   # -> models_ablation/, 
 python experiments/check_attacker_models.py              # -> attacker_checks.json (~40 min; needs models_ablation/)
 python experiments/run_unsw_defense.py                   # -> models_adv/, defense_summary.json (~3 h; needs models_ablation/)
 python experiments/check_unsw_rf_threshold.py            # -> rf_threshold_check.json (~20 min; needs models_adv/)
+python scripts/export_dashboard_summary.py --dataset unsw_nb15   # -> summary.json (dashboard input)
+python scripts/verify_results.py --dataset unsw_nb15             # checks it (~5 min; --fast skips re-predicting)
 
 # both datasets: compare the recorded results (seconds; runs no model)
 python experiments/compare_datasets.py                   # -> results/cross_dataset/comparison.json
 python scripts/plot_cross_dataset.py                     # -> results/cross_dataset/figures/*.png
+streamlit run dashboard/app.py                           # pick the dataset in the sidebar; the Cross-Dataset
+                                                         #   tab reads comparison.json
 ```
 
 `run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
@@ -368,6 +373,18 @@ file, not from `config.yaml`.
   MLP and SVM not at all. The tree defences used different searches (one-sided
   on CICIDS2017, two-sided on UNSW-NB15), so they are compared at k = 1.5,
   where the search changes UNSW-NB15 results by at most 1.8 points.
+- **The dashboard covers both datasets.** `scripts/export_dashboard_summary.py
+  --dataset unsw_nb15` builds the UNSW-NB15 summary from that dataset's files:
+  white-box and black-box rows as for CICIDS2017, random search from
+  `ttl_ablation.json` (the same one-sided step), the tree defence from
+  `defense_summary.json` (rows named `random_search_two_sided`, because that
+  run used the two-sided step) and the Attack Simulation tab from
+  `attacker_checks.json`, including the attacker that sets its own TTL.
+  `scripts/verify_results.py --dataset unsw_nb15` passes all three levels. A
+  Cross-Dataset tab shows `comparison.json`: the rates side by side with
+  their intervals, the model rankings, the shortcut ablation and the tree
+  defence. No MLP, SVM or multi-seed defence was run on UNSW-NB15, so those
+  sections stay empty there.
 - **Random search understates evasion at k = 5 and 20.** Its step
   (x * (1 + n), n ~ N(0, 0.02-0.6)), shared by the experiments/ scripts,
   reaches x/k but rarely scales a feature up by more than about 3x, so at
