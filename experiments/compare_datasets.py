@@ -241,6 +241,9 @@ def transfer():
 
 
 def query_vs_oracle():
+    for ds in DS:   # the rows below are labelled k = 1.5 and 200 flows
+        b, o = load(ds, "blackbox_summary")["config"], load(ds, "feasible_box_oracle")["config"]
+        assert (b["k_main"], b["n_query"], o["k"], o["n_samples"]) == (1.5, 200, 1.5, 200), ds
     rows = []
     for m in ("RandomForest", "XGBoost", "SVM", "MLP"):
         for name, path in (("HopSkipJump, unseeded", ("query_based", f"HopSkipJump_{m}_unseeded")),
