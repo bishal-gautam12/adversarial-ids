@@ -146,6 +146,7 @@ adversarial-ids/
 │   ├── validate_constraints.py   # checks every formula/inequality on raw CSV rows
 │   ├── validate_constraints_unsw.py  # the same for UNSW-NB15, plus a projection self-test
 │   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
+│   ├── plot_cross_dataset.py     # cross-dataset figures from comparison.json -> results/cross_dataset/figures/
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
 ├── experiments/             # stages 6-8: every attack/defence number comes from here
@@ -171,7 +172,8 @@ adversarial-ids/
 │   ├── check_attacker_models.py  # UNSW-NB15: increase-only attacker; attacker that sets its TTL -> attacker_checks.json
 │   ├── run_unsw_defense.py       # UNSW-NB15: adversarial training of the trees, with control -> defense_summary.json
 │   ├── check_unsw_rf_threshold.py  # UNSW-NB15: control Random Forest at the hardened one's false alarms -> rf_threshold_check.json
-│   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
+│   ├── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
+│   └── compare_datasets.py       # CICIDS2017 vs UNSW-NB15 side by side, from recorded results -> results/cross_dataset/comparison.json
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
 ├── notebooks/               # scratch notebooks
@@ -236,6 +238,10 @@ python experiments/run_ttl_ablation.py                   # -> models_ablation/, 
 python experiments/check_attacker_models.py              # -> attacker_checks.json (~40 min; needs models_ablation/)
 python experiments/run_unsw_defense.py                   # -> models_adv/, defense_summary.json (~3 h; needs models_ablation/)
 python experiments/check_unsw_rf_threshold.py            # -> rf_threshold_check.json (~20 min; needs models_adv/)
+
+# both datasets: compare the recorded results (seconds; runs no model)
+python experiments/compare_datasets.py                   # -> results/cross_dataset/comparison.json
+python scripts/plot_cross_dataset.py                     # -> results/cross_dataset/figures/*.png
 ```
 
 `run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
@@ -344,6 +350,24 @@ file, not from `config.yaml`.
   but on 24.0% at k = 20 (1.2%), and without the TTL features on 11.3% and
   68.6% (1.3% and 4.8%). Only the search the models were trained on and MLP
   transfer are tested; an attacker who adapts to the hardened model is not.
+- **Cross-dataset comparison** (`experiments/compare_datasets.py` ->
+  `results/cross_dataset/comparison.json`; figures from
+  `scripts/plot_cross_dataset.py`). It puts the recorded results of both
+  datasets side by side and runs nothing new; `--check` reports whether the
+  file is out of date. Each pair of results carries Wilson intervals, the
+  difference between the datasets with a Newcombe interval, and a note saying
+  whether the two experiments used the same protocol. Holds on both datasets:
+  naive FGSM and PGD never produce a valid flow; query-based attacks find far
+  fewer evasions of the trees than random search; dropping the shortcut
+  features (CICIDS2017: destination port, TCP window and flag features;
+  UNSW-NB15: the TTLs) costs at most 0.2 points of clean accuracy but makes
+  both trees much easier to evade; adversarial training holds both trees to
+  at most 7.0%. Does not hold: the robustness ranking. The random-search oracle
+  at k = 1.5 evades the CICIDS2017 MLP most (47.9%) and its Random Forest
+  least (10.6%); on UNSW-NB15 it evades the Random Forest most (43.1%) and the
+  MLP and SVM not at all. The tree defences used different searches (one-sided
+  on CICIDS2017, two-sided on UNSW-NB15), so they are compared at k = 1.5,
+  where the search changes UNSW-NB15 results by at most 1.8 points.
 - **Random search understates evasion at k = 5 and 20.** Its step
   (x * (1 + n), n ~ N(0, 0.02-0.6)), shared by the experiments/ scripts,
   reaches x/k but rarely scales a feature up by more than about 3x, so at

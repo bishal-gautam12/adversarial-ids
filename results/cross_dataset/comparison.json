@@ -1,0 +1,4878 @@
+{
+  "producer": "experiments/compare_datasets.py",
+  "datasets": [
+    "cicids2017",
+    "unsw_nb15"
+  ],
+  "derived": "(the only things computed here)\n  ci95          Wilson 95% interval from evaded / denominator.\n  diff_points   UNSW-NB15 minus CICIDS2017, in percentage points.\n  diff_ci95     Newcombe's hybrid score interval for that difference (his\n                method 10, built from the two Wilson intervals). Like ci95 it\n                covers evaluation-sample noise only: not training-seed noise,\n                and not the fact that the two datasets differ in everything\n                else (traffic, features, split, base rate).\n  verdict       \"higher on UNSW-NB15\" or \"higher on CICIDS2017\" when diff_ci95\n                excludes 0, else \"no clear difference\".\n  false_alarms  for CICIDS2017 controls and hardened trees, whose files record\n                only accuracy and recall on the full test set:\n                round((1 - accuracy) * N - (1 - recall) * P), N and P from the\n                original model's confusion matrix (clean_summary.json). The\n                same formula reproduces the recorded counts of the originals.\n  ranking       models ordered from most to least evaded, per dataset.",
+  "setup": [
+    {
+      "dataset": "cicids2017",
+      "train_rows": 1480474,
+      "train_rows_source": "cicids2017/manifest.json:n_train",
+      "test_rows": 347389,
+      "test_attacks": 79642,
+      "test_attack_share": 0.22925884239282188,
+      "test_counts_source": "cicids2017/clean_summary.json:clean.RandomForest.confusion_matrix",
+      "attack_families": 11,
+      "n_features": 83,
+      "n_features_source": "cicids2017/manifest.json:n_features",
+      "tier_a": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Flow Duration",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ],
+      "n_tier_a": 11,
+      "n_tier_b": 14,
+      "tier_source": "cicids2017/attack_summary.json:config.tier_a / tier_b",
+      "split": "session-aware stratified split, 20% of each family's sessions in test",
+      "whitebox_sample": 5000,
+      "budgets_k": [
+        1.5,
+        2.0,
+        5.0,
+        20.0
+      ]
+    },
+    {
+      "dataset": "unsw_nb15",
+      "train_rows": 1406687,
+      "train_rows_source": "unsw_nb15/split_report.json:after_dedup.train.rows",
+      "test_rows": 609486,
+      "test_attacks": 18005,
+      "test_attack_share": 0.029541285607872864,
+      "test_counts_source": "unsw_nb15/clean_summary.json:clean.RandomForest.confusion_matrix",
+      "attack_families": 9,
+      "n_features": 41,
+      "n_features_source": "unsw_nb15/ttl_ablation.json:config.n_features_kept.no_ttl + config.dropped.no_ttl",
+      "tier_a": [
+        "dur",
+        "sbytes",
+        "Spkts",
+        "ackdat"
+      ],
+      "n_tier_a": 4,
+      "n_tier_b": 5,
+      "tier_source": "unsw_nb15/attack_summary.json:config.tier_a / tier_b",
+      "split": "time split: the last 30% of each capture period in test; test rows identical to a training row dropped",
+      "whitebox_sample": 3654,
+      "budgets_k": [
+        1.5,
+        2.0,
+        5.0,
+        20.0
+      ]
+    }
+  ],
+  "clean": [
+    {
+      "model": "RandomForest",
+      "item": "clean detection",
+      "cicids2017": {
+        "accuracy": 0.9981029911712807,
+        "precision": 1.0,
+        "recall": 0.9917254714848949,
+        "f1": 0.995845547675335,
+        "roc_auc": 0.999916617834831,
+        "false_alarms": 0,
+        "false_alarm_rate": 0.0,
+        "missed": 659,
+        "source": "cicids2017/clean_summary.json:clean.RandomForest"
+      },
+      "unsw_nb15": {
+        "accuracy": 0.9939818141844111,
+        "precision": 0.9123382226056945,
+        "recall": 0.8809219661205221,
+        "f1": 0.8963549025148347,
+        "roc_auc": 0.9990562796760453,
+        "false_alarms": 1524,
+        "false_alarm_rate": 0.0025765831869493695,
+        "missed": 2144,
+        "source": "unsw_nb15/clean_summary.json:clean.RandomForest"
+      },
+      "comparable": "different protocol",
+      "note": "same model settings, different split rule and attack share (precision and F1 depend on the attack share; false-alarm rate and recall do not)"
+    },
+    {
+      "model": "XGBoost",
+      "item": "clean detection",
+      "cicids2017": {
+        "accuracy": 0.9985376623900009,
+        "precision": 1.0,
+        "recall": 0.9936214560156701,
+        "f1": 0.9968005240086663,
+        "roc_auc": 0.9999685536513832,
+        "false_alarms": 0,
+        "false_alarm_rate": 0.0,
+        "missed": 508,
+        "source": "cicids2017/clean_summary.json:clean.XGBoost"
+      },
+      "unsw_nb15": {
+        "accuracy": 0.9902967418447676,
+        "precision": 0.7575512290716994,
+        "recall": 0.9876145515134684,
+        "f1": 0.8574183904720575,
+        "roc_auc": 0.999118343936102,
+        "false_alarms": 5691,
+        "false_alarm_rate": 0.00962161083787983,
+        "missed": 223,
+        "source": "unsw_nb15/clean_summary.json:clean.XGBoost"
+      },
+      "comparable": "different protocol",
+      "note": "same model settings, different split rule and attack share (precision and F1 depend on the attack share; false-alarm rate and recall do not)"
+    },
+    {
+      "model": "SVM",
+      "item": "clean detection",
+      "cicids2017": {
+        "accuracy": 0.9966982259081318,
+        "precision": 0.9999745219684327,
+        "recall": 0.9856231636573667,
+        "f1": 0.9927469789618125,
+        "roc_auc": 0.9904779795252164,
+        "false_alarms": 2,
+        "false_alarm_rate": 7.4697382230239745e-06,
+        "missed": 1145,
+        "source": "cicids2017/clean_summary.json:clean.SVM"
+      },
+      "unsw_nb15": {
+        "accuracy": 0.9890235378663332,
+        "precision": 0.7292434863649256,
+        "recall": 0.9995556789780616,
+        "f1": 0.843266797863368,
+        "roc_auc": 0.9969384101904102,
+        "false_alarms": 6682,
+        "false_alarm_rate": 0.011297066177949925,
+        "missed": 8,
+        "source": "unsw_nb15/clean_summary.json:clean.SVM"
+      },
+      "comparable": "different protocol",
+      "note": "same model settings, different split rule and attack share (precision and F1 depend on the attack share; false-alarm rate and recall do not)"
+    },
+    {
+      "model": "MLP",
+      "item": "clean detection",
+      "cicids2017": {
+        "accuracy": 0.9967471624029546,
+        "precision": 1.0,
+        "recall": 0.9858115064915497,
+        "f1": 0.9928550653160844,
+        "roc_auc": 0.9999435583252149,
+        "false_alarms": 0,
+        "false_alarm_rate": 0.0,
+        "missed": 1130,
+        "source": "cicids2017/clean_summary.json:clean.MLP"
+      },
+      "unsw_nb15": {
+        "accuracy": 0.9890399451340967,
+        "precision": 0.7295204896437112,
+        "recall": 0.999611219105804,
+        "f1": 0.8434717405567532,
+        "roc_auc": 0.9985463129971124,
+        "false_alarms": 6673,
+        "false_alarm_rate": 0.011281850135507311,
+        "missed": 7,
+        "source": "unsw_nb15/clean_summary.json:clean.MLP"
+      },
+      "comparable": "different protocol",
+      "note": "same model settings, different split rule and attack share (precision and F1 depend on the attack share; false-alarm rate and recall do not)"
+    }
+  ],
+  "whitebox_mlp": [
+    {
+      "attack": "FGSM",
+      "k": null,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.7990115321252059,
+        "evaded": 3880,
+        "denominator": 4856,
+        "ci95": [
+          0.7875057217695423,
+          0.810044618142771
+        ],
+        "source": "cicids2017/attack_summary.json:results.FGSM_consistent_kNone.overall",
+        "naive_raw_evasion": 0.997,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.FGSM_naive_kNone",
+        "consistent_valid_fraction": 0.9996
+      },
+      "unsw_nb15": {
+        "asr": 0.3998904409750753,
+        "evaded": 1460,
+        "denominator": 3651,
+        "ci95": [
+          0.3841132302783998,
+          0.41587810176728984
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.FGSM_consistent_kNone.overall",
+        "naive_raw_evasion": 0.6584564860426929,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.FGSM_naive_kNone",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -39.91210911501306,
+      "diff_ci95_points": [
+        -41.837334723710086,
+        -37.94236555417218
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "FGSM",
+      "k": 1.5,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.3669686985172982,
+        "evaded": 1782,
+        "denominator": 4856,
+        "ci95": [
+          0.35352242477691875,
+          0.3806252890086499
+        ],
+        "source": "cicids2017/attack_summary.json:results.FGSM_consistent_k1.5.overall",
+        "naive_raw_evasion": 0.9126,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.FGSM_naive_k1.5",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.FGSM_consistent_k1.5.overall",
+        "naive_raw_evasion": 0.16529830322933772,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.FGSM_naive_k1.5",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -36.696869851729815,
+      "diff_ci95_points": [
+        -38.06252890086499,
+        -35.348140500054036
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "FGSM",
+      "k": 2.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.5928747940691927,
+        "evaded": 2879,
+        "denominator": 4856,
+        "ci95": [
+          0.5789881042069787,
+          0.6066146528869973
+        ],
+        "source": "cicids2017/attack_summary.json:results.FGSM_consistent_k2.0.overall",
+        "naive_raw_evasion": 0.9208,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.FGSM_naive_k2.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.FGSM_consistent_k2.0.overall",
+        "naive_raw_evasion": 0.16666666666666666,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.FGSM_naive_k2.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -59.287479406919275,
+      "diff_ci95_points": [
+        -60.66146528869973,
+        -57.89483816009625
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "FGSM",
+      "k": 5.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.7434102141680395,
+        "evaded": 3610,
+        "denominator": 4856,
+        "ci95": [
+          0.7309368450426997,
+          0.7554987622412909
+        ],
+        "source": "cicids2017/attack_summary.json:results.FGSM_consistent_k5.0.overall",
+        "naive_raw_evasion": 0.962,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.FGSM_naive_k5.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.FGSM_consistent_k5.0.overall",
+        "naive_raw_evasion": 0.17296113847837985,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.FGSM_naive_k5.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -74.31363166057278,
+      "diff_ci95_points": [
+        -75.52269686230963,
+        -73.05978440664072
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "FGSM",
+      "k": 20.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.8591433278418451,
+        "evaded": 4172,
+        "denominator": 4856,
+        "ci95": [
+          0.8490746900431726,
+          0.8686441755264377
+        ],
+        "source": "cicids2017/attack_summary.json:results.FGSM_consistent_k20.0.overall",
+        "naive_raw_evasion": 0.9708,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.FGSM_naive_k20.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.007395234182415777,
+        "evaded": 27,
+        "denominator": 3651,
+        "ci95": [
+          0.005087460864512914,
+          0.010738560159216263
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.FGSM_consistent_k20.0.overall",
+        "naive_raw_evasion": 0.2556102900930487,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.FGSM_naive_k20.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -85.17480936594293,
+      "diff_ci95_points": [
+        -86.15252059331354,
+        -84.11388855971843
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "PGD",
+      "k": null,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.609349258649094,
+        "evaded": 2959,
+        "denominator": 4856,
+        "ci95": [
+          0.5955451265620257,
+          0.6229805142736757
+        ],
+        "source": "cicids2017/attack_summary.json:results.PGD_consistent_kNone.overall",
+        "naive_raw_evasion": 1.0,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.PGD_naive_kNone",
+        "consistent_valid_fraction": 0.9996
+      },
+      "unsw_nb15": {
+        "asr": 0.3998904409750753,
+        "evaded": 1460,
+        "denominator": 3651,
+        "ci95": [
+          0.3841132302783998,
+          0.41587810176728984
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.PGD_consistent_kNone.overall",
+        "naive_raw_evasion": 0.819376026272578,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.PGD_naive_kNone",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -20.945881767401865,
+      "diff_ci95_points": [
+        -23.030903367457807,
+        -18.833633296496654
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "PGD",
+      "k": 1.5,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.3597611202635914,
+        "evaded": 1747,
+        "denominator": 4856,
+        "ci95": [
+          0.3463780661899317,
+          0.37336588595863207
+        ],
+        "source": "cicids2017/attack_summary.json:results.PGD_consistent_k1.5.overall",
+        "naive_raw_evasion": 0.9932,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.PGD_naive_k1.5",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.PGD_consistent_k1.5.overall",
+        "naive_raw_evasion": 0.24521072796934865,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.PGD_naive_k1.5",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -35.97611202635914,
+      "diff_ci95_points": [
+        -37.336588595863205,
+        -34.633685323538984
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "PGD",
+      "k": 2.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.47899505766062606,
+        "evaded": 2326,
+        "denominator": 4856,
+        "ci95": [
+          0.46496633782863117,
+          0.4930569854006692
+        ],
+        "source": "cicids2017/attack_summary.json:results.PGD_consistent_k2.0.overall",
+        "naive_raw_evasion": 0.9994,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.PGD_naive_k2.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.PGD_consistent_k2.0.overall",
+        "naive_raw_evasion": 0.24575807334428024,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.PGD_naive_k2.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -47.8995057660626,
+      "diff_ci95_points": [
+        -49.30569854006692,
+        -46.49270162535728
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "PGD",
+      "k": 5.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.7189044481054365,
+        "evaded": 3491,
+        "denominator": 4856,
+        "ci95": [
+          0.7060913735934017,
+          0.7313714441247724
+        ],
+        "source": "cicids2017/attack_summary.json:results.PGD_consistent_k5.0.overall",
+        "naive_raw_evasion": 0.9998,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.PGD_naive_k5.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.PGD_consistent_k5.0.overall",
+        "naive_raw_evasion": 0.2498631636562671,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.PGD_naive_k5.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -71.86305505431248,
+      "diff_ci95_points": [
+        -73.10995866498945,
+        -70.57540900537948
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "PGD",
+      "k": 20.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.842668863261944,
+        "evaded": 4092,
+        "denominator": 4856,
+        "ci95": [
+          0.8321572164359127,
+          0.8526387653919726
+        ],
+        "source": "cicids2017/attack_summary.json:results.PGD_consistent_k20.0.overall",
+        "naive_raw_evasion": 1.0,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "cicids2017/attack_summary.json:results.PGD_naive_k20.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.007395234182415777,
+        "evaded": 27,
+        "denominator": 3651,
+        "ci95": [
+          0.005087460864512914,
+          0.010738560159216263
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.PGD_consistent_k20.0.overall",
+        "naive_raw_evasion": 0.31171319102353584,
+        "naive_valid_fraction": 0.0,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.PGD_naive_k20.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -83.52736290795283,
+      "diff_ci95_points": [
+        -84.55071409972021,
+        -82.42431010965909
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "JSMA",
+      "k": null,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.4411037891268534,
+        "evaded": 2142,
+        "denominator": 4856,
+        "ci95": [
+          0.42719040998732205,
+          0.4551102806360102
+        ],
+        "source": "cicids2017/attack_summary.json:results.JSMA_consistent_kNone.overall",
+        "naive_raw_evasion": 0.4404,
+        "naive_valid_fraction": 0.0562,
+        "naive_valid_asr": 0.03459637561779242,
+        "naive_source": "cicids2017/attack_summary.json:results.JSMA_naive_kNone",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.JSMA_consistent_kNone.overall",
+        "naive_raw_evasion": 0.0008210180623973727,
+        "naive_valid_fraction": 0.0008210180623973727,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.JSMA_naive_kNone",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -44.08298915645417,
+      "diff_ci95_points": [
+        -45.48381989598651,
+        -42.68581173263618
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "JSMA",
+      "k": 1.5,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.19645799011532125,
+        "evaded": 954,
+        "denominator": 4856,
+        "ci95": [
+          0.18552455998566358,
+          0.2078713070730488
+        ],
+        "source": "cicids2017/attack_summary.json:results.JSMA_consistent_k1.5.overall",
+        "naive_raw_evasion": 0.039,
+        "naive_valid_fraction": 0.0286,
+        "naive_valid_asr": 0.006177924217462933,
+        "naive_source": "cicids2017/attack_summary.json:results.JSMA_naive_k1.5",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.JSMA_consistent_k1.5.overall",
+        "naive_raw_evasion": 0.0008210180623973727,
+        "naive_valid_fraction": 0.0008210180623973727,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.JSMA_naive_k1.5",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -19.645799011532127,
+      "diff_ci95_points": [
+        -20.78713070730488,
+        -18.547415183783077
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "JSMA",
+      "k": 2.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.2656507413509061,
+        "evaded": 1290,
+        "denominator": 4856,
+        "ci95": [
+          0.25341660185881815,
+          0.2782553769151403
+        ],
+        "source": "cicids2017/attack_summary.json:results.JSMA_consistent_k2.0.overall",
+        "naive_raw_evasion": 0.0534,
+        "naive_valid_fraction": 0.0232,
+        "naive_valid_asr": 0.0006177924217462932,
+        "naive_source": "cicids2017/attack_summary.json:results.JSMA_naive_k2.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.JSMA_consistent_k2.0.overall",
+        "naive_raw_evasion": 0.0008210180623973727,
+        "naive_valid_fraction": 0.0008210180623973727,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.JSMA_naive_k2.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -26.56507413509061,
+      "diff_ci95_points": [
+        -27.82553769151403,
+        -25.337153217369014
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "JSMA",
+      "k": 5.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.3513179571663921,
+        "evaded": 1706,
+        "denominator": 4856,
+        "ci95": [
+          0.3380131613100624,
+          0.36485781292086716
+        ],
+        "source": "cicids2017/attack_summary.json:results.JSMA_consistent_k5.0.overall",
+        "naive_raw_evasion": 0.2712,
+        "naive_valid_fraction": 0.025,
+        "naive_valid_asr": 0.002471169686985173,
+        "naive_source": "cicids2017/attack_summary.json:results.JSMA_naive_k5.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.JSMA_consistent_k5.0.overall",
+        "naive_raw_evasion": 0.0008210180623973727,
+        "naive_valid_fraction": 0.0008210180623973727,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.JSMA_naive_k5.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -35.10440596040804,
+      "diff_ci95_points": [
+        -36.45857938186402,
+        -33.76782094978983
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "attack": "JSMA",
+      "k": 20.0,
+      "item": "white-box attack on the MLP (consistent; asr counts valid flows only)",
+      "cicids2017": {
+        "asr": 0.40712520593080725,
+        "evaded": 1977,
+        "denominator": 4856,
+        "ci95": [
+          0.3933853471130026,
+          0.4210118957930213
+        ],
+        "source": "cicids2017/attack_summary.json:results.JSMA_consistent_k20.0.overall",
+        "naive_raw_evasion": 0.3026,
+        "naive_valid_fraction": 0.0236,
+        "naive_valid_asr": 0.001029654036243822,
+        "naive_source": "cicids2017/attack_summary.json:results.JSMA_naive_k20.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "unsw_nb15": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "source": "unsw_nb15/attack_summary.json:results.JSMA_consistent_k20.0.overall",
+        "naive_raw_evasion": 0.0008210180623973727,
+        "naive_valid_fraction": 0.0008210180623973727,
+        "naive_valid_asr": 0.0,
+        "naive_source": "unsw_nb15/attack_summary.json:results.JSMA_naive_k20.0",
+        "consistent_valid_fraction": 1.0
+      },
+      "diff_points": -40.68513083684955,
+      "diff_ci95_points": [
+        -42.07398297806224,
+        -39.3052320122413
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    }
+  ],
+  "transfer": [
+    {
+      "model": "RandomForest",
+      "k": 1.5,
+      "variant": "naive",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4926,
+        "ci95": [
+          0.0,
+          0.000779254246221623
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.RandomForest_naive_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3243,
+        "ci95": [
+          0.0,
+          0.0011831806023429043
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.RandomForest_naive_k1.5"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -0.0779254246221623,
+        0.11831806023429044
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "k": 1.5,
+      "variant": "consistent",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.004263093788063338,
+        "evaded": 21,
+        "denominator": 4926,
+        "ci95": [
+          0.0027900701230704184,
+          0.006508727631405102
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.RandomForest_consistent_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.08233117483811286,
+        "evaded": 267,
+        "denominator": 3243,
+        "ci95": [
+          0.07335768314931941,
+          0.09229302183117609
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.RandomForest_consistent_k1.5"
+      },
+      "diff_points": 7.806808105004953,
+      "diff_ci95_points": [
+        6.8817868920200445,
+        8.813824461529672
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "k": 20.0,
+      "variant": "naive",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4926,
+        "ci95": [
+          0.0,
+          0.000779254246221623
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.RandomForest_naive_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3243,
+        "ci95": [
+          0.0,
+          0.0011831806023429043
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.RandomForest_naive_k20.0"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -0.0779254246221623,
+        0.11831806023429044
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "k": 20.0,
+      "variant": "consistent",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.3976857490864799,
+        "evaded": 1959,
+        "denominator": 4926,
+        "ci95": [
+          0.384103028475239,
+          0.4114279273266675
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.RandomForest_consistent_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.48226950354609927,
+        "evaded": 1564,
+        "denominator": 3243,
+        "ci95": [
+          0.46510258986181946,
+          0.4994783739893273
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.RandomForest_consistent_k20.0"
+      },
+      "diff_points": 8.458375445961936,
+      "diff_ci95_points": [
+        6.259397528317925,
+        10.650715568148357
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "k": 1.5,
+      "variant": "naive",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4950,
+        "ci95": [
+          0.0,
+          0.0007754789737322243
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.XGBoost_naive_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3589,
+        "ci95": [
+          1.0842021724855044e-19,
+          0.0010692372299407798
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.XGBoost_naive_k1.5"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -0.07754789737322243,
+        0.10692372299407797
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "k": 1.5,
+      "variant": "consistent",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0032323232323232323,
+        "evaded": 16,
+        "denominator": 4950,
+        "ci95": [
+          0.001990626206853449,
+          0.005244486034119295
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.XGBoost_consistent_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.0027862914460852605,
+        "evaded": 10,
+        "denominator": 3589,
+        "ci95": [
+          0.001514171981906636,
+          0.005121689727109424
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.XGBoost_consistent_k1.5"
+      },
+      "diff_points": -0.04460317862379718,
+      "diff_ci95_points": [
+        -0.28265962302457137,
+        0.2198943947879664
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "k": 20.0,
+      "variant": "naive",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4950,
+        "ci95": [
+          0.0,
+          0.0007754789737322243
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.XGBoost_naive_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3589,
+        "ci95": [
+          1.0842021724855044e-19,
+          0.0010692372299407798
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.XGBoost_naive_k20.0"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -0.07754789737322243,
+        0.10692372299407797
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "k": 20.0,
+      "variant": "consistent",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.01292929292929293,
+        "evaded": 64,
+        "denominator": 4950,
+        "ci95": [
+          0.010138500412033376,
+          0.016475511630660925
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.XGBoost_consistent_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.03677904708832544,
+        "evaded": 132,
+        "denominator": 3589,
+        "ci95": [
+          0.031099837258911023,
+          0.043448843094823456
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.XGBoost_consistent_k20.0"
+      },
+      "diff_points": 2.3849754159032512,
+      "diff_ci95_points": [
+        1.7154301122497235,
+        3.107987875288902
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "k": 1.5,
+      "variant": "naive",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4670,
+        "ci95": [
+          0.0,
+          0.0008219362847042142
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.SVM_naive_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.SVM_naive_k1.5"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -0.08219362847042141,
+        0.10510989039853326
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "k": 1.5,
+      "variant": "consistent",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.09186295503211991,
+        "evaded": 429,
+        "denominator": 4670,
+        "ci95": [
+          0.08391096492341024,
+          0.10048587043361171
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.SVM_consistent_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.SVM_consistent_k1.5"
+      },
+      "diff_points": -9.18629550321199,
+      "diff_ci95_points": [
+        -10.04858704336117,
+        -8.384179828293618
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "k": 20.0,
+      "variant": "naive",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 4670,
+        "ci95": [
+          0.0,
+          0.0008219362847042142
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.SVM_naive_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 3651,
+        "ci95": [
+          0.0,
+          0.0010510989039853326
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.SVM_naive_k20.0"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -0.08219362847042141,
+        0.10510989039853326
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "k": 20.0,
+      "variant": "consistent",
+      "item": "PGD transferred from the MLP",
+      "cicids2017": {
+        "asr": 0.2576017130620985,
+        "evaded": 1203,
+        "denominator": 4670,
+        "ci95": [
+          0.2452618376455802,
+          0.27034006037338565
+        ],
+        "source": "cicids2017/blackbox_summary.json:transfer.SVM_consistent_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.0002738975623116954,
+        "evaded": 1,
+        "denominator": 3651,
+        "ci95": [
+          4.835003785482199e-05,
+          0.0015499682038988011
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:transfer.SVM_consistent_k20.0"
+      },
+      "diff_points": -25.73278154997868,
+      "diff_ci95_points": [
+        -27.00681594476072,
+        -24.49221360916482
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    }
+  ],
+  "query_vs_oracle": [
+    {
+      "model": "RandomForest",
+      "attack": "HopSkipJump, unseeded",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.015151515151515152,
+        "evaded": 3,
+        "denominator": 198,
+        "ci95": [
+          0.0051659353880439615,
+          0.04359309149244053
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.HopSkipJump_RandomForest_unseeded"
+      },
+      "unsw_nb15": {
+        "asr": 0.05747126436781609,
+        "evaded": 10,
+        "denominator": 174,
+        "ci95": [
+          0.031513103919128885,
+          0.10254776822777038
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.HopSkipJump_RandomForest_unseeded"
+      },
+      "diff_points": 4.231974921630094,
+      "diff_ci95_points": [
+        0.3813264585313454,
+        8.848903558125485
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "HopSkipJump, seeded",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.015151515151515152,
+        "evaded": 3,
+        "denominator": 198,
+        "ci95": [
+          0.0051659353880439615,
+          0.04359309149244053
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.HopSkipJump_RandomForest_seeded"
+      },
+      "unsw_nb15": {
+        "asr": 0.08045977011494253,
+        "evaded": 14,
+        "denominator": 174,
+        "ci95": [
+          0.04853065268904715,
+          0.13051407025541578
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.HopSkipJump_RandomForest_seeded"
+      },
+      "diff_points": 6.530825496342738,
+      "diff_ci95_points": [
+        2.2548556597403997,
+        11.634887374656152
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "ZOO",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.005050505050505051,
+        "evaded": 1,
+        "denominator": 198,
+        "ci95": [
+          0.0008920722330250878,
+          0.02804943437413617
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.ZOO_RandomForest"
+      },
+      "unsw_nb15": {
+        "asr": 0.04597701149425287,
+        "evaded": 8,
+        "denominator": 174,
+        "ci95": [
+          0.023478367999908087,
+          0.08809057874820934
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.ZOO_RandomForest"
+      },
+      "diff_points": 4.092650644374783,
+      "diff_ci95_points": [
+        0.8752919308972158,
+        8.324488437049506
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "attack": "random-search oracle",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.10606060606060606,
+        "evaded": 21,
+        "denominator": 198,
+        "ci95": [
+          0.07042200910563365,
+          0.15669470023476
+        ],
+        "source": "cicids2017/feasible_box_oracle.json:results.RandomForest.n_found / n_detected"
+      },
+      "unsw_nb15": {
+        "asr": 0.43103448275862066,
+        "evaded": 75,
+        "denominator": 174,
+        "ci95": [
+          0.35972456820761256,
+          0.5053238793996964
+        ],
+        "source": "unsw_nb15/feasible_box_oracle.json:results.RandomForest.n_found / n_detected"
+      },
+      "diff_points": 32.497387669801455,
+      "diff_ci95_points": [
+        23.75157987057035,
+        40.736941083800325
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "HopSkipJump, unseeded",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.09547738693467336,
+        "evaded": 19,
+        "denominator": 199,
+        "ci95": [
+          0.06197689352509503,
+          0.14430031982759
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.HopSkipJump_XGBoost_unseeded"
+      },
+      "unsw_nb15": {
+        "asr": 0.010309278350515464,
+        "evaded": 2,
+        "denominator": 194,
+        "ci95": [
+          0.0028316844929604373,
+          0.03680406451028256
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.HopSkipJump_XGBoost_unseeded"
+      },
+      "diff_points": -8.51681085841579,
+      "diff_ci95_points": [
+        -13.456034670073635,
+        -4.245678979935581
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "HopSkipJump, seeded",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.11055276381909548,
+        "evaded": 22,
+        "denominator": 199,
+        "ci95": [
+          0.07414855933400147,
+          0.16170838519808664
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.HopSkipJump_XGBoost_seeded"
+      },
+      "unsw_nb15": {
+        "asr": 0.010309278350515464,
+        "evaded": 2,
+        "denominator": 194,
+        "ci95": [
+          0.0028316844929604373,
+          0.03680406451028256
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.HopSkipJump_XGBoost_seeded"
+      },
+      "diff_points": -10.024348546858002,
+      "diff_ci95_points": [
+        -15.194273119392152,
+        -5.521860570367309
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "ZOO",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 199,
+        "ci95": [
+          0.0,
+          0.018938915883132453
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.ZOO_XGBoost"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 194,
+        "ci95": [
+          0.0,
+          0.019417554245416534
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.ZOO_XGBoost"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -1.8938915883132452,
+        1.9417554245416535
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "attack": "random-search oracle",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.3165829145728643,
+        "evaded": 63,
+        "denominator": 199,
+        "ci95": [
+          0.2559500368299028,
+          0.3841632338206936
+        ],
+        "source": "cicids2017/feasible_box_oracle.json:results.XGBoost.n_found / n_detected"
+      },
+      "unsw_nb15": {
+        "asr": 0.08762886597938144,
+        "evaded": 17,
+        "denominator": 194,
+        "ci95": [
+          0.0554297587669837,
+          0.13584245091995778
+        ],
+        "source": "unsw_nb15/feasible_box_oracle.json:results.XGBoost.n_found / n_detected"
+      },
+      "diff_points": -22.895404859348286,
+      "diff_ci95_points": [
+        -30.381312990573257,
+        -15.148860057815744
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "attack": "HopSkipJump, unseeded",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 168,
+        "ci95": [
+          0.0,
+          0.02235547155054422
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.HopSkipJump_SVM_unseeded"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 200,
+        "ci95": [
+          0.0,
+          0.018846005918320894
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.HopSkipJump_SVM_unseeded"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -2.235547155054422,
+        1.8846005918320894
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "attack": "HopSkipJump, seeded",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 168,
+        "ci95": [
+          0.0,
+          0.02235547155054422
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.HopSkipJump_SVM_seeded"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 200,
+        "ci95": [
+          0.0,
+          0.018846005918320894
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.HopSkipJump_SVM_seeded"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -2.235547155054422,
+        1.8846005918320894
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "attack": "ZOO",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 168,
+        "ci95": [
+          0.0,
+          0.02235547155054422
+        ],
+        "source": "cicids2017/blackbox_summary.json:query_based.ZOO_SVM"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 200,
+        "ci95": [
+          0.0,
+          0.018846005918320894
+        ],
+        "source": "unsw_nb15/blackbox_summary.json:query_based.ZOO_SVM"
+      },
+      "diff_points": 0.0,
+      "diff_ci95_points": [
+        -2.235547155054422,
+        1.8846005918320894
+      ],
+      "verdict": "no clear difference",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "SVM",
+      "attack": "random-search oracle",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.30952380952380953,
+        "evaded": 52,
+        "denominator": 168,
+        "ci95": [
+          0.24452943390947618,
+          0.383034555252636
+        ],
+        "source": "cicids2017/feasible_box_oracle.json:results.SVM.n_found / n_detected"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 200,
+        "ci95": [
+          0.0,
+          0.018846005918320894
+        ],
+        "source": "unsw_nb15/feasible_box_oracle.json:results.SVM.n_found / n_detected"
+      },
+      "diff_points": -30.952380952380953,
+      "diff_ci95_points": [
+        -38.3034555252636,
+        -24.185224385128766
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "MLP",
+      "attack": "random-search oracle",
+      "k": 1.5,
+      "item": "query-based attacks and the random-search oracle, k = 1.5, 200 flows",
+      "cicids2017": {
+        "asr": 0.4789473684210526,
+        "evaded": 91,
+        "denominator": 190,
+        "ci95": [
+          0.40903713761151755,
+          0.5496920515821332
+        ],
+        "source": "cicids2017/feasible_box_oracle.json:results.MLP.n_found / n_detected"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 200,
+        "ci95": [
+          0.0,
+          0.018846005918320894
+        ],
+        "source": "unsw_nb15/feasible_box_oracle.json:results.MLP.n_found / n_detected"
+      },
+      "diff_points": -47.89473684210526,
+      "diff_ci95_points": [
+        -54.96920515821332,
+        -40.65414825351949
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    }
+  ],
+  "random_search": [
+    {
+      "model": "RandomForest",
+      "k": 1.5,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.05204081632653061,
+        "evaded": 51,
+        "denominator": 980,
+        "ci95": [
+          0.03980110440745452,
+          0.06777881496167971
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original.random_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.431924882629108,
+        "evaded": 368,
+        "denominator": 852,
+        "ci95": [
+          0.39904216755891947,
+          0.46541873268243367
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k1.5"
+      },
+      "diff_points": 37.988406630257735,
+      "diff_ci95_points": [
+        34.34291962379734,
+        41.55442477274753
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "RandomForest",
+      "k": 5.0,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.21428571428571427,
+        "evaded": 210,
+        "denominator": 980,
+        "ci95": [
+          0.18973682222853427,
+          0.24106585982922785
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original.random_k5.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.6056338028169014,
+        "evaded": 516,
+        "denominator": 852,
+        "ci95": [
+          0.5724135298634073,
+          0.6379057628655275
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k5.0"
+      },
+      "diff_points": 39.134808853118706,
+      "diff_ci95_points": [
+        34.8677692113572,
+        43.18959307255036
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol, lower bounds"
+    },
+    {
+      "model": "RandomForest",
+      "k": 20.0,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.37551020408163266,
+        "evaded": 368,
+        "denominator": 980,
+        "ci95": [
+          0.3457325268193552,
+          0.4062600703629555
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original.random_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.6549295774647887,
+        "evaded": 558,
+        "denominator": 852,
+        "ci95": [
+          0.6223764754567321,
+          0.6860918205457057
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k20.0"
+      },
+      "diff_points": 27.941937338315608,
+      "diff_ci95_points": [
+        23.463925807885865,
+        32.25215248024358
+      ],
+      "verdict": "higher on UNSW-NB15",
+      "comparable": "same protocol, lower bounds"
+    },
+    {
+      "model": "XGBoost",
+      "k": 1.5,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.2735562310030395,
+        "evaded": 270,
+        "denominator": 987,
+        "ci95": [
+          0.24666293032321532,
+          0.3022054256279276
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original.random_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.08316008316008316,
+        "evaded": 80,
+        "denominator": 962,
+        "ci95": [
+          0.06732494951050745,
+          0.10231114816844945
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k1.5"
+      },
+      "diff_points": -19.039614784295633,
+      "diff_ci95_points": [
+        -22.31303472428904,
+        -15.738080425228468
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "XGBoost",
+      "k": 5.0,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.30192502532928067,
+        "evaded": 298,
+        "denominator": 987,
+        "ci95": [
+          0.27409659366274725,
+          0.33128937317594837
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original.random_k5.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.16216216216216217,
+        "evaded": 156,
+        "denominator": 962,
+        "ci95": [
+          0.14022058013219837,
+          0.18679121973229293
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k5.0"
+      },
+      "diff_points": -13.97628631671185,
+      "diff_ci95_points": [
+        -17.6419348902084,
+        -10.260089220469865
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol, lower bounds"
+    },
+    {
+      "model": "XGBoost",
+      "k": 20.0,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.3080040526849038,
+        "evaded": 304,
+        "denominator": 987,
+        "ci95": [
+          0.2799923734625345,
+          0.33750450999492226
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original.random_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.1632016632016632,
+        "evaded": 157,
+        "denominator": 962,
+        "ci95": [
+          0.1411963663207777,
+          0.18788616646720746
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k20.0"
+      },
+      "diff_points": -14.480238948324056,
+      "diff_ci95_points": [
+        -18.16060587611282,
+        -10.74663629897373
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol, lower bounds"
+    },
+    {
+      "model": "MLP",
+      "k": 1.5,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.5239583333333333,
+        "evaded": 503,
+        "denominator": 960,
+        "ci95": [
+          0.4923326883910087,
+          0.5553929959953053
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.MLP.original.random_k1.5"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 998,
+        "ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.random_k1.5"
+      },
+      "diff_points": -52.39583333333333,
+      "diff_ci95_points": [
+        -55.53929959953054,
+        -49.21010719616874
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol"
+    },
+    {
+      "model": "MLP",
+      "k": 5.0,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.8802083333333334,
+        "evaded": 845,
+        "denominator": 960,
+        "ci95": [
+          0.8581367408147638,
+          0.8992491200984818
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.MLP.original.random_k5.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 998,
+        "ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.random_k5.0"
+      },
+      "diff_points": -88.02083333333334,
+      "diff_ci95_points": [
+        -89.92491200984819,
+        -85.78061262905182
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol, lower bounds"
+    },
+    {
+      "model": "MLP",
+      "k": 20.0,
+      "item": "random search on the original models, 1,000 flows, 1,500 draws",
+      "cicids2017": {
+        "asr": 0.8958333333333334,
+        "evaded": 860,
+        "denominator": 960,
+        "ci95": [
+          0.8749057144892829,
+          0.9136055927628632
+        ],
+        "source": "cicids2017/shortcut_ablation.json:results.MLP.original.random_k20.0"
+      },
+      "unsw_nb15": {
+        "asr": 0.0,
+        "evaded": 0,
+        "denominator": 998,
+        "ci95": [
+          0.0,
+          0.0038345383142404945
+        ],
+        "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.random_k20.0"
+      },
+      "diff_points": -89.58333333333334,
+      "diff_ci95_points": [
+        -91.36055927628632,
+        -87.45573159765713
+      ],
+      "verdict": "higher on CICIDS2017",
+      "comparable": "same protocol, lower bounds"
+    }
+  ],
+  "random_search_step": {
+    "note": "UNSW-NB15 only, where the same flows were searched with both steps: one-sided ttl_ablation.json, two-sided defense_summary.json (undefended)",
+    "rows": [
+      {
+        "model": "RandomForest",
+        "k": 1.5,
+        "one_sided_step": {
+          "asr": 0.431924882629108,
+          "evaded": 368,
+          "denominator": 852,
+          "ci95": [
+            0.39904216755891947,
+            0.46541873268243367
+          ],
+          "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k1.5"
+        },
+        "two_sided_step": {
+          "asr": 0.4495305164319249,
+          "evaded": 383,
+          "denominator": 852,
+          "ci95": [
+            0.41642856908107195,
+            0.4830855466151036
+          ],
+          "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended.random_k1.5"
+        },
+        "diff_points": 1.7605633802816878
+      },
+      {
+        "model": "RandomForest",
+        "k": 5.0,
+        "one_sided_step": {
+          "asr": 0.6056338028169014,
+          "evaded": 516,
+          "denominator": 852,
+          "ci95": [
+            0.5724135298634073,
+            0.6379057628655275
+          ],
+          "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k5.0"
+        },
+        "two_sided_step": {
+          "asr": 0.7300469483568075,
+          "evaded": 622,
+          "denominator": 852,
+          "ci95": [
+            0.6992538239912283,
+            0.7587748579517855
+          ],
+          "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended.random_k5.0"
+        },
+        "diff_points": 12.441314553990612
+      },
+      {
+        "model": "RandomForest",
+        "k": 20.0,
+        "one_sided_step": {
+          "asr": 0.6549295774647887,
+          "evaded": 558,
+          "denominator": 852,
+          "ci95": [
+            0.6223764754567321,
+            0.6860918205457057
+          ],
+          "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k20.0"
+        },
+        "two_sided_step": {
+          "asr": 0.8169014084507042,
+          "evaded": 696,
+          "denominator": 852,
+          "ci95": [
+            0.7895287724845748,
+            0.8414291057022298
+          ],
+          "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended.random_k20.0"
+        },
+        "diff_points": 16.19718309859155
+      },
+      {
+        "model": "XGBoost",
+        "k": 1.5,
+        "one_sided_step": {
+          "asr": 0.08316008316008316,
+          "evaded": 80,
+          "denominator": 962,
+          "ci95": [
+            0.06732494951050745,
+            0.10231114816844945
+          ],
+          "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k1.5"
+        },
+        "two_sided_step": {
+          "asr": 0.08523908523908524,
+          "evaded": 82,
+          "denominator": 962,
+          "ci95": [
+            0.06920099475731843,
+            0.10457656876862621
+          ],
+          "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended.random_k1.5"
+        },
+        "diff_points": 0.2079002079002079
+      },
+      {
+        "model": "XGBoost",
+        "k": 5.0,
+        "one_sided_step": {
+          "asr": 0.16216216216216217,
+          "evaded": 156,
+          "denominator": 962,
+          "ci95": [
+            0.14022058013219837,
+            0.18679121973229293
+          ],
+          "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k5.0"
+        },
+        "two_sided_step": {
+          "asr": 0.1943866943866944,
+          "evaded": 187,
+          "denominator": 962,
+          "ci95": [
+            0.17061525463057048,
+            0.22058926586223088
+          ],
+          "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended.random_k5.0"
+        },
+        "diff_points": 3.2224532224532227
+      },
+      {
+        "model": "XGBoost",
+        "k": 20.0,
+        "one_sided_step": {
+          "asr": 0.1632016632016632,
+          "evaded": 157,
+          "denominator": 962,
+          "ci95": [
+            0.1411963663207777,
+            0.18788616646720746
+          ],
+          "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k20.0"
+        },
+        "two_sided_step": {
+          "asr": 0.2182952182952183,
+          "evaded": 210,
+          "denominator": 962,
+          "ci95": [
+            0.19333927257808478,
+            0.24549210515507566
+          ],
+          "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended.random_k20.0"
+        },
+        "diff_points": 5.50935550935551
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "setting": "random-search oracle, k = 1.5 (all four models)",
+      "source": "feasible_box_oracle.json",
+      "cicids2017": {
+        "most_to_least_evaded": [
+          [
+            "MLP"
+          ],
+          [
+            "XGBoost"
+          ],
+          [
+            "SVM"
+          ],
+          [
+            "RandomForest"
+          ]
+        ],
+        "asr": {
+          "MLP": 0.4789473684210526,
+          "XGBoost": 0.3165829145728643,
+          "SVM": 0.30952380952380953,
+          "RandomForest": 0.10606060606060606
+        }
+      },
+      "unsw_nb15": {
+        "most_to_least_evaded": [
+          [
+            "RandomForest"
+          ],
+          [
+            "XGBoost"
+          ],
+          [
+            "SVM",
+            "MLP"
+          ]
+        ],
+        "asr": {
+          "RandomForest": 0.43103448275862066,
+          "XGBoost": 0.08762886597938144,
+          "SVM": 0.0,
+          "MLP": 0.0
+        }
+      },
+      "same_order": false,
+      "note": "ordered by point estimate; see the rows' ci95 before reading close values as a difference"
+    },
+    {
+      "setting": "random search, 1,000 flows, k = 1.5",
+      "source": "shortcut_ablation.json / ttl_ablation.json",
+      "cicids2017": {
+        "most_to_least_evaded": [
+          [
+            "MLP"
+          ],
+          [
+            "XGBoost"
+          ],
+          [
+            "RandomForest"
+          ]
+        ],
+        "asr": {
+          "MLP": 0.5239583333333333,
+          "XGBoost": 0.2735562310030395,
+          "RandomForest": 0.05204081632653061
+        }
+      },
+      "unsw_nb15": {
+        "most_to_least_evaded": [
+          [
+            "RandomForest"
+          ],
+          [
+            "XGBoost"
+          ],
+          [
+            "MLP"
+          ]
+        ],
+        "asr": {
+          "RandomForest": 0.431924882629108,
+          "XGBoost": 0.08316008316008316,
+          "MLP": 0.0
+        }
+      },
+      "same_order": false,
+      "note": "ordered by point estimate; see the rows' ci95 before reading close values as a difference"
+    },
+    {
+      "setting": "PGD transferred from the MLP, k = 20 (three targets)",
+      "source": "blackbox_summary.json",
+      "cicids2017": {
+        "most_to_least_evaded": [
+          [
+            "RandomForest"
+          ],
+          [
+            "SVM"
+          ],
+          [
+            "XGBoost"
+          ]
+        ],
+        "asr": {
+          "RandomForest": 0.3976857490864799,
+          "SVM": 0.2576017130620985,
+          "XGBoost": 0.01292929292929293
+        }
+      },
+      "unsw_nb15": {
+        "most_to_least_evaded": [
+          [
+            "RandomForest"
+          ],
+          [
+            "XGBoost"
+          ],
+          [
+            "SVM"
+          ]
+        ],
+        "asr": {
+          "RandomForest": 0.48226950354609927,
+          "XGBoost": 0.03677904708832544,
+          "SVM": 0.0002738975623116954
+        }
+      },
+      "same_order": false,
+      "note": "ordered by point estimate; see the rows' ci95 before reading close values as a difference"
+    }
+  ],
+  "shortcut_ablation": {
+    "dropped": {
+      "cicids2017": {
+        "features": [
+          "Dst Port",
+          "FWD Init Win Bytes",
+          "Bwd Init Win Bytes",
+          "FIN Flag Count",
+          "SYN Flag Count",
+          "RST Flag Count",
+          "PSH Flag Count",
+          "ACK Flag Count",
+          "URG Flag Count",
+          "CWR Flag Count",
+          "ECE Flag Count",
+          "Fwd RST Flags",
+          "Bwd RST Flags",
+          "Bwd PSH Flags",
+          "Fwd URG Flags",
+          "Bwd URG Flags"
+        ],
+        "n": 16,
+        "source": "cicids2017/shortcut_ablation.json:config.dropped"
+      },
+      "unsw_nb15": {
+        "features": [
+          "sttl",
+          "dttl",
+          "ct_state_ttl"
+        ],
+        "n": 3,
+        "source": "unsw_nb15/ttl_ablation.json:config.dropped.no_ttl"
+      }
+    },
+    "rows": [
+      {
+        "model": "RandomForest",
+        "item": "clean accuracy with and without the shortcut features",
+        "cicids2017": {
+          "accuracy_original": 0.9981029911712807,
+          "accuracy_ablated": 0.9980626905284854,
+          "accuracy_change_points": -0.004030064279525458,
+          "false_alarms_original": 0,
+          "false_alarms_ablated": 1,
+          "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original / ablated"
+        },
+        "unsw_nb15": {
+          "accuracy_original": 0.9939818141844111,
+          "accuracy_ablated": 0.9939211072936868,
+          "accuracy_change_points": -0.006070689072434909,
+          "false_alarms_original": 1524,
+          "false_alarms_ablated": 1544,
+          "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original / no_ttl"
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same retraining settings"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "random",
+        "k": 1.5,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.05204081632653061,
+            "evaded": 51,
+            "denominator": 980,
+            "ci95": [
+              0.03980110440745452,
+              0.06777881496167971
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original.random_k1.5"
+          },
+          "ablated": {
+            "asr": 0.5349075975359343,
+            "evaded": 521,
+            "denominator": 974,
+            "ci95": [
+              0.5035071445500444,
+              0.5660337708702036
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.RandomForest.ablated.random_k1.5"
+          },
+          "change_points": 48.286678120940365,
+          "change_ci95_points": [
+            44.774309904538455,
+            51.63129949606932
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.431924882629108,
+            "evaded": 368,
+            "denominator": 852,
+            "ci95": [
+              0.39904216755891947,
+              0.46541873268243367
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k1.5"
+          },
+          "ablated": {
+            "asr": 0.6126760563380281,
+            "evaded": 522,
+            "denominator": 852,
+            "ci95": [
+              0.5795292378004593,
+              0.6448113411104046
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.no_ttl.random_k1.5"
+          },
+          "change_points": 18.075117370892013,
+          "change_ci95_points": [
+            13.362846611950863,
+            22.67288800217511
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "random",
+        "k": 5.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.21428571428571427,
+            "evaded": 210,
+            "denominator": 980,
+            "ci95": [
+              0.18973682222853427,
+              0.24106585982922785
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original.random_k5.0"
+          },
+          "ablated": {
+            "asr": 0.9373716632443532,
+            "evaded": 913,
+            "denominator": 974,
+            "ci95": [
+              0.9203697931688937,
+              0.9509369706259785
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.RandomForest.ablated.random_k5.0"
+          },
+          "change_points": 72.30859489586389,
+          "change_ci95_points": [
+            69.13646661757095,
+            75.11335097365934
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.6056338028169014,
+            "evaded": 516,
+            "denominator": 852,
+            "ci95": [
+              0.5724135298634073,
+              0.6379057628655275
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k5.0"
+          },
+          "ablated": {
+            "asr": 0.8779342723004695,
+            "evaded": 748,
+            "denominator": 852,
+            "ci95": [
+              0.8542398812193499,
+              0.8982358105441728
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.no_ttl.random_k5.0"
+          },
+          "change_points": 27.23004694835681,
+          "change_ci95_points": [
+            23.22641912588735,
+            31.123296221348713
+          ]
+        },
+        "comparable": "different protocol, lower bounds",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "RandomForest",
+        "attack": "random",
+        "k": 20.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.37551020408163266,
+            "evaded": 368,
+            "denominator": 980,
+            "ci95": [
+              0.3457325268193552,
+              0.4062600703629555
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.RandomForest.original.random_k20.0"
+          },
+          "ablated": {
+            "asr": 0.9609856262833676,
+            "evaded": 936,
+            "denominator": 974,
+            "ci95": [
+              0.9469037162195841,
+              0.9714454315360441
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.RandomForest.ablated.random_k20.0"
+          },
+          "change_points": 58.54754222017349,
+          "change_ci95_points": [
+            55.16545046008814,
+            61.703675279884806
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.6549295774647887,
+            "evaded": 558,
+            "denominator": 852,
+            "ci95": [
+              0.6223764754567321,
+              0.6860918205457057
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.original.random_k20.0"
+          },
+          "ablated": {
+            "asr": 0.9929577464788732,
+            "evaded": 846,
+            "denominator": 852,
+            "ci95": [
+              0.9847213965218686,
+              0.9967686362131609
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.RandomForest.no_ttl.random_k20.0"
+          },
+          "change_points": 33.80281690140845,
+          "change_ci95_points": [
+            30.579584278018686,
+            37.08035764244255
+          ]
+        },
+        "comparable": "different protocol, lower bounds",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "XGBoost",
+        "item": "clean accuracy with and without the shortcut features",
+        "cicids2017": {
+          "accuracy_original": 0.9985376623900009,
+          "accuracy_ablated": 0.9981634421354735,
+          "accuracy_change_points": -0.037422025452737984,
+          "false_alarms_original": 0,
+          "false_alarms_ablated": 2,
+          "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original / ablated"
+        },
+        "unsw_nb15": {
+          "accuracy_original": 0.9902967418447676,
+          "accuracy_ablated": 0.9899850037572643,
+          "accuracy_change_points": -0.031173808750328824,
+          "false_alarms_original": 5691,
+          "false_alarms_ablated": 5910,
+          "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original / no_ttl"
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same retraining settings"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "random",
+        "k": 1.5,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.2735562310030395,
+            "evaded": 270,
+            "denominator": 987,
+            "ci95": [
+              0.24666293032321532,
+              0.3022054256279276
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original.random_k1.5"
+          },
+          "ablated": {
+            "asr": 0.5239551478083588,
+            "evaded": 514,
+            "denominator": 981,
+            "ci95": [
+              0.4926695186929897,
+              0.5550538918534373
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.XGBoost.ablated.random_k1.5"
+          },
+          "change_points": 25.039891680531934,
+          "change_ci95_points": [
+            20.797761388097303,
+            29.151316619207986
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.08316008316008316,
+            "evaded": 80,
+            "denominator": 962,
+            "ci95": [
+              0.06732494951050745,
+              0.10231114816844945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k1.5"
+          },
+          "ablated": {
+            "asr": 0.24871531346351491,
+            "evaded": 242,
+            "denominator": 973,
+            "ci95": [
+              0.222577524266244,
+              0.2768295443925846
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.no_ttl.random_k1.5"
+          },
+          "change_points": 16.555523030343174,
+          "change_ci95_points": [
+            13.315233976762238,
+            19.782226361039978
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "random",
+        "k": 5.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.30192502532928067,
+            "evaded": 298,
+            "denominator": 987,
+            "ci95": [
+              0.27409659366274725,
+              0.33128937317594837
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original.random_k5.0"
+          },
+          "ablated": {
+            "asr": 0.6483180428134556,
+            "evaded": 636,
+            "denominator": 981,
+            "ci95": [
+              0.6179115251844024,
+              0.6775674635179431
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.XGBoost.ablated.random_k5.0"
+          },
+          "change_points": 34.639301748417495,
+          "change_ci95_points": [
+            30.41222091315302,
+            38.67656594656829
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.16216216216216217,
+            "evaded": 156,
+            "denominator": 962,
+            "ci95": [
+              0.14022058013219837,
+              0.18679121973229293
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k5.0"
+          },
+          "ablated": {
+            "asr": 0.49537512846865367,
+            "evaded": 482,
+            "denominator": 973,
+            "ci95": [
+              0.46403913304848826,
+              0.5267475001170117
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.no_ttl.random_k5.0"
+          },
+          "change_points": 33.32129663064915,
+          "change_ci95_points": [
+            29.335653538542882,
+            37.149688884350866
+          ]
+        },
+        "comparable": "different protocol, lower bounds",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "XGBoost",
+        "attack": "random",
+        "k": 20.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.3080040526849038,
+            "evaded": 304,
+            "denominator": 987,
+            "ci95": [
+              0.2799923734625345,
+              0.33750450999492226
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.XGBoost.original.random_k20.0"
+          },
+          "ablated": {
+            "asr": 0.6860346585117227,
+            "evaded": 673,
+            "denominator": 981,
+            "ci95": [
+              0.6563140073418621,
+              0.7143039681782621
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.XGBoost.ablated.random_k20.0"
+          },
+          "change_points": 37.803060582681894,
+          "change_ci95_points": [
+            33.61546689720958,
+            41.78276916733933
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.1632016632016632,
+            "evaded": 157,
+            "denominator": 962,
+            "ci95": [
+              0.1411963663207777,
+              0.18788616646720746
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.original.random_k20.0"
+          },
+          "ablated": {
+            "asr": 0.710174717368962,
+            "evaded": 691,
+            "denominator": 973,
+            "ci95": [
+              0.6808853481978908,
+              0.7378109890588352
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.XGBoost.no_ttl.random_k20.0"
+          },
+          "change_points": 54.69730541672988,
+          "change_ci95_points": [
+            50.866911379681,
+            58.23000495636299
+          ]
+        },
+        "comparable": "different protocol, lower bounds",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "item": "clean accuracy with and without the shortcut features",
+        "cicids2017": {
+          "accuracy_original": 0.9967471624029546,
+          "accuracy_ablated": 0.9979648175388397,
+          "accuracy_change_points": 0.12176551358851206,
+          "false_alarms_original": 0,
+          "false_alarms_ablated": 9,
+          "source": "cicids2017/shortcut_ablation.json:results.MLP.original / ablated"
+        },
+        "unsw_nb15": {
+          "accuracy_original": 0.9890399451340967,
+          "accuracy_ablated": 0.9871957682374984,
+          "accuracy_change_points": -0.18441768965982153,
+          "false_alarms_original": 6673,
+          "false_alarms_ablated": 7768,
+          "source": "unsw_nb15/ttl_ablation.json:results.MLP.original / no_ttl"
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same retraining settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "random",
+        "k": 1.5,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.5239583333333333,
+            "evaded": 503,
+            "denominator": 960,
+            "ci95": [
+              0.4923326883910087,
+              0.5553929959953053
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.random_k1.5"
+          },
+          "ablated": {
+            "asr": 0.5912408759124088,
+            "evaded": 567,
+            "denominator": 959,
+            "ci95": [
+              0.5598223446811709,
+              0.6219313311051683
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.random_k1.5"
+          },
+          "change_points": 6.728254257907551,
+          "change_ci95_points": [
+            2.283862149418188,
+            11.135164125327988
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.random_k1.5"
+          },
+          "ablated": {
+            "asr": 0.10130391173520562,
+            "evaded": 101,
+            "denominator": 997,
+            "ci95": [
+              0.08407811952661434,
+              0.12159038985588935
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.random_k1.5"
+          },
+          "change_points": 10.130391173520561,
+          "change_ci95_points": [
+            8.365648695715535,
+            12.159038985588936
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "random",
+        "k": 5.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.8802083333333334,
+            "evaded": 845,
+            "denominator": 960,
+            "ci95": [
+              0.8581367408147638,
+              0.8992491200984818
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.random_k5.0"
+          },
+          "ablated": {
+            "asr": 0.9103232533889468,
+            "evaded": 873,
+            "denominator": 959,
+            "ci95": [
+              0.8905645479358552,
+              0.9268076968861384
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.random_k5.0"
+          },
+          "change_points": 3.0114920055613448,
+          "change_ci95_points": [
+            0.2674839847678825,
+            5.766291587596088
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.random_k5.0"
+          },
+          "ablated": {
+            "asr": 0.12637913741223672,
+            "evaded": 126,
+            "denominator": 997,
+            "ci95": [
+              0.10717731139196704,
+              0.1484491533752849
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.random_k5.0"
+          },
+          "change_points": 12.637913741223672,
+          "change_ci95_points": [
+            10.679818221091715,
+            14.844915337528489
+          ]
+        },
+        "comparable": "different protocol, lower bounds",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "random",
+        "k": 20.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.8958333333333334,
+            "evaded": 860,
+            "denominator": 960,
+            "ci95": [
+              0.8749057144892829,
+              0.9136055927628632
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.random_k20.0"
+          },
+          "ablated": {
+            "asr": 0.9124087591240876,
+            "evaded": 875,
+            "denominator": 959,
+            "ci95": [
+              0.8928308526182576,
+              0.928695761935995
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.random_k20.0"
+          },
+          "change_points": 1.6575425790754217,
+          "change_ci95_points": [
+            -0.9865974103758459,
+            4.309394179517907
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.random_k20.0"
+          },
+          "ablated": {
+            "asr": 0.1514543630892678,
+            "evaded": 151,
+            "denominator": 997,
+            "ci95": [
+              0.13054178285514736,
+              0.17504263729685268
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.random_k20.0"
+          },
+          "change_points": 15.14543630892678,
+          "change_ci95_points": [
+            13.019313790980311,
+            17.504263729685267
+          ]
+        },
+        "comparable": "different protocol, lower bounds",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "pgd",
+        "k": 1.5,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.40208333333333335,
+            "evaded": 386,
+            "denominator": 960,
+            "ci95": [
+              0.37151608472953707,
+              0.4334311182133532
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.pgd_k1.5"
+          },
+          "ablated": {
+            "asr": 0.4410844629822732,
+            "evaded": 423,
+            "denominator": 959,
+            "ci95": [
+              0.4099560061433472,
+              0.4726830489203309
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.pgd_k1.5"
+          },
+          "change_points": 3.900112964893987,
+          "change_ci95_points": [
+            -0.5176516758003076,
+            8.296506168977425
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.pgd_k1.5"
+          },
+          "ablated": {
+            "asr": 0.0010030090270812437,
+            "evaded": 1,
+            "denominator": 997,
+            "ci95": [
+              0.00017707311405722268,
+              0.005659614729453679
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.pgd_k1.5"
+          },
+          "change_points": 0.10030090270812438,
+          "change_ci95_points": [
+            -0.29194715931132215,
+            0.5659614729453679
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "pgd",
+        "k": 5.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.7739583333333333,
+            "evaded": 743,
+            "denominator": 960,
+            "ci95": [
+              0.7464376240905439,
+              0.799295201718178
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.pgd_k5.0"
+          },
+          "ablated": {
+            "asr": 0.6965589155370178,
+            "evaded": 668,
+            "denominator": 959,
+            "ci95": [
+              0.6667242094393272,
+              0.7248251378261005
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.pgd_k5.0"
+          },
+          "change_points": -7.739941779631554,
+          "change_ci95_points": [
+            -11.654103998403942,
+            -3.7948578011565854
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.pgd_k5.0"
+          },
+          "ablated": {
+            "asr": 0.05616850551654965,
+            "evaded": 56,
+            "denominator": 997,
+            "ci95": [
+              0.043505883583565094,
+              0.07223830610639184
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.pgd_k5.0"
+          },
+          "change_points": 5.616850551654965,
+          "change_ci95_points": [
+            4.2938022596373235,
+            7.223830610639184
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "pgd",
+        "k": 20.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.8822916666666667,
+            "evaded": 847,
+            "denominator": 960,
+            "ci95": [
+              0.8603657375321871,
+              0.9011701828929117
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.pgd_k20.0"
+          },
+          "ablated": {
+            "asr": 0.8373305526590198,
+            "evaded": 803,
+            "denominator": 959,
+            "ci95": [
+              0.8126338011387825,
+              0.8593355030541397
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.pgd_k20.0"
+          },
+          "change_points": -4.496111400764691,
+          "change_ci95_points": [
+            -7.604692927051143,
+            -1.3897240934543014
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.01503006012024048,
+            "evaded": 15,
+            "denominator": 998,
+            "ci95": [
+              0.009129196327214591,
+              0.02465019554471407
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.pgd_k20.0"
+          },
+          "ablated": {
+            "asr": 0.4844533600802407,
+            "evaded": 483,
+            "denominator": 997,
+            "ci95": [
+              0.4535506656771896,
+              0.5154754019842666
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.pgd_k20.0"
+          },
+          "change_points": 46.94232999600002,
+          "change_ci95_points": [
+            43.7057831834951,
+            50.1001572195811
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "jsma",
+        "k": 1.5,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.18541666666666667,
+            "evaded": 178,
+            "denominator": 960,
+            "ci95": [
+              0.16210296367144145,
+              0.21123805003869517
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.jsma_k1.5"
+          },
+          "ablated": {
+            "asr": 0.05526590198123045,
+            "evaded": 53,
+            "denominator": 959,
+            "ci95": [
+              0.04249848026165216,
+              0.0715821743340778
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.jsma_k1.5"
+          },
+          "change_points": -13.015076468543624,
+          "change_ci95_points": [
+            -15.895616169035234,
+            -10.169466708155062
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.jsma_k1.5"
+          },
+          "ablated": {
+            "asr": 0.0020060180541624875,
+            "evaded": 2,
+            "denominator": 997,
+            "ci95": [
+              0.000550283469083254,
+              0.007284722589817577
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.jsma_k1.5"
+          },
+          "change_points": 0.20060180541624875,
+          "change_ci95_points": [
+            -0.20955483863056104,
+            0.7284722589817577
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "jsma",
+        "k": 5.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.31666666666666665,
+            "evaded": 304,
+            "denominator": 960,
+            "ci95": [
+              0.2880205393954114,
+              0.34677422356148935
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.jsma_k5.0"
+          },
+          "ablated": {
+            "asr": 0.3315954118873827,
+            "evaded": 318,
+            "denominator": 959,
+            "ci95": [
+              0.3025223581144994,
+              0.3620122860055717
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.jsma_k5.0"
+          },
+          "change_points": 1.4928745220716022,
+          "change_ci95_points": [
+            -2.6924658916294724,
+            5.671135929358984
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.jsma_k5.0"
+          },
+          "ablated": {
+            "asr": 0.05215646940822467,
+            "evaded": 52,
+            "denominator": 997,
+            "ci95": [
+              0.03999348359974629,
+              0.06775743322865094
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.jsma_k5.0"
+          },
+          "change_points": 5.2156469408224675,
+          "change_ci95_points": [
+            3.940335575466442,
+            6.775743322865094
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      },
+      {
+        "model": "MLP",
+        "attack": "jsma",
+        "k": 20.0,
+        "item": "evasion with and without the shortcut features",
+        "cicids2017": {
+          "original": {
+            "asr": 0.3614583333333333,
+            "evaded": 347,
+            "denominator": 960,
+            "ci95": [
+              0.3316751760271079,
+              0.39234586643464103
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.original.jsma_k20.0"
+          },
+          "ablated": {
+            "asr": 0.4640250260688217,
+            "evaded": 445,
+            "denominator": 959,
+            "ci95": [
+              0.4326674323894928,
+              0.49566968972903624
+            ],
+            "source": "cicids2017/shortcut_ablation.json:results.MLP.ablated.jsma_k20.0"
+          },
+          "change_points": 10.256669273548836,
+          "change_ci95_points": [
+            5.85514864717178,
+            14.602266122424112
+          ]
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 998,
+            "ci95": [
+              0.0,
+              0.0038345383142404945
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.original.jsma_k20.0"
+          },
+          "ablated": {
+            "asr": 0.19859578736208625,
+            "evaded": 198,
+            "denominator": 997,
+            "ci95": [
+              0.17500928378272923,
+              0.22449609249259744
+            ],
+            "source": "unsw_nb15/ttl_ablation.json:results.MLP.no_ttl.jsma_k20.0"
+          },
+          "change_points": 19.859578736208626,
+          "change_ci95_points": [
+            17.46996195692706,
+            22.449609249259744
+          ]
+        },
+        "comparable": "different protocol",
+        "note": "different features dropped (see dropped); same attack settings"
+      }
+    ]
+  },
+  "attacker_models": {
+    "whitebox_mlp": [
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "FGSM",
+        "k": 1.5,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.3669686985172982,
+            "evaded": 1782,
+            "denominator": 4856,
+            "ci95": [
+              0.35352242477691875,
+              0.3806252890086499
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_both_directions_k1.5.overall"
+          },
+          "add-only": {
+            "asr": 0.36820428336079075,
+            "evaded": 1788,
+            "denominator": 4856,
+            "ci95": [
+              0.3547475002695575,
+              0.3818694297966405
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_add-only_k1.5.overall",
+            "share_of_both_directions": 1.0033670033670032
+          },
+          "increase-only": {
+            "asr": 0.2349670510708402,
+            "evaded": 1141,
+            "denominator": 4856,
+            "ci95": [
+              0.22325437508262502,
+              0.2470987327223701
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_increase-only_k1.5.overall",
+            "share_of_both_directions": 0.6402918069584737
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_both_k1.5"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_increase_k1.5"
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "FGSM",
+        "k": 2.0,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.5928747940691927,
+            "evaded": 2879,
+            "denominator": 4856,
+            "ci95": [
+              0.5789881042069787,
+              0.6066146528869973
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_both_directions_k2.0.overall"
+          },
+          "add-only": {
+            "asr": 0.5906095551894563,
+            "evaded": 2868,
+            "denominator": 4856,
+            "ci95": [
+              0.5767127778680683,
+              0.6043630827114206
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_add-only_k2.0.overall",
+            "share_of_both_directions": 0.9961792288989233
+          },
+          "increase-only": {
+            "asr": 0.31157331136738053,
+            "evaded": 1513,
+            "denominator": 4856,
+            "ci95": [
+              0.2987001174287442,
+              0.3247443997752733
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_increase-only_k2.0.overall",
+            "share_of_both_directions": 0.5255296978117402
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_both_k2.0"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_increase_k2.0"
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "FGSM",
+        "k": 5.0,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.7434102141680395,
+            "evaded": 3610,
+            "denominator": 4856,
+            "ci95": [
+              0.7309368450426997,
+              0.7554987622412909
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_both_directions_k5.0.overall"
+          },
+          "add-only": {
+            "asr": 0.7448517298187809,
+            "evaded": 3617,
+            "denominator": 4856,
+            "ci95": [
+              0.7323998758546215,
+              0.7569164837567699
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_add-only_k5.0.overall",
+            "share_of_both_directions": 1.0019390581717451
+          },
+          "increase-only": {
+            "asr": 0.3999176276771005,
+            "evaded": 1942,
+            "denominator": 4856,
+            "ci95": [
+              0.38622328587323945,
+              0.4137701953957797
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_increase-only_k5.0.overall",
+            "share_of_both_directions": 0.5379501385041551
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.0002738975623116954,
+            "evaded": 1,
+            "denominator": 3651,
+            "ci95": [
+              4.835003785482199e-05,
+              0.0015499682038988011
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_both_k5.0"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.0002738975623116954,
+            "evaded": 1,
+            "denominator": 3651,
+            "ci95": [
+              4.835003785482199e-05,
+              0.0015499682038988011
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_increase_k5.0",
+            "share_of_both_directions": 1.0
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "FGSM",
+        "k": 20.0,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.8591433278418451,
+            "evaded": 4172,
+            "denominator": 4856,
+            "ci95": [
+              0.8490746900431726,
+              0.8686441755264377
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_both_directions_k20.0.overall"
+          },
+          "add-only": {
+            "asr": 0.8607907742998353,
+            "evaded": 4180,
+            "denominator": 4856,
+            "ci95": [
+              0.8507688227694647,
+              0.8702423311743182
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_add-only_k20.0.overall",
+            "share_of_both_directions": 1.0019175455417066
+          },
+          "increase-only": {
+            "asr": 0.5177100494233937,
+            "evaded": 2514,
+            "denominator": 4856,
+            "ci95": [
+              0.503647139898254,
+              0.5317449601241004
+            ],
+            "source": "cicids2017/increase_only_check.json:results.FGSM_increase-only_k20.0.overall",
+            "share_of_both_directions": 0.6025886864813039
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.007395234182415777,
+            "evaded": 27,
+            "denominator": 3651,
+            "ci95": [
+              0.005087460864512914,
+              0.010738560159216263
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_both_k20.0"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.007121336620104081,
+            "evaded": 26,
+            "denominator": 3651,
+            "ci95": [
+              0.004864456731991772,
+              0.010414344953969116
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.FGSM_increase_k20.0",
+            "share_of_both_directions": 0.9629629629629629
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "PGD",
+        "k": 1.5,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.3597611202635914,
+            "evaded": 1747,
+            "denominator": 4856,
+            "ci95": [
+              0.3463780661899317,
+              0.37336588595863207
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_both_directions_k1.5.overall"
+          },
+          "add-only": {
+            "asr": 0.3500823723228995,
+            "evaded": 1700,
+            "denominator": 4856,
+            "ci95": [
+              0.3367894130852124,
+              0.36361234486508787
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_add-only_k1.5.overall",
+            "share_of_both_directions": 0.973096737263881
+          },
+          "increase-only": {
+            "asr": 0.26379736408566723,
+            "evaded": 1281,
+            "denominator": 4856,
+            "ci95": [
+              0.25159245310127426,
+              0.2763757012517401
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_increase-only_k1.5.overall",
+            "share_of_both_directions": 0.7332570120206068
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_both_k1.5"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_increase_k1.5"
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "PGD",
+        "k": 2.0,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.47899505766062606,
+            "evaded": 2326,
+            "denominator": 4856,
+            "ci95": [
+              0.46496633782863117,
+              0.4930569854006692
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_both_directions_k2.0.overall"
+          },
+          "add-only": {
+            "asr": 0.4717874794069193,
+            "evaded": 2291,
+            "denominator": 4856,
+            "ci95": [
+              0.4577744351071808,
+              0.48584512648511474
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_add-only_k2.0.overall",
+            "share_of_both_directions": 0.9849527085124677
+          },
+          "increase-only": {
+            "asr": 0.3187808896210873,
+            "evaded": 1548,
+            "denominator": 4856,
+            "ci95": [
+              0.3058214477523387,
+              0.3320268310886835
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_increase-only_k2.0.overall",
+            "share_of_both_directions": 0.6655202063628546
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_both_k2.0"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.0,
+            "evaded": 0,
+            "denominator": 3651,
+            "ci95": [
+              0.0,
+              0.0010510989039853326
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_increase_k2.0"
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "PGD",
+        "k": 5.0,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.7189044481054365,
+            "evaded": 3491,
+            "denominator": 4856,
+            "ci95": [
+              0.7060913735934017,
+              0.7313714441247724
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_both_directions_k5.0.overall"
+          },
+          "add-only": {
+            "asr": 0.6937808896210873,
+            "evaded": 3369,
+            "denominator": 4856,
+            "ci95": [
+              0.6806677797756953,
+              0.706587640236348
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_add-only_k5.0.overall",
+            "share_of_both_directions": 0.96505299341163
+          },
+          "increase-only": {
+            "asr": 0.39909390444810544,
+            "evaded": 1938,
+            "denominator": 4856,
+            "ci95": [
+              0.38540496167378485,
+              0.412942375408148
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_increase-only_k5.0.overall",
+            "share_of_both_directions": 0.5551417931824693
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.0002738975623116954,
+            "evaded": 1,
+            "denominator": 3651,
+            "ci95": [
+              4.835003785482199e-05,
+              0.0015499682038988011
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_both_k5.0"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.0002738975623116954,
+            "evaded": 1,
+            "denominator": 3651,
+            "ci95": [
+              4.835003785482199e-05,
+              0.0015499682038988011
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_increase_k5.0",
+            "share_of_both_directions": 1.0
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      },
+      {
+        "item": "white-box attack on the MLP under each attacker model",
+        "attack": "PGD",
+        "k": 20.0,
+        "cicids2017": {
+          "both directions": {
+            "asr": 0.842668863261944,
+            "evaded": 4092,
+            "denominator": 4856,
+            "ci95": [
+              0.8321572164359127,
+              0.8526387653919726
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_both_directions_k20.0.overall"
+          },
+          "add-only": {
+            "asr": 0.8163097199341022,
+            "evaded": 3964,
+            "denominator": 4856,
+            "ci95": [
+              0.8051696285372523,
+              0.8269497393038725
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_add-only_k20.0.overall",
+            "share_of_both_directions": 0.9687194525904204
+          },
+          "increase-only": {
+            "asr": 0.5553953871499177,
+            "evaded": 2697,
+            "denominator": 4856,
+            "ci95": [
+              0.5413803482994949,
+              0.5693228482820564
+            ],
+            "source": "cicids2017/increase_only_check.json:results.PGD_increase-only_k20.0.overall",
+            "share_of_both_directions": 0.6590909090909091
+          }
+        },
+        "unsw_nb15": {
+          "both directions": {
+            "asr": 0.007395234182415777,
+            "evaded": 27,
+            "denominator": 3651,
+            "ci95": [
+              0.005087460864512914,
+              0.010738560159216263
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_both_k20.0"
+          },
+          "add-only (= increase-only)": {
+            "asr": 0.007121336620104081,
+            "evaded": 26,
+            "denominator": 3651,
+            "ci95": [
+              0.004864456731991772,
+              0.010414344953969116
+            ],
+            "source": "unsw_nb15/attacker_checks.json:whitebox_mlp.PGD_increase_k20.0",
+            "share_of_both_directions": 0.9629629629629629
+          }
+        },
+        "comparable": "same protocol",
+        "note": "UNSW-NB15's four Tier A features are all totals or delays, so its add-only and increase-only attackers are the same (attacker_checks.json config.attacker_models.increase)"
+      }
+    ],
+    "unsw_nb15_trees_random_search": [
+      {
+        "model": "RandomForest",
+        "k": 1.5,
+        "both directions": {
+          "asr": 0.431924882629108,
+          "evaded": 368,
+          "denominator": 852,
+          "ci95": [
+            0.39904216755891947,
+            0.46541873268243367
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.RandomForest.original.random_both_k1.5"
+        },
+        "add-only": {
+          "asr": 0.21009389671361503,
+          "evaded": 179,
+          "denominator": 852,
+          "ci95": [
+            0.1840710280382708,
+            0.23871935747231898
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.RandomForest.original.random_increase_k1.5"
+        },
+        "share_of_both_directions": 0.48641304347826086
+      },
+      {
+        "model": "RandomForest",
+        "k": 5.0,
+        "both directions": {
+          "asr": 0.6056338028169014,
+          "evaded": 516,
+          "denominator": 852,
+          "ci95": [
+            0.5724135298634073,
+            0.6379057628655275
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.RandomForest.original.random_both_k5.0"
+        },
+        "add-only": {
+          "asr": 0.5152582159624414,
+          "evaded": 439,
+          "denominator": 852,
+          "ci95": [
+            0.48170644822054265,
+            0.548673005173637
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.RandomForest.original.random_increase_k5.0"
+        },
+        "share_of_both_directions": 0.8507751937984498
+      },
+      {
+        "model": "RandomForest",
+        "k": 20.0,
+        "both directions": {
+          "asr": 0.6549295774647887,
+          "evaded": 558,
+          "denominator": 852,
+          "ci95": [
+            0.6223764754567321,
+            0.6860918205457057
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.RandomForest.original.random_both_k20.0"
+        },
+        "add-only": {
+          "asr": 0.6901408450704225,
+          "evaded": 588,
+          "denominator": 852,
+          "ci95": [
+            0.6582935417133783,
+            0.7202811851987044
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.RandomForest.original.random_increase_k20.0"
+        },
+        "share_of_both_directions": 1.053763440860215
+      },
+      {
+        "model": "XGBoost",
+        "k": 1.5,
+        "both directions": {
+          "asr": 0.08316008316008316,
+          "evaded": 80,
+          "denominator": 962,
+          "ci95": [
+            0.06732494951050745,
+            0.10231114816844945
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.XGBoost.original.random_both_k1.5"
+        },
+        "add-only": {
+          "asr": 0.056133056133056136,
+          "evaded": 54,
+          "denominator": 962,
+          "ci95": [
+            0.043274862121768086,
+            0.0725221795463481
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.XGBoost.original.random_increase_k1.5"
+        },
+        "share_of_both_directions": 0.675
+      },
+      {
+        "model": "XGBoost",
+        "k": 5.0,
+        "both directions": {
+          "asr": 0.16216216216216217,
+          "evaded": 156,
+          "denominator": 962,
+          "ci95": [
+            0.14022058013219837,
+            0.18679121973229293
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.XGBoost.original.random_both_k5.0"
+        },
+        "add-only": {
+          "asr": 0.1392931392931393,
+          "evaded": 134,
+          "denominator": 962,
+          "ci95": [
+            0.11884362600899306,
+            0.162612049538633
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.XGBoost.original.random_increase_k5.0"
+        },
+        "share_of_both_directions": 0.8589743589743589
+      },
+      {
+        "model": "XGBoost",
+        "k": 20.0,
+        "both directions": {
+          "asr": 0.1632016632016632,
+          "evaded": 157,
+          "denominator": 962,
+          "ci95": [
+            0.1411963663207777,
+            0.18788616646720746
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.XGBoost.original.random_both_k20.0"
+        },
+        "add-only": {
+          "asr": 0.1683991683991684,
+          "evaded": 162,
+          "denominator": 962,
+          "ci95": [
+            0.14608026585951267,
+            0.19335593154594188
+          ],
+          "source": "unsw_nb15/attacker_checks.json:results.XGBoost.original.random_increase_k20.0"
+        },
+        "share_of_both_directions": 1.0318471337579618
+      }
+    ]
+  },
+  "tree_defence": {
+    "clean": [
+      {
+        "item": "clean cost of the defence",
+        "model": "RandomForest",
+        "cicids2017": {
+          "original": {
+            "accuracy": 0.9981029911712807,
+            "recall": 0.9917254714848949,
+            "false_alarms": 0,
+            "false_alarm_rate": 0.0,
+            "false_alarms_derived": true,
+            "source": "cicids2017/control_ablation.json:results.RandomForest_original_clean"
+          },
+          "control": {
+            "accuracy": 0.9973631865142535,
+            "recall": 0.9884985309258933,
+            "false_alarms": 0,
+            "false_alarm_rate": 0.0,
+            "false_alarms_derived": true,
+            "source": "cicids2017/control_ablation.json:results.RandomForest_control_clean"
+          },
+          "hardened": {
+            "accuracy": 0.9975618111108873,
+            "recall": 0.989364907963135,
+            "false_alarms": 0,
+            "false_alarm_rate": 0.0,
+            "false_alarms_derived": true,
+            "source": "cicids2017/control_ablation.json:results.RandomForest_hardened_clean"
+          }
+        },
+        "unsw_nb15": {
+          "original": {
+            "accuracy": 0.9939818141844111,
+            "recall": 0.8809219661205221,
+            "false_alarms": 1524,
+            "false_alarm_rate": 0.0025765831869493695,
+            "false_alarms_derived": false,
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended"
+          },
+          "control": {
+            "accuracy": 0.993330445654207,
+            "recall": 0.8876423215773396,
+            "false_alarms": 2042,
+            "false_alarm_rate": 0.003452350963090953,
+            "false_alarms_derived": false,
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.control"
+          },
+          "hardened": {
+            "accuracy": 0.9897700685495647,
+            "recall": 0.991113579561233,
+            "false_alarms": 6075,
+            "false_alarm_rate": 0.010270828648764711,
+            "false_alarms_derived": false,
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.hardened"
+          }
+        },
+        "comparable": "different protocol",
+        "note": "different datasets and test sets; compare the change, not the level"
+      },
+      {
+        "item": "clean cost of the defence",
+        "model": "XGBoost",
+        "cicids2017": {
+          "original": {
+            "accuracy": 0.9985376623900009,
+            "recall": 0.9936214560156701,
+            "false_alarms": 0,
+            "false_alarm_rate": 0.0,
+            "false_alarms_derived": true,
+            "source": "cicids2017/control_ablation.json:results.XGBoost_original_clean"
+          },
+          "control": {
+            "accuracy": 0.9978122508196863,
+            "recall": 0.9904572964013962,
+            "false_alarms": 0,
+            "false_alarm_rate": 0.0,
+            "false_alarms_derived": true,
+            "source": "cicids2017/control_ablation.json:results.XGBoost_control_clean"
+          },
+          "hardened": {
+            "accuracy": 0.9980339043550602,
+            "recall": 0.9914241229502021,
+            "false_alarms": 0,
+            "false_alarm_rate": 0.0,
+            "false_alarms_derived": true,
+            "source": "cicids2017/control_ablation.json:results.XGBoost_hardened_clean"
+          }
+        },
+        "unsw_nb15": {
+          "original": {
+            "accuracy": 0.9902967418447676,
+            "recall": 0.9876145515134684,
+            "false_alarms": 5691,
+            "false_alarm_rate": 0.00962161083787983,
+            "false_alarms_derived": false,
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended"
+          },
+          "control": {
+            "accuracy": 0.9918619951893891,
+            "recall": 0.9559011385726187,
+            "false_alarms": 4166,
+            "false_alarm_rate": 0.007043336979547949,
+            "false_alarms_derived": false,
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.control"
+          },
+          "hardened": {
+            "accuracy": 0.9903344785606232,
+            "recall": 0.9837822826992502,
+            "false_alarms": 5599,
+            "false_alarm_rate": 0.00946606907068866,
+            "false_alarms_derived": false,
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.hardened"
+          }
+        },
+        "comparable": "different protocol",
+        "note": "different datasets and test sets; compare the change, not the level"
+      }
+    ],
+    "rows": [
+      {
+        "item": "random-search evasion of the original, control and hardened trees",
+        "model": "RandomForest",
+        "k": 1.5,
+        "cicids2017": {
+          "original": {
+            "asr": 0.05204081632653061,
+            "evaded": 51,
+            "denominator": 980,
+            "ci95": [
+              0.03980110440745452,
+              0.06777881496167971
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_original_k1.5"
+          },
+          "control": {
+            "asr": 0.11838006230529595,
+            "evaded": 114,
+            "denominator": 963,
+            "ci95": [
+              0.0994762171137468,
+              0.14031652659939092
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_control_k1.5"
+          },
+          "hardened": {
+            "asr": 0.010395010395010396,
+            "evaded": 10,
+            "denominator": 962,
+            "ci95": [
+              0.005655969933241661,
+              0.019028823101144104
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_hardened_k1.5"
+          },
+          "hardened_all_seeds": {
+            "min": 0.0031023784901758012,
+            "max": 0.010395010395010396,
+            "seeds": [
+              7,
+              42,
+              123
+            ],
+            "source": "cicids2017/tree_mlp_seed_summary.json:per_seed.<model>.<seed>.hardened"
+          },
+          "hardening_change_points": -4.164580593152022,
+          "control_share_of_gain": -1.592939420787041
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.4495305164319249,
+            "evaded": 383,
+            "denominator": 852,
+            "ci95": [
+              0.41642856908107195,
+              0.4830855466151036
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended.random_k1.5"
+          },
+          "control": {
+            "asr": 0.3608847497089639,
+            "evaded": 310,
+            "denominator": 859,
+            "ci95": [
+              0.3294528390988314,
+              0.3935554164141156
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.control.random_k1.5"
+          },
+          "hardened": {
+            "asr": 0.012072434607645875,
+            "evaded": 12,
+            "denominator": 994,
+            "ci95": [
+              0.006919172287115154,
+              0.020982651008285634
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.hardened.random_k1.5"
+          },
+          "hardening_change_points": -43.7458081824279,
+          "control_share_of_gain": 0.20263831074577973
+        },
+        "comparable": "different protocol",
+        "note": "both sets of training evasions were found at k = 5 and the evaluation uses 1,000 flows and 1,500 draws, but CICIDS2017 used the one-sided step for training and evaluation and UNSW-NB15 the two-sided step; on the UNSW-NB15 originals the step changes random-search evasion by at most 1.8 points at k = 1.5 and by up to 16.2 points at k = 5 and 20 (random_search_step)"
+      },
+      {
+        "item": "random-search evasion of the original, control and hardened trees",
+        "model": "RandomForest",
+        "k": 5.0,
+        "cicids2017": {
+          "original": {
+            "asr": 0.21428571428571427,
+            "evaded": 210,
+            "denominator": 980,
+            "ci95": [
+              0.18973682222853427,
+              0.24106585982922785
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_original_k5.0"
+          },
+          "control": {
+            "asr": 0.17445482866043613,
+            "evaded": 168,
+            "denominator": 963,
+            "ci95": [
+              0.15179178187493017,
+              0.199704885210971
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_control_k5.0"
+          },
+          "hardened": {
+            "asr": 0.010395010395010396,
+            "evaded": 10,
+            "denominator": 962,
+            "ci95": [
+              0.005655969933241661,
+              0.019028823101144104
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_hardened_k5.0"
+          },
+          "hardened_all_seeds": {
+            "min": 0.0041797283176593526,
+            "max": 0.010395010395010396,
+            "seeds": [
+              7,
+              42,
+              123
+            ],
+            "source": "cicids2017/tree_mlp_seed_summary.json:per_seed.<model>.<seed>.hardened"
+          },
+          "hardening_change_points": -20.389070389070387,
+          "control_share_of_gain": 0.19535410327794833
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.7300469483568075,
+            "evaded": 622,
+            "denominator": 852,
+            "ci95": [
+              0.6992538239912283,
+              0.7587748579517855
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended.random_k5.0"
+          },
+          "control": {
+            "asr": 0.7764842840512224,
+            "evaded": 667,
+            "denominator": 859,
+            "ci95": [
+              0.747428229510523,
+              0.8030783756415698
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.control.random_k5.0"
+          },
+          "hardened": {
+            "asr": 0.012072434607645875,
+            "evaded": 12,
+            "denominator": 994,
+            "ci95": [
+              0.006919172287115154,
+              0.020982651008285634
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.hardened.random_k5.0"
+          },
+          "hardening_change_points": -71.79745137491616,
+          "control_share_of_gain": -0.06467825083640596
+        },
+        "comparable": "different protocol, lower bound on CICIDS2017",
+        "note": "both sets of training evasions were found at k = 5 and the evaluation uses 1,000 flows and 1,500 draws, but CICIDS2017 used the one-sided step for training and evaluation and UNSW-NB15 the two-sided step; on the UNSW-NB15 originals the step changes random-search evasion by at most 1.8 points at k = 1.5 and by up to 16.2 points at k = 5 and 20 (random_search_step)"
+      },
+      {
+        "item": "random-search evasion of the original, control and hardened trees",
+        "model": "RandomForest",
+        "k": 20.0,
+        "cicids2017": {
+          "original": {
+            "asr": 0.37551020408163266,
+            "evaded": 368,
+            "denominator": 980,
+            "ci95": [
+              0.3457325268193552,
+              0.4062600703629555
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_original_k20.0"
+          },
+          "control": {
+            "asr": 0.205607476635514,
+            "evaded": 198,
+            "denominator": 963,
+            "ci95": [
+              0.18127528775650717,
+              0.23227911453648484
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_control_k20.0"
+          },
+          "hardened": {
+            "asr": 0.010395010395010396,
+            "evaded": 10,
+            "denominator": 962,
+            "ci95": [
+              0.005655969933241661,
+              0.019028823101144104
+            ],
+            "source": "cicids2017/control_ablation.json:results.RandomForest_hardened_k20.0"
+          },
+          "hardened_all_seeds": {
+            "min": 0.0041797283176593526,
+            "max": 0.010395010395010396,
+            "seeds": [
+              7,
+              42,
+              123
+            ],
+            "source": "cicids2017/tree_mlp_seed_summary.json:per_seed.<model>.<seed>.hardened"
+          },
+          "hardening_change_points": -36.51151936866223,
+          "control_share_of_gain": 0.46534006358537316
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.8169014084507042,
+            "evaded": 696,
+            "denominator": 852,
+            "ci95": [
+              0.7895287724845748,
+              0.8414291057022298
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.undefended.random_k20.0"
+          },
+          "control": {
+            "asr": 0.8917345750873108,
+            "evaded": 766,
+            "denominator": 859,
+            "ci95": [
+              0.869184663236996,
+              0.9107962741679692
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.control.random_k20.0"
+          },
+          "hardened": {
+            "asr": 0.012072434607645875,
+            "evaded": 12,
+            "denominator": 994,
+            "ci95": [
+              0.006919172287115154,
+              0.020982651008285634
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.RandomForest.original.hardened.random_k20.0"
+          },
+          "hardening_change_points": -80.48289738430584,
+          "control_share_of_gain": -0.09298020954598363
+        },
+        "comparable": "different protocol, lower bound on CICIDS2017",
+        "note": "both sets of training evasions were found at k = 5 and the evaluation uses 1,000 flows and 1,500 draws, but CICIDS2017 used the one-sided step for training and evaluation and UNSW-NB15 the two-sided step; on the UNSW-NB15 originals the step changes random-search evasion by at most 1.8 points at k = 1.5 and by up to 16.2 points at k = 5 and 20 (random_search_step)"
+      },
+      {
+        "item": "random-search evasion of the original, control and hardened trees",
+        "model": "XGBoost",
+        "k": 1.5,
+        "cicids2017": {
+          "original": {
+            "asr": 0.2735562310030395,
+            "evaded": 270,
+            "denominator": 987,
+            "ci95": [
+              0.24666293032321532,
+              0.3022054256279276
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_original_k1.5"
+          },
+          "control": {
+            "asr": 0.0744138634046891,
+            "evaded": 73,
+            "denominator": 981,
+            "ci95": [
+              0.05959900172153011,
+              0.09254891729407606
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_control_k1.5"
+          },
+          "hardened": {
+            "asr": 0.002036659877800407,
+            "evaded": 2,
+            "denominator": 982,
+            "ci95": [
+              0.0005586916976709887,
+              0.0073955273168238335
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_hardened_k1.5"
+          },
+          "hardened_all_seeds": {
+            "min": 0.002036659877800407,
+            "max": 0.009174311926605505,
+            "seeds": [
+              7,
+              42,
+              123
+            ],
+            "source": "cicids2017/tree_mlp_seed_summary.json:per_seed.<model>.<seed>.hardened"
+          },
+          "hardening_change_points": -27.15195711252391,
+          "control_share_of_gain": 0.733436513519298
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.08523908523908524,
+            "evaded": 82,
+            "denominator": 962,
+            "ci95": [
+              0.06920099475731843,
+              0.10457656876862621
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended.random_k1.5"
+          },
+          "control": {
+            "asr": 0.15766738660907129,
+            "evaded": 146,
+            "denominator": 926,
+            "ci95": [
+              0.13561488331882596,
+              0.18254855441078302
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.control.random_k1.5"
+          },
+          "hardened": {
+            "asr": 0.06776180698151951,
+            "evaded": 66,
+            "denominator": 974,
+            "ci95": [
+              0.05361513777239206,
+              0.08530470364159563
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.hardened.random_k1.5"
+          },
+          "hardening_change_points": -1.7477278257565732
+        },
+        "comparable": "different protocol",
+        "note": "both sets of training evasions were found at k = 5 and the evaluation uses 1,000 flows and 1,500 draws, but CICIDS2017 used the one-sided step for training and evaluation and UNSW-NB15 the two-sided step; on the UNSW-NB15 originals the step changes random-search evasion by at most 1.8 points at k = 1.5 and by up to 16.2 points at k = 5 and 20 (random_search_step)"
+      },
+      {
+        "item": "random-search evasion of the original, control and hardened trees",
+        "model": "XGBoost",
+        "k": 5.0,
+        "cicids2017": {
+          "original": {
+            "asr": 0.30192502532928067,
+            "evaded": 298,
+            "denominator": 987,
+            "ci95": [
+              0.27409659366274725,
+              0.33128937317594837
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_original_k5.0"
+          },
+          "control": {
+            "asr": 0.16819571865443425,
+            "evaded": 165,
+            "denominator": 981,
+            "ci95": [
+              0.14609319813973856,
+              0.19288679620656038
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_control_k5.0"
+          },
+          "hardened": {
+            "asr": 0.0274949083503055,
+            "evaded": 27,
+            "denominator": 982,
+            "ci95": [
+              0.018963798883162165,
+              0.03970850709378179
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_hardened_k5.0"
+          },
+          "hardened_all_seeds": {
+            "min": 0.009193054136874362,
+            "max": 0.0274949083503055,
+            "seeds": [
+              7,
+              42,
+              123
+            ],
+            "source": "cicids2017/tree_mlp_seed_summary.json:per_seed.<model>.<seed>.hardened"
+          },
+          "hardening_change_points": -27.443011697897518,
+          "control_share_of_gain": 0.4872982169267223
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.1943866943866944,
+            "evaded": 187,
+            "denominator": 962,
+            "ci95": [
+              0.17061525463057048,
+              0.22058926586223088
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended.random_k5.0"
+          },
+          "control": {
+            "asr": 0.23974082073434125,
+            "evaded": 222,
+            "denominator": 926,
+            "ci95": [
+              0.2133537921264206,
+              0.2682783482295281
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.control.random_k5.0"
+          },
+          "hardened": {
+            "asr": 0.06981519507186858,
+            "evaded": 68,
+            "denominator": 974,
+            "ci95": [
+              0.05544326733686625,
+              0.08756721616066543
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.hardened.random_k5.0"
+          },
+          "hardening_change_points": -12.457149931482583,
+          "control_share_of_gain": -0.36408108272843953
+        },
+        "comparable": "different protocol, lower bound on CICIDS2017",
+        "note": "both sets of training evasions were found at k = 5 and the evaluation uses 1,000 flows and 1,500 draws, but CICIDS2017 used the one-sided step for training and evaluation and UNSW-NB15 the two-sided step; on the UNSW-NB15 originals the step changes random-search evasion by at most 1.8 points at k = 1.5 and by up to 16.2 points at k = 5 and 20 (random_search_step)"
+      },
+      {
+        "item": "random-search evasion of the original, control and hardened trees",
+        "model": "XGBoost",
+        "k": 20.0,
+        "cicids2017": {
+          "original": {
+            "asr": 0.3080040526849038,
+            "evaded": 304,
+            "denominator": 987,
+            "ci95": [
+              0.2799923734625345,
+              0.33750450999492226
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_original_k20.0"
+          },
+          "control": {
+            "asr": 0.17940876656472987,
+            "evaded": 176,
+            "denominator": 981,
+            "ci95": [
+              0.15666276329468126,
+              0.2046558487542005
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_control_k20.0"
+          },
+          "hardened": {
+            "asr": 0.029531568228105907,
+            "evaded": 29,
+            "denominator": 982,
+            "ci95": [
+              0.020639188545882953,
+              0.042090564388056945
+            ],
+            "source": "cicids2017/control_ablation.json:results.XGBoost_hardened_k20.0"
+          },
+          "hardened_all_seeds": {
+            "min": 0.009193054136874362,
+            "max": 0.029531568228105907,
+            "seeds": [
+              7,
+              42,
+              123
+            ],
+            "source": "cicids2017/tree_mlp_seed_summary.json:per_seed.<model>.<seed>.hardened"
+          },
+          "hardening_change_points": -27.847248445679785,
+          "control_share_of_gain": 0.4617881237746638
+        },
+        "unsw_nb15": {
+          "original": {
+            "asr": 0.2182952182952183,
+            "evaded": 210,
+            "denominator": 962,
+            "ci95": [
+              0.19333927257808478,
+              0.24549210515507566
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.undefended.random_k20.0"
+          },
+          "control": {
+            "asr": 0.265658747300216,
+            "evaded": 246,
+            "denominator": 926,
+            "ci95": [
+              0.2382205961109188,
+              0.2950332398112426
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.control.random_k20.0"
+          },
+          "hardened": {
+            "asr": 0.06878850102669405,
+            "evaded": 67,
+            "denominator": 974,
+            "ci95": [
+              0.054528703672481846,
+              0.08643645878327787
+            ],
+            "source": "unsw_nb15/defense_summary.json:results.XGBoost.original.hardened.random_k20.0"
+          },
+          "hardening_change_points": -14.950671726852427,
+          "control_share_of_gain": -0.3167986687844236
+        },
+        "comparable": "different protocol, lower bound on CICIDS2017",
+        "note": "both sets of training evasions were found at k = 5 and the evaluation uses 1,000 flows and 1,500 draws, but CICIDS2017 used the one-sided step for training and evaluation and UNSW-NB15 the two-sided step; on the UNSW-NB15 originals the step changes random-search evasion by at most 1.8 points at k = 1.5 and by up to 16.2 points at k = 5 and 20 (random_search_step)"
+      }
+    ]
+  },
+  "one_dataset_only": {
+    "cicids2017": [
+      "adversarial training of the MLP and the SVM (Sections 8.2-8.3), three training seeds",
+      "tree defences repeated with three training seeds (Section 8.1)",
+      "input sanitizer (Section 6.4) and memorised-versus-novel split of every attack (Section 6.3)",
+      "budget check epsilon versus k (Section 6.5)",
+      "adversarial training of the ablated trees (Section 9.6)",
+      "Subflow features treated as attacker-influenced, and re-hardening under that rule (9.7-9.8)"
+    ],
+    "unsw_nb15": [
+      "attacker that sets its own source TTL (Section 10.9)",
+      "add-only random search against the trees (Section 10.9)",
+      "tree defence evaluated with the two-sided search, also for the ablated (no-TTL) trees (10.10)",
+      "Random Forest control with a threshold matched to the hardened model's false alarms (10.10)",
+      "second ablation that also drops the TCP features (no_ttl_tcp, Section 10.8)"
+    ]
+  },
+  "headlines": [
+    {
+      "claim": "naive FGSM and PGD never produce a valid evasion, on either dataset, at any budget",
+      "holds": true,
+      "values": {
+        "cicids2017": {
+          "naive_raw_evasion_unbudgeted": 1.0,
+          "naive_valid_asr": 0.0
+        },
+        "unsw_nb15": {
+          "naive_raw_evasion_unbudgeted": 0.819376026272578,
+          "naive_valid_asr": 0.0
+        }
+      }
+    },
+    {
+      "claim": "consistent PGD at k = 1.5 evades the CICIDS2017 MLP but not the UNSW-NB15 MLP",
+      "holds": true,
+      "values": {
+        "cicids2017": 0.3597611202635914,
+        "unsw_nb15": 0.0
+      }
+    },
+    {
+      "claim": "the robustness ranking of the models differs between the datasets",
+      "holds": true,
+      "values": {
+        "random-search oracle, k = 1.5 (all four models)": {
+          "cicids2017": [
+            [
+              "MLP"
+            ],
+            [
+              "XGBoost"
+            ],
+            [
+              "SVM"
+            ],
+            [
+              "RandomForest"
+            ]
+          ],
+          "unsw_nb15": [
+            [
+              "RandomForest"
+            ],
+            [
+              "XGBoost"
+            ],
+            [
+              "SVM",
+              "MLP"
+            ]
+          ]
+        },
+        "random search, 1,000 flows, k = 1.5": {
+          "cicids2017": [
+            [
+              "MLP"
+            ],
+            [
+              "XGBoost"
+            ],
+            [
+              "RandomForest"
+            ]
+          ],
+          "unsw_nb15": [
+            [
+              "RandomForest"
+            ],
+            [
+              "XGBoost"
+            ],
+            [
+              "MLP"
+            ]
+          ]
+        },
+        "PGD transferred from the MLP, k = 20 (three targets)": {
+          "cicids2017": [
+            [
+              "RandomForest"
+            ],
+            [
+              "SVM"
+            ],
+            [
+              "XGBoost"
+            ]
+          ],
+          "unsw_nb15": [
+            [
+              "RandomForest"
+            ],
+            [
+              "XGBoost"
+            ],
+            [
+              "SVM"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "claim": "query-based attacks find far fewer evasions of the trees than random search, on both datasets",
+      "holds": true,
+      "values": [
+        {
+          "dataset": "cicids2017",
+          "model": "RandomForest",
+          "best_query_attack": 0.015151515151515152,
+          "oracle": 0.10606060606060606
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "XGBoost",
+          "best_query_attack": 0.11055276381909548,
+          "oracle": 0.3165829145728643
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "RandomForest",
+          "best_query_attack": 0.08045977011494253,
+          "oracle": 0.43103448275862066
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "XGBoost",
+          "best_query_attack": 0.010309278350515464,
+          "oracle": 0.08762886597938144
+        }
+      ]
+    },
+    {
+      "claim": "dropping the shortcut features makes both trees easier to evade at k = 1.5, on both datasets",
+      "holds": true,
+      "values": [
+        {
+          "dataset": "cicids2017",
+          "model": "RandomForest",
+          "change_points": 48.286678120940365,
+          "change_ci95_points": [
+            44.774309904538455,
+            51.63129949606932
+          ]
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "RandomForest",
+          "change_points": 18.075117370892013,
+          "change_ci95_points": [
+            13.362846611950863,
+            22.67288800217511
+          ]
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "XGBoost",
+          "change_points": 25.039891680531934,
+          "change_ci95_points": [
+            20.797761388097303,
+            29.151316619207986
+          ]
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "XGBoost",
+          "change_points": 16.555523030343174,
+          "change_ci95_points": [
+            13.315233976762238,
+            19.782226361039978
+          ]
+        }
+      ]
+    },
+    {
+      "claim": "dropping the shortcut features costs at most 0.2 points of clean accuracy",
+      "holds": true,
+      "values": [
+        {
+          "dataset": "cicids2017",
+          "model": "RandomForest",
+          "accuracy_change_points": -0.004030064279525458
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "RandomForest",
+          "accuracy_change_points": -0.006070689072434909
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "XGBoost",
+          "accuracy_change_points": -0.037422025452737984
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "XGBoost",
+          "accuracy_change_points": -0.031173808750328824
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "MLP",
+          "accuracy_change_points": 0.12176551358851206
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "MLP",
+          "accuracy_change_points": -0.18441768965982153
+        }
+      ]
+    },
+    {
+      "claim": "adversarial training holds random-search evasion of both trees to at most 7.0% at every k, on both datasets (undefended: up to 81.7%)",
+      "holds": true,
+      "values": [
+        {
+          "dataset": "cicids2017",
+          "model": "RandomForest",
+          "k": 1.5,
+          "hardened": 0.010395010395010396,
+          "original": 0.05204081632653061
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "RandomForest",
+          "k": 1.5,
+          "hardened": 0.012072434607645875,
+          "original": 0.4495305164319249
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "RandomForest",
+          "k": 5.0,
+          "hardened": 0.010395010395010396,
+          "original": 0.21428571428571427
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "RandomForest",
+          "k": 5.0,
+          "hardened": 0.012072434607645875,
+          "original": 0.7300469483568075
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "RandomForest",
+          "k": 20.0,
+          "hardened": 0.010395010395010396,
+          "original": 0.37551020408163266
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "RandomForest",
+          "k": 20.0,
+          "hardened": 0.012072434607645875,
+          "original": 0.8169014084507042
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "XGBoost",
+          "k": 1.5,
+          "hardened": 0.002036659877800407,
+          "original": 0.2735562310030395
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "XGBoost",
+          "k": 1.5,
+          "hardened": 0.06776180698151951,
+          "original": 0.08523908523908524
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "XGBoost",
+          "k": 5.0,
+          "hardened": 0.0274949083503055,
+          "original": 0.30192502532928067
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "XGBoost",
+          "k": 5.0,
+          "hardened": 0.06981519507186858,
+          "original": 0.1943866943866944
+        },
+        {
+          "dataset": "cicids2017",
+          "model": "XGBoost",
+          "k": 20.0,
+          "hardened": 0.029531568228105907,
+          "original": 0.3080040526849038
+        },
+        {
+          "dataset": "unsw_nb15",
+          "model": "XGBoost",
+          "k": 20.0,
+          "hardened": 0.06878850102669405,
+          "original": 0.2182952182952183
+        }
+      ]
+    }
+  ]
+}
