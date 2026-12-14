@@ -230,12 +230,17 @@ def build_clean_per_family(ctx, args):
     y, x = ctx["y_test"], ctx["x_test"]
     mdir = os.path.join(results_dir(ctx["cfg"], ctx["dataset"]), "models")
     out = {}
-    for name in ("RandomForest", "XGBoost", "SVM"):
-        mp = os.path.join(mdir, f"{name}.joblib")
+    for name in ("RandomForest", "XGBoost", "SVM", "MLP"):
+        mp = os.path.join(mdir, "MLP.pt" if name == "MLP" else f"{name}.joblib")
         if not os.path.exists(mp):
             continue
         t0 = time.time()
-        pred = joblib.load(mp).predict(x)
+        if name == "MLP":   # the CICIDS2017 file predates this and has no MLP entry
+            from src.models_neural import mlp_predict
+            from src.pipeline import load_mlp
+            pred = mlp_predict(load_mlp(ctx["cfg"], ctx["dataset"]), x)
+        else:
+            pred = joblib.load(mp).predict(x)
         out[name] = {}
         for f in pd.unique(fam[y == 1]):
             m = (fam == f) & (y == 1)

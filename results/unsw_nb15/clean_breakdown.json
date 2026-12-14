@@ -1,0 +1,452 @@
+{
+  "dataset": "unsw_nb15",
+  "mixed_ttl_rule": "sttl values whose rarer class is >= 1% of their training rows",
+  "mixed_sttl_values": [
+    62,
+    254,
+    255
+  ],
+  "train_rows_by_sttl": {
+    "254": {
+      "benign": 22566,
+      "attack": 44967
+    },
+    "62": {
+      "benign": 4876,
+      "attack": 15030
+    },
+    "255": {
+      "benign": 27,
+      "attack": 23
+    },
+    "0": {
+      "benign": 3181,
+      "attack": 15
+    },
+    "63": {
+      "benign": 237,
+      "attack": 1
+    },
+    "1": {
+      "benign": 1791,
+      "attack": 0
+    },
+    "29": {
+      "benign": 1989,
+      "attack": 0
+    },
+    "30": {
+      "benign": 181,
+      "attack": 0
+    },
+    "31": {
+      "benign": 1302311,
+      "attack": 0
+    },
+    "32": {
+      "benign": 1232,
+      "attack": 0
+    },
+    "60": {
+      "benign": 8036,
+      "attack": 0
+    },
+    "64": {
+      "benign": 157,
+      "attack": 0
+    }
+  },
+  "test_rows_in_mixed_slice": {
+    "n": 26785,
+    "attacks": 18002,
+    "attack_share_of_all_test_attacks": 0.9998333796167731
+  },
+  "models": {
+    "RandomForest": {
+      "all": {
+        "n": 609486,
+        "attacks": 18005,
+        "benign": 591481,
+        "accuracy": 0.9939818141844111,
+        "recall": 0.8809219661205221,
+        "precision": 0.9123382226056945,
+        "false_alarm_rate": 0.0025765831869493695,
+        "balanced_accuracy": 0.9391726914667864,
+        "false_alarms": 1524,
+        "missed": 2144
+      },
+      "mixed_ttl_slice": {
+        "n": 26785,
+        "attacks": 18002,
+        "benign": 8783,
+        "accuracy": 0.8630576815381743,
+        "recall": 0.8809021219864459,
+        "precision": 0.9123230928546773,
+        "false_alarm_rate": 0.1735170215188432,
+        "balanced_accuracy": 0.8536925502338013,
+        "false_alarms": 1524,
+        "missed": 2144,
+        "roc_auc": 0.9401358942963097
+      },
+      "rest": {
+        "n": 582701,
+        "attacks": 3,
+        "benign": 582698,
+        "accuracy": 1.0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_alarm_rate": 0.0,
+        "balanced_accuracy": 1.0,
+        "false_alarms": 0,
+        "missed": 0
+      },
+      "false_alarms_in_mixed_slice": 1.0,
+      "by_sttl": {
+        "31": {
+          "benign": 577394,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "254": {
+          "benign": 6838,
+          "attacks": 13198,
+          "false_alarms": 1448,
+          "missed": 1948
+        },
+        "62": {
+          "benign": 1937,
+          "attacks": 4801,
+          "false_alarms": 74,
+          "missed": 195
+        },
+        "60": {
+          "benign": 2420,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "0": {
+          "benign": 1246,
+          "attacks": 3,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "1": {
+          "benign": 694,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "29": {
+          "benign": 505,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "32": {
+          "benign": 283,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        }
+      },
+      "importance_top10": {
+        "sttl": 0.20201282737861115,
+        "ct_state_ttl": 0.17221632585004853,
+        "Dload": 0.12163970992720935,
+        "dttl": 0.10916277765296316,
+        "dmeansz": 0.06585086281789689,
+        "tcprtt": 0.056662165557567395,
+        "ackdat": 0.04805729805573244,
+        "synack": 0.04470443264525017,
+        "dbytes": 0.034045199864260314,
+        "Dintpkt": 0.025437479703408927
+      },
+      "importance_ttl_share": 0.48339193088162286
+    },
+    "XGBoost": {
+      "all": {
+        "n": 609486,
+        "attacks": 18005,
+        "benign": 591481,
+        "accuracy": 0.9902967418447676,
+        "recall": 0.9876145515134684,
+        "precision": 0.7575512290716994,
+        "false_alarm_rate": 0.00962161083787983,
+        "balanced_accuracy": 0.9889964703377943,
+        "false_alarms": 5691,
+        "missed": 223
+      },
+      "mixed_ttl_slice": {
+        "n": 26785,
+        "attacks": 18002,
+        "benign": 8783,
+        "accuracy": 0.7792047787941012,
+        "recall": 0.9876124875013887,
+        "precision": 0.7575202386024712,
+        "false_alarm_rate": 0.6479562791756803,
+        "balanced_accuracy": 0.6698281041628542,
+        "false_alarms": 5691,
+        "missed": 223,
+        "roc_auc": 0.940618961423733
+      },
+      "rest": {
+        "n": 582701,
+        "attacks": 3,
+        "benign": 582698,
+        "accuracy": 1.0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_alarm_rate": 0.0,
+        "balanced_accuracy": 1.0,
+        "false_alarms": 0,
+        "missed": 0
+      },
+      "false_alarms_in_mixed_slice": 1.0,
+      "by_sttl": {
+        "31": {
+          "benign": 577394,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "254": {
+          "benign": 6838,
+          "attacks": 13198,
+          "false_alarms": 5160,
+          "missed": 158
+        },
+        "62": {
+          "benign": 1937,
+          "attacks": 4801,
+          "false_alarms": 529,
+          "missed": 65
+        },
+        "60": {
+          "benign": 2420,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "0": {
+          "benign": 1246,
+          "attacks": 3,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "1": {
+          "benign": 694,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "29": {
+          "benign": 505,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "32": {
+          "benign": 283,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        }
+      },
+      "importance_top10": {
+        "sttl": 0.7816460132598877,
+        "ct_state_ttl": 0.18297640979290009,
+        "is_sm_ips_ports": 0.008606567047536373,
+        "dttl": 0.00458601675927639,
+        "swin": 0.00407826155424118,
+        "service": 0.0028576923068612814,
+        "state": 0.0015136345755308867,
+        "dbytes": 0.0013174167834222317,
+        "Dload": 0.001198278390802443,
+        "dloss": 0.0011186389019712806
+      },
+      "importance_ttl_share": 0.9692084398120642
+    },
+    "SVM": {
+      "all": {
+        "n": 609486,
+        "attacks": 18005,
+        "benign": 591481,
+        "accuracy": 0.9890235378663332,
+        "recall": 0.9995556789780616,
+        "precision": 0.7292434863649256,
+        "false_alarm_rate": 0.011297066177949925,
+        "balanced_accuracy": 0.9941293064000558,
+        "false_alarms": 6682,
+        "missed": 8
+      },
+      "mixed_ttl_slice": {
+        "n": 26785,
+        "attacks": 18002,
+        "benign": 8783,
+        "accuracy": 0.7509800261340303,
+        "recall": 0.9995556049327853,
+        "precision": 0.7298020765736535,
+        "false_alarm_rate": 0.75851075942161,
+        "balanced_accuracy": 0.6205224227555877,
+        "false_alarms": 6662,
+        "missed": 8,
+        "roc_auc": 0.8090232121285803
+      },
+      "rest": {
+        "n": 582701,
+        "attacks": 3,
+        "benign": 582698,
+        "accuracy": 0.9999656770796687,
+        "recall": 1.0,
+        "precision": 0.13043478260869565,
+        "false_alarm_rate": 3.4323097041692265e-05,
+        "balanced_accuracy": 0.9999828384514792,
+        "false_alarms": 20,
+        "missed": 0
+      },
+      "false_alarms_in_mixed_slice": 0.9970068841664173,
+      "by_sttl": {
+        "31": {
+          "benign": 577394,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "254": {
+          "benign": 6838,
+          "attacks": 13198,
+          "false_alarms": 5681,
+          "missed": 4
+        },
+        "62": {
+          "benign": 1937,
+          "attacks": 4801,
+          "false_alarms": 976,
+          "missed": 4
+        },
+        "60": {
+          "benign": 2420,
+          "attacks": 0,
+          "false_alarms": 2,
+          "missed": 0
+        },
+        "0": {
+          "benign": 1246,
+          "attacks": 3,
+          "false_alarms": 3,
+          "missed": 0
+        },
+        "1": {
+          "benign": 694,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "29": {
+          "benign": 505,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "32": {
+          "benign": 283,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        }
+      }
+    },
+    "MLP": {
+      "all": {
+        "n": 609486,
+        "attacks": 18005,
+        "benign": 591481,
+        "accuracy": 0.9890399451340967,
+        "recall": 0.999611219105804,
+        "precision": 0.7295204896437112,
+        "false_alarm_rate": 0.011281850135507311,
+        "balanced_accuracy": 0.9941646844851484,
+        "false_alarms": 6673,
+        "missed": 7
+      },
+      "mixed_ttl_slice": {
+        "n": 26785,
+        "attacks": 18002,
+        "benign": 8783,
+        "accuracy": 0.7513533694231846,
+        "recall": 0.9996111543161871,
+        "precision": 0.7300795196364817,
+        "false_alarm_rate": 0.7574860526016167,
+        "balanced_accuracy": 0.6210625508572851,
+        "false_alarms": 6653,
+        "missed": 7,
+        "roc_auc": 0.9028931159912741
+      },
+      "rest": {
+        "n": 582701,
+        "attacks": 3,
+        "benign": 582698,
+        "accuracy": 0.9999656770796687,
+        "recall": 1.0,
+        "precision": 0.13043478260869565,
+        "false_alarm_rate": 3.4323097041692265e-05,
+        "balanced_accuracy": 0.9999828384514792,
+        "false_alarms": 20,
+        "missed": 0
+      },
+      "false_alarms_in_mixed_slice": 0.9970028472950697,
+      "by_sttl": {
+        "31": {
+          "benign": 577394,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "254": {
+          "benign": 6838,
+          "attacks": 13198,
+          "false_alarms": 5670,
+          "missed": 4
+        },
+        "62": {
+          "benign": 1937,
+          "attacks": 4801,
+          "false_alarms": 979,
+          "missed": 3
+        },
+        "60": {
+          "benign": 2420,
+          "attacks": 0,
+          "false_alarms": 2,
+          "missed": 0
+        },
+        "0": {
+          "benign": 1246,
+          "attacks": 3,
+          "false_alarms": 3,
+          "missed": 0
+        },
+        "1": {
+          "benign": 694,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "29": {
+          "benign": 505,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        },
+        "32": {
+          "benign": 283,
+          "attacks": 0,
+          "false_alarms": 0,
+          "missed": 0
+        }
+      }
+    }
+  }
+}

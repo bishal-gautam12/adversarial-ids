@@ -114,13 +114,110 @@ def load_cicids2017(path: str, attempted: str = "drop") -> pd.DataFrame:
     return df
 
 
-def load_unsw_nb15(path: str) -> pd.DataFrame:
-    """Load UNSW-NB15 from CSV(s).
+# --------------------------------------------------------------------------- #
+# UNSW-NB15                                                                    #
+# --------------------------------------------------------------------------- #
+# The four original files UNSW-NB15_1.csv ... UNSW-NB15_4.csv (2,540,047 rows as read)
+# have NO header row. Their 49 columns, in order, are those of the dataset's
+# feature list (NUSW-NB15_features.csv); the names keep its spelling.
+UNSW_COLUMNS = [
+    "srcip", "sport", "dstip", "dsport", "proto", "state", "dur", "sbytes", "dbytes",
+    "sttl", "dttl", "sloss", "dloss", "service", "Sload", "Dload", "Spkts", "Dpkts",
+    "swin", "dwin", "stcpb", "dtcpb", "smeansz", "dmeansz", "trans_depth", "res_bdy_len",
+    "Sjit", "Djit", "Stime", "Ltime", "Sintpkt", "Dintpkt", "tcprtt", "synack", "ackdat",
+    "is_sm_ips_ports", "ct_state_ttl", "ct_flw_http_mthd", "is_ftp_login", "ct_ftp_cmd",
+    "ct_srv_src", "ct_srv_dst", "ct_dst_ltm", "ct_src_ltm", "ct_src_dport_ltm",
+    "ct_dst_sport_ltm", "ct_dst_src_ltm", "attack_cat", "Label",
+]
+# Hosts, ports and timestamps identify the testbed, not the behaviour: never features.
+UNSW_ID_COLUMNS = ["srcip", "sport", "dstip", "dsport", "Stime", "Ltime"]
+UNSW_CATEGORICAL = ["proto", "state", "service"]
+# Blank in UNSW-NB15_2..4 for most flows (present in _1); see blank_policy.
+UNSW_BLANKABLE = ["ct_flw_http_mthd", "is_ftp_login", "ct_ftp_cmd"]
+UNSW_BLANK_POLICIES = ("zero", "nan")
+_UNSW_STR = ["srcip", "sport", "dstip", "dsport", "proto", "state", "service", "attack_cat"] + UNSW_BLANKABLE
+_UNSW_CAT_FIX = {"Backdoors": "Backdoor", "": "Normal"}
 
-    Expects the standard training/testing CSVs that already carry named
-    columns including 'label' (binary) and 'attack_cat'. Categorical columns
-    (proto, service, state) are returned as-is; preprocessing encodes them.
+
+def unsw_raw_files(path: str):
+    """The original headerless files in `path`, in numeric order (others ignored)."""
+    files = glob.glob(os.path.join(path, "UNSW-NB15_[0-9].csv"))
+    return sorted(files, key=lambda f: int(os.path.basename(f).split("_")[1].split(".")[0]))
+
+
+def _port(s: pd.Series) -> pd.Series:
+    """Ports are decimal, hex ('0x000b') or '-': parse to float, '-' and junk -> NaN."""
+    def one(v):
+        try:
+            return float(int(v, 0)) if v.lower().startswith("0x") else float(v)
+        except (ValueError, AttributeError):
+            return np.nan
+    out = pd.to_numeric(s, errors="coerce")
+    odd = out.isna() & s.notna()
+    if odd.any():
+        out[odd] = s[odd].map(one)
+    return out
+
+
+def read_unsw_raw_file(f: str, blank_policy: str = "zero", float_dtype: str = "float64",
+                       keep_ids: bool = True) -> pd.DataFrame:
+    """Read one original UNSW-NB15 file and fix its known quirks.
+
+    - names from UNSW_COLUMNS; UTF-8 byte-order mark in file 1 removed
+    - attack_cat stripped ('  Fuzzers ' -> 'Fuzzers'), 'Backdoors' -> 'Backdoor',
+      blank -> 'Normal'
+    - UNSW_BLANKABLE: blank cells -> 0 (blank_policy='zero': the flow had no
+      HTTP method / FTP login / FTP command to count) or NaN ('nan', for audits)
+    - ports parsed (hex and '-' handled); Stime/Ltime as int64
     """
+    if blank_policy not in UNSW_BLANK_POLICIES:
+        raise ValueError(f"blank_policy={blank_policy!r}; expected one of {UNSW_BLANK_POLICIES}")
+    dtypes = {c: (str if c in _UNSW_STR else "int64" if c in ("Stime", "Ltime", "Label") else float_dtype)
+              for c in UNSW_COLUMNS}
+    df = pd.read_csv(f, header=None, names=UNSW_COLUMNS, dtype=dtypes, encoding="utf-8-sig",
+                     keep_default_na=False, na_values=[], low_memory=False)
+    cat = df["attack_cat"].str.strip()
+    df["attack_cat"] = cat.replace(_UNSW_CAT_FIX)
+    for c in UNSW_BLANKABLE:
+        v = pd.to_numeric(df[c].str.strip().replace("", np.nan), errors="raise")
+        df[c] = (v.fillna(0) if blank_policy == "zero" else v).astype(float_dtype)
+    for c in ("proto", "state", "service"):
+        df[c] = df[c].str.strip()
+    if keep_ids:
+        df["sport"], df["dsport"] = _port(df["sport"]), _port(df["dsport"])
+    else:
+        df = df.drop(columns=UNSW_ID_COLUMNS)
+    return df
+
+
+def load_unsw_nb15(path: str, blank_policy: str = "zero", float_dtype: str = "float64",
+                   keep_ids: bool = False) -> pd.DataFrame:
+    """Load UNSW-NB15.
+
+    If `path` holds the four original files (UNSW-NB15_1.csv ... _4.csv), they
+    are read with read_unsw_raw_file (any other CSV there, e.g. a derived
+    'cleaned.csv', is ignored) and the identity keys KEY_FILE, KEY_ROW (1-based
+    line in the file) and KEY_GROW (position across the files) are attached.
+    Otherwise the CSVs are read as named-column files (the training/testing
+    set release), as before.
+    """
+    raw = unsw_raw_files(path) if os.path.isdir(path) else []
+    if raw:
+        log.info("UNSW-NB15: reading %d original file(s)", len(raw))
+        frames, offset = [], 0
+        for f in raw:
+            fr = read_unsw_raw_file(f, blank_policy=blank_policy, float_dtype=float_dtype, keep_ids=keep_ids)
+            fr[KEY_FILE] = os.path.basename(f)
+            fr[KEY_ROW] = np.arange(1, len(fr) + 1)
+            fr[KEY_GROW] = np.arange(offset, offset + len(fr))
+            offset += len(fr)
+            frames.append(fr)
+        df = pd.concat(frames, ignore_index=True)
+        bad = (df["Label"] == 1) != (df["attack_cat"] != "Normal")
+        if bad.any():
+            raise ValueError(f"UNSW-NB15: {int(bad.sum())} rows where Label and attack_cat disagree")
+        return df
+
     files = _csv_files(path)
     log.info("UNSW-NB15: reading %d file(s)", len(files))
     frames = [pd.read_csv(f, low_memory=False) for f in files]
@@ -142,7 +239,7 @@ def load_unsw_nb15(path: str) -> pd.DataFrame:
 
 
 def load_dataset(name: str, path: Optional[str], seed: int = 42,
-                 attempted: str = "drop") -> pd.DataFrame:
+                 attempted: str = "drop", float_dtype: str = "float64") -> pd.DataFrame:
     name = name.lower()
     if name == "synthetic":
         return load_synthetic(seed=seed)
@@ -155,7 +252,7 @@ def load_dataset(name: str, path: Optional[str], seed: int = 42,
     if name == "cicids2017":
         return load_cicids2017(path, attempted=attempted)
     if name == "unsw_nb15":
-        return load_unsw_nb15(path)
+        return load_unsw_nb15(path, float_dtype=float_dtype)
     raise ValueError(f"Unknown dataset '{name}'.")
 
 

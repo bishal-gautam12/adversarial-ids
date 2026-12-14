@@ -33,13 +33,13 @@ them:
    ablation shows how much rides on it: without 16 Tier C features
    (destination port, TCP initial windows, flag counts) the trees detect
    attacks as well as before, but random search evades the Random Forest on
-   53.8% instead of 5.3% of flows at k = 1.5 (`shortcut_ablation.json`).
-   Adversarial training brings that back down to 1.0% (`shortcut_defense.json`).
+   53.5% instead of 5.2% of flows at k = 1.5 (`shortcut_ablation.json`).
+   Adversarial training brings that back down to 1.4% (`shortcut_defense.json`).
    Freezing the Subflow features matters too: when the forward Subflow
    features follow the attacker's padding, the hardened XGBoost without the
-   shortcut features is evaded on 17.5-42.9% instead of 3.1-6.9% of flows
+   shortcut features is evaded on 17.9-41.7% instead of 3.4-6.8% of flows
    (`subflow_attacker_check.json`). Re-hardening it with evasions found under
-   the same rule brings that back to 3.8-11.5% (`subflow_defense.json`).
+   the same rule brings that back to 3.7-8.0% (`subflow_defense.json`).
 2. **Numbers in the report must come from real runs on CICIDS2017 / UNSW-NB15**,
    not from the synthetic demo, which only proves the pipeline works.
 3. **Constrained attacks may produce weak adversarial examples.** If the attack
@@ -123,10 +123,10 @@ adversarial-ids/
 ├── src/                     # the library — importable, no side effects on import
 │   ├── config.py            # loads config.yaml; resolves results/<dataset>/... paths
 │   ├── utils.py             # seeding, logging, JSON IO, reserved key-column names
-│   ├── schema.py            # *** three-tier constraint model: Tier A/B/C, formulas, inequalities ***
+│   ├── schema.py            # *** three-tier constraint model: Tier A/B/C, formulas, inequalities (CICIDS2017 + UNSW-NB15) ***
 │   ├── constraints.py       # *** projections (naive / consistent), sanitize, validate, budgets ***
 │   ├── attacks.py           # hand-rolled constrained PGD/FGSM/JSMA, ART black-box wrappers, ASR
-│   ├── data_loaders.py      # CICIDS2017 / synthetic loaders (UNSW-NB15 loader: see Status)
+│   ├── data_loaders.py      # CICIDS2017 / UNSW-NB15 (original files) / synthetic loaders
 │   ├── preprocess.py        # clean, session split, MinMax-scale, families; (optional SMOTE)
 │   ├── models_classical.py  # Random Forest, XGBoost, SVM
 │   ├── models_neural.py     # MLP (white-box target and transfer surrogate)
@@ -135,21 +135,23 @@ adversarial-ids/
 │
 ├── scripts/
 │   ├── 00_make_session_split.py  # an ALTERNATIVE split generator (not the saved split; see below)
+│   ├── 00_make_unsw_split.py     # UNSW-NB15 split: by time within each capture day; test rows seen in train dropped
 │   ├── 01_preprocess.py          # stage 1-2
-│   ├── 02_train_baseline.py      # stage 3-4
-│   ├── 03_evaluate_clean.py      # stage 5
+│   ├── 02_train_baseline.py      # stage 3-4 (--dataset, --only <model>)
+│   ├── 03_evaluate_clean.py      # stage 5 (--dataset) -> summary.json, clean_summary.json
 │   ├── run_all.py                # stages 1-5 in one command
 │   ├── build_eval_artifacts.py   # bounds, novelty, families, clean_per_family (+ checks)
 │   ├── export_dashboard_summary.py  # experiment JSONs -> results/<dataset>/summary.json
 │   ├── verify_results.py         # re-derives every dashboard number; exits non-zero on mismatch
 │   ├── validate_constraints.py   # checks every formula/inequality on raw CSV rows
+│   ├── validate_constraints_unsw.py  # the same for UNSW-NB15, plus a projection self-test
 │   ├── plot_evaluation.py        # confusion / ROC / PR / metric-bar figures
 │   └── infer.py                  # score an external flow CSV (WIP — see Status)
 │
 ├── experiments/             # stages 6-8: every attack/defence number comes from here
-│   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep
-│   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM
-│   ├── run_oracle.py             # feasible-box random-search oracle, all four models
+│   ├── run_attacks.py            # white-box FGSM/PGD/JSMA, naive vs consistent, budget sweep (--dataset)
+│   ├── run_blackbox.py           # transfer, HopSkipJump, ZOO against RF/XGB/SVM (--dataset)
+│   ├── run_oracle.py             # feasible-box random-search oracle, all four models (--dataset)
 │   ├── check_eps_vs_k.py         # oracle validity + is eps or k the binding budget?
 │   ├── run_defense.py            # adversarial training: RandomForest, XGBoost
 │   ├── run_control.py            # control: same data, no adversarial rows (trees)
@@ -163,6 +165,12 @@ adversarial-ids/
 │   ├── check_subflow_attacker.py # re-test the trees with forward Subflow features attacker-influenced
 │   ├── run_subflow_defense.py    # re-harden the ablated XGBoost under the Subflow rule -> subflow_defense.json
 │   ├── check_increase_only.py    # does evasion depend on SHRINKING flows? -> increase_only_check.json
+│   ├── audit_unsw.py             # audit of the original UNSW-NB15 files -> results/unsw_nb15/audit.json
+│   ├── unsw_clean_breakdown.py   # UNSW-NB15 clean errors by source TTL -> clean_breakdown.json
+│   ├── run_ttl_ablation.py       # UNSW-NB15: retrain without the TTL (and TCP header) features -> ttl_ablation.json
+│   ├── check_attacker_models.py  # UNSW-NB15: increase-only attacker; attacker that sets its TTL -> attacker_checks.json
+│   ├── run_unsw_defense.py       # UNSW-NB15: adversarial training of the trees, with control -> defense_summary.json
+│   ├── check_unsw_rf_threshold.py  # UNSW-NB15: control Random Forest at the hardened one's false alarms -> rf_threshold_check.json
 │   └── check_unsw_formulas.py    # derived-feature checks on UNSW-NB15 (exploratory)
 │
 ├── dashboard/app.py         # Streamlit dashboard (reads results/<dataset>/summary.json)
@@ -207,6 +215,34 @@ with a 30 s window, 'Attempted' rows dropped, families under 200 rows grouped as
 python scripts/build_eval_artifacts.py            # compare rebuilt vs saved; writes nothing
 python scripts/build_eval_artifacts.py --write    # write only the ones that are missing
 ```
+
+**UNSW-NB15 (in progress)** — data, split, preprocessing and constraint model:
+
+```bash
+python experiments/audit_unsw.py                    # -> results/unsw_nb15/audit.json (~1 min)
+python scripts/00_make_unsw_split.py                # -> results/unsw_nb15/split_assignment.parquet, split_report.json
+python scripts/01_preprocess.py --dataset unsw_nb15 # -> results/unsw_nb15/processed/ (~1 min)
+python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only bounds --write
+python scripts/validate_constraints_unsw.py         # -> results/unsw_nb15/constraint_validation.json
+python scripts/02_train_baseline.py --dataset unsw_nb15   # -> results/unsw_nb15/models/ (--only SVM etc. trains one model)
+python scripts/03_evaluate_clean.py --dataset unsw_nb15   # -> clean_summary.json, summary.json
+python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only clean_per_family --write
+python experiments/unsw_clean_breakdown.py         # -> results/unsw_nb15/clean_breakdown.json (~6 min)
+python scripts/build_eval_artifacts.py --dataset unsw_nb15 --only novelty --write   # (~1 min)
+python experiments/run_attacks.py  --dataset unsw_nb15   # -> results/unsw_nb15/attack_summary.json
+python experiments/run_oracle.py   --dataset unsw_nb15   # -> feasible_box_oracle.json
+python experiments/run_blackbox.py --dataset unsw_nb15   # -> blackbox_summary.json (~70 min)
+python experiments/run_ttl_ablation.py                   # -> models_ablation/, ttl_ablation.json (~45 min)
+python experiments/check_attacker_models.py              # -> attacker_checks.json (~40 min; needs models_ablation/)
+python experiments/run_unsw_defense.py                   # -> models_adv/, defense_summary.json (~3 h; needs models_ablation/)
+python experiments/check_unsw_rf_threshold.py            # -> rf_threshold_check.json (~20 min; needs models_adv/)
+```
+
+`run_attacks.py`, `run_oracle.py` and `run_blackbox.py` default to CICIDS2017, take `--smoke DIR`
+for a tiny test run, and refuse to overwrite their result file without `--force`.
+`check_attacker_models.py` (UNSW-NB15 only) takes the same two options. `run_unsw_defense.py`
+(UNSW-NB15 only) takes `--smoke DIR` and `--seed`, reuses saved pools and models, and never
+overwrites its summary; `check_unsw_rf_threshold.py` takes `--smoke DIR` and never overwrites either.
 
 **Stages 6-8 — attacks and defences**, in dependency order:
 
@@ -259,8 +295,77 @@ file, not from `config.yaml`.
 - **No producer in the repository** (made by code that was not kept): the
   figures `novelty.png`, `per_family_detection.png`, `split_composition.png`,
   `feature_importance_tiers.png`.
-- Cross-dataset validation (UNSW-NB15) is not supported yet: the raw UNSW CSVs
-  have no header row and `schema.py` is CICIDS2017-specific.
+- UNSW-NB15 is in progress. Done: the loader for the four original files,
+  the audit (`experiments/audit_unsw.py`), the split
+  (`scripts/00_make_unsw_split.py`), preprocessing, the constraint model
+  (the UNSW_NB15 profile in `schema.py`, checked by
+  `scripts/validate_constraints_unsw.py`) and the four baseline models with
+  their clean evaluation (`clean_summary.json`, `clean_per_family.json`,
+  `experiments/unsw_clean_breakdown.py` -> `clean_breakdown.json`). Clean
+  accuracy is 98.9-99.4%, but unlike CICIDS2017 the models raise false
+  alarms (0.26-1.13% of benign flows). All errors but at most 20 per model
+  fall on flows whose source TTL (sttl) is 62, 254 or 255, the slice that
+  holds 99.98% of the test attacks; inside it ROC-AUC is 0.81-0.94 and
+  XGBoost, SVM and MLP flag 65-76% of its benign flows. XGBoost puts 97% of
+  its importance on sttl, dttl and ct_state_ttl. Attacks (`run_attacks.py`,
+  `run_oracle.py`, `run_blackbox.py` with `--dataset unsw_nb15`): naive
+  attacks give no valid flow; consistent white-box attacks evade the MLP on
+  0-0.74% of flows at k = 1.5-20 (40% without a budget); random search at
+  k = 1.5 evades the Random Forest on 43.1% of flows, XGBoost on 8.8% and
+  the MLP and SVM on none; transfer from the MLP evades the Random Forest on
+  8.2% (k = 1.5) and 48.2% (k = 20); HopSkipJump and ZOO evade at most 8.0%.
+  TTL ablation (`experiments/run_ttl_ablation.py` -> `ttl_ablation.json`):
+  retrained without sttl, dttl and ct_state_ttl, the Random Forest, XGBoost
+  and MLP keep almost the same recall and false alarms, but random search at
+  k = 1.5 then evades the Random Forest on 61.3% of flows (43.2% with them),
+  XGBoost on 24.9% (8.3%) and the MLP on 10.1% (0%); also dropping swin,
+  dwin, stcpb and dtcpb changes little. Attacker checks
+  (`experiments/check_attacker_models.py` -> `attacker_checks.json`): an
+  attacker that sets its own TTL evades the saved Random Forest on 98.8% of
+  flows, XGBoost on 100% and the MLP on 30.8% by changing sttl alone (about
+  30% each if it keeps to (state, sttl, dttl) combinations seen in
+  training). An attacker that may not shrink any Tier A feature evades the
+  Random Forest by random search on 21.0% of flows at k = 1.5 (43.2%
+  two-sided) but on 69.0% at k = 20 (65.5%), and PGD on the MLP as often as
+  before (1,497 vs 1,460 flows without a budget). Defences
+  (`experiments/run_unsw_defense.py` -> `defense_summary.json`): adversarial
+  training on random-search evasions found at k = 5 (a search that reaches
+  both ends of the budget), against a control fitted on the same 100,000
+  clean rows. At k = 20 it cuts random-search evasion of XGBoost from 21.8%
+  to 6.9% (no-TTL model: 78.4% to 7.1%) with no rise in false alarms, and of
+  the Random Forest from 81.7% to 1.2% (no-TTL: 99.5% to 4.8%); transfer
+  from the MLP falls to at most 2 flows. The control does not help (XGBoost
+  26.6% at k = 20). The Random Forest's gain is not free: its false alarms
+  rise from 0.26% to 1.03% of benign flows, and in the mixed-TTL slice from
+  17% to 69%, about where XGBoost already was. Flagging that much explains
+  part of the gain (`experiments/check_unsw_rf_threshold.py` ->
+  `rf_threshold_check.json`): the control with its threshold lowered to the
+  same false alarms is evaded on 4.0% of flows at k = 1.5 (hardened 1.2%)
+  but on 24.0% at k = 20 (1.2%), and without the TTL features on 11.3% and
+  68.6% (1.3% and 4.8%). Only the search the models were trained on and MLP
+  transfer are tested; an attacker who adapts to the hardened model is not.
+- **Random search understates evasion at k = 5 and 20.** Its step
+  (x * (1 + n), n ~ N(0, 0.02-0.6)), shared by the experiments/ scripts,
+  reaches x/k but rarely scales a feature up by more than about 3x, so at
+  large budgets it mostly explores decreases. Its ASR there is a lower bound
+  (comparisons within one script use the same search). On UNSW-NB15 the
+  increase-only search of `check_attacker_models.py`, which reaches x*k,
+  evades the no-TTL MLP on 63.4% of flows at k = 20 against 15.1% for the
+  two-sided search. `run_oracle.py` (k = 1.5, with corner and axis draws)
+  is not affected.
+- **All results use the budget-keeping projector.** Before commit
+  f935ee2 the projection's last repair could move a Tier A feature outside
+  the relative budget (on CICIDS2017, adding packets forced Flow Duration
+  up), and `validate()` did not check the budget, so such flows were counted:
+  CICIDS2017 PGD on the MLP at k = 1.5 was 44.6% then and is 36.0% now.
+  `make_projector` now keeps every flow inside the budget and
+  `validate(..., budget=)` checks it. Every CICIDS2017 result is re-run
+  with it, the defences (`run_defense.py` onwards) included. The seed-42
+  defence results moved by at most 11 points, mostly at k = 1.5, and none
+  of their conclusions changed; the seed 7 and 123 results moved more (see
+  the seed bullet below). On UNSW-NB15 the leak
+  was rare: the re-run attack, oracle, TTL-ablation, attacker-check and
+  black-box results differ from the old ones by at most two flows.
 - `scripts/infer.py` does not scale its input and expects a 77-feature layout;
   do not report its predictions yet.
 
@@ -280,10 +385,13 @@ file, not from `config.yaml`.
   tests stricter attacker models on the white-box attacks against the MLP. With
   **add-only** (totals and maxima may only grow; minima may move either way,
   since injected packets or gaps can lower them), PGD ASR changes by at most
-  3 points (44.6% -> 43.7% at k=1.5). With **increase-only** (every Tier A
-  feature may only grow) it falls to 31.7% at k=1.5 and 56.8% at k=20. So
+  3 points (36.0% -> 35.0% at k=1.5). With **increase-only** (every Tier A
+  feature may only grow) it falls to 26.4% at k=1.5 and 55.5% at k=20. So
   evasion does not depend on removing traffic, but part of it relies on
-  lowering per-packet minima.
+  lowering per-packet minima. On UNSW-NB15 all four Tier A features are
+  totals or delays, so add-only is increase-only there;
+  `check_attacker_models.py` finds PGD on the MLP unchanged by it but
+  random-search evasion of the trees 30-60% lower at k = 1.5.
 - **Black-box constraint handling is post-hoc projection + honest
   re-measurement**, not constraint-aware search. Projecting a black-box result
   can destroy its adversarial property — which correctly shows constraints make
@@ -292,31 +400,39 @@ file, not from `config.yaml`.
   with training seeds 7, 42 and 123 (`svm_seed_summary.json`,
   `tree_mlp_seed_summary.json`); the robustness table in `summary.json` is seed
   42 only. The tree results are stable (hardened 0.2-3.0% at every budget). For
-  the MLP, PGD and JSMA stay below 3.2%, but random search after hardening ranges
-  from 12.4% to 35.1% at k = 5, and seed 42 was the most favourable seed. For the
-  SVM, the effect on PGD and JSMA even changes direction between seeds.
+  the MLP, PGD and JSMA stay at or below 1.2%, and random search after hardening
+  ranges from 12.7% to 17.4% at k = 5. For the SVM, hardening lowers
+  random-search evasion in every seed (by 19-40 points on average) and raises
+  JSMA evasion at k = 5 and 20 in every seed (by 16-20 points); its effect on
+  PGD is not consistent (it changes direction at k = 5 and 20). Before the
+  projector fix the seeds disagreed more (hardened-MLP random search 12.4-35.1%
+  at k = 5, hardened-SVM PGD 0.2-29.3% at k = 1.5); do not quote those numbers.
 - **Tree robustness depends on shortcut features.** Retrained without 16 Tier C
   features (destination port, TCP initial window sizes, TCP flag counts), both
   trees detect attacks as well as before (recall 99.2%), but random search at
-  k = 1.5 evades the Random Forest on 53.8% of flows instead of 5.3% and
-  XGBoost on 52.4% instead of 28.9%. The MLP is unaffected. Adversarial
-  training restores the ablated trees (random-search evasion 1.0-2.5% for
-  Random Forest, 3.1-6.9% for XGBoost at k = 1.5-20; `shortcut_defense.json`),
-  but the hardened XGBoost leans on Subflow Fwd Bytes (53.5% of its
+  k = 1.5 evades the Random Forest on 53.5% of flows instead of 5.2% and
+  XGBoost on 52.4% instead of 28.1%. The MLP changes by at most 5.4 points.
+  Adversarial
+  training restores the ablated trees (random-search evasion 1.4-2.3% for
+  Random Forest, 3.4-6.8% for XGBoost at k = 1.5-20; `shortcut_defense.json`),
+  but the hardened XGBoost leans on Subflow Fwd Bytes (53.2% of its
   importance), which the constraint model freezes although padding would
   change it. When the forward Subflow features scale with the attacker's
-  forward totals, random search evades that model on 17.5%, 26.3% and 42.9%
+  forward totals, random search evades that model on 17.9%, 26.2% and 41.7%
   of flows at k = 1.5, 5 and 20 (`subflow_attacker_check.json`); the other
-  hardened trees, including both full-feature ones, stay at or below 4.0%,
+  hardened trees, including both full-feature ones, stay at or below 3.8%,
   and transfer attacks are unchanged. Re-hardened with evasions generated
-  under the same rule, the XGBoost is evaded on 3.8%, 5.5% and 11.5% with the
-  rule and 3.8-6.9% without it (`subflow_defense.json`), so adversarial
+  under the same rule, the XGBoost is evaded on 3.7%, 5.5% and 8.0% with the
+  rule and 3.7-7.4% without it (`subflow_defense.json`), so adversarial
   training recovers when it sees the attacker it is tested against. Without adversarial
   training, the trees' robustness holds only while these features are both
   informative and immutable; report it that way.
 - **The input sanitizer is not an effective defence.** It repairs naive
   samples into valid flows, but 46.9–98.2% of them still evade (PGD on the
-  MLP), about as often as a consistent attack.
+  MLP), more often than a consistent attack at small budgets (36.0% at
+  k=1.5). Its repair moves about a fifth of them outside the attacker's
+  budget; counting only those inside, 31.9% evade at k=1.5
+  (`defended.in_budget` in `attack_summary.json`).
 - **DRR is a secondary measure.** Report ASR before -> after first. DRR also
   counts changes in detection before the attack, so it can exceed 1 or go
   negative. Quote only the one-population DRR in `summary.json`; the `drr`

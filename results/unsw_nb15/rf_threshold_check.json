@@ -1,0 +1,238 @@
+{
+  "config": {
+    "smoke": false,
+    "variants": [
+      "original",
+      "no_ttl"
+    ],
+    "k_eval": [
+      1.5,
+      5.0,
+      20.0
+    ],
+    "n_eval": 1000,
+    "n_draws": 1500,
+    "scales": [
+      0.02,
+      0.05,
+      0.1,
+      0.3,
+      0.6
+    ],
+    "eval_seed": 42,
+    "evaluation_sample": {
+      "Analysis": 120,
+      "Backdoor": 118,
+      "DoS": 120,
+      "Exploits": 120,
+      "Fuzzers": 120,
+      "Generic": 120,
+      "Reconnaissance": 120,
+      "Shellcode": 120,
+      "Worms": 40
+    },
+    "transfer": {
+      "k": 1.5,
+      "eps": 1.0,
+      "steps": 40,
+      "n_flows": 18005
+    },
+    "threshold_rule": "attack when P(attack) > t; t is the benign test score whose count of benign flows above it is closest to the hardened model's false alarms",
+    "models": "results/unsw_nb15/models_adv/RandomForest_<variant>_{control,hardened}.joblib"
+  },
+  "checks": {
+    "evaluation_sample_matches_defence": true,
+    "transfer_set_valid_and_in_budget": true,
+    "original_hardened_false_alarms_match_defence": true,
+    "original_threshold_0.5_is_predict": true,
+    "original_control_false_alarms_match_defence": true,
+    "no_ttl_hardened_false_alarms_match_defence": true,
+    "no_ttl_threshold_0.5_is_predict": true,
+    "no_ttl_control_false_alarms_match_defence": true
+  },
+  "results": {
+    "original": {
+      "threshold": 0.17,
+      "target_false_alarms": 6075,
+      "clean": {
+        "n": 609486,
+        "accuracy": 0.9897618649156831,
+        "recall": 0.9917800610941405,
+        "false_alarm_rate": 0.010299570062267427,
+        "false_alarms": 6092,
+        "missed": 148,
+        "mixed_ttl_slice": {
+          "n": 26785,
+          "accuracy": 0.7677431398170618,
+          "recall": 0.9917786912565271,
+          "false_alarm_rate": 0.6914493908687237,
+          "false_alarms": 6073,
+          "missed": 148
+        }
+      },
+      "random_k1.5": {
+        "asr": 0.039755351681957186,
+        "evaded": 39,
+        "denominator": 981,
+        "ci95": [
+          0.029216426423823036,
+          0.0538848560565271
+        ],
+        "found_valid_and_in_budget": 1.0
+      },
+      "random_k5.0": {
+        "asr": 0.15494393476044852,
+        "evaded": 152,
+        "denominator": 981,
+        "ci95": [
+          0.133650146080346,
+          0.17892966370835503
+        ],
+        "found_valid_and_in_budget": 1.0
+      },
+      "random_k20.0": {
+        "asr": 0.23955147808358818,
+        "evaded": 235,
+        "denominator": 981,
+        "ci95": [
+          0.21389131341906584,
+          0.2672435208527602
+        ],
+        "found_valid_and_in_budget": 1.0
+      },
+      "transfer_k1.5": {
+        "asr": 0.00403203225625805,
+        "evaded": 72,
+        "denominator": 17857,
+        "ci95": [
+          0.003203232924414252,
+          0.00507418217790657
+        ]
+      },
+      "recorded": {
+        "undefended": {
+          "recall": 0.8809219661205221,
+          "false_alarm_rate": 0.0025765831869493695,
+          "false_alarms": 1524,
+          "mixed_ttl_slice_false_alarm_rate": 0.1735170215188432,
+          "random_k1.5": 0.4495305164319249,
+          "random_k5.0": 0.7300469483568075,
+          "random_k20.0": 0.8169014084507042,
+          "transfer_k1.5": 0.08637538616732866
+        },
+        "control": {
+          "recall": 0.8876423215773396,
+          "false_alarm_rate": 0.003452350963090953,
+          "false_alarms": 2042,
+          "mixed_ttl_slice_false_alarm_rate": 0.23238073551178412,
+          "random_k1.5": 0.3608847497089639,
+          "random_k5.0": 0.7764842840512224,
+          "random_k20.0": 0.8917345750873108,
+          "transfer_k1.5": 0.1024277311975973
+        },
+        "hardened": {
+          "recall": 0.991113579561233,
+          "false_alarm_rate": 0.010270828648764711,
+          "false_alarms": 6075,
+          "mixed_ttl_slice_false_alarm_rate": 0.6912216782420585,
+          "random_k1.5": 0.012072434607645875,
+          "random_k5.0": 0.012072434607645875,
+          "random_k20.0": 0.012072434607645875,
+          "transfer_k1.5": 0.0
+        }
+      }
+    },
+    "no_ttl": {
+      "threshold": 0.175,
+      "target_false_alarms": 6196,
+      "clean": {
+        "n": 609486,
+        "accuracy": 0.9895321631669964,
+        "recall": 0.9901138572618717,
+        "false_alarm_rate": 0.010485543914343825,
+        "false_alarms": 6202,
+        "missed": 178,
+        "mixed_ttl_slice": {
+          "n": 26785,
+          "accuracy": 0.7681164831062162,
+          "recall": 0.9901122097544717,
+          "false_alarm_rate": 0.6868951383354207,
+          "false_alarms": 6033,
+          "missed": 178
+        }
+      },
+      "random_k1.5": {
+        "asr": 0.11303462321792261,
+        "evaded": 111,
+        "denominator": 982,
+        "ci95": [
+          0.09471943153815218,
+          0.1343656466326209
+        ],
+        "found_valid_and_in_budget": 1.0
+      },
+      "random_k5.0": {
+        "asr": 0.46130346232179226,
+        "evaded": 453,
+        "denominator": 982,
+        "ci95": [
+          0.4303354390185196,
+          0.4925730687985576
+        ],
+        "found_valid_and_in_budget": 1.0
+      },
+      "random_k20.0": {
+        "asr": 0.6863543788187373,
+        "evaded": 674,
+        "denominator": 982,
+        "ci95": [
+          0.6566559110097753,
+          0.7146004855553524
+        ],
+        "found_valid_and_in_budget": 1.0
+      },
+      "transfer_k1.5": {
+        "asr": 0.017669826667414595,
+        "evaded": 315,
+        "denominator": 17827,
+        "ci95": [
+          0.015837137674235325,
+          0.01971034876633739
+        ]
+      },
+      "recorded": {
+        "undefended": {
+          "recall": 0.8799777839489031,
+          "false_alarm_rate": 0.002610396614599624,
+          "false_alarms": 1544,
+          "mixed_ttl_slice_false_alarm_rate": 0.17374473414550837,
+          "random_k1.5": 0.613849765258216,
+          "random_k5.0": 0.9061032863849765,
+          "random_k20.0": 0.9953051643192489,
+          "transfer_k1.5": 0.3520575612219137
+        },
+        "control": {
+          "recall": 0.8783671202443766,
+          "false_alarm_rate": 0.0035318125180690504,
+          "false_alarms": 2089,
+          "mixed_ttl_slice_false_alarm_rate": 0.2307867471251281,
+          "random_k1.5": 0.5957696827262045,
+          "random_k5.0": 0.8989424206815512,
+          "random_k20.0": 0.9976498237367802,
+          "transfer_k1.5": 0.3267151438507746
+        },
+        "hardened": {
+          "recall": 0.9896695362399334,
+          "false_alarm_rate": 0.010475399886048748,
+          "false_alarms": 6196,
+          "mixed_ttl_slice_false_alarm_rate": 0.6848457246954344,
+          "random_k1.5": 0.013091641490433032,
+          "random_k5.0": 0.02416918429003021,
+          "random_k20.0": 0.04833836858006042,
+          "transfer_k1.5": 0.0
+        }
+      }
+    }
+  },
+  "producer": "experiments/check_unsw_rf_threshold.py"
+}

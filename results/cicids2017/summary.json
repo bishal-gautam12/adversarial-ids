@@ -208,13 +208,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.512,
-      "valid_attack_success": 0.4975288303130148,
+      "raw_attack_success": 0.3852,
+      "valid_attack_success": 0.3669686985172982,
       "n_detected": 4856,
-      "n_evaded": 2416,
+      "n_evaded": 1782,
       "asr_ci95": [
-        0.48347323107757234,
-        0.5115883363611688
+        0.35352242477691875,
+        0.3806252890086499
       ],
       "source": "attack_summary.json:results.FGSM_consistent_k1.5"
     },
@@ -244,13 +244,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.4618,
-      "valid_attack_success": 0.4462520593080725,
+      "raw_attack_success": 0.3778,
+      "valid_attack_success": 0.3597611202635914,
       "n_detected": 4856,
-      "n_evaded": 2167,
+      "n_evaded": 1747,
       "asr_ci95": [
-        0.43231821418355226,
-        0.4602708776090691
+        0.3463780661899317,
+        0.37336588595863207
       ],
       "source": "attack_summary.json:results.PGD_consistent_k1.5"
     },
@@ -280,13 +280,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.2616,
-      "valid_attack_success": 0.2397034596375618,
+      "raw_attack_success": 0.2196,
+      "valid_attack_success": 0.19645799011532125,
       "n_detected": 4856,
-      "n_evaded": 1164,
+      "n_evaded": 954,
       "asr_ci95": [
-        0.2279049008077688,
-        0.2519135360729724
+        0.18552455998566358,
+        0.2078713070730488
       ],
       "source": "attack_summary.json:results.JSMA_consistent_k1.5"
     },
@@ -316,13 +316,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.6334,
-      "valid_attack_success": 0.6229406919275123,
+      "raw_attack_success": 0.6042,
+      "valid_attack_success": 0.5928747940691927,
       "n_detected": 4856,
-      "n_evaded": 3025,
+      "n_evaded": 2879,
       "asr_ci95": [
-        0.6092170123985946,
-        0.63647000752403
+        0.5789881042069787,
+        0.6066146528869973
       ],
       "source": "attack_summary.json:results.FGSM_consistent_k2.0"
     },
@@ -352,13 +352,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.5696,
-      "valid_attack_success": 0.5580724876441515,
+      "raw_attack_success": 0.4928,
+      "valid_attack_success": 0.47899505766062606,
       "n_detected": 4856,
-      "n_evaded": 2710,
+      "n_evaded": 2326,
       "asr_ci95": [
-        0.5440639217981713,
-        0.57198924339141
+        0.46496633782863117,
+        0.4930569854006692
       ],
       "source": "attack_summary.json:results.PGD_consistent_k2.0"
     },
@@ -388,13 +388,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.328,
-      "valid_attack_success": 0.30807248764415157,
+      "raw_attack_success": 0.2868,
+      "valid_attack_success": 0.2656507413509061,
       "n_detected": 4856,
-      "n_evaded": 1496,
+      "n_evaded": 1290,
       "asr_ci95": [
-        0.2952425062897717,
-        0.3212058981191292
+        0.25341660185881815,
+        0.2782553769151403
       ],
       "source": "attack_summary.json:results.JSMA_consistent_k2.0"
     },
@@ -460,13 +460,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.7378,
-      "valid_attack_success": 0.7302306425041186,
+      "raw_attack_success": 0.727,
+      "valid_attack_success": 0.7189044481054365,
       "n_detected": 4856,
-      "n_evaded": 3546,
+      "n_evaded": 3491,
       "asr_ci95": [
-        0.717568565483016,
-        0.7425287348075944
+        0.7060913735934017,
+        0.7313714441247724
       ],
       "source": "attack_summary.json:results.PGD_consistent_k5.0"
     },
@@ -496,13 +496,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.3724,
-      "valid_attack_success": 0.35378912685337727,
+      "raw_attack_success": 0.37,
+      "valid_attack_success": 0.3513179571663921,
       "n_detected": 4856,
-      "n_evaded": 1718,
+      "n_evaded": 1706,
       "asr_ci95": [
-        0.3404609531614678,
-        0.3673484536307206
+        0.3380131613100624,
+        0.36485781292086716
       ],
       "source": "attack_summary.json:results.JSMA_consistent_k5.0"
     },
@@ -568,13 +568,13 @@
       "perturbation_budget": null,
       "n_attacked": 5000,
       "n_valid": 5000,
-      "raw_attack_success": 0.8588,
-      "valid_attack_success": 0.8546128500823723,
+      "raw_attack_success": 0.8472,
+      "valid_attack_success": 0.842668863261944,
       "n_detected": 4856,
-      "n_evaded": 4150,
+      "n_evaded": 4092,
       "asr_ci95": [
-        0.844418137363532,
-        0.8642469351771038
+        0.8321572164359127,
+        0.8526387653919726
       ],
       "source": "attack_summary.json:results.PGD_consistent_k20.0"
     },
@@ -677,12 +677,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.004466098254161592,
+      "valid_attack_success": 0.004263093788063338,
       "n_detected": 4926,
-      "n_evaded": 22,
+      "n_evaded": 21,
       "asr_ci95": [
-        0.002951247407075179,
-        0.006753242895412432
+        0.0027900701230704184,
+        0.006508727631405102
       ],
       "source": "blackbox_summary.json:transfer.RandomForest_consistent_k1.5"
     },
@@ -695,12 +695,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.0038383838383838384,
+      "valid_attack_success": 0.0032323232323232323,
       "n_detected": 4950,
-      "n_evaded": 19,
+      "n_evaded": 16,
       "asr_ci95": [
-        0.002458719588554689,
-        0.005987573890025652
+        0.001990626206853449,
+        0.005244486034119295
       ],
       "source": "blackbox_summary.json:transfer.XGBoost_consistent_k1.5"
     },
@@ -713,12 +713,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.09314775160599571,
+      "valid_attack_success": 0.09186295503211991,
       "n_detected": 4670,
-      "n_evaded": 435,
+      "n_evaded": 429,
       "asr_ci95": [
-        0.0851429849200688,
-        0.10182133154285969
+        0.08391096492341024,
+        0.10048587043361171
       ],
       "source": "blackbox_summary.json:transfer.SVM_consistent_k1.5"
     },
@@ -785,12 +785,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.3865205034510759,
+      "valid_attack_success": 0.3976857490864799,
       "n_detected": 4926,
-      "n_evaded": 1904,
+      "n_evaded": 1959,
       "asr_ci95": [
-        0.37301531448083286,
-        0.40020255118040865
+        0.384103028475239,
+        0.4114279273266675
       ],
       "source": "blackbox_summary.json:transfer.RandomForest_consistent_k20.0"
     },
@@ -803,12 +803,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.013535353535353536,
+      "valid_attack_success": 0.01292929292929293,
       "n_detected": 4950,
-      "n_evaded": 67,
+      "n_evaded": 64,
       "asr_ci95": [
-        0.010672747540783204,
-        0.0171524457395187
+        0.010138500412033376,
+        0.016475511630660925
       ],
       "source": "blackbox_summary.json:transfer.XGBoost_consistent_k20.0"
     },
@@ -821,12 +821,12 @@
       "n_attacked": 5000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.2462526766595289,
+      "valid_attack_success": 0.2576017130620985,
       "n_detected": 4670,
-      "n_evaded": 1150,
+      "n_evaded": 1203,
       "asr_ci95": [
-        0.23410790197654677,
-        0.25881457960691134
+        0.2452618376455802,
+        0.27034006037338565
       ],
       "source": "blackbox_summary.json:transfer.SVM_consistent_k20.0"
     },
@@ -839,12 +839,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.020202020202020204,
+      "valid_attack_success": 0.015151515151515152,
       "n_detected": 198,
-      "n_evaded": 4,
+      "n_evaded": 3,
       "asr_ci95": [
-        0.007883407186424475,
-        0.05078437983072165
+        0.0051659353880439615,
+        0.04359309149244053
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_unseeded"
     },
@@ -857,12 +857,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.020202020202020204,
+      "valid_attack_success": 0.015151515151515152,
       "n_detected": 198,
-      "n_evaded": 4,
+      "n_evaded": 3,
       "asr_ci95": [
-        0.007883407186424475,
-        0.05078437983072165
+        0.0051659353880439615,
+        0.04359309149244053
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_RandomForest_seeded"
     },
@@ -875,12 +875,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.10050251256281408,
+      "valid_attack_success": 0.09547738693467336,
       "n_detected": 199,
-      "n_evaded": 20,
+      "n_evaded": 19,
       "asr_ci95": [
-        0.06600484373320106,
-        0.15013228001261839
+        0.06197689352509503,
+        0.14430031982759
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_unseeded"
     },
@@ -893,12 +893,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.11557788944723618,
+      "valid_attack_success": 0.11055276381909548,
       "n_detected": 199,
-      "n_evaded": 23,
+      "n_evaded": 22,
       "asr_ci95": [
-        0.07826094530558433,
-        0.1674559096196381
+        0.07414855933400147,
+        0.16170838519808664
       ],
       "source": "blackbox_summary.json:query_based.HopSkipJump_XGBoost_seeded"
     },
@@ -947,12 +947,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.0,
+      "valid_attack_success": 0.005050505050505051,
       "n_detected": 198,
-      "n_evaded": 0,
+      "n_evaded": 1,
       "asr_ci95": [
-        0.0,
-        0.01903274647049964
+        0.0008920722330250878,
+        0.02804943437413617
       ],
       "source": "blackbox_summary.json:query_based.ZOO_RandomForest"
     },
@@ -965,12 +965,12 @@
       "n_attacked": 200,
       "n_valid": 200,
       "raw_attack_success": null,
-      "valid_attack_success": 0.005025125628140704,
+      "valid_attack_success": 0.0,
       "n_detected": 199,
-      "n_evaded": 1,
+      "n_evaded": 0,
       "asr_ci95": [
-        0.0008875866694877336,
-        0.02791123960677907
+        0.0,
+        0.018938915883132453
       ],
       "source": "blackbox_summary.json:query_based.ZOO_XGBoost"
     },
@@ -1001,12 +1001,12 @@
       "n_attacked": 1000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.053061224489795916,
+      "valid_attack_success": 0.05204081632653061,
       "n_detected": 980,
-      "n_evaded": 52,
+      "n_evaded": 51,
       "asr_ci95": [
-        0.0406911518369531,
-        0.06892161509626055
+        0.03980110440745452,
+        0.06777881496167971
       ],
       "source": "hardened_budget_sweep.json:results.RandomForest_undefended_k1.5_s42"
     },
@@ -1019,12 +1019,12 @@
       "n_attacked": 1000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.22857142857142856,
+      "valid_attack_success": 0.21428571428571427,
       "n_detected": 980,
-      "n_evaded": 224,
+      "n_evaded": 210,
       "asr_ci95": [
-        0.2033705742901178,
-        0.25589197366475624
+        0.18973682222853427,
+        0.24106585982922785
       ],
       "source": "hardened_budget_sweep.json:results.RandomForest_undefended_k5.0_s42"
     },
@@ -1037,12 +1037,12 @@
       "n_attacked": 1000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.3979591836734694,
+      "valid_attack_success": 0.37551020408163266,
       "n_detected": 980,
-      "n_evaded": 390,
+      "n_evaded": 368,
       "asr_ci95": [
-        0.3677688133536124,
-        0.42894643023844564
+        0.3457325268193552,
+        0.4062600703629555
       ],
       "source": "hardened_budget_sweep.json:results.RandomForest_undefended_k20.0_s42"
     },
@@ -1055,12 +1055,12 @@
       "n_attacked": 1000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.27760891590678827,
+      "valid_attack_success": 0.2735562310030395,
       "n_detected": 987,
-      "n_evaded": 274,
+      "n_evaded": 270,
       "asr_ci95": [
-        0.250573708372606,
-        0.30636859199104455
+        0.24666293032321532,
+        0.3022054256279276
       ],
       "source": "hardened_budget_sweep.json:results.XGBoost_undefended_k1.5_s42"
     },
@@ -1109,12 +1109,12 @@
       "n_attacked": 1000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.5447916666666667,
+      "valid_attack_success": 0.5239583333333333,
       "n_detected": 960,
-      "n_evaded": 523,
+      "n_evaded": 503,
       "asr_ci95": [
-        0.5131732822046977,
-        0.5760529973001505
+        0.4923326883910087,
+        0.5553929959953053
       ],
       "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k1.5"
     },
@@ -1163,12 +1163,12 @@
       "n_attacked": 1000,
       "n_valid": null,
       "raw_attack_success": null,
-      "valid_attack_success": 0.4394829612220917,
+      "valid_attack_success": 0.3325499412455934,
       "n_detected": 851,
-      "n_evaded": 374,
+      "n_evaded": 283,
       "asr_ci95": [
-        0.4064818268204616,
-        0.47302801453494275
+        0.30171065467088237,
+        0.36489424616688676
       ],
       "source": "defense_svm_mlp_summary.json:results.SVM.original.random_k1.5"
     },
@@ -1218,20 +1218,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.98,
-      "undefended_attacked_accuracy": 0.928,
-      "defended_attacked_accuracy": 0.954,
-      "undefended_asr": 0.053061224489795916,
-      "defended_asr": 0.008316008316008316,
+      "undefended_attacked_accuracy": 0.929,
+      "defended_attacked_accuracy": 0.952,
+      "undefended_asr": 0.05204081632653061,
+      "defended_asr": 0.010395010395010396,
       "undefended_asr_ci95": [
-        0.0406911518369531,
-        0.06892161509626055
+        0.03980110440745452,
+        0.06777881496167971
       ],
       "defended_asr_ci95": [
-        0.0042197098484946915,
-        0.016323617338903328
+        0.005655969933241661,
+        0.019028823101144104
       ],
-      "defense_recovery_rate": 0.49999999999999895,
-      "clean_accuracy_cost_of_defense": 0.0005757234685036527,
+      "defense_recovery_rate": 0.45098039215686153,
+      "clean_accuracy_cost_of_defense": 0.000541180060393387,
       "defense": "adversarial training",
       "source": "hardened_budget_sweep.json:results.RandomForest_{undefended,hardened}_k1.5_s42"
     },
@@ -1243,20 +1243,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.98,
-      "undefended_attacked_accuracy": 0.756,
-      "defended_attacked_accuracy": 0.955,
-      "undefended_asr": 0.22857142857142856,
-      "defended_asr": 0.007276507276507277,
+      "undefended_attacked_accuracy": 0.77,
+      "defended_attacked_accuracy": 0.952,
+      "undefended_asr": 0.21428571428571427,
+      "defended_asr": 0.010395010395010396,
       "undefended_asr_ci95": [
-        0.2033705742901178,
-        0.25589197366475624
+        0.18973682222853427,
+        0.24106585982922785
       ],
       "defended_asr_ci95": [
-        0.003529089096455747,
-        0.0149435051674484
+        0.005655969933241661,
+        0.019028823101144104
       ],
-      "defense_recovery_rate": 0.888392857142857,
-      "clean_accuracy_cost_of_defense": 0.0005757234685036527,
+      "defense_recovery_rate": 0.8666666666666665,
+      "clean_accuracy_cost_of_defense": 0.000541180060393387,
       "defense": "adversarial training",
       "source": "hardened_budget_sweep.json:results.RandomForest_{undefended,hardened}_k5.0_s42"
     },
@@ -1268,20 +1268,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.98,
-      "undefended_attacked_accuracy": 0.59,
-      "defended_attacked_accuracy": 0.955,
-      "undefended_asr": 0.3979591836734694,
-      "defended_asr": 0.007276507276507277,
+      "undefended_attacked_accuracy": 0.612,
+      "defended_attacked_accuracy": 0.952,
+      "undefended_asr": 0.37551020408163266,
+      "defended_asr": 0.010395010395010396,
       "undefended_asr_ci95": [
-        0.3677688133536124,
-        0.42894643023844564
+        0.3457325268193552,
+        0.4062600703629555
       ],
       "defended_asr_ci95": [
-        0.003529089096455747,
-        0.0149435051674484
+        0.005655969933241661,
+        0.019028823101144104
       ],
-      "defense_recovery_rate": 0.9358974358974358,
-      "clean_accuracy_cost_of_defense": 0.0005757234685036527,
+      "defense_recovery_rate": 0.9239130434782608,
+      "clean_accuracy_cost_of_defense": 0.000541180060393387,
       "defense": "adversarial training",
       "source": "hardened_budget_sweep.json:results.RandomForest_{undefended,hardened}_k20.0_s42"
     },
@@ -1306,7 +1306,7 @@
         0.013540382082147652
       ],
       "defense_recovery_rate": -0.5,
-      "clean_accuracy_cost_of_defense": 0.0005757234685036527,
+      "clean_accuracy_cost_of_defense": 0.000541180060393387,
       "defense": "adversarial training",
       "source": "defense_summary.json:results.RandomForest.{undefended,defended}.asr_unseen"
     },
@@ -1318,19 +1318,19 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.987,
-      "undefended_attacked_accuracy": 0.713,
+      "undefended_attacked_accuracy": 0.717,
       "defended_attacked_accuracy": 0.98,
-      "undefended_asr": 0.27760891590678827,
+      "undefended_asr": 0.2735562310030395,
       "defended_asr": 0.002036659877800407,
       "undefended_asr_ci95": [
-        0.250573708372606,
-        0.30636859199104455
+        0.24666293032321532,
+        0.3022054256279276
       ],
       "defended_asr_ci95": [
         0.0005586916976709887,
         0.0073955273168238335
       ],
-      "defense_recovery_rate": 0.9744525547445255,
+      "defense_recovery_rate": 0.9740740740740741,
       "clean_accuracy_cost_of_defense": 0.0005037580349406268,
       "defense": "adversarial training",
       "source": "hardened_budget_sweep.json:results.XGBoost_{undefended,hardened}_k1.5_s42"
@@ -1393,19 +1393,19 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.987,
-      "undefended_attacked_accuracy": 0.868,
+      "undefended_attacked_accuracy": 0.874,
       "defended_attacked_accuracy": 0.981,
-      "undefended_asr": 0.12056737588652482,
+      "undefended_asr": 0.11448834853090173,
       "defended_asr": 0.0010183299389002036,
       "undefended_asr_ci95": [
-        0.10170974535389961,
-        0.14236720902508487
+        0.09610091055507389,
+        0.13586512720514934
       ],
       "defended_asr_ci95": [
         0.00017977823729430076,
         0.005745717298702556
       ],
-      "defense_recovery_rate": 0.9495798319327731,
+      "defense_recovery_rate": 0.9469026548672566,
       "clean_accuracy_cost_of_defense": 0.0005037580349406268,
       "defense": "adversarial training",
       "source": "defense_summary.json:results.XGBoost.{undefended,defended}.asr_unseen"
@@ -1418,20 +1418,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
-      "undefended_attacked_accuracy": 0.504,
-      "defended_attacked_accuracy": 0.964,
-      "undefended_asr": 0.475,
-      "defended_asr": 0.004132231404958678,
+      "undefended_attacked_accuracy": 0.574,
+      "defended_attacked_accuracy": 0.966,
+      "undefended_asr": 0.40208333333333335,
+      "defended_asr": 0.004123711340206186,
       "undefended_asr_ci95": [
-        0.4435726997804028,
-        0.5066265860773563
+        0.37151608472953707,
+        0.4334311182133532
       ],
       "defended_asr_ci95": [
-        0.0016080560638924392,
-        0.010576645640582857
+        0.0016047381393115819,
+        0.010554939574189258
       ],
-      "defense_recovery_rate": 1.0087719298245614,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 1.0155440414507773,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.pgd_k1.5"
     },
@@ -1443,20 +1443,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
-      "undefended_attacked_accuracy": 0.208,
-      "defended_attacked_accuracy": 0.966,
-      "undefended_asr": 0.7833333333333333,
-      "defended_asr": 0.002066115702479339,
+      "undefended_attacked_accuracy": 0.217,
+      "defended_attacked_accuracy": 0.97,
+      "undefended_asr": 0.7739583333333333,
+      "defended_asr": 0.0,
       "undefended_asr_ci95": [
-        0.7561706056046108,
-        0.8082374880074515
+        0.7464376240905439,
+        0.799295201718178
       ],
       "defended_asr_ci95": [
-        0.0005667745597778698,
-        0.007502030068466074
+        0.0,
+        0.003944789378477978
       ],
-      "defense_recovery_rate": 1.0079787234042554,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 1.0134589502018843,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.pgd_k5.0"
     },
@@ -1468,20 +1468,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
-      "undefended_attacked_accuracy": 0.098,
-      "defended_attacked_accuracy": 0.965,
-      "undefended_asr": 0.8979166666666667,
-      "defended_asr": 0.0030991735537190084,
+      "undefended_attacked_accuracy": 0.113,
+      "defended_attacked_accuracy": 0.969,
+      "undefended_asr": 0.8822916666666667,
+      "defended_asr": 0.0010309278350515464,
       "undefended_asr_ci95": [
-        0.8771511252600952,
-        0.9155102415039043
+        0.8603657375321871,
+        0.9011701828929117
       ],
       "defended_asr_ci95": [
-        0.0010545272599039339,
-        0.009072225906455685
+        0.00018200258135636855,
+        0.005816508880877326
       ],
-      "defense_recovery_rate": 1.005800464037123,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 1.010625737898465,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.pgd_k20.0"
     },
@@ -1493,20 +1493,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
-      "undefended_attacked_accuracy": 0.748,
-      "defended_attacked_accuracy": 0.965,
-      "undefended_asr": 0.22083333333333333,
-      "defended_asr": 0.0030991735537190084,
+      "undefended_attacked_accuracy": 0.782,
+      "defended_attacked_accuracy": 0.966,
+      "undefended_asr": 0.18541666666666667,
+      "defended_asr": 0.004123711340206186,
       "undefended_asr_ci95": [
-        0.19573448179487601,
-        0.2481575436167684
+        0.16210296367144145,
+        0.21123805003869517
       ],
       "defended_asr_ci95": [
-        0.0010545272599039339,
-        0.009072225906455685
+        0.0016047381393115819,
+        0.010554939574189258
       ],
-      "defense_recovery_rate": 1.0235849056603774,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 1.0337078651685394,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.jsma_k1.5"
     },
@@ -1518,20 +1518,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
-      "undefended_attacked_accuracy": 0.655,
+      "undefended_attacked_accuracy": 0.656,
       "defended_attacked_accuracy": 0.964,
-      "undefended_asr": 0.3177083333333333,
-      "defended_asr": 0.004132231404958678,
+      "undefended_asr": 0.31666666666666665,
+      "defended_asr": 0.006185567010309278,
       "undefended_asr_ci95": [
-        0.2890323318729064,
-        0.3478374608399211
+        0.2880205393954114,
+        0.34677422356148935
       ],
       "defended_asr_ci95": [
-        0.0016080560638924392,
-        0.010576645640582857
+        0.002837854484889651,
+        0.013429267396122619
       ],
-      "defense_recovery_rate": 1.0131147540983607,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 1.013157894736842,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.jsma_k5.0"
     },
@@ -1544,19 +1544,19 @@
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
       "undefended_attacked_accuracy": 0.613,
-      "defended_attacked_accuracy": 0.965,
+      "defended_attacked_accuracy": 0.966,
       "undefended_asr": 0.3614583333333333,
-      "defended_asr": 0.0030991735537190084,
+      "defended_asr": 0.004123711340206186,
       "undefended_asr_ci95": [
         0.3316751760271079,
         0.39234586643464103
       ],
       "defended_asr_ci95": [
-        0.0010545272599039339,
-        0.009072225906455685
+        0.0016047381393115819,
+        0.010554939574189258
       ],
-      "defense_recovery_rate": 1.0144092219020173,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 1.0172910662824208,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.jsma_k20.0"
     },
@@ -1568,20 +1568,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
-      "undefended_attacked_accuracy": 0.437,
-      "defended_attacked_accuracy": 0.937,
-      "undefended_asr": 0.5447916666666667,
-      "defended_asr": 0.03202479338842975,
+      "undefended_attacked_accuracy": 0.457,
+      "defended_attacked_accuracy": 0.95,
+      "undefended_asr": 0.5239583333333333,
+      "defended_asr": 0.020618556701030927,
       "undefended_asr_ci95": [
-        0.5131732822046977,
-        0.5760529973001505
+        0.4923326883910087,
+        0.5553929959953053
       ],
       "defended_asr_ci95": [
-        0.022651510942420336,
-        0.04509780129117821
+        0.013386297114978215,
+        0.03163293393861407
       ],
-      "defense_recovery_rate": 0.9560229445506694,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 0.9801192842942347,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.random_k1.5"
     },
@@ -1594,19 +1594,19 @@
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
       "undefended_attacked_accuracy": 0.115,
-      "defended_attacked_accuracy": 0.848,
+      "defended_attacked_accuracy": 0.82,
       "undefended_asr": 0.8802083333333334,
-      "defended_asr": 0.12396694214876033,
+      "defended_asr": 0.15463917525773196,
       "undefended_asr_ci95": [
         0.8581367408147638,
         0.8992491200984818
       ],
       "defended_asr_ci95": [
-        0.10468098501644585,
-        0.1462257471094479
+        0.1332519968590515,
+        0.17875110508278383
       ],
-      "defense_recovery_rate": 0.8674556213017751,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 0.8343195266272189,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.random_k5.0"
     },
@@ -1619,19 +1619,19 @@
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.96,
       "undefended_attacked_accuracy": 0.1,
-      "defended_attacked_accuracy": 0.836,
+      "defended_attacked_accuracy": 0.811,
       "undefended_asr": 0.8958333333333334,
-      "defended_asr": 0.13636363636363635,
+      "defended_asr": 0.16391752577319588,
       "undefended_asr_ci95": [
         0.8749057144892829,
         0.9136055927628632
       ],
       "defended_asr_ci95": [
-        0.11617712269006988,
-        0.15942499189321194
+        0.14195413068601864,
+        0.1885324700096181
       ],
-      "defense_recovery_rate": 0.8558139534883721,
-      "clean_accuracy_cost_of_defense": -0.0010046374525388702,
+      "defense_recovery_rate": 0.8267441860465117,
+      "clean_accuracy_cost_of_defense": -0.0010075160698813646,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.MLP.{original,hardened}.random_k20.0"
     },
@@ -1643,20 +1643,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
-      "undefended_attacked_accuracy": 0.725,
-      "defended_attacked_accuracy": 0.602,
-      "undefended_asr": 0.14806110458284372,
-      "defended_asr": 0.2934272300469484,
+      "undefended_attacked_accuracy": 0.764,
+      "defended_attacked_accuracy": 0.682,
+      "undefended_asr": 0.10223266745005875,
+      "defended_asr": 0.19953051643192488,
       "undefended_asr_ci95": [
-        0.12578139539253533,
-        0.17350399268403935
+        0.08363262385301494,
+        0.12440778971600182
       ],
       "defended_asr_ci95": [
-        0.26383418663332087,
-        0.32487475203009536
+        0.1740698530809484,
+        0.22768860315674788
       ],
-      "defense_recovery_rate": -0.9761904761904762,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "defense_recovery_rate": -0.9425287356321839,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.pgd_k1.5"
     },
@@ -1668,20 +1668,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
-      "undefended_attacked_accuracy": 0.52,
-      "defended_attacked_accuracy": 0.518,
-      "undefended_asr": 0.3889541715628672,
-      "defended_asr": 0.392018779342723,
+      "undefended_attacked_accuracy": 0.54,
+      "defended_attacked_accuracy": 0.551,
+      "undefended_asr": 0.3654524089306698,
+      "defended_asr": 0.3532863849765258,
       "undefended_asr_ci95": [
-        0.3567680917399859,
-        0.42213831618400843
+        0.33376937017166836,
+        0.3983447431330656
       ],
       "defended_asr_ci95": [
-        0.3597915874838784,
-        0.42521535772654373
+        0.32191392537536717,
+        0.38597594583444544
       ],
-      "defense_recovery_rate": -0.006042296072507559,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "defense_recovery_rate": 0.03536977491961418,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.pgd_k5.0"
     },
@@ -1693,20 +1693,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
-      "undefended_attacked_accuracy": 0.516,
-      "defended_attacked_accuracy": 0.579,
-      "undefended_asr": 0.3936545240893067,
-      "defended_asr": 0.3204225352112676,
+      "undefended_attacked_accuracy": 0.523,
+      "defended_attacked_accuracy": 0.632,
+      "undefended_asr": 0.3854289071680376,
+      "defended_asr": 0.25821596244131456,
       "undefended_asr_ci95": [
-        0.36137746593029557,
-        0.4268874009175508
+        0.35331314698057437,
+        0.418574416750531
       ],
       "defended_asr_ci95": [
-        0.2899545107872899,
-        0.3525026915735208
+        0.2299594409976467,
+        0.28864306675612456
       ],
-      "defense_recovery_rate": 0.18805970149253717,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "defense_recovery_rate": 0.3323170731707317,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.pgd_k20.0"
     },
@@ -1719,19 +1719,19 @@
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
       "undefended_attacked_accuracy": 0.85,
-      "defended_attacked_accuracy": 0.837,
+      "defended_attacked_accuracy": 0.845,
       "undefended_asr": 0.0011750881316098707,
-      "defended_asr": 0.017605633802816902,
+      "defended_asr": 0.008215962441314555,
       "undefended_asr_ci95": [
         0.0002074566976410187,
         0.006626090008555778
       ],
       "defended_asr_ci95": [
-        0.010697726239335117,
-        0.0288441702985289
+        0.0039853555514416045,
+        0.01686149274385042
       ],
       "defense_recovery_rate": null,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.jsma_k1.5"
     },
@@ -1756,7 +1756,7 @@
         0.28500685477104654
       ],
       "defense_recovery_rate": null,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.jsma_k5.0"
     },
@@ -1781,7 +1781,7 @@
         0.28500685477104654
       ],
       "defense_recovery_rate": null,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.jsma_k20.0"
     },
@@ -1793,20 +1793,20 @@
       "perturbation_budget": null,
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
-      "undefended_attacked_accuracy": 0.477,
-      "defended_attacked_accuracy": 0.653,
-      "undefended_asr": 0.4394829612220917,
-      "defended_asr": 0.2335680751173709,
+      "undefended_attacked_accuracy": 0.568,
+      "defended_attacked_accuracy": 0.72,
+      "undefended_asr": 0.3325499412455934,
+      "defended_asr": 0.15492957746478872,
       "undefended_asr_ci95": [
-        0.4064818268204616,
-        0.47302801453494275
+        0.30171065467088237,
+        0.36489424616688676
       ],
       "defended_asr_ci95": [
-        0.2063920603858236,
-        0.2631359457311962
+        0.13218680280152817,
+        0.18077017428395115
       ],
-      "defense_recovery_rate": 0.47058823529411775,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "defense_recovery_rate": 0.5371024734982333,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.random_k1.5"
     },
@@ -1819,19 +1819,19 @@
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
       "undefended_attacked_accuracy": 0.181,
-      "defended_attacked_accuracy": 0.506,
+      "defended_attacked_accuracy": 0.508,
       "undefended_asr": 0.7873090481786134,
-      "defended_asr": 0.4061032863849765,
+      "defended_asr": 0.40375586854460094,
       "undefended_asr_ci95": [
         0.7585553491196687,
         0.8134804526007903
       ],
       "defended_asr_ci95": [
-        0.3736192419806289,
-        0.4394302755936511
+        0.37131268115954774,
+        0.4370630743540894
       ],
-      "defense_recovery_rate": 0.4850746268656717,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "defense_recovery_rate": 0.48805970149253736,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.random_k5.0"
     },
@@ -1844,26 +1844,26 @@
       "n_attacked": 1000,
       "clean_metric_accuracy": 0.851,
       "undefended_attacked_accuracy": 0.167,
-      "defended_attacked_accuracy": 0.451,
+      "defended_attacked_accuracy": 0.449,
       "undefended_asr": 0.8037602820211516,
-      "defended_asr": 0.4706572769953052,
+      "defended_asr": 0.47300469483568075,
       "undefended_asr_ci95": [
         0.775736435434634,
         0.8290539725193075
       ],
       "defended_asr_ci95": [
-        0.43734765215087335,
-        0.5042303220910892
+        0.43967569859867095,
+        0.5065760377039346
       ],
-      "defense_recovery_rate": 0.4152046783625732,
-      "clean_accuracy_cost_of_defense": -2.015032139757178e-05,
+      "defense_recovery_rate": 0.412280701754386,
+      "clean_accuracy_cost_of_defense": -1.4393086712582992e-05,
       "defense": "adversarial training",
       "source": "defense_svm_mlp_summary.json:results.SVM.{original,hardened}.random_k20.0"
     }
   ],
   "provenance": {
     "generated_by": "scripts/export_dashboard_summary.py",
-    "generated_utc": "2026-12-10T08:47:08Z",
+    "generated_utc": "2026-12-13T21:31:31Z",
     "rule": "Every number is copied from the experiment output named in its row's `source`; DRR and the detection-rate accuracies in robustness_table are derived from recorded counts as documented in the exporter's docstring. No value is simulated or estimated.",
     "budget": "k = relative multiplier: each attacker-controlled feature is kept within [x/k, x*k] of its original value.",
     "drr_rule": "defense_recovery_rate is null when the undefended model was evaded on fewer than 10 flows (DRR undefined in practice)."
@@ -1897,14 +1897,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2167,
-        "asr": 0.4462520593080725,
+        "n_evaded": 1747,
+        "asr": 0.3597611202635914,
         "asr_ci95": [
-          0.43231821418355226,
-          0.4602708776090691
+          0.3463780661899317,
+          0.37336588595863207
         ],
-        "asr_memorised": 0.552113855169527,
-        "asr_novel": 0.34373733279286584,
+        "asr_memorised": 0.4252825449979071,
+        "asr_novel": 0.2963113092825294,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -1934,8 +1934,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6666666666666666,
-            "evaded": 366,
+            "asr": 0.5428051001821493,
+            "evaded": 298,
             "detected": 549
           },
           "FTP-Patator": {
@@ -1944,13 +1944,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.5733041575492341,
-            "evaded": 262,
+            "asr": 0.26258205689277897,
+            "evaded": 120,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.4050179211469534,
-            "evaded": 226,
+            "asr": 0.02867383512544803,
+            "evaded": 16,
             "detected": 558
           },
           "SSH-Patator": {
@@ -1973,14 +1973,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2122,
-        "asr": 0.4369851729818781,
+        "n_evaded": 1700,
+        "asr": 0.3500823723228995,
         "asr_ci95": [
-          0.42308926130555463,
-          0.45098070838234633
+          0.3367894130852124,
+          0.36361234486508787
         ],
-        "asr_memorised": 0.5479280033486814,
-        "asr_novel": 0.32955006080259425,
+        "asr_memorised": 0.4202595228128924,
+        "asr_novel": 0.2821240372922578,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2010,8 +2010,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.5774134790528234,
-            "evaded": 317,
+            "asr": 0.453551912568306,
+            "evaded": 249,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2020,13 +2020,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.5886214442013129,
-            "evaded": 269,
+            "asr": 0.2735229759299781,
+            "evaded": 125,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.4050179211469534,
-            "evaded": 226,
+            "asr": 0.02867383512544803,
+            "evaded": 16,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2049,14 +2049,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1541,
-        "asr": 0.31733937397034595,
+        "n_evaded": 1281,
+        "asr": 0.26379736408566723,
         "asr_ci95": [
-          0.30439689119095276,
-          0.33057063532266856
+          0.25159245310127426,
+          0.2763757012517401
         ],
-        "asr_memorised": 0.3830054416073671,
-        "asr_novel": 0.25374949331171465,
+        "asr_memorised": 0.3428212641272499,
+        "asr_novel": 0.18727199027158492,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2086,8 +2086,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.39526411657559196,
-            "evaded": 217,
+            "asr": 0.018214936247723135,
+            "evaded": 10,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2096,13 +2096,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.21444201312910285,
-            "evaded": 98,
+            "asr": 0.12910284463894967,
+            "evaded": 59,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.02867383512544803,
-            "evaded": 16,
+            "asr": 0.0035842293906810036,
+            "evaded": 2,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2125,14 +2125,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2710,
-        "asr": 0.5580724876441515,
+        "n_evaded": 2326,
+        "asr": 0.47899505766062606,
         "asr_ci95": [
-          0.5440639217981713,
-          0.57198924339141
+          0.46496633782863117,
+          0.4930569854006692
         ],
-        "asr_memorised": 0.7057346169945584,
-        "asr_novel": 0.4150790433725172,
+        "asr_memorised": 0.5776475512766848,
+        "asr_novel": 0.38346169436562627,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2162,8 +2162,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.8324225865209471,
-            "evaded": 457,
+            "asr": 0.8123861566484517,
+            "evaded": 446,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2172,13 +2172,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8161925601750547,
-            "evaded": 373,
+            "asr": 0.5601750547045952,
+            "evaded": 256,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7885304659498208,
-            "evaded": 440,
+            "asr": 0.32974910394265233,
+            "evaded": 184,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2201,14 +2201,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2677,
-        "asr": 0.5512767710049423,
+        "n_evaded": 2291,
+        "asr": 0.4717874794069193,
         "asr_ci95": [
-          0.5372525744291902,
-          0.5652199012169296
+          0.4577744351071808,
+          0.48584512648511474
         ],
-        "asr_memorised": 0.6998744244453746,
-        "asr_novel": 0.40737738143494123,
+        "asr_memorised": 0.5709501883633319,
+        "asr_novel": 0.3757600324280503,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2238,8 +2238,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.7959927140255009,
-            "evaded": 437,
+            "asr": 0.7723132969034608,
+            "evaded": 424,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2248,13 +2248,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8293216630196937,
-            "evaded": 379,
+            "asr": 0.5733041575492341,
+            "evaded": 262,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7885304659498208,
-            "evaded": 440,
+            "asr": 0.32974910394265233,
+            "evaded": 184,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2277,14 +2277,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1806,
-        "asr": 0.37191103789126856,
+        "n_evaded": 1548,
+        "asr": 0.3187808896210873,
         "asr_ci95": [
-          0.3584232992799725,
-          0.38560127962811375
+          0.3058214477523387,
+          0.3320268310886835
         ],
-        "asr_memorised": 0.46211804102134785,
-        "asr_novel": 0.28455614106201865,
+        "asr_memorised": 0.37505232314776055,
+        "asr_novel": 0.26428860964734496,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2314,8 +2314,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.5664845173041895,
-            "evaded": 311,
+            "asr": 0.4444444444444444,
+            "evaded": 244,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2324,13 +2324,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.45295404814004375,
-            "evaded": 207,
+            "asr": 0.13566739606126915,
+            "evaded": 62,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.1111111111111111,
-            "evaded": 62,
+            "asr": 0.02867383512544803,
+            "evaded": 16,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2353,14 +2353,14 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3546,
-        "asr": 0.7302306425041186,
+        "n_evaded": 3491,
+        "asr": 0.7189044481054365,
         "asr_ci95": [
-          0.717568565483016,
-          0.7425287348075944
+          0.7060913735934017,
+          0.7313714441247724
         ],
-        "asr_memorised": 0.833821682712432,
-        "asr_novel": 0.6299148763680583,
+        "asr_memorised": 0.8116366680619506,
+        "asr_novel": 0.6291041751114714,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2380,13 +2380,13 @@
             "detected": 563
           },
           "DoS Hulk": {
-            "asr": 0.5380530973451327,
-            "evaded": 304,
+            "asr": 0.536283185840708,
+            "evaded": 303,
             "detected": 565
           },
           "DoS Slowhttptest": {
-            "asr": 0.8923076923076924,
-            "evaded": 290,
+            "asr": 0.8892307692307693,
+            "evaded": 289,
             "detected": 325
           },
           "DoS Slowloris": {
@@ -2400,13 +2400,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8205689277899344,
-            "evaded": 375,
+            "asr": 0.7067833698030634,
+            "evaded": 323,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.8369175627240143,
-            "evaded": 467,
+            "asr": 0.8351254480286738,
+            "evaded": 466,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2429,14 +2429,14 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3420,
-        "asr": 0.7042833607907742,
+        "n_evaded": 3369,
+        "asr": 0.6937808896210873,
         "asr_ci95": [
-          0.6912899781848642,
-          0.7169537802125289
+          0.6806677797756953,
+          0.706587640236348
         ],
-        "asr_memorised": 0.8158225198827962,
-        "asr_novel": 0.5962707742197001,
+        "asr_memorised": 0.7948932607785685,
+        "asr_novel": 0.5958654235914066,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2476,13 +2476,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8336980306345733,
-            "evaded": 381,
+            "asr": 0.7242888402625821,
+            "evaded": 331,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.8369175627240143,
-            "evaded": 467,
+            "asr": 0.8351254480286738,
+            "evaded": 466,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2505,14 +2505,14 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2020,
-        "asr": 0.4159802306425041,
+        "n_evaded": 1938,
+        "asr": 0.39909390444810544,
         "asr_ci95": [
-          0.40218866034335954,
-          0.4299046325738417
+          0.38540496167378485,
+          0.412942375408148
         ],
-        "asr_memorised": 0.4989535370447886,
-        "asr_novel": 0.33563032022699635,
+        "asr_memorised": 0.46630389284219337,
+        "asr_novel": 0.33400891771382246,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2552,13 +2552,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.5667396061269147,
-            "evaded": 259,
+            "asr": 0.40919037199124725,
+            "evaded": 187,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.21505376344086022,
-            "evaded": 120,
+            "asr": 0.1971326164874552,
+            "evaded": 110,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2581,14 +2581,14 @@
         "budget_k": 20.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 4150,
-        "asr": 0.8546128500823723,
+        "n_evaded": 4092,
+        "asr": 0.842668863261944,
         "asr_ci95": [
-          0.844418137363532,
-          0.8642469351771038
+          0.8321572164359127,
+          0.8526387653919726
         ],
-        "asr_memorised": 0.8794474675596484,
-        "asr_novel": 0.8305634373733279,
+        "asr_memorised": 0.8560066973629133,
+        "asr_novel": 0.8297527361167409,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2628,13 +2628,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8205689277899344,
-            "evaded": 375,
+            "asr": 0.6914660831509847,
+            "evaded": 316,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7992831541218638,
-            "evaded": 446,
+            "asr": 0.8010752688172043,
+            "evaded": 447,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2657,14 +2657,14 @@
         "budget_k": 20.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 4017,
-        "asr": 0.8272240527182867,
+        "n_evaded": 3964,
+        "asr": 0.8163097199341022,
         "asr_ci95": [
-          0.816333099723303,
-          0.8375976785967146
+          0.8051696285372523,
+          0.8269497393038725
         ],
-        "asr_memorised": 0.8635412306404353,
-        "asr_novel": 0.792055127685448,
+        "asr_memorised": 0.8417748011720385,
+        "asr_novel": 0.7916497770571544,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2704,13 +2704,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8315098468271335,
-            "evaded": 380,
+            "asr": 0.7133479212253829,
+            "evaded": 326,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.7992831541218638,
-            "evaded": 446,
+            "asr": 0.8010752688172043,
+            "evaded": 447,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2733,14 +2733,14 @@
         "budget_k": 20.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2759,
-        "asr": 0.568163097199341,
+        "n_evaded": 2697,
+        "asr": 0.5553953871499177,
         "asr_ci95": [
-          0.5541826301660351,
-          0.582035801315353
+          0.5413803482994949,
+          0.5693228482820564
         ],
-        "asr_memorised": 0.6052741732942654,
-        "asr_novel": 0.5322253749493312,
+        "asr_memorised": 0.5805776475512767,
+        "asr_novel": 0.5310093230644507,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2780,8 +2780,8 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.6083150984682714,
-            "evaded": 278,
+            "asr": 0.4726477024070022,
+            "evaded": 216,
             "detected": 457
           },
           "Portscan": {
@@ -2809,14 +2809,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2416,
-        "asr": 0.4975288303130148,
+        "n_evaded": 1782,
+        "asr": 0.3669686985172982,
         "asr_ci95": [
-          0.48347323107757234,
-          0.5115883363611688
+          0.35352242477691875,
+          0.3806252890086499
         ],
-        "asr_memorised": 0.6375052323147761,
-        "asr_novel": 0.36197811106607214,
+        "asr_memorised": 0.4277940560904144,
+        "asr_novel": 0.3080664775030401,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2846,8 +2846,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6648451730418944,
-            "evaded": 365,
+            "asr": 0.581056466302368,
+            "evaded": 319,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2856,13 +2856,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.811816192560175,
-            "evaded": 371,
+            "asr": 0.26914660831509846,
+            "evaded": 123,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.6272401433691757,
-            "evaded": 350,
+            "asr": 0.017921146953405017,
+            "evaded": 10,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2885,14 +2885,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 2422,
-        "asr": 0.49876441515650743,
+        "n_evaded": 1788,
+        "asr": 0.36820428336079075,
         "asr_ci95": [
-          0.48470771054966794,
-          0.5128230731697027
+          0.3547475002695575,
+          0.3818694297966405
         ],
-        "asr_memorised": 0.6375052323147761,
-        "asr_novel": 0.36441021483583297,
+        "asr_memorised": 0.4277940560904144,
+        "asr_novel": 0.310498581272801,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2922,8 +2922,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6648451730418944,
-            "evaded": 365,
+            "asr": 0.581056466302368,
+            "evaded": 319,
             "detected": 549
           },
           "FTP-Patator": {
@@ -2932,13 +2932,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.8161925601750547,
-            "evaded": 373,
+            "asr": 0.2735229759299781,
+            "evaded": 125,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.6272401433691757,
-            "evaded": 350,
+            "asr": 0.017921146953405017,
+            "evaded": 10,
             "detected": 558
           },
           "SSH-Patator": {
@@ -2961,14 +2961,14 @@
         "budget_k": 1.5,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1371,
-        "asr": 0.282331136738056,
+        "n_evaded": 1141,
+        "asr": 0.2349670510708402,
         "asr_ci95": [
-          0.26984632142780934,
-          0.2951600771346458
+          0.22325437508262502,
+          0.2470987327223701
         ],
-        "asr_memorised": 0.31854332356634574,
-        "asr_novel": 0.24726388325901905,
+        "asr_memorised": 0.28756802009208876,
+        "asr_novel": 0.18402918524523712,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -2998,8 +2998,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.43169398907103823,
-            "evaded": 237,
+            "asr": 0.056466302367941715,
+            "evaded": 31,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3008,13 +3008,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.17067833698030635,
-            "evaded": 78,
+            "asr": 0.14660831509846828,
+            "evaded": 67,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.023297491039426525,
-            "evaded": 13,
+            "asr": 0.0,
+            "evaded": 0,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3037,14 +3037,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3025,
-        "asr": 0.6229406919275123,
+        "n_evaded": 2879,
+        "asr": 0.5928747940691927,
         "asr_ci95": [
-          0.6092170123985946,
-          0.63647000752403
+          0.5789881042069787,
+          0.6066146528869973
         ],
-        "asr_memorised": 0.806613645876936,
-        "asr_novel": 0.4450749898662343,
+        "asr_memorised": 0.7563834240267895,
+        "asr_novel": 0.43453587353060397,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -3074,8 +3074,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.9234972677595629,
-            "evaded": 507,
+            "asr": 0.9216757741347905,
+            "evaded": 506,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3084,13 +3084,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.962800875273523,
-            "evaded": 440,
+            "asr": 0.7089715536105032,
+            "evaded": 324,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.9874551971326165,
-            "evaded": 551,
+            "asr": 0.9354838709677419,
+            "evaded": 522,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3113,14 +3113,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 3014,
-        "asr": 0.6206754530477759,
+        "n_evaded": 2868,
+        "asr": 0.5906095551894563,
         "asr_ci95": [
-          0.606937579688341,
-          0.6342225437197964
+          0.5767127778680683,
+          0.6043630827114206
         ],
-        "asr_memorised": 0.8057764755127669,
-        "asr_novel": 0.441426834211593,
+        "asr_memorised": 0.7555462536626203,
+        "asr_novel": 0.4308877178759627,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -3150,8 +3150,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.9234972677595629,
-            "evaded": 507,
+            "asr": 0.9216757741347905,
+            "evaded": 506,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3160,13 +3160,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.9649890590809628,
-            "evaded": 441,
+            "asr": 0.7111597374179431,
+            "evaded": 325,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.9874551971326165,
-            "evaded": 551,
+            "asr": 0.9354838709677419,
+            "evaded": 522,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3189,14 +3189,14 @@
         "budget_k": 2.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1674,
-        "asr": 0.3447281713344316,
+        "n_evaded": 1513,
+        "asr": 0.31157331136738053,
         "asr_ci95": [
-          0.331487648771397,
-          0.35821417196284255
+          0.2987001174287442,
+          0.3247443997752733
         ],
-        "asr_memorised": 0.4077019673503558,
-        "asr_novel": 0.2837454398054317,
+        "asr_memorised": 0.35412306404353283,
+        "asr_novel": 0.27036886907174706,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
         "per_family": {
@@ -3226,8 +3226,8 @@
             "detected": 325
           },
           "DoS Slowloris": {
-            "asr": 0.6120218579234973,
-            "evaded": 336,
+            "asr": 0.4918032786885246,
+            "evaded": 270,
             "detected": 549
           },
           "FTP-Patator": {
@@ -3236,13 +3236,13 @@
             "detected": 561
           },
           "Infiltration - Portscan": {
-            "asr": 0.3063457330415755,
-            "evaded": 140,
+            "asr": 0.175054704595186,
+            "evaded": 80,
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.08602150537634409,
-            "evaded": 48,
+            "asr": 0.023297491039426525,
+            "evaded": 13,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3417,13 +3417,13 @@
         "budget_k": 5.0,
         "n_attacked": 5000,
         "n_detected": 4856,
-        "n_evaded": 1951,
-        "asr": 0.40177100494233936,
+        "n_evaded": 1942,
+        "asr": 0.3999176276771005,
         "asr_ci95": [
-          0.3880646634583197,
-          0.41563264223164353
+          0.38622328587323945,
+          0.4137701953957797
         ],
-        "asr_memorised": 0.45207199665131853,
+        "asr_memorised": 0.44830473001255755,
         "asr_novel": 0.3530603972436157,
         "valid_fraction": 1.0,
         "direction_ok_fraction": 1.0,
@@ -3469,8 +3469,8 @@
             "detected": 457
           },
           "Portscan": {
-            "asr": 0.1935483870967742,
-            "evaded": 108,
+            "asr": 0.1774193548387097,
+            "evaded": 99,
             "detected": 558
           },
           "SSH-Patator": {
@@ -3733,12 +3733,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.14806110458284372,
-        "n_evaded": 126,
+        "asr": 0.10223266745005875,
+        "n_evaded": 87,
         "n_detected": 851,
         "asr_ci95": [
-          0.12578139539253533,
-          0.17350399268403935
+          0.08363262385301494,
+          0.12440778971600182
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.pgd_k1.5"
       },
@@ -3748,12 +3748,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.3889541715628672,
-        "n_evaded": 331,
+        "asr": 0.3654524089306698,
+        "n_evaded": 311,
         "n_detected": 851,
         "asr_ci95": [
-          0.3567680917399859,
-          0.42213831618400843
+          0.33376937017166836,
+          0.3983447431330656
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.pgd_k5.0"
       },
@@ -3763,12 +3763,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.3936545240893067,
-        "n_evaded": 335,
+        "asr": 0.3854289071680376,
+        "n_evaded": 328,
         "n_detected": 851,
         "asr_ci95": [
-          0.36137746593029557,
-          0.4268874009175508
+          0.35331314698057437,
+          0.418574416750531
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.pgd_k20.0"
       },
@@ -3823,12 +3823,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.4394829612220917,
-        "n_evaded": 374,
+        "asr": 0.3325499412455934,
+        "n_evaded": 283,
         "n_detected": 851,
         "asr_ci95": [
-          0.4064818268204616,
-          0.47302801453494275
+          0.30171065467088237,
+          0.36489424616688676
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.original.random_k1.5"
       },
@@ -3868,12 +3868,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.4297423887587822,
-        "n_evaded": 367,
+        "asr": 0.2505854800936768,
+        "n_evaded": 214,
         "n_detected": 854,
         "asr_ci95": [
-          0.39692775655027934,
-          0.46318627848835725
+          0.22268134294912725,
+          0.2807234814380324
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.pgd_k1.5"
       },
@@ -3883,12 +3883,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.5515222482435597,
-        "n_evaded": 471,
+        "asr": 0.5152224824355972,
+        "n_evaded": 440,
         "n_detected": 854,
         "asr_ci95": [
-          0.5180090982673602,
-          0.5845739427043062
+          0.48171001674534936,
+          0.5485986089962793
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.pgd_k5.0"
       },
@@ -3898,12 +3898,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.5210772833723654,
-        "n_evaded": 445,
+        "asr": 0.46252927400468385,
+        "n_evaded": 395,
         "n_detected": 854,
         "asr_ci95": [
-          0.4875527667218498,
-          0.5544130227665593
+          0.4293310079054178,
+          0.4960631441151885
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.pgd_k20.0"
       },
@@ -3913,12 +3913,12 @@
         "variant": "control",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.00936768149882904,
-        "n_evaded": 8,
+        "asr": 0.00117096018735363,
+        "n_evaded": 1,
         "n_detected": 854,
         "asr_ci95": [
-          0.0047541838580564995,
-          0.018375494161755084
+          0.0002067278215595928,
+          0.006602920952759583
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.jsma_k1.5"
       },
@@ -3943,12 +3943,12 @@
         "variant": "control",
         "attack": "jsma",
         "budget_k": 20.0,
-        "asr": 0.026932084309133488,
-        "n_evaded": 23,
+        "asr": 0.02459016393442623,
+        "n_evaded": 21,
         "n_detected": 854,
         "asr_ci95": [
-          0.018012128278221576,
-          0.04008904098193089
+          0.016138755603497888,
+          0.03729954815794246
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.jsma_k20.0"
       },
@@ -3958,12 +3958,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.43676814988290397,
-        "n_evaded": 373,
+        "asr": 0.32903981264637,
+        "n_evaded": 281,
         "n_detected": 854,
         "asr_ci95": [
-          0.403859011141268,
-          0.470243620393505
+          0.2983530072004761,
+          0.3612578113935394
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.control.random_k1.5"
       },
@@ -4003,12 +4003,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.0023446658851113715,
-        "n_evaded": 2,
+        "asr": 0.1160609613130129,
+        "n_evaded": 99,
         "n_detected": 853,
         "asr_ci95": [
-          0.000643214150753268,
-          0.008508535717600463
+          0.09626668157810292,
+          0.13929797821432546
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.pgd_k1.5"
       },
@@ -4018,12 +4018,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.10433763188745604,
-        "n_evaded": 89,
+        "asr": 0.4243845252051583,
+        "n_evaded": 362,
         "n_detected": 853,
         "asr_ci95": [
-          0.08556575135427198,
-          0.1266573713325817
+          0.39162761308848504,
+          0.4578194725805582
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.pgd_k5.0"
       },
@@ -4033,12 +4033,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.15123094958968347,
-        "n_evaded": 129,
+        "asr": 0.40211019929660025,
+        "n_evaded": 343,
         "n_detected": 853,
         "asr_ci95": [
-          0.12875424336786462,
-          0.1768350277412879
+          0.36971478599069174,
+          0.4353833791777596
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.pgd_k20.0"
       },
@@ -4048,12 +4048,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.0023446658851113715,
-        "n_evaded": 2,
+        "asr": 0.008206330597889801,
+        "n_evaded": 7,
         "n_detected": 853,
         "asr_ci95": [
-          0.000643214150753268,
-          0.008508535717600463
+          0.003980676904375426,
+          0.01684184151676566
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.jsma_k1.5"
       },
@@ -4063,12 +4063,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.0023446658851113715,
-        "n_evaded": 2,
+        "asr": 0.1324736225087925,
+        "n_evaded": 113,
         "n_detected": 853,
         "asr_ci95": [
-          0.000643214150753268,
-          0.008508535717600463
+          0.11136240870113157,
+          0.1568804030391014
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.jsma_k5.0"
       },
@@ -4078,12 +4078,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 20.0,
-        "asr": 0.0023446658851113715,
-        "n_evaded": 2,
+        "asr": 0.2532239155920281,
+        "n_evaded": 216,
         "n_detected": 853,
         "asr_ci95": [
-          0.000643214150753268,
-          0.008508535717600463
+          0.22519185744228887,
+          0.28346878648536356
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.jsma_k20.0"
       },
@@ -4093,12 +4093,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.1817116060961313,
-        "n_evaded": 155,
+        "asr": 0.12895662368112543,
+        "n_evaded": 110,
         "n_detected": 853,
         "asr_ci95": [
-          0.15727957993179587,
-          0.2089976876518509
+          0.10811732648737526,
+          0.15312302412118528
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.random_k1.5"
       },
@@ -4108,12 +4108,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.37397420867526376,
-        "n_evaded": 319,
+        "asr": 0.365767878077374,
+        "n_evaded": 312,
         "n_detected": 853,
         "asr_ci95": [
-          0.3421359728672816,
-          0.40694250324779035
+          0.3341138640350267,
+          0.3986255361061431
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.random_k5.0"
       },
@@ -4123,12 +4123,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.41617819460726846,
-        "n_evaded": 355,
+        "asr": 0.41031652989449,
+        "n_evaded": 350,
         "n_detected": 853,
         "asr_ci95": [
-          0.3835464185632142,
-          0.4495615911319268
+          0.3777798682945705,
+          0.4436573728477831
         ],
         "source": "defense_svm_mlp_summary_s7.json:results.SVM.hardened.random_k20.0"
       },
@@ -4138,12 +4138,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.14806110458284372,
-        "n_evaded": 126,
+        "asr": 0.10223266745005875,
+        "n_evaded": 87,
         "n_detected": 851,
         "asr_ci95": [
-          0.12578139539253533,
-          0.17350399268403935
+          0.08363262385301494,
+          0.12440778971600182
         ],
         "source": "svm_control_summary.json:results.original.pgd_k1.5"
       },
@@ -4153,12 +4153,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.3889541715628672,
-        "n_evaded": 331,
+        "asr": 0.3654524089306698,
+        "n_evaded": 311,
         "n_detected": 851,
         "asr_ci95": [
-          0.3567680917399859,
-          0.42213831618400843
+          0.33376937017166836,
+          0.3983447431330656
         ],
         "source": "svm_control_summary.json:results.original.pgd_k5.0"
       },
@@ -4168,12 +4168,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.3936545240893067,
-        "n_evaded": 335,
+        "asr": 0.3854289071680376,
+        "n_evaded": 328,
         "n_detected": 851,
         "asr_ci95": [
-          0.36137746593029557,
-          0.4268874009175508
+          0.35331314698057437,
+          0.418574416750531
         ],
         "source": "svm_control_summary.json:results.original.pgd_k20.0"
       },
@@ -4228,12 +4228,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.4394829612220917,
-        "n_evaded": 374,
+        "asr": 0.3325499412455934,
+        "n_evaded": 283,
         "n_detected": 851,
         "asr_ci95": [
-          0.4064818268204616,
-          0.47302801453494275
+          0.30171065467088237,
+          0.36489424616688676
         ],
         "source": "svm_control_summary.json:results.original.random_k1.5"
       },
@@ -4273,12 +4273,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.13380281690140844,
-        "n_evaded": 114,
+        "asr": 0.0880281690140845,
+        "n_evaded": 75,
         "n_detected": 852,
         "asr_ci95": [
-          0.11257871427578361,
-          0.15831440426390872
+          0.07080469316823432,
+          0.10895006518891959
         ],
         "source": "svm_control_summary.json:results.control.pgd_k1.5"
       },
@@ -4288,12 +4288,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.4084507042253521,
-        "n_evaded": 348,
+        "asr": 0.40492957746478875,
+        "n_evaded": 345,
         "n_detected": 852,
         "asr_ci95": [
-          0.3759265783364974,
-          0.4417967012984257
+          0.3724658644954763,
+          0.43824677204848234
         ],
         "source": "svm_control_summary.json:results.control.pgd_k5.0"
       },
@@ -4303,12 +4303,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.42370892018779344,
-        "n_evaded": 361,
+        "asr": 0.4154929577464789,
+        "n_evaded": 354,
         "n_detected": 852,
         "asr_ci95": [
-          0.39094303009906506,
-          0.4571597029300376
+          0.3828532200681458,
+          0.44889134574870626
         ],
         "source": "svm_control_summary.json:results.control.pgd_k20.0"
       },
@@ -4363,12 +4363,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.43779342723004694,
-        "n_evaded": 373,
+        "asr": 0.3368544600938967,
+        "n_evaded": 287,
         "n_detected": 852,
         "asr_ci95": [
-          0.4048329388239967,
-          0.47131236656896386
+          0.3059129035601786,
+          0.3692606332251331
         ],
         "source": "svm_control_summary.json:results.control.random_k1.5"
       },
@@ -4408,12 +4408,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.2934272300469484,
-        "n_evaded": 250,
+        "asr": 0.19953051643192488,
+        "n_evaded": 170,
         "n_detected": 852,
         "asr_ci95": [
-          0.26383418663332087,
-          0.32487475203009536
+          0.1740698530809484,
+          0.22768860315674788
         ],
         "source": "svm_control_summary.json:results.hardened.pgd_k1.5"
       },
@@ -4423,12 +4423,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.392018779342723,
-        "n_evaded": 334,
+        "asr": 0.3532863849765258,
+        "n_evaded": 301,
         "n_detected": 852,
         "asr_ci95": [
-          0.3597915874838784,
-          0.42521535772654373
+          0.32191392537536717,
+          0.38597594583444544
         ],
         "source": "svm_control_summary.json:results.hardened.pgd_k5.0"
       },
@@ -4438,12 +4438,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.3204225352112676,
-        "n_evaded": 273,
+        "asr": 0.25821596244131456,
+        "n_evaded": 220,
         "n_detected": 852,
         "asr_ci95": [
-          0.2899545107872899,
-          0.3525026915735208
+          0.2299594409976467,
+          0.28864306675612456
         ],
         "source": "svm_control_summary.json:results.hardened.pgd_k20.0"
       },
@@ -4453,12 +4453,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.017605633802816902,
-        "n_evaded": 15,
+        "asr": 0.008215962441314555,
+        "n_evaded": 7,
         "n_detected": 852,
         "asr_ci95": [
-          0.010697726239335117,
-          0.0288441702985289
+          0.0039853555514416045,
+          0.01686149274385042
         ],
         "source": "svm_control_summary.json:results.hardened.jsma_k1.5"
       },
@@ -4498,12 +4498,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.2335680751173709,
-        "n_evaded": 199,
+        "asr": 0.15492957746478872,
+        "n_evaded": 132,
         "n_detected": 852,
         "asr_ci95": [
-          0.2063920603858236,
-          0.2631359457311962
+          0.13218680280152817,
+          0.18077017428395115
         ],
         "source": "svm_control_summary.json:results.hardened.random_k1.5"
       },
@@ -4513,12 +4513,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.4061032863849765,
-        "n_evaded": 346,
+        "asr": 0.40375586854460094,
+        "n_evaded": 344,
         "n_detected": 852,
         "asr_ci95": [
-          0.3736192419806289,
-          0.4394302755936511
+          0.37131268115954774,
+          0.4370630743540894
         ],
         "source": "svm_control_summary.json:results.hardened.random_k5.0"
       },
@@ -4528,12 +4528,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.4706572769953052,
-        "n_evaded": 401,
+        "asr": 0.47300469483568075,
+        "n_evaded": 403,
         "n_detected": 852,
         "asr_ci95": [
-          0.43734765215087335,
-          0.5042303220910892
+          0.43967569859867095,
+          0.5065760377039346
         ],
         "source": "svm_control_summary.json:results.hardened.random_k20.0"
       },
@@ -4543,12 +4543,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.14806110458284372,
-        "n_evaded": 126,
+        "asr": 0.10223266745005875,
+        "n_evaded": 87,
         "n_detected": 851,
         "asr_ci95": [
-          0.12578139539253533,
-          0.17350399268403935
+          0.08363262385301494,
+          0.12440778971600182
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.pgd_k1.5"
       },
@@ -4558,12 +4558,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.3889541715628672,
-        "n_evaded": 331,
+        "asr": 0.3654524089306698,
+        "n_evaded": 311,
         "n_detected": 851,
         "asr_ci95": [
-          0.3567680917399859,
-          0.42213831618400843
+          0.33376937017166836,
+          0.3983447431330656
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.pgd_k5.0"
       },
@@ -4573,12 +4573,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.3936545240893067,
-        "n_evaded": 335,
+        "asr": 0.3854289071680376,
+        "n_evaded": 328,
         "n_detected": 851,
         "asr_ci95": [
-          0.36137746593029557,
-          0.4268874009175508
+          0.35331314698057437,
+          0.418574416750531
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.pgd_k20.0"
       },
@@ -4633,12 +4633,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.4394829612220917,
-        "n_evaded": 374,
+        "asr": 0.3325499412455934,
+        "n_evaded": 283,
         "n_detected": 851,
         "asr_ci95": [
-          0.4064818268204616,
-          0.47302801453494275
+          0.30171065467088237,
+          0.36489424616688676
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.original.random_k1.5"
       },
@@ -4678,12 +4678,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.08225616921269095,
-        "n_evaded": 70,
+        "asr": 0.041128084606345476,
+        "n_evaded": 35,
         "n_detected": 851,
         "asr_ci95": [
-          0.06561938858189609,
-          0.1026475745607493
+          0.02971885934976417,
+          0.056661588209175405
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.pgd_k1.5"
       },
@@ -4693,12 +4693,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.40658049353701525,
-        "n_evaded": 346,
+        "asr": 0.3772032902467685,
+        "n_evaded": 321,
         "n_detected": 851,
         "asr_ci95": [
-          0.37406948115004585,
-          0.43993114773839376
+          0.3452586169937216,
+          0.4102516436206425
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.pgd_k5.0"
       },
@@ -4708,12 +4708,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.41480611045828436,
-        "n_evaded": 353,
+        "asr": 0.3889541715628672,
+        "n_evaded": 331,
         "n_detected": 851,
         "asr_ci95": [
-          0.3821584858482813,
-          0.4482194461568995
+          0.3567680917399859,
+          0.42213831618400843
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.pgd_k20.0"
       },
@@ -4768,12 +4768,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.4371327849588719,
-        "n_evaded": 372,
+        "asr": 0.299647473560517,
+        "n_evaded": 255,
         "n_detected": 851,
         "asr_ci95": [
-          0.4041617120925533,
-          0.470668899800925
+          0.2698248539070628,
+          0.3312708344637417
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.control.random_k1.5"
       },
@@ -4813,12 +4813,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.009422850412249705,
-        "n_evaded": 8,
+        "asr": 0.15312131919905772,
+        "n_evaded": 130,
         "n_detected": 849,
         "asr_ci95": [
-          0.00478222660614394,
-          0.018483055012388738
+          0.13046483410690948,
+          0.17890281400031235
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.pgd_k1.5"
       },
@@ -4828,12 +4828,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.08598351001177856,
-        "n_evaded": 73,
+        "asr": 0.36042402826855124,
+        "n_evaded": 306,
         "n_detected": 849,
         "asr_ci95": [
-          0.06894113876891637,
-          0.10675573155260641
+          0.3288229546668466,
+          0.3932825336207793
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.pgd_k5.0"
       },
@@ -4843,12 +4843,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.14016489988221437,
-        "n_evaded": 119,
+        "asr": 0.32273262661955243,
+        "n_evaded": 274,
         "n_detected": 849,
         "asr_ci95": [
-          0.1184298215851243,
-          0.16514171151082227
+          0.29214309852448195,
+          0.35491914609397957
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.pgd_k20.0"
       },
@@ -4858,12 +4858,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.0,
-        "n_evaded": 0,
+        "asr": 0.002355712603062426,
+        "n_evaded": 2,
         "n_detected": 849,
         "asr_ci95": [
-          4.336808689942018e-19,
-          0.004504470701241591
+          0.000646245722468952,
+          0.00854842770809541
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.jsma_k1.5"
       },
@@ -4873,12 +4873,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.0,
-        "n_evaded": 0,
+        "asr": 0.11307420494699646,
+        "n_evaded": 96,
         "n_detected": 849,
         "asr_ci95": [
-          4.336808689942018e-19,
-          0.004504470701241591
+          0.09349143610974024,
+          0.1361427655989944
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.jsma_k5.0"
       },
@@ -4888,12 +4888,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 20.0,
-        "asr": 0.0,
-        "n_evaded": 0,
+        "asr": 0.10011778563015312,
+        "n_evaded": 85,
         "n_detected": 849,
         "asr_ci95": [
-          4.336808689942018e-19,
-          0.004504470701241591
+          0.08169353273653635,
+          0.12214455396092308
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.jsma_k20.0"
       },
@@ -4903,12 +4903,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.20023557126030625,
-        "n_evaded": 170,
+        "asr": 0.13427561837455831,
+        "n_evaded": 114,
         "n_detected": 849,
         "asr_ci95": [
-          0.17469393819725923,
-          0.22847776449641807
+          0.1129809305309141,
+          0.15886509574172555
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.random_k1.5"
       },
@@ -4918,12 +4918,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.4122497055359246,
-        "n_evaded": 350,
+        "asr": 0.38869257950530034,
+        "n_evaded": 330,
         "n_detected": 849,
         "asr_ci95": [
-          0.3796057705759741,
-          0.44568417775675273
+          0.3564745224006635,
+          0.42191339863883554
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.random_k5.0"
       },
@@ -4933,12 +4933,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.4734982332155477,
-        "n_evaded": 402,
+        "asr": 0.46054181389870436,
+        "n_evaded": 391,
         "n_detected": 849,
         "asr_ci95": [
-          0.4401068913669528,
-          0.5071283279281661
+          0.4272660614792823,
+          0.49417304280456137
         ],
         "source": "defense_svm_mlp_summary_s123.json:results.SVM.hardened.random_k20.0"
       }
@@ -4949,11 +4949,11 @@
         "attack": "pgd",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -14.571643869773235,
-          "42": 14.536612546410465,
-          "123": -13.8638254170594
+          "7": 1.3828293862954144,
+          "42": 9.729784898186612,
+          "123": 5.0888651748998965
         },
-        "mean_points": -4.63295224680739,
+        "mean_points": 5.400493153127307,
         "consistent": false
       },
       {
@@ -4961,11 +4961,11 @@
         "attack": "pgd",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -28.461653967541118,
-          "42": 0.3064607779855788,
-          "123": -30.297066155108865
+          "7": 5.893211627448847,
+          "42": -1.2166023954144012,
+          "123": -0.5028380662118581
         },
-        "mean_points": -19.48408644822147,
+        "mean_points": 1.3912570552741956,
         "consistent": false
       },
       {
@@ -4973,23 +4973,23 @@
         "attack": "pgd",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -24.24235744996232,
-          "42": -7.323198887803906,
-          "123": -25.34896242070923
+          "7": 1.668129212856262,
+          "42": -12.721294472672307,
+          "123": -6.2696280548485195
         },
-        "mean_points": -18.971506252825154,
-        "consistent": true
+        "mean_points": -5.774264438221522,
+        "consistent": false
       },
       {
         "comparison": "hardened - original",
         "attack": "jsma",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": 0.11695777535015008,
-          "42": 1.6430545671207033,
-          "123": -0.11750881316098707
+          "7": 0.703124246627993,
+          "42": 0.7040874309704683,
+          "123": 0.11806244714525554
         },
-        "mean_points": 0.5475011764366221,
+        "mean_points": 0.5084247082479056,
         "consistent": false
       },
       {
@@ -4997,35 +4997,35 @@
         "attack": "jsma",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -0.11805985097182409,
+          "7": 12.894835811396288,
           "42": 25.11695712859216,
-          "123": -0.35252643948296125
+          "123": 10.954894055216686
         },
-        "mean_points": 8.21545694604579,
-        "consistent": false
+        "mean_points": 16.32222899840171,
+        "consistent": true
       },
       {
         "comparison": "hardened - original",
         "attack": "jsma",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -0.11805985097182409,
+          "7": 24.96986511971985,
           "42": 25.11695712859216,
-          "123": -0.35252643948296125
+          "123": 9.659252123532351
         },
-        "mean_points": 8.21545694604579,
-        "consistent": false
+        "mean_points": 19.91535812394812,
+        "consistent": true
       },
       {
         "comparison": "hardened - original",
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -25.77713551259604,
-          "42": -20.591488610472076,
-          "123": -23.924738996178544
+          "7": -20.359331756446796,
+          "42": -17.762036378080467,
+          "123": -19.82743228710351
         },
-        "mean_points": -23.431121039748888,
+        "mean_points": -19.31626680721026,
         "consistent": true
       },
       {
@@ -5033,11 +5033,11 @@
         "attack": "random",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -41.33348395033496,
-          "42": -38.12057617936369,
-          "123": -37.50593426426887
+          "7": -42.15411701012394,
+          "42": -38.35531796340124,
+          "123": -39.8616468673313
         },
-        "mean_points": -38.98666479798917,
+        "mean_points": -40.12369394695216,
         "consistent": true
       },
       {
@@ -5045,11 +5045,11 @@
         "attack": "random",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -38.75820874138831,
-          "42": -33.31030050258464,
-          "123": -33.02620488056039
+          "7": -39.34437521266616,
+          "42": -33.075558718547086,
+          "123": -34.32184681224472
         },
-        "mean_points": -35.03157137484445,
+        "mean_points": -35.580593581152655,
         "consistent": true
       },
       {
@@ -5057,11 +5057,11 @@
         "attack": "pgd",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": 28.168128417593845,
-          "42": -1.4258287681435278,
-          "123": -6.580493537015276
+          "7": 14.835281264361805,
+          "42": -1.4204498435974253,
+          "123": -6.110458284371328
         },
-        "mean_points": 6.720602037478347,
+        "mean_points": 2.4347910454643507,
         "consistent": false
       },
       {
@@ -5069,11 +5069,11 @@
         "attack": "pgd",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": 16.256807668069246,
-          "42": 1.9496532662484911,
-          "123": 1.762632197414804
+          "7": 14.977007350492737,
+          "42": 3.947716853411892,
+          "123": 1.1750881316098694
         },
-        "mean_points": 6.656364377244181,
+        "mean_points": 6.6999374451715,
         "consistent": false
       },
       {
@@ -5081,11 +5081,11 @@
         "attack": "pgd",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": 12.742275928305869,
-          "42": 3.0054396098486755,
-          "123": 2.1151586368977684
+          "7": 7.710036683664622,
+          "42": 3.006405057844125,
+          "123": 0.3525264394829586
         },
-        "mean_points": 5.954291391684104,
+        "mean_points": 3.689656060330569,
         "consistent": false
       },
       {
@@ -5093,11 +5093,11 @@
         "attack": "jsma",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": 0.819259336721917,
+          "7": -0.0004127944256240726,
           "42": -0.0001379211422077248,
           "123": -0.11750881316098707
         },
-        "mean_points": 0.2338708674729074,
+        "mean_points": -0.03935317624293962,
         "consistent": false
       },
       {
@@ -5117,11 +5117,11 @@
         "attack": "jsma",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": 2.3406819914303876,
+          "7": 2.1064899539596613,
           "42": 0.11695712859215615,
           "123": 0.11750881316098705
         },
-        "mean_points": 0.8583826443945103,
+        "mean_points": 0.7803186319042682,
         "consistent": false
       },
       {
@@ -5129,11 +5129,11 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -0.2714811339187717,
-          "42": -0.1689533992044745,
-          "123": -0.2350176263219761
+          "7": -0.35101285992233944,
+          "42": 0.4304518848303296,
+          "123": -3.2902467685076378
         },
-        "mean_points": -0.2251507198150741,
+        "mean_points": -1.0702692478665492,
         "consistent": false
       },
       {
@@ -5196,12 +5196,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.053061224489795916,
-        "n_evaded": 52,
+        "asr": 0.05204081632653061,
+        "n_evaded": 51,
         "n_detected": 980,
         "asr_ci95": [
-          0.0406911518369531,
-          0.06892161509626055
+          0.03980110440745452,
+          0.06777881496167971
         ],
         "source": "control_ablation_s7.json:results.RandomForest_original_k1.5"
       },
@@ -5211,12 +5211,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.22857142857142856,
-        "n_evaded": 224,
+        "asr": 0.21428571428571427,
+        "n_evaded": 210,
         "n_detected": 980,
         "asr_ci95": [
-          0.2033705742901178,
-          0.25589197366475624
+          0.18973682222853427,
+          0.24106585982922785
         ],
         "source": "control_ablation_s7.json:results.RandomForest_original_k5.0"
       },
@@ -5226,12 +5226,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.3979591836734694,
-        "n_evaded": 390,
+        "asr": 0.37551020408163266,
+        "n_evaded": 368,
         "n_detected": 980,
         "asr_ci95": [
-          0.3677688133536124,
-          0.42894643023844564
+          0.3457325268193552,
+          0.4062600703629555
         ],
         "source": "control_ablation_s7.json:results.RandomForest_original_k20.0"
       },
@@ -5271,12 +5271,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.17151767151767153,
-        "n_evaded": 165,
+        "asr": 0.1704781704781705,
+        "n_evaded": 164,
         "n_detected": 962,
         "asr_ci95": [
-          0.1490144926822808,
-          0.19663390349365537
+          0.14803609866519238,
+          0.1955415645872499
         ],
         "source": "control_ablation_s7.json:results.RandomForest_control_k5.0"
       },
@@ -5286,12 +5286,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.18814968814968816,
-        "n_evaded": 181,
+        "asr": 0.18607068607068608,
+        "n_evaded": 179,
         "n_detected": 962,
         "asr_ci95": [
-          0.16471023839603713,
-          0.21406988455580103
+          0.1627441463501787,
+          0.2118945107546717
         ],
         "source": "control_ablation_s7.json:results.RandomForest_control_k20.0"
       },
@@ -5301,12 +5301,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.0030959752321981426,
-        "n_evaded": 3,
-        "n_detected": 969,
+        "asr": 0.0041797283176593526,
+        "n_evaded": 4,
+        "n_detected": 957,
         "asr_ci95": [
-          0.0010534384312677943,
-          0.009062905277718332
+          0.0016265527178678024,
+          0.010697643070491071
         ],
         "source": "control_ablation_s7.json:results.RandomForest_hardened_k1.5"
       },
@@ -5316,12 +5316,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.010319917440660475,
-        "n_evaded": 10,
-        "n_detected": 969,
+        "asr": 0.0041797283176593526,
+        "n_evaded": 4,
+        "n_detected": 957,
         "asr_ci95": [
-          0.005615043298009702,
-          0.018892132381977664
+          0.0016265527178678024,
+          0.010697643070491071
         ],
         "source": "control_ablation_s7.json:results.RandomForest_hardened_k5.0"
       },
@@ -5331,12 +5331,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.013415892672858616,
-        "n_evaded": 13,
-        "n_detected": 969,
+        "asr": 0.0041797283176593526,
+        "n_evaded": 4,
+        "n_detected": 957,
         "asr_ci95": [
-          0.007856797177320046,
-          0.02281787791881071
+          0.0016265527178678024,
+          0.010697643070491071
         ],
         "source": "control_ablation_s7.json:results.RandomForest_hardened_k20.0"
       },
@@ -5348,10 +5348,10 @@
         "budget_k": 1.5,
         "asr": 0.0,
         "n_evaded": 0,
-        "n_detected": 969,
+        "n_detected": 957,
         "asr_ci95": [
           0.0,
-          0.00394884429284274
+          0.003998161611653783
         ],
         "source": "defense_summary_s7.json:results.RandomForest.defended.asr_unseen"
       },
@@ -5361,12 +5361,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.053061224489795916,
-        "n_evaded": 52,
+        "asr": 0.05204081632653061,
+        "n_evaded": 51,
         "n_detected": 980,
         "asr_ci95": [
-          0.0406911518369531,
-          0.06892161509626055
+          0.03980110440745452,
+          0.06777881496167971
         ],
         "source": "control_ablation.json:results.RandomForest_original_k1.5"
       },
@@ -5376,12 +5376,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.22857142857142856,
-        "n_evaded": 224,
+        "asr": 0.21428571428571427,
+        "n_evaded": 210,
         "n_detected": 980,
         "asr_ci95": [
-          0.2033705742901178,
-          0.25589197366475624
+          0.18973682222853427,
+          0.24106585982922785
         ],
         "source": "control_ablation.json:results.RandomForest_original_k5.0"
       },
@@ -5391,12 +5391,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.3979591836734694,
-        "n_evaded": 390,
+        "asr": 0.37551020408163266,
+        "n_evaded": 368,
         "n_detected": 980,
         "asr_ci95": [
-          0.3677688133536124,
-          0.42894643023844564
+          0.3457325268193552,
+          0.4062600703629555
         ],
         "source": "control_ablation.json:results.RandomForest_original_k20.0"
       },
@@ -5451,12 +5451,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.21495327102803738,
-        "n_evaded": 207,
+        "asr": 0.205607476635514,
+        "n_evaded": 198,
         "n_detected": 963,
         "asr_ci95": [
-          0.19016716057446123,
-          0.242004562280658
+          0.18127528775650717,
+          0.23227911453648484
         ],
         "source": "control_ablation.json:results.RandomForest_control_k20.0"
       },
@@ -5466,12 +5466,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.008316008316008316,
-        "n_evaded": 8,
+        "asr": 0.010395010395010396,
+        "n_evaded": 10,
         "n_detected": 962,
         "asr_ci95": [
-          0.0042197098484946915,
-          0.016323617338903328
+          0.005655969933241661,
+          0.019028823101144104
         ],
         "source": "control_ablation.json:results.RandomForest_hardened_k1.5"
       },
@@ -5481,12 +5481,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.007276507276507277,
-        "n_evaded": 7,
+        "asr": 0.010395010395010396,
+        "n_evaded": 10,
         "n_detected": 962,
         "asr_ci95": [
-          0.003529089096455747,
-          0.0149435051674484
+          0.005655969933241661,
+          0.019028823101144104
         ],
         "source": "control_ablation.json:results.RandomForest_hardened_k5.0"
       },
@@ -5496,12 +5496,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.007276507276507277,
-        "n_evaded": 7,
+        "asr": 0.010395010395010396,
+        "n_evaded": 10,
         "n_detected": 962,
         "asr_ci95": [
-          0.003529089096455747,
-          0.0149435051674484
+          0.005655969933241661,
+          0.019028823101144104
         ],
         "source": "control_ablation.json:results.RandomForest_hardened_k20.0"
       },
@@ -5526,12 +5526,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.053061224489795916,
-        "n_evaded": 52,
+        "asr": 0.05204081632653061,
+        "n_evaded": 51,
         "n_detected": 980,
         "asr_ci95": [
-          0.0406911518369531,
-          0.06892161509626055
+          0.03980110440745452,
+          0.06777881496167971
         ],
         "source": "control_ablation_s123.json:results.RandomForest_original_k1.5"
       },
@@ -5541,12 +5541,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.22857142857142856,
-        "n_evaded": 224,
+        "asr": 0.21428571428571427,
+        "n_evaded": 210,
         "n_detected": 980,
         "asr_ci95": [
-          0.2033705742901178,
-          0.25589197366475624
+          0.18973682222853427,
+          0.24106585982922785
         ],
         "source": "control_ablation_s123.json:results.RandomForest_original_k5.0"
       },
@@ -5556,12 +5556,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.3979591836734694,
-        "n_evaded": 390,
+        "asr": 0.37551020408163266,
+        "n_evaded": 368,
         "n_detected": 980,
         "asr_ci95": [
-          0.3677688133536124,
-          0.42894643023844564
+          0.3457325268193552,
+          0.4062600703629555
         ],
         "source": "control_ablation_s123.json:results.RandomForest_original_k20.0"
       },
@@ -5586,12 +5586,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.059006211180124224,
-        "n_evaded": 57,
+        "asr": 0.057971014492753624,
+        "n_evaded": 56,
         "n_detected": 966,
         "asr_ci95": [
-          0.04582026227594733,
-          0.07568576510006954
+          0.04491041539648229,
+          0.07453341955553461
         ],
         "source": "control_ablation_s123.json:results.RandomForest_control_k1.5"
       },
@@ -5601,12 +5601,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.15734989648033126,
-        "n_evaded": 152,
+        "asr": 0.15838509316770186,
+        "n_evaded": 153,
         "n_detected": 966,
         "asr_ci95": [
-          0.1357497458987818,
-          0.18166456175723128
+          0.13672005556989217,
+          0.18275644451012088
         ],
         "source": "control_ablation_s123.json:results.RandomForest_control_k5.0"
       },
@@ -5616,12 +5616,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.2774327122153209,
-        "n_evaded": 268,
+        "asr": 0.2722567287784679,
+        "n_evaded": 263,
         "n_detected": 966,
         "asr_ci95": [
-          0.25012165202620545,
-          0.30650697681380307
+          0.24512973515300224,
+          0.30118793156700646
         ],
         "source": "control_ablation_s123.json:results.RandomForest_control_k20.0"
       },
@@ -5631,12 +5631,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.004140786749482402,
-        "n_evaded": 4,
-        "n_detected": 966,
+        "asr": 0.0031023784901758012,
+        "n_evaded": 3,
+        "n_detected": 967,
         "asr_ci95": [
-          0.001611387737057165,
-          0.010598441166961802
+          0.0010556183416851484,
+          0.00908156572624107
         ],
         "source": "control_ablation_s123.json:results.RandomForest_hardened_k1.5"
       },
@@ -5646,12 +5646,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.005175983436853002,
+        "asr": 0.005170630816959669,
         "n_evaded": 5,
-        "n_detected": 966,
+        "n_detected": 967,
         "asr_ci95": [
-          0.002212804023892888,
-          0.012059217304126037
+          0.0022105136704601526,
+          0.012046806988234324
         ],
         "source": "control_ablation_s123.json:results.RandomForest_hardened_k5.0"
       },
@@ -5661,12 +5661,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.007246376811594203,
-        "n_evaded": 7,
-        "n_detected": 966,
+        "asr": 0.005170630816959669,
+        "n_evaded": 5,
+        "n_detected": 967,
         "asr_ci95": [
-          0.0035144579951898,
-          0.014881948180829045
+          0.0022105136704601526,
+          0.012046806988234324
         ],
         "source": "control_ablation_s123.json:results.RandomForest_hardened_k20.0"
       },
@@ -5676,12 +5676,12 @@
         "variant": "hardened",
         "attack": "transfer_pgd",
         "budget_k": 1.5,
-        "asr": 0.002070393374741201,
+        "asr": 0.002068252326783868,
         "n_evaded": 2,
-        "n_detected": 966,
+        "n_detected": 967,
         "asr_ci95": [
-          0.0005679483859340547,
-          0.00751749567008499
+          0.0005673608657174502,
+          0.00750975490682464
         ],
         "source": "defense_summary_s123.json:results.RandomForest.defended.asr_unseen"
       },
@@ -5691,12 +5691,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.27760891590678827,
-        "n_evaded": 274,
+        "asr": 0.2735562310030395,
+        "n_evaded": 270,
         "n_detected": 987,
         "asr_ci95": [
-          0.250573708372606,
-          0.30636859199104455
+          0.24666293032321532,
+          0.3022054256279276
         ],
         "source": "control_ablation_s7.json:results.XGBoost_original_k1.5"
       },
@@ -5736,12 +5736,12 @@
         "variant": "original",
         "attack": "transfer_pgd",
         "budget_k": 1.5,
-        "asr": 0.12056737588652482,
-        "n_evaded": 119,
+        "asr": 0.11448834853090173,
+        "n_evaded": 113,
         "n_detected": 987,
         "asr_ci95": [
-          0.10170974535389961,
-          0.14236720902508487
+          0.09610091055507389,
+          0.13586512720514934
         ],
         "source": "defense_summary_s7.json:results.XGBoost.undefended.asr_unseen"
       },
@@ -5751,12 +5751,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.08273748723186926,
-        "n_evaded": 81,
+        "asr": 0.07048008171603677,
+        "n_evaded": 69,
         "n_detected": 979,
         "asr_ci95": [
-          0.06706824044222437,
-          0.10166861400105523
+          0.05606900963712831,
+          0.08824885399420355
         ],
         "source": "control_ablation_s7.json:results.XGBoost_control_k1.5"
       },
@@ -5796,12 +5796,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.007135575942915392,
-        "n_evaded": 7,
-        "n_detected": 981,
+        "asr": 0.006128702757916241,
+        "n_evaded": 6,
+        "n_detected": 979,
         "asr_ci95": [
-          0.0034606553053480975,
-          0.014655557494761079
+          0.002811738614426384,
+          0.01330642325417991
         ],
         "source": "control_ablation_s7.json:results.XGBoost_hardened_k1.5"
       },
@@ -5811,12 +5811,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.012232415902140673,
-        "n_evaded": 12,
-        "n_detected": 981,
+        "asr": 0.009193054136874362,
+        "n_evaded": 9,
+        "n_detected": 979,
         "asr_ci95": [
-          0.0070110396517587895,
-          0.021259090285888037
+          0.0048438784385532035,
+          0.017379031133040027
         ],
         "source": "control_ablation_s7.json:results.XGBoost_hardened_k5.0"
       },
@@ -5826,12 +5826,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.013251783893985729,
-        "n_evaded": 13,
-        "n_detected": 981,
+        "asr": 0.009193054136874362,
+        "n_evaded": 9,
+        "n_detected": 979,
         "asr_ci95": [
-          0.007760492715727664,
-          0.02254042064942669
+          0.0048438784385532035,
+          0.017379031133040027
         ],
         "source": "control_ablation_s7.json:results.XGBoost_hardened_k20.0"
       },
@@ -5841,12 +5841,12 @@
         "variant": "hardened",
         "attack": "transfer_pgd",
         "budget_k": 1.5,
-        "asr": 0.0020387359836901123,
+        "asr": 0.0020429009193054137,
         "n_evaded": 2,
-        "n_detected": 981,
+        "n_detected": 979,
         "asr_ci95": [
-          0.0005592613916431208,
-          0.007403034270928402
+          0.0005604042721880135,
+          0.007418093992435707
         ],
         "source": "defense_summary_s7.json:results.XGBoost.defended.asr_unseen"
       },
@@ -5856,12 +5856,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.27760891590678827,
-        "n_evaded": 274,
+        "asr": 0.2735562310030395,
+        "n_evaded": 270,
         "n_detected": 987,
         "asr_ci95": [
-          0.250573708372606,
-          0.30636859199104455
+          0.24666293032321532,
+          0.3022054256279276
         ],
         "source": "control_ablation.json:results.XGBoost_original_k1.5"
       },
@@ -5901,12 +5901,12 @@
         "variant": "original",
         "attack": "transfer_pgd",
         "budget_k": 1.5,
-        "asr": 0.12056737588652482,
-        "n_evaded": 119,
+        "asr": 0.11448834853090173,
+        "n_evaded": 113,
         "n_detected": 987,
         "asr_ci95": [
-          0.10170974535389961,
-          0.14236720902508487
+          0.09610091055507389,
+          0.13586512720514934
         ],
         "source": "defense_summary.json:results.XGBoost.undefended.asr_unseen"
       },
@@ -6021,12 +6021,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.27760891590678827,
-        "n_evaded": 274,
+        "asr": 0.2735562310030395,
+        "n_evaded": 270,
         "n_detected": 987,
         "asr_ci95": [
-          0.250573708372606,
-          0.30636859199104455
+          0.24666293032321532,
+          0.3022054256279276
         ],
         "source": "control_ablation_s123.json:results.XGBoost_original_k1.5"
       },
@@ -6066,12 +6066,12 @@
         "variant": "original",
         "attack": "transfer_pgd",
         "budget_k": 1.5,
-        "asr": 0.12056737588652482,
-        "n_evaded": 119,
+        "asr": 0.11448834853090173,
+        "n_evaded": 113,
         "n_detected": 987,
         "asr_ci95": [
-          0.10170974535389961,
-          0.14236720902508487
+          0.09610091055507389,
+          0.13586512720514934
         ],
         "source": "defense_summary_s123.json:results.XGBoost.undefended.asr_unseen"
       },
@@ -6081,12 +6081,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.21699078812691913,
-        "n_evaded": 212,
+        "asr": 0.218014329580348,
+        "n_evaded": 213,
         "n_detected": 977,
         "asr_ci95": [
-          0.19227893315566486,
-          0.24391953150978168
+          0.19325481411732198,
+          0.24498271577537428
         ],
         "source": "control_ablation_s123.json:results.XGBoost_control_k1.5"
       },
@@ -6096,12 +6096,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.23439099283520984,
-        "n_evaded": 229,
+        "asr": 0.2323439099283521,
+        "n_evaded": 227,
         "n_detected": 977,
         "asr_ci95": [
-          0.20889960954810335,
-          0.2619629639805888
+          0.20694092491516947,
+          0.25984351815902323
         ],
         "source": "control_ablation_s123.json:results.XGBoost_control_k5.0"
       },
@@ -6126,12 +6126,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.01120162932790224,
-        "n_evaded": 11,
-        "n_detected": 982,
+        "asr": 0.009174311926605505,
+        "n_evaded": 9,
+        "n_detected": 981,
         "asr_ci95": [
-          0.006266097516758682,
-          0.019946632804217827
+          0.0048339881640023724,
+          0.017343791491121866
         ],
         "source": "control_ablation_s123.json:results.XGBoost_hardened_k1.5"
       },
@@ -6141,12 +6141,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.01120162932790224,
-        "n_evaded": 11,
-        "n_detected": 982,
+        "asr": 0.010193679918450561,
+        "n_evaded": 10,
+        "n_detected": 981,
         "asr_ci95": [
-          0.006266097516758682,
-          0.019946632804217827
+          0.005546244455959332,
+          0.018662318626672433
         ],
         "source": "control_ablation_s123.json:results.XGBoost_hardened_k5.0"
       },
@@ -6156,12 +6156,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.015274949083503055,
-        "n_evaded": 15,
-        "n_detected": 982,
+        "asr": 0.014271151885830785,
+        "n_evaded": 14,
+        "n_detected": 981,
         "asr_ci95": [
-          0.009278281849007005,
-          0.02504934238596137
+          0.008519717140274727,
+          0.023811979652387155
         ],
         "source": "control_ablation_s123.json:results.XGBoost_hardened_k20.0"
       },
@@ -6171,12 +6171,12 @@
         "variant": "hardened",
         "attack": "transfer_pgd",
         "budget_k": 1.5,
-        "asr": 0.003054989816700611,
-        "n_evaded": 3,
-        "n_detected": 982,
+        "asr": 0.0020387359836901123,
+        "n_evaded": 2,
+        "n_detected": 981,
         "asr_ci95": [
-          0.001039485561675258,
-          0.008943456931317529
+          0.0005592613916431208,
+          0.007403034270928402
         ],
         "source": "defense_summary_s123.json:results.XGBoost.defended.asr_unseen"
       },
@@ -6186,12 +6186,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.475,
-        "n_evaded": 456,
+        "asr": 0.40208333333333335,
+        "n_evaded": 386,
         "n_detected": 960,
         "asr_ci95": [
-          0.4435726997804028,
-          0.5066265860773563
+          0.37151608472953707,
+          0.4334311182133532
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.original.pgd_k1.5"
       },
@@ -6201,12 +6201,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.7833333333333333,
-        "n_evaded": 752,
+        "asr": 0.7739583333333333,
+        "n_evaded": 743,
         "n_detected": 960,
         "asr_ci95": [
-          0.7561706056046108,
-          0.8082374880074515
+          0.7464376240905439,
+          0.799295201718178
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.original.pgd_k5.0"
       },
@@ -6216,12 +6216,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.8979166666666667,
-        "n_evaded": 862,
+        "asr": 0.8822916666666667,
+        "n_evaded": 847,
         "n_detected": 960,
         "asr_ci95": [
-          0.8771511252600952,
-          0.9155102415039043
+          0.8603657375321871,
+          0.9011701828929117
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.original.pgd_k20.0"
       },
@@ -6231,12 +6231,12 @@
         "variant": "original",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.22083333333333333,
-        "n_evaded": 212,
+        "asr": 0.18541666666666667,
+        "n_evaded": 178,
         "n_detected": 960,
         "asr_ci95": [
-          0.19573448179487601,
-          0.2481575436167684
+          0.16210296367144145,
+          0.21123805003869517
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.original.jsma_k1.5"
       },
@@ -6246,12 +6246,12 @@
         "variant": "original",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.3177083333333333,
-        "n_evaded": 305,
+        "asr": 0.31666666666666665,
+        "n_evaded": 304,
         "n_detected": 960,
         "asr_ci95": [
-          0.2890323318729064,
-          0.3478374608399211
+          0.2880205393954114,
+          0.34677422356148935
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.original.jsma_k5.0"
       },
@@ -6276,12 +6276,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.5447916666666667,
-        "n_evaded": 523,
+        "asr": 0.5239583333333333,
+        "n_evaded": 503,
         "n_detected": 960,
         "asr_ci95": [
-          0.5131732822046977,
-          0.5760529973001505
+          0.4923326883910087,
+          0.5553929959953053
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.original.random_k1.5"
       },
@@ -6321,12 +6321,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.28482328482328484,
-        "n_evaded": 274,
+        "asr": 0.24116424116424118,
+        "n_evaded": 232,
         "n_detected": 962,
         "asr_ci95": [
-          0.2572021724933318,
-          0.3141561123434365
+          0.21519464225502818,
+          0.26919285979499746
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.control.pgd_k1.5"
       },
@@ -6336,12 +6336,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.6340956340956341,
-        "n_evaded": 610,
+        "asr": 0.6216216216216216,
+        "n_evaded": 598,
         "n_detected": 962,
         "asr_ci95": [
-          0.6031792338094707,
-          0.6639453133212389
+          0.5905475828633713,
+          0.6517281691854118
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.control.pgd_k5.0"
       },
@@ -6351,12 +6351,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.735966735966736,
-        "n_evaded": 708,
+        "asr": 0.7338877338877339,
+        "n_evaded": 706,
         "n_detected": 962,
         "asr_ci95": [
-          0.7072112774832658,
-          0.7628450961498435
+          0.7050710720751366,
+          0.7608438357109849
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.control.pgd_k20.0"
       },
@@ -6366,12 +6366,12 @@
         "variant": "control",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.04573804573804574,
-        "n_evaded": 44,
+        "asr": 0.005197505197505198,
+        "n_evaded": 5,
         "n_detected": 962,
         "asr_ci95": [
-          0.0342457865121614,
-          0.06084392592101606
+          0.0022220130967293217,
+          0.012109115320187078
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.control.jsma_k1.5"
       },
@@ -6411,12 +6411,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.5634095634095634,
-        "n_evaded": 542,
+        "asr": 0.5228690228690228,
+        "n_evaded": 503,
         "n_detected": 962,
         "asr_ci95": [
-          0.5318773752442955,
-          0.5944373330888307
+          0.49127736310044406,
+          0.5542787612164211
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.control.random_k1.5"
       },
@@ -6456,12 +6456,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.005170630816959669,
-        "n_evaded": 5,
-        "n_detected": 967,
+        "asr": 0.003089598352214212,
+        "n_evaded": 3,
+        "n_detected": 971,
         "asr_ci95": [
-          0.0022105136704601526,
-          0.012046806988234324
+          0.0010512675055710363,
+          0.009044321357276015
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.pgd_k1.5"
       },
@@ -6471,12 +6471,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.010341261633919338,
-        "n_evaded": 10,
-        "n_detected": 967,
+        "asr": 0.0010298661174047373,
+        "n_evaded": 1,
+        "n_detected": 971,
         "asr_ci95": [
-          0.0056266760590747795,
-          0.01893098607654034
+          0.00018181511920533147,
+          0.005810543023902226
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.pgd_k5.0"
       },
@@ -6486,12 +6486,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.011375387797311272,
-        "n_evaded": 11,
-        "n_detected": 967,
+        "asr": 0.004119464469618949,
+        "n_evaded": 4,
+        "n_detected": 971,
         "asr_ci95": [
-          0.006363472735217216,
-          0.020254257695782027
+          0.0016030843061728113,
+          0.010544119916543988
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.pgd_k20.0"
       },
@@ -6501,12 +6501,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.004136504653567736,
+        "asr": 0.004119464469618949,
         "n_evaded": 4,
-        "n_detected": 967,
+        "n_detected": 971,
         "asr_ci95": [
-          0.001609720176566365,
-          0.010587532186743982
+          0.0016030843061728113,
+          0.010544119916543988
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.jsma_k1.5"
       },
@@ -6516,12 +6516,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.009307135470527405,
-        "n_evaded": 9,
-        "n_detected": 967,
+        "asr": 0.007209062821833162,
+        "n_evaded": 7,
+        "n_detected": 971,
         "asr_ci95": [
-          0.004904080536899741,
-          0.017593513303331247
+          0.0034963388413106183,
+          0.014805711461015421
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.jsma_k5.0"
       },
@@ -6531,12 +6531,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 20.0,
-        "asr": 0.02171664943123061,
-        "n_evaded": 21,
-        "n_detected": 967,
+        "asr": 0.006179196704428424,
+        "n_evaded": 6,
+        "n_detected": 971,
         "asr_ci95": [
-          0.014247158817873938,
-          0.0329712545669666
+          0.0028349287888058466,
+          0.013415506153650447
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.jsma_k20.0"
       },
@@ -6546,12 +6546,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.125129265770424,
-        "n_evaded": 121,
-        "n_detected": 967,
+        "asr": 0.10813594232749743,
+        "n_evaded": 105,
+        "n_detected": 971,
         "asr_ci95": [
-          0.10574689591791972,
-          0.1474783470053336
+          0.09012410490027144,
+          0.12923625066928984
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.random_k1.5"
       },
@@ -6561,12 +6561,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.250258531540848,
-        "n_evaded": 242,
-        "n_detected": 967,
+        "asr": 0.17404737384140062,
+        "n_evaded": 169,
+        "n_detected": 971,
         "asr_ci95": [
-          0.2239809979535854,
-          0.2785125087111475
+          0.15149595194517454,
+          0.19916778665605053
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.random_k5.0"
       },
@@ -6576,12 +6576,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.2647362978283351,
-        "n_evaded": 256,
-        "n_detected": 967,
+        "asr": 0.18022657054582905,
+        "n_evaded": 175,
+        "n_detected": 971,
         "asr_ci95": [
-          0.2378986060433763,
-          0.29343585675673445
+          0.1573244964111292,
+          0.2056489343493144
         ],
         "source": "defense_mlp_summary_s7.json:results.MLP.hardened.random_k20.0"
       },
@@ -6591,12 +6591,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.475,
-        "n_evaded": 456,
+        "asr": 0.40208333333333335,
+        "n_evaded": 386,
         "n_detected": 960,
         "asr_ci95": [
-          0.4435726997804028,
-          0.5066265860773563
+          0.37151608472953707,
+          0.4334311182133532
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.original.pgd_k1.5"
       },
@@ -6606,12 +6606,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.7833333333333333,
-        "n_evaded": 752,
+        "asr": 0.7739583333333333,
+        "n_evaded": 743,
         "n_detected": 960,
         "asr_ci95": [
-          0.7561706056046108,
-          0.8082374880074515
+          0.7464376240905439,
+          0.799295201718178
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.original.pgd_k5.0"
       },
@@ -6621,12 +6621,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.8979166666666667,
-        "n_evaded": 862,
+        "asr": 0.8822916666666667,
+        "n_evaded": 847,
         "n_detected": 960,
         "asr_ci95": [
-          0.8771511252600952,
-          0.9155102415039043
+          0.8603657375321871,
+          0.9011701828929117
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.original.pgd_k20.0"
       },
@@ -6636,12 +6636,12 @@
         "variant": "original",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.22083333333333333,
-        "n_evaded": 212,
+        "asr": 0.18541666666666667,
+        "n_evaded": 178,
         "n_detected": 960,
         "asr_ci95": [
-          0.19573448179487601,
-          0.2481575436167684
+          0.16210296367144145,
+          0.21123805003869517
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.original.jsma_k1.5"
       },
@@ -6651,12 +6651,12 @@
         "variant": "original",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.3177083333333333,
-        "n_evaded": 305,
+        "asr": 0.31666666666666665,
+        "n_evaded": 304,
         "n_detected": 960,
         "asr_ci95": [
-          0.2890323318729064,
-          0.3478374608399211
+          0.2880205393954114,
+          0.34677422356148935
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.original.jsma_k5.0"
       },
@@ -6681,12 +6681,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.5447916666666667,
-        "n_evaded": 523,
+        "asr": 0.5239583333333333,
+        "n_evaded": 503,
         "n_detected": 960,
         "asr_ci95": [
-          0.5131732822046977,
-          0.5760529973001505
+          0.4923326883910087,
+          0.5553929959953053
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.original.random_k1.5"
       },
@@ -6726,12 +6726,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.36542443064182195,
-        "n_evaded": 353,
+        "asr": 0.29606625258799174,
+        "n_evaded": 286,
         "n_detected": 966,
         "asr_ci95": [
-          0.33564558286814933,
-          0.39626940201185584
+          0.2681306827096557,
+          0.3256174097623522
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.control.pgd_k1.5"
       },
@@ -6741,12 +6741,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.7474120082815735,
-        "n_evaded": 722,
+        "asr": 0.7184265010351967,
+        "n_evaded": 694,
         "n_detected": 966,
         "asr_ci95": [
-          0.7190685502135976,
-          0.7737954391223929
+          0.68924115421672,
+          0.7458814472472715
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.control.pgd_k5.0"
       },
@@ -6756,12 +6756,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.8819875776397516,
-        "n_evaded": 852,
+        "asr": 0.855072463768116,
+        "n_evaded": 826,
         "n_detected": 966,
         "asr_ci95": [
-          0.8601133090438393,
-          0.9008356954121461
+          0.8314658511848363,
+          0.8758661502471501
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.control.pgd_k20.0"
       },
@@ -6771,12 +6771,12 @@
         "variant": "control",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.15942028985507245,
-        "n_evaded": 154,
+        "asr": 0.10248447204968944,
+        "n_evaded": 99,
         "n_detected": 966,
         "asr_ci95": [
-          0.137690708542429,
-          0.18384798396158394
+          0.08490642809911092,
+          0.1232116810849043
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.control.jsma_k1.5"
       },
@@ -6786,12 +6786,12 @@
         "variant": "control",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.2670807453416149,
-        "n_evaded": 258,
+        "asr": 0.2660455486542443,
+        "n_evaded": 257,
         "n_detected": 966,
         "asr_ci95": [
-          0.24014257197149042,
-          0.2958641326285186
+          0.23914571732643417,
+          0.2947987948495747
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.control.jsma_k5.0"
       },
@@ -6816,12 +6816,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.5631469979296067,
-        "n_evaded": 544,
+        "asr": 0.5383022774327122,
+        "n_evaded": 520,
         "n_detected": 966,
         "asr_ci95": [
-          0.5316793662896325,
-          0.5941143715743652
+          0.5067741883033446,
+          0.5695269313846539
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.control.random_k1.5"
       },
@@ -6861,12 +6861,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.004132231404958678,
+        "asr": 0.004123711340206186,
         "n_evaded": 4,
-        "n_detected": 968,
+        "n_detected": 970,
         "asr_ci95": [
-          0.0016080560638924392,
-          0.010576645640582857
+          0.0016047381393115819,
+          0.010554939574189258
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.pgd_k1.5"
       },
@@ -6876,12 +6876,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.002066115702479339,
-        "n_evaded": 2,
-        "n_detected": 968,
+        "asr": 0.0,
+        "n_evaded": 0,
+        "n_detected": 970,
         "asr_ci95": [
-          0.0005667745597778698,
-          0.007502030068466074
+          0.0,
+          0.003944789378477978
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.pgd_k5.0"
       },
@@ -6891,12 +6891,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.0030991735537190084,
-        "n_evaded": 3,
-        "n_detected": 968,
+        "asr": 0.0010309278350515464,
+        "n_evaded": 1,
+        "n_detected": 970,
         "asr_ci95": [
-          0.0010545272599039339,
-          0.009072225906455685
+          0.00018200258135636855,
+          0.005816508880877326
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.pgd_k20.0"
       },
@@ -6906,12 +6906,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.0030991735537190084,
-        "n_evaded": 3,
-        "n_detected": 968,
+        "asr": 0.004123711340206186,
+        "n_evaded": 4,
+        "n_detected": 970,
         "asr_ci95": [
-          0.0010545272599039339,
-          0.009072225906455685
+          0.0016047381393115819,
+          0.010554939574189258
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.jsma_k1.5"
       },
@@ -6921,12 +6921,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.004132231404958678,
-        "n_evaded": 4,
-        "n_detected": 968,
+        "asr": 0.006185567010309278,
+        "n_evaded": 6,
+        "n_detected": 970,
         "asr_ci95": [
-          0.0016080560638924392,
-          0.010576645640582857
+          0.002837854484889651,
+          0.013429267396122619
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.jsma_k5.0"
       },
@@ -6936,12 +6936,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 20.0,
-        "asr": 0.0030991735537190084,
-        "n_evaded": 3,
-        "n_detected": 968,
+        "asr": 0.004123711340206186,
+        "n_evaded": 4,
+        "n_detected": 970,
         "asr_ci95": [
-          0.0010545272599039339,
-          0.009072225906455685
+          0.0016047381393115819,
+          0.010554939574189258
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.jsma_k20.0"
       },
@@ -6951,12 +6951,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.03202479338842975,
-        "n_evaded": 31,
-        "n_detected": 968,
+        "asr": 0.020618556701030927,
+        "n_evaded": 20,
+        "n_detected": 970,
         "asr_ci95": [
-          0.022651510942420336,
-          0.04509780129117821
+          0.013386297114978215,
+          0.03163293393861407
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.random_k1.5"
       },
@@ -6966,12 +6966,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.12396694214876033,
-        "n_evaded": 120,
-        "n_detected": 968,
+        "asr": 0.15463917525773196,
+        "n_evaded": 150,
+        "n_detected": 970,
         "asr_ci95": [
-          0.10468098501644585,
-          0.1462257471094479
+          0.1332519968590515,
+          0.17875110508278383
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.random_k5.0"
       },
@@ -6981,12 +6981,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.13636363636363635,
-        "n_evaded": 132,
-        "n_detected": 968,
+        "asr": 0.16391752577319588,
+        "n_evaded": 159,
+        "n_detected": 970,
         "asr_ci95": [
-          0.11617712269006988,
-          0.15942499189321194
+          0.14195413068601864,
+          0.1885324700096181
         ],
         "source": "defense_svm_mlp_summary.json:results.MLP.hardened.random_k20.0"
       },
@@ -6996,12 +6996,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.475,
-        "n_evaded": 456,
+        "asr": 0.40208333333333335,
+        "n_evaded": 386,
         "n_detected": 960,
         "asr_ci95": [
-          0.4435726997804028,
-          0.5066265860773563
+          0.37151608472953707,
+          0.4334311182133532
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.original.pgd_k1.5"
       },
@@ -7011,12 +7011,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.7833333333333333,
-        "n_evaded": 752,
+        "asr": 0.7739583333333333,
+        "n_evaded": 743,
         "n_detected": 960,
         "asr_ci95": [
-          0.7561706056046108,
-          0.8082374880074515
+          0.7464376240905439,
+          0.799295201718178
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.original.pgd_k5.0"
       },
@@ -7026,12 +7026,12 @@
         "variant": "original",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.8979166666666667,
-        "n_evaded": 862,
+        "asr": 0.8822916666666667,
+        "n_evaded": 847,
         "n_detected": 960,
         "asr_ci95": [
-          0.8771511252600952,
-          0.9155102415039043
+          0.8603657375321871,
+          0.9011701828929117
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.original.pgd_k20.0"
       },
@@ -7041,12 +7041,12 @@
         "variant": "original",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.22083333333333333,
-        "n_evaded": 212,
+        "asr": 0.18541666666666667,
+        "n_evaded": 178,
         "n_detected": 960,
         "asr_ci95": [
-          0.19573448179487601,
-          0.2481575436167684
+          0.16210296367144145,
+          0.21123805003869517
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.original.jsma_k1.5"
       },
@@ -7056,12 +7056,12 @@
         "variant": "original",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.3177083333333333,
-        "n_evaded": 305,
+        "asr": 0.31666666666666665,
+        "n_evaded": 304,
         "n_detected": 960,
         "asr_ci95": [
-          0.2890323318729064,
-          0.3478374608399211
+          0.2880205393954114,
+          0.34677422356148935
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.original.jsma_k5.0"
       },
@@ -7086,12 +7086,12 @@
         "variant": "original",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.5447916666666667,
-        "n_evaded": 523,
+        "asr": 0.5239583333333333,
+        "n_evaded": 503,
         "n_detected": 960,
         "asr_ci95": [
-          0.5131732822046977,
-          0.5760529973001505
+          0.4923326883910087,
+          0.5553929959953053
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.original.random_k1.5"
       },
@@ -7131,12 +7131,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.2892819979188345,
-        "n_evaded": 278,
+        "asr": 0.25390218522372526,
+        "n_evaded": 244,
         "n_detected": 961,
         "asr_ci95": [
-          0.26149740228318796,
-          0.3187445773329479
+          0.227400863087082,
+          0.28236322668682484
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.control.pgd_k1.5"
       },
@@ -7146,12 +7146,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.7221644120707597,
-        "n_evaded": 694,
+        "asr": 0.7159209157127991,
+        "n_evaded": 688,
         "n_detected": 961,
         "asr_ci95": [
-          0.6930015894471123,
-          0.7495581011798259
+          0.6865918074652839,
+          0.7435306084836137
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.control.pgd_k5.0"
       },
@@ -7161,12 +7161,12 @@
         "variant": "control",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.7918834547346514,
-        "n_evaded": 761,
+        "asr": 0.7866805411030177,
+        "n_evaded": 756,
         "n_detected": 961,
         "asr_ci95": [
-          0.7650789060749434,
-          0.8163636851234459
+          0.7596649821047262,
+          0.8114132135286295
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.control.pgd_k20.0"
       },
@@ -7176,12 +7176,12 @@
         "variant": "control",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.06555671175858481,
-        "n_evaded": 63,
+        "asr": 0.02497398543184183,
+        "n_evaded": 24,
         "n_detected": 961,
         "asr_ci95": [
-          0.05157342620463018,
-          0.08299954411505753
+          0.016838877872562857,
+          0.03689180703986214
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.control.jsma_k1.5"
       },
@@ -7221,12 +7221,12 @@
         "variant": "control",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.5598335067637877,
-        "n_evaded": 538,
+        "asr": 0.5390218522372529,
+        "n_evaded": 518,
         "n_detected": 961,
         "asr_ci95": [
-          0.5282711778184654,
-          0.5909193711794218
+          0.5074124230820543,
+          0.5703205436556984
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.control.random_k1.5"
       },
@@ -7266,12 +7266,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 1.5,
-        "asr": 0.02063983488132095,
-        "n_evaded": 20,
+        "asr": 0.01238390092879257,
+        "n_evaded": 12,
         "n_detected": 969,
         "asr_ci95": [
-          0.013400151684241347,
-          0.03166535538289064
+          0.00709803239882415,
+          0.021520809558592147
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.pgd_k1.5"
       },
@@ -7281,12 +7281,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 5.0,
-        "asr": 0.03199174406604747,
-        "n_evaded": 31,
+        "asr": 0.006191950464396285,
+        "n_evaded": 6,
         "n_detected": 969,
         "asr_ci95": [
-          0.02262804161885061,
-          0.04505162997414046
+          0.0028407862259595814,
+          0.013443056899169935
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.pgd_k5.0"
       },
@@ -7296,12 +7296,12 @@
         "variant": "hardened",
         "attack": "pgd",
         "budget_k": 20.0,
-        "asr": 0.02476780185758514,
-        "n_evaded": 24,
+        "asr": 0.0010319917440660474,
+        "n_evaded": 1,
         "n_detected": 969,
         "asr_ci95": [
-          0.016699396277523877,
-          0.03658944334446597
+          0.0001821904304755489,
+          0.0058224870010816525
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.pgd_k20.0"
       },
@@ -7311,12 +7311,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 1.5,
-        "asr": 0.006191950464396285,
-        "n_evaded": 6,
+        "asr": 0.0030959752321981426,
+        "n_evaded": 3,
         "n_detected": 969,
         "asr_ci95": [
-          0.0028407862259595814,
-          0.013443056899169935
+          0.0010534384312677943,
+          0.009062905277718332
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.jsma_k1.5"
       },
@@ -7326,12 +7326,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 5.0,
-        "asr": 0.006191950464396285,
-        "n_evaded": 6,
+        "asr": 0.005159958720330237,
+        "n_evaded": 5,
         "n_detected": 969,
         "asr_ci95": [
-          0.0028407862259595814,
-          0.013443056899169935
+          0.002205947157948483,
+          0.01202206282846657
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.jsma_k5.0"
       },
@@ -7341,12 +7341,12 @@
         "variant": "hardened",
         "attack": "jsma",
         "budget_k": 20.0,
-        "asr": 0.0041279669762641896,
-        "n_evaded": 4,
+        "asr": 0.005159958720330237,
+        "n_evaded": 5,
         "n_detected": 969,
         "asr_ci95": [
-          0.0016063953883534597,
-          0.01056578145934713
+          0.002205947157948483,
+          0.01202206282846657
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.jsma_k20.0"
       },
@@ -7356,12 +7356,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 1.5,
-        "asr": 0.15273477812177502,
-        "n_evaded": 148,
+        "asr": 0.033023735810113516,
+        "n_evaded": 32,
         "n_detected": 969,
         "asr_ci95": [
-          0.13145904333689779,
-          0.1767531054856854
+          0.023487967307904364,
+          0.046247537423801166
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.random_k1.5"
       },
@@ -7371,12 +7371,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 5.0,
-        "asr": 0.3508771929824561,
-        "n_evaded": 340,
+        "asr": 0.12693498452012383,
+        "n_evaded": 123,
         "n_detected": 969,
         "asr_ci95": [
-          0.3214703065790762,
-          0.38146180487668374
+          0.10743696516238699,
+          0.14937935519233464
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.random_k5.0"
       },
@@ -7386,12 +7386,12 @@
         "variant": "hardened",
         "attack": "random",
         "budget_k": 20.0,
-        "asr": 0.36119711042311664,
-        "n_evaded": 350,
+        "asr": 0.13622291021671826,
+        "n_evaded": 132,
         "n_detected": 969,
         "asr_ci95": [
-          0.3315552875278628,
-          0.39193515531504197
+          0.11605595711759341,
+          0.15926286148555835
         ],
         "source": "defense_mlp_summary_s123.json:results.MLP.hardened.random_k20.0"
       }
@@ -7403,11 +7403,11 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -4.996524925759777,
-          "42": -4.47452161737876,
-          "123": -4.892043774031352
+          "7": -4.786108800887126,
+          "42": -4.164580593152022,
+          "123": -4.893843783635481
         },
-        "mean_points": -4.787696772389963,
+        "mean_points": -4.61484439255821,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7418,11 +7418,11 @@
         "attack": "random",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -21.82515111307681,
-          "42": -22.129492129492128,
-          "123": -22.339544513457557
+          "7": -21.01059859680549,
+          "42": -20.389070389070387,
+          "123": -20.91150834687546
         },
-        "mean_points": -22.098062585342166,
+        "mean_points": -20.770392444250447,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7433,11 +7433,11 @@
         "attack": "random",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -38.454329100061074,
-          "42": -39.06826763969621,
-          "123": -39.07128068618752
+          "7": -37.13304757639733,
+          "42": -36.51151936866223,
+          "123": -37.033957326467295
         },
-        "mean_points": -38.86462580864827,
+        "mean_points": -36.892841423842285,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7450,9 +7450,9 @@
         "points_by_seed": {
           "7": -1.6326530612244898,
           "42": -1.0089524375238663,
-          "123": -1.4256137237503699
+          "123": -1.4258278285461032
         },
-        "mean_points": -1.3557397408329086,
+        "mean_points": -1.355811109098153,
         "consistent": false,
         "same_sign": true,
         "verdict": "same sign (decrease), under 3 points in some seed"
@@ -7463,11 +7463,11 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": 5.712588569731428,
-          "42": 6.531883781550003,
-          "123": 0.5944986690328308
+          "7": 5.814629386057958,
+          "42": 6.6339245978765335,
+          "123": 0.5930198166223012
         },
-        "mean_points": 4.27965700677142,
+        "mean_points": 4.347191266852264,
         "consistent": false,
         "same_sign": true,
         "verdict": "same sign (increase), under 3 points in some seed"
@@ -7478,11 +7478,11 @@
         "attack": "random",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -5.705375705375704,
-          "42": -5.411659991099244,
-          "123": -7.12215320910973
+          "7": -4.380754380754379,
+          "42": -3.9830885625278145,
+          "123": -5.590062111801242
         },
-        "mean_points": -6.079729635194892,
+        "mean_points": -4.6513016850278115,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7493,11 +7493,11 @@
         "attack": "random",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -20.98094955237812,
-          "42": -18.3005912645432,
-          "123": -12.052647145814849
+          "7": -18.94395180109466,
+          "42": -16.990272744611865,
+          "123": -10.325347530316476
         },
-        "mean_points": -17.11139598757872,
+        "mean_points": -15.419857358674333,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7508,11 +7508,11 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -27.047333996387284,
-          "42": -27.55722560289879,
-          "123": -26.6407286578886
+          "7": -26.74275282451233,
+          "42": -27.15195711252391,
+          "123": -26.4381919076434
         },
-        "mean_points": -27.08176275239156,
+        "mean_points": -26.777633948226548,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7523,11 +7523,11 @@
         "attack": "random",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -28.969260942713998,
+          "7": -29.273197119240628,
           "42": -27.443011697897518,
-          "123": -29.07233960013784
+          "123": -29.173134541083012
         },
-        "mean_points": -28.49487074691645,
+        "mean_points": -28.629781119407053,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7538,11 +7538,11 @@
         "attack": "random",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -29.475226879091803,
+          "7": -29.88109985480294,
           "42": -27.847248445679785,
-          "123": -29.27291036014007
+          "123": -29.3732900799073
         },
-        "mean_points": -28.86512856163722,
+        "mean_points": -29.03387946013001,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7553,11 +7553,11 @@
         "attack": "transfer_pgd",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -11.85286399028347,
-          "42": -11.95490459476246,
-          "123": -11.75123860698242
+          "7": -11.244544761159633,
+          "42": -11.347001859200152,
+          "123": -11.244961254721161
         },
-        "mean_points": -11.853002397342784,
+        "mean_points": -11.278835958360316,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7568,11 +7568,11 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -19.4871428674919,
-          "42": -20.319505250209918,
-          "123": -6.061812777986914
+          "7": -20.307614928700275,
+          "42": -19.914236759835042,
+          "123": -5.5541901422691495
         },
-        "mean_points": -15.289486965229578,
+        "mean_points": -15.258680610268156,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7585,9 +7585,9 @@
         "points_by_seed": {
           "7": -13.951440224450028,
           "42": -13.372930667484642,
-          "123": -6.753403249407083
+          "123": -6.958111540092856
         },
-        "mean_points": -11.359258047113919,
+        "mean_points": -11.427494144009176,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7613,11 +7613,11 @@
         "attack": "pgd",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -46.98293691830403,
-          "42": -47.086776859504134,
-          "123": -45.436016511867905
+          "7": -39.89937349811191,
+          "42": -39.79596219931272,
+          "123": -38.96994324045408
         },
-        "mean_points": -46.501910096558696,
+        "mean_points": -39.5550929792929,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7628,11 +7628,11 @@
         "attack": "pgd",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -77.2992071699414,
-          "42": -78.1267217630854,
-          "123": -75.13415892672859
+          "7": -77.29284672159285,
+          "42": -77.39583333333333,
+          "123": -76.7766382868937
         },
-        "mean_points": -76.85336261991846,
+        "mean_points": -77.15510611393996,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7643,11 +7643,11 @@
         "attack": "pgd",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -88.65412788693554,
-          "42": -89.48174931129476,
-          "123": -87.31488648090816
+          "7": -87.81722021970478,
+          "42": -88.12607388316151,
+          "123": -88.12596749226006
         },
-        "mean_points": -88.48358789304615,
+        "mean_points": -88.02308719837545,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7658,11 +7658,11 @@
         "attack": "jsma",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -21.669682867976558,
-          "42": -21.773415977961434,
-          "123": -21.464138286893704
+          "7": -18.129720219704772,
+          "42": -18.129295532646047,
+          "123": -18.232069143446854
         },
-        "mean_points": -21.635745710943898,
+        "mean_points": -18.16369496526589,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7673,11 +7673,11 @@
         "attack": "jsma",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -30.84011978628059,
-          "42": -31.357610192837466,
-          "123": -31.1516382868937
+          "7": -30.94576038448335,
+          "42": -31.04810996563574,
+          "123": -31.15067079463364
         },
-        "mean_points": -31.116456088670585,
+        "mean_points": -31.048180381584245,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7688,11 +7688,11 @@
         "attack": "jsma",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -33.97416839021027,
-          "42": -35.83591597796143,
-          "123": -35.73303663570692
+          "7": -35.52791366289049,
+          "42": -35.73346219931272,
+          "123": -35.629837461300305
         },
-        "mean_points": -35.1810403346262,
+        "mean_points": -35.63040444116783,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7703,11 +7703,11 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -41.96624008962427,
-          "42": -51.27668732782369,
-          "123": -39.20568885448916
+          "7": -41.582239100583585,
+          "42": -50.333977663230236,
+          "123": -49.09345975232198
         },
-        "mean_points": -44.14953875731237,
+        "mean_points": -47.0032255053786,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7718,11 +7718,11 @@
         "attack": "random",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -62.994980179248536,
-          "42": -75.62413911845731,
-          "123": -52.933114035087726
+          "7": -70.61609594919327,
+          "42": -72.55691580756015,
+          "123": -75.32733488132095
         },
-        "mean_points": -63.85074444426453,
+        "mean_points": -72.83344887935812,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7733,11 +7733,11 @@
         "attack": "random",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -63.10970355049983,
-          "42": -75.9469696969697,
-          "123": -53.46362229102167
+          "7": -71.56067627875044,
+          "42": -73.19158075601375,
+          "123": -75.96104231166152
         },
-        "mean_points": -64.17343184616374,
+        "mean_points": -73.5710997821419,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7748,11 +7748,11 @@
         "attack": "pgd",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -19.017671517671513,
-          "42": -10.957556935817802,
-          "123": -18.571800208116546
+          "7": -16.091909216909215,
+          "42": -10.60170807453416,
+          "123": -14.81811481096081
         },
-        "mean_points": -16.182342887201955,
+        "mean_points": -13.837244034134727,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7763,11 +7763,11 @@
         "attack": "pgd",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -14.923769923769925,
-          "42": -3.5921325051759823,
-          "123": -6.116892126257367
+          "7": -15.23367117117117,
+          "42": -5.553183229813663,
+          "123": -5.803741762053416
         },
-        "mean_points": -8.210931518401091,
+        "mean_points": -8.863532054346082,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7778,11 +7778,11 @@
         "attack": "pgd",
         "budget_k": 20.0,
         "points_by_seed": {
-          "7": -16.194993069993068,
-          "42": -1.5929089026915144,
-          "123": -10.60332119320153
+          "7": -14.840393277893282,
+          "42": -2.721920289855073,
+          "123": -9.561112556364904
         },
-        "mean_points": -9.46374105529537,
+        "mean_points": -9.041142041371087,
         "consistent": false,
         "same_sign": true,
         "verdict": "same sign (decrease), under 3 points in some seed"
@@ -7793,11 +7793,11 @@
         "attack": "jsma",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": -17.50952875952876,
-          "42": -6.141304347826088,
-          "123": -15.527662157474854
+          "7": -18.021916146916148,
+          "42": -8.293219461697724,
+          "123": -16.044268123482485
         },
-        "mean_points": -13.0594984216099,
+        "mean_points": -14.119801244032118,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7808,11 +7808,11 @@
         "attack": "jsma",
         "budget_k": 5.0,
         "points_by_seed": {
-          "7": -12.02031358281358,
-          "42": -5.06275879917184,
-          "123": -18.65949098161637
+          "7": -11.916146916146914,
+          "42": -5.062111801242236,
+          "123": -18.555324314949704
         },
-        "mean_points": -11.914187787867263,
+        "mean_points": -11.844527677446285,
         "consistent": true,
         "same_sign": true,
         "verdict": "consistent decrease"
@@ -7838,14 +7838,14 @@
         "attack": "random",
         "budget_k": 1.5,
         "points_by_seed": {
-          "7": 1.8617896742896711,
-          "42": 1.8355331262939978,
-          "123": 1.5041840097121062
+          "7": -0.1089310464310489,
+          "42": 1.4343944099378891,
+          "123": 1.5063518903919548
         },
-        "mean_points": 1.733835603431925,
+        "mean_points": 0.943938417966265,
         "consistent": false,
-        "same_sign": true,
-        "verdict": "same sign (increase), under 3 points in some seed"
+        "same_sign": false,
+        "verdict": "not consistent"
       },
       {
         "model": "MLP",
@@ -7884,9 +7884,9 @@
         "attack": "random",
         "budget_k": 1.5,
         "share_by_seed": {
-          "7": -1.1433123329936685,
-          "42": -1.4597948876100135,
-          "123": -0.12152357920193475
+          "7": -1.214897033886942,
+          "42": -1.592939420787041,
+          "123": -0.1211766952196757
         }
       },
       {
@@ -7894,9 +7894,9 @@
         "attack": "random",
         "budget_k": 5.0,
         "share_by_seed": {
-          "7": 0.2614128844201797,
-          "42": 0.24454515085265272,
-          "123": 0.3188137164040778
+          "7": 0.2085021214683736,
+          "42": 0.19535410327794833,
+          "123": 0.2673198900373197
         }
       },
       {
@@ -7904,9 +7904,9 @@
         "attack": "random",
         "budget_k": 20.0,
         "share_by_seed": {
-          "7": 0.545606958784383,
-          "42": 0.4684259725391168,
-          "123": 0.3084784254352763
+          "7": 0.510164207829144,
+          "42": 0.46534006358537316,
+          "123": 0.2788075667770237
         }
       },
       {
@@ -7914,9 +7914,9 @@
         "attack": "random",
         "budget_k": 1.5,
         "share_by_seed": {
-          "7": 0.7204829455684912,
-          "42": 0.737356711557802,
-          "123": 0.2275393010390482
+          "7": 0.7593689049874617,
+          "42": 0.733436513519298,
+          "123": 0.21008207224123404
         }
       },
       {
@@ -7924,9 +7924,9 @@
         "attack": "random",
         "budget_k": 5.0,
         "share_by_seed": {
-          "7": 0.48159462031284334,
+          "7": 0.47659434559268055,
           "42": 0.4872982169267223,
-          "123": 0.23229651766227521
+          "123": 0.2385109330741991
         }
       },
       {
@@ -7934,9 +7934,9 @@
         "attack": "random",
         "budget_k": 20.0,
         "share_by_seed": {
-          "7": 0.4419700422992867,
+          "7": 0.43596679285014184,
           "42": 0.4617881237746638,
-          "123": 0.15706480852590776
+          "123": 0.15652805825304988
         }
       },
       {
@@ -7944,9 +7944,9 @@
         "attack": "pgd",
         "budget_k": 1.5,
         "share_by_seed": {
-          "7": 0.4047782613236858,
-          "42": 0.2327098533100402,
-          "123": 0.40874622455658244
+          "7": 0.40331232814146084,
+          "42": 0.2664016017865565,
+          "123": 0.38024471114903646
         }
       },
       {
@@ -7954,9 +7954,9 @@
         "attack": "pgd",
         "budget_k": 5.0,
         "share_by_seed": {
-          "7": 0.19306498048498988,
-          "42": 0.04597828277076452,
-          "123": 0.08141293139679127
+          "7": 0.1970903106472779,
+          "42": 0.07175041588992082,
+          "123": 0.07559254861311314
         }
       },
       {
@@ -7964,9 +7964,9 @@
         "attack": "pgd",
         "budget_k": 20.0,
         "share_by_seed": {
-          "7": 0.18267613089203524,
-          "42": 0.017801494885286633,
-          "123": 0.12143772523279867
+          "7": 0.16899183600625217,
+          "42": 0.030886662368095782,
+          "123": 0.108493703143794
         }
       },
       {
@@ -7974,9 +7974,9 @@
         "attack": "jsma",
         "budget_k": 1.5,
         "share_by_seed": {
-          "7": 0.8080196127560467,
-          "42": 0.2820551609376397,
-          "123": 0.7234235052872472
+          "7": 0.9940537376483364,
+          "42": 0.45744852284876913,
+          "123": 0.8800025930819417
         }
       },
       {
@@ -7984,9 +7984,9 @@
         "attack": "jsma",
         "budget_k": 5.0,
         "share_by_seed": {
-          "7": 0.38976222096779556,
-          "42": 0.16145231629699408,
-          "123": 0.5989890743392106
+          "7": 0.3850655717647785,
+          "42": 0.1630409002945756,
+          "123": 0.5956637157921572
         }
       },
       {
@@ -7994,9 +7994,9 @@
         "attack": "jsma",
         "budget_k": 20.0,
         "share_by_seed": {
-          "7": 0.29594123177285564,
-          "42": -0.03995450874201183,
-          "123": 0.46116483112692186
+          "7": 0.2829988086905083,
+          "42": -0.04006906496306423,
+          "123": 0.4625005607633355
         }
       },
       {
@@ -8004,9 +8004,9 @@
         "attack": "random",
         "budget_k": 1.5,
         "share_by_seed": {
-          "7": -0.04436398567785871,
-          "42": -0.035796640187752596,
-          "123": -0.038366473174208056
+          "7": 0.0026196532170274615,
+          "42": -0.028497537379918555,
+          "123": -0.030683351672331646
         }
       },
       {
@@ -8014,9 +8014,9 @@
         "attack": "random",
         "budget_k": 5.0,
         "share_by_seed": {
-          "7": 0.024356652585348092,
-          "42": 0.02776240901446618,
-          "123": 0.027286331614476834
+          "7": 0.021728004447467256,
+          "42": 0.02893601882337373,
+          "123": 0.019174321051234747
         }
       },
       {
@@ -8024,9 +8024,9 @@
         "attack": "random",
         "budget_k": 20.0,
         "share_by_seed": {
-          "7": 0.029305249357821625,
-          "42": 0.023683028453710453,
-          "123": 0.02704598662595731
+          "7": 0.025844439930129356,
+          "42": 0.02457460579109891,
+          "123": 0.019035763194579277
         }
       }
     ],

@@ -5,11 +5,14 @@
 
 seed: 42
 
-# Which dataset the numbered scripts use. Options: synthetic, cicids2017.
-# Start with 'synthetic' to verify your install end-to-end.
-# Cross-dataset validation (UNSW-NB15, Stage 9) is NOT supported yet: the
-# loader cannot read the headerless raw UNSW CSVs and src/schema.py is
-# CICIDS2017-specific.
+# Which dataset the numbered scripts use. Options: synthetic, cicids2017,
+# unsw_nb15. Start with 'synthetic' to verify your install end-to-end.
+# UNSW-NB15 (Stage 9) is in progress: loader, split, preprocessing, the
+# constraint model (src/schema.py UNSW_NB15 profile) and the four baseline
+# models (scripts/02_train_baseline.py --dataset unsw_nb15) are done.
+# experiments/run_attacks.py, run_oracle.py and run_blackbox.py take
+# --dataset unsw_nb15 (default cicids2017); the defence drivers still read
+# results/cicids2017.
 dataset: synthetic
 
 paths:
@@ -23,7 +26,9 @@ datasets:
     attempted: drop               # Engelen '<attack> - Attempted' rows: drop | keep.
                                   # The saved session split was built with 'drop'.
   unsw_nb15:
-    path: data/raw/unsw_nb15      # directory of CSVs
+    path: data/raw/unsw_nb15      # the 4 original files UNSW-NB15_1..4.csv
+    test_size: 0.3                # per capture period, by time (scripts/00_make_unsw_split.py)
+    float_dtype: float32          # halves the memory of the 2.5M-row frame
 
 split:
   test_size: 0.2

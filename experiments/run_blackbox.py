@@ -1,7 +1,13 @@
 """
 run_blackbox.py — black-box attack driver.
 
-Run from the repo root:   python experiments/run_blackbox.py
+Run from the repo root:
+    python experiments/run_blackbox.py                        # CICIDS2017
+    python experiments/run_blackbox.py --dataset unsw_nb15
+    python experiments/run_blackbox.py --dataset unsw_nb15 --smoke DIR  # tiny, writes under DIR
+
+Writes results/<dataset>/blackbox_summary.json (refused if it exists, unless
+--force).
 
 The realistic attacker cannot see inside the deployed model. Three settings,
 cheapest first:
@@ -23,7 +29,9 @@ vectors. Query-based attacks against it are slow. N_QUERY starts small on
 purpose; scale it only after seeing the timing Stage 3 prints.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
+import argparse
 import json
+import os
 import time
 
 import numpy as np
@@ -35,8 +43,14 @@ from src import constraints as C
 from src import attacks as A
 from src.models_neural import MLP
 
+ap = argparse.ArgumentParser(description="Transfer and query-based black-box attacks.")
+ap.add_argument("--dataset", default="cicids2017", choices=["cicids2017", "unsw_nb15"])
+ap.add_argument("--smoke", metavar="DIR", help="tiny settings to test the code path; writes only under DIR")
+ap.add_argument("--force", action="store_true", help="overwrite an existing blackbox_summary.json")
+args = ap.parse_args()
+
 # ---------------------------------------------------------------------------
-R          = "results/cicids2017"
+R          = f"results/{args.dataset}"
 N_TRANSFER = 5000      # transfer is cheap
 N_QUERY    = 200       # query-based; raise ONLY after checking Stage 3 timing
 EPS        = 0.1
@@ -46,6 +60,13 @@ K_MAIN     = 1.5       # headline budget
 K_VALUES   = [1.5, 20.0]
 RUN_ZOO    = True     # turn on once HopSkipJump timing is known
 # ---------------------------------------------------------------------------
+OUT = f"{R}/blackbox_summary.json"
+if args.smoke:
+    N_TRANSFER, N_QUERY, STEPS, K_VALUES = 60, 4, 5, [1.5]
+    os.makedirs(args.smoke, exist_ok=True)
+    OUT = os.path.join(args.smoke, "blackbox_summary.json")
+if os.path.exists(OUT) and not args.force:
+    raise SystemExit(f"{OUT} already exists; pass --force to overwrite it.")
 
 np.random.seed(SEED)
 torch.manual_seed(SEED)
@@ -78,8 +99,11 @@ targets = {}
 for name in ("RandomForest", "XGBoost", "SVM"):
     targets[name] = A.SklearnModel(joblib.load(f"{R}/models/{name}.joblib"), name)
 
-j = s.idx["ICMP Code"]
-assert B.lo[j] <= B.hi[j], "bounds.joblib is STALE — rebuild before running."
+if "ICMP Code" in s.idx:
+    j = s.idx["ICMP Code"]
+    assert B.lo[j] <= B.hi[j], "bounds.joblib is STALE — rebuild before running."
+assert (B.lo <= B.hi).all(), "bounds.joblib has lo > hi somewhere; rebuild it."
+print(f"  dataset   : {args.dataset}")
 print(f"  surrogate : MLP        targets: {list(targets)}")
 print(f"  tiers     : A={len(s.tier_a)} B={len(s.tier_b)} C={len(s.tier_c)}")
 
@@ -109,7 +133,7 @@ for k in K_VALUES:
         adv = A.pgd(mlp, xt, yt, proj, eps=EPS, steps=STEPS, seed=SEED)
 
         raw_adv, raw_orig = space.to_raw(adv), space.to_raw(xt)
-        valid, _ = C.validate(raw_adv, raw_orig, s, B)
+        valid, _ = C.validate(raw_adv, raw_orig, s, B, budget=budget)
 
         # surrogate ASR, for reference
         r_mlp = A.attack_success_rate(mlp, adv, xt, yt, valid)
@@ -155,7 +179,7 @@ dt = time.time() - t0
 queries = smoke_target.n_queries - q0
 
 raw_s = space.to_raw(adv_s)
-valid_s, rep_s = C.validate(raw_s, space.to_raw(xs), s, B)
+valid_s, rep_s = C.validate(raw_s, space.to_raw(xs), s, B, budget=budget)
 print(f"  {len(xs)} samples in {dt:.1f}s  ({queries:,} queries, "
       f"{dt/len(xs):.2f}s per sample)")
 print(f"  validity: {valid_s.mean():.4f}")
@@ -202,13 +226,13 @@ for name, t in targets.items():
     for tag, init in (("unseeded", None), ("seeded", x_seed)):
         print(f"  {name} — {tag} ...")
         t0, q0 = time.time(), t.n_queries
-        proj = A.make_projector("consistent", s, B, space,
-                                budget=C.RelativeBudget(s, k=K_MAIN))
+        budget = C.RelativeBudget(s, k=K_MAIN)
+        proj = A.make_projector("consistent", s, B, space, budget=budget)
         adv = A.hopskipjump(t, xq, yq, proj, max_iter=10, max_eval=500,
                             init_eval=10, verbose=False, x_init=init)
 
         raw_adv = space.to_raw(adv)
-        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B)
+        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B, budget=budget)
         r = A.attack_success_rate(t, adv, xq, yq, valid)
         r["seconds"] = round(time.time() - t0, 1)
         r["queries"] = int(t.n_queries - q0)
@@ -268,11 +292,11 @@ if RUN_ZOO:
     for name, t in targets.items():
         print(f"\n  {name} ...")
         t0, q0 = time.time(), t.n_queries
-        proj = A.make_projector("consistent", s, B, space,
-                                budget=C.RelativeBudget(s, k=K_MAIN))
+        budget = C.RelativeBudget(s, k=K_MAIN)
+        proj = A.make_projector("consistent", s, B, space, budget=budget)
         adv = A.zoo(t, xq, yq, proj, max_iter=30, verbose=True)
         raw_adv = space.to_raw(adv)
-        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B)
+        valid, _ = C.validate(raw_adv, space.to_raw(xq), s, B, budget=budget)
         r = A.attack_success_rate(t, adv, xq, yq, valid)
         r["seconds"] = round(time.time() - t0, 1)
         r["queries"] = int(t.n_queries - q0)
@@ -287,6 +311,7 @@ else:
 # ============================ 5. persist ==================================
 out = {
     "config": {
+        "dataset": args.dataset, "smoke": bool(args.smoke),
         "n_transfer": N_TRANSFER, "n_query": N_QUERY,
         "eps": EPS, "steps": STEPS, "seed": SEED,
         "k_main": K_MAIN, "k_values": K_VALUES, "ran_zoo": RUN_ZOO,
@@ -299,8 +324,7 @@ out = {
     "transfer": transfer_results,
     "query_based": query_results,
 }
-path = f"{R}/blackbox_summary.json"
-json.dump(out, open(path, "w"), indent=2, default=float)
-print(f"\nwrote {path}")
+json.dump(out, open(OUT, "w"), indent=2, default=float)
+print(f"\nwrote {OUT}")
 
 

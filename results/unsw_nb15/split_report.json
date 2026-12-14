@@ -1,0 +1,113 @@
+{
+ "test_size": 0.3,
+ "periods": {
+  "1": {
+   "first_utc": "2015-01-22 11:49:37",
+   "last_utc": "2015-01-23 00:25:24",
+   "cut_utc": "2015-01-22 20:30:39",
+   "rows": 1087203,
+   "test_rows": 326184
+  },
+  "2": {
+   "first_utc": "2015-02-18 00:23:28",
+   "last_utc": "2015-02-18 12:21:08",
+   "cut_utc": "2015-02-18 09:03:01",
+   "rows": 1452844,
+   "test_rows": 435887
+  }
+ },
+ "rows": 2540047,
+ "assigned": {
+  "train": 1777976,
+  "test": 703707,
+  "drop": 58364
+ },
+ "test_rows_dropped_as_seen_in_train": 58364,
+ "test_attack_rows_dropped_as_seen_in_train": 22053,
+ "after_dedup": {
+  "train": {
+   "rows": 1406687,
+   "attacks": 60036,
+   "per_category": {
+    "Normal": 1346651,
+    "Exploits": 19497,
+    "Fuzzers": 15063,
+    "Generic": 13378,
+    "Reconnaissance": 6642,
+    "DoS": 3246,
+    "Shellcode": 1119,
+    "Analysis": 644,
+    "Backdoor": 323,
+    "Worms": 124
+   }
+  },
+  "test": {
+   "rows": 609486,
+   "attacks": 18005,
+   "per_category": {
+    "Normal": 591481,
+    "Exploits": 6234,
+    "Fuzzers": 4102,
+    "Generic": 3925,
+    "Reconnaissance": 2026,
+    "DoS": 1064,
+    "Shellcode": 332,
+    "Analysis": 164,
+    "Backdoor": 118,
+    "Worms": 40
+   }
+  }
+ },
+ "assigned_per_category": {
+  "Analysis": {
+   "drop": 69,
+   "test": 600,
+   "train": 2008
+  },
+  "Backdoor": {
+   "drop": 69,
+   "test": 594,
+   "train": 1666
+  },
+  "DoS": {
+   "drop": 491,
+   "test": 4393,
+   "train": 11469
+  },
+  "Exploits": {
+   "drop": 530,
+   "test": 10790,
+   "train": 33205
+  },
+  "Fuzzers": {
+   "drop": 328,
+   "test": 4996,
+   "train": 18922
+  },
+  "Generic": {
+   "drop": 19596,
+   "test": 42255,
+   "train": 153630
+  },
+  "Normal": {
+   "drop": 36311,
+   "test": 637153,
+   "train": 1545300
+  },
+  "Reconnaissance": {
+   "drop": 940,
+   "test": 2549,
+   "train": 10498
+  },
+  "Shellcode": {
+   "drop": 30,
+   "test": 335,
+   "train": 1146
+  },
+  "Worms": {
+   "drop": 0,
+   "test": 42,
+   "train": 132
+  }
+ }
+}

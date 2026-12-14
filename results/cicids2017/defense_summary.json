@@ -8,6 +8,8 @@
     "k_gen": 5.0,
     "n_draws": 1500,
     "seed": 42,
+    "eval_seed": 42,
+    "default_run": true,
     "generator": "random search in the feasible box",
     "generator_rationale": "PGD transfers achieve 0.4% ASR against these models while random search achieves 32%; training on PGD samples would not expose a real weakness."
   },
@@ -17,8 +19,8 @@
         "clean_accuracy": 0.9981029911712807,
         "clean_recall": 0.9917254714848949,
         "asr_seen": {
-          "asr": 0.05714285714285714,
-          "evaded": 56,
+          "asr": 0.05408163265306123,
+          "evaded": 53,
           "denominator": 980
         },
         "asr_unseen": {
@@ -26,14 +28,14 @@
           "evaded": 16,
           "denominator": 980
         },
-        "acc_under_seen_attack": 0.9428571428571428
+        "acc_under_seen_attack": 0.9459183673469388
       },
       "defended": {
-        "clean_accuracy": 0.997527267702777,
-        "clean_recall": 0.9892142336957886,
+        "clean_accuracy": 0.9975618111108873,
+        "clean_recall": 0.989364907963135,
         "asr_seen": {
-          "asr": 0.007276507276507277,
-          "evaded": 7,
+          "asr": 0.010395010395010396,
+          "evaded": 10,
           "denominator": 962
         },
         "asr_unseen": {
@@ -41,15 +43,15 @@
           "evaded": 6,
           "denominator": 962
         },
-        "acc_under_seen_attack": 0.9927234927234927
+        "acc_under_seen_attack": 0.9896049896049897
       },
       "summary": {
-        "asr_seen_before": 0.05714285714285714,
-        "asr_seen_after": 0.007276507276507277,
+        "asr_seen_before": 0.05408163265306123,
+        "asr_seen_after": 0.010395010395010396,
         "asr_unseen_before": 0.0163265306122449,
         "asr_unseen_after": 0.006237006237006237,
-        "drr": 0.9026261952355377,
-        "clean_accuracy_cost": 0.0005757234685036527
+        "drr": 0.8371550670769223,
+        "clean_accuracy_cost": 0.000541180060393387
       }
     },
     "XGBoost": {
@@ -57,16 +59,16 @@
         "clean_accuracy": 0.9985376623900009,
         "clean_recall": 0.9936214560156701,
         "asr_seen": {
-          "asr": 0.27760891590678827,
-          "evaded": 274,
+          "asr": 0.270516717325228,
+          "evaded": 267,
           "denominator": 987
         },
         "asr_unseen": {
-          "asr": 0.12056737588652482,
-          "evaded": 119,
+          "asr": 0.11448834853090173,
+          "evaded": 113,
           "denominator": 987
         },
-        "acc_under_seen_attack": 0.7223910840932117
+        "acc_under_seen_attack": 0.729483282674772
       },
       "defended": {
         "clean_accuracy": 0.9980339043550602,
@@ -84,11 +86,11 @@
         "acc_under_seen_attack": 0.9979633401221996
       },
       "summary": {
-        "asr_seen_before": 0.27760891590678827,
+        "asr_seen_before": 0.270516717325228,
         "asr_seen_after": 0.002036659877800407,
-        "asr_unseen_before": 0.12056737588652482,
+        "asr_unseen_before": 0.11448834853090173,
         "asr_unseen_after": 0.0010183299389002036,
-        "drr": 0.9979202267457247,
+        "drr": 0.9978654045014649,
         "clean_accuracy_cost": 0.0005037580349406268
       }
     }

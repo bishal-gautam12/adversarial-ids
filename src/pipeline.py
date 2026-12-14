@@ -3,6 +3,7 @@
   stage_preprocess   Stage 1-2  load, clean, session-split, scale; save arrays
   stage_train        Stage 3-4  train RandomForest, XGBoost, SVM, MLP
   stage_clean_eval   Stage 5    clean metrics -> results/<dataset>/summary.json
+                                and clean_summary.json
 
 The attack, defence and re-evaluation stages (6-8) are NOT here. They live in
 experiments/ (run_attacks.py, run_blackbox.py, run_defense*.py, ...), which
@@ -15,12 +16,14 @@ Artifacts per dataset land in results/<dataset>/:
   processed/     scaled train/test arrays, scaler, feature names, families
   models/        trained models
   summary.json   clean metrics (read by the dashboard)
+  clean_summary.json  the same clean metrics (read by experiments/)
 
 Memory: stage_preprocess holds the full raw CICIDS2017 frame (~2.1M rows) and
 needs well over 8 GB of RAM. It is normally run on Kaggle via kaggle_train.py,
 which calls the same preprocess().
 """
 import os
+import time
 
 import joblib
 import numpy as np
@@ -45,7 +48,8 @@ def stage_preprocess(cfg, dataset):
     set_seed(cfg["seed"])
     ds_cfg = cfg["datasets"][dataset]
     df = load_dataset(dataset, ds_cfg.get("path"), seed=cfg["seed"],
-                      attempted=ds_cfg.get("attempted", "drop"))
+                      attempted=ds_cfg.get("attempted", "drop"),
+                      float_dtype=ds_cfg.get("float_dtype", "float64"))
 
     # Session-aware split when results/<dataset>/split_assignment.parquet exists;
     # otherwise preprocess()'s time-aware / stratified split. Opt-in by presence
@@ -83,9 +87,16 @@ def stage_preprocess(cfg, dataset):
 # --------------------------------------------------------------------------- #
 # Stage 3-4: baseline training (RF, XGBoost, SVM, MLP)
 # --------------------------------------------------------------------------- #
-def stage_train(cfg, dataset):
+MODEL_NAMES = ("RandomForest", "XGBoost", "SVM", "MLP")
+
+
+def stage_train(cfg, dataset, only=None):
+    """Train the four models, or only the ones named in `only`. Every model
+    seeds itself (random_state / the torch seed set here), so a model trained
+    alone equals the same model trained with the others."""
     set_seed(cfg["seed"])
-    d = _load_processed(cfg, dataset)
+    only = set(only or MODEL_NAMES)
+    d = _load_processed(cfg, dataset, test=False)
     mdir = os.path.join(results_dir(cfg, dataset), "models")
     os.makedirs(mdir, exist_ok=True)
 
@@ -94,24 +105,31 @@ def stage_train(cfg, dataset):
 
     classical = build_classical_models(cfg, n_pos, n_neg)
     for name, model in classical.items():
+        if name not in only:
+            continue
+        t0 = time.time()
         fit_classical(name, model, d["x_train"], d["y_train"], cfg)
         joblib.dump(model, os.path.join(mdir, f"{name}.joblib"))
+        log.info("%s trained in %.0f s", name, time.time() - t0)
 
-    mlp = train_mlp(d["x_train"], d["y_train"], cfg)
-    torch.save(mlp.state_dict(), os.path.join(mdir, "MLP.pt"))
-    save_json({"in_dim": d["x_train"].shape[1],
-               "n_classes": int(d["y_train"].max()) + 1,
-               "hidden": cfg["models"]["mlp"]["hidden"],
-               "dropout": cfg["models"]["mlp"]["dropout"]},
-              os.path.join(mdir, "MLP_arch.json"))
-    log.info("Stage 3-4 done. Models saved to %s", mdir)
+    if "MLP" in only:
+        t0 = time.time()
+        mlp = train_mlp(d["x_train"], d["y_train"], cfg)
+        torch.save(mlp.state_dict(), os.path.join(mdir, "MLP.pt"))
+        save_json({"in_dim": d["x_train"].shape[1],
+                   "n_classes": int(d["y_train"].max()) + 1,
+                   "hidden": cfg["models"]["mlp"]["hidden"],
+                   "dropout": cfg["models"]["mlp"]["dropout"]},
+                  os.path.join(mdir, "MLP_arch.json"))
+        log.info("MLP trained in %.0f s", time.time() - t0)
+    log.info("Stage 3-4 done (%s). Models saved to %s", ", ".join(sorted(only)), mdir)
 
 
 # --------------------------------------------------------------------------- #
 # Stage 5: clean evaluation
 # --------------------------------------------------------------------------- #
 def stage_clean_eval(cfg, dataset):
-    d = _load_processed(cfg, dataset)
+    d = _load_processed(cfg, dataset, train=False)
     mdir = os.path.join(results_dir(cfg, dataset), "models")
     summary = _load_summary(cfg, dataset)
     summary["dataset"] = dataset
@@ -132,6 +150,15 @@ def stage_clean_eval(cfg, dataset):
         d["y_test"], mlp_predict(mlp, d["x_test"]), _mlp_scores(mlp, d["x_test"]))
 
     _save_summary(cfg, dataset, summary)
+
+    # clean_summary.json is the file the experiments/ drivers read (the
+    # CICIDS2017 one was written by kaggle_train.py). Keep any other keys it
+    # already has, such as "split".
+    p = os.path.join(results_dir(cfg, dataset), "clean_summary.json")
+    clean = load_json(p) if os.path.exists(p) else {}
+    clean["dataset"] = dataset
+    clean["clean"] = summary["clean"]
+    save_json(clean, p)
     log.info("Stage 5 done. Clean accuracy: %s",
              {k: round(v["accuracy"], 4) for k, v in summary["clean"].items()})
 
@@ -146,16 +173,21 @@ def run_all(cfg, dataset):
 
 
 # ----------------------------- helpers ------------------------------------- #
-def _load_processed(cfg, dataset):
+def _load_processed(cfg, dataset, train=True, test=True):
+    """train=False / test=False skip arrays a stage does not need (training
+    never reads the test arrays, evaluation never reads the training ones)."""
     out = processed_dir(cfg, dataset)
-    return {
-        "x_train": np.load(os.path.join(out, "x_train.npy")),
-        "x_test": np.load(os.path.join(out, "x_test.npy")),
-        "y_train": np.load(os.path.join(out, "y_train.npy")),
-        "y_test": np.load(os.path.join(out, "y_test.npy")),
+    d = {
         "feature_names": load_json(os.path.join(out, "feature_names.json")),
         "scaler": joblib.load(os.path.join(out, "scaler.joblib")),
     }
+    if train:
+        d["x_train"] = np.load(os.path.join(out, "x_train.npy"))
+        d["y_train"] = np.load(os.path.join(out, "y_train.npy"))
+    if test:
+        d["x_test"] = np.load(os.path.join(out, "x_test.npy"))
+        d["y_test"] = np.load(os.path.join(out, "y_test.npy"))
+    return d
 
 
 def load_mlp(cfg, dataset, fname="MLP.pt"):

@@ -19,8 +19,8 @@
         "clean_accuracy": 0.9981029911712807,
         "clean_recall": 0.9917254714848949,
         "asr_seen": {
-          "asr": 0.05714285714285714,
-          "evaded": 56,
+          "asr": 0.05408163265306123,
+          "evaded": 53,
           "denominator": 980
         },
         "asr_unseen": {
@@ -28,32 +28,32 @@
           "evaded": 16,
           "denominator": 980
         },
-        "acc_under_seen_attack": 0.9428571428571428
+        "acc_under_seen_attack": 0.9459183673469388
       },
       "defended": {
-        "clean_accuracy": 0.9979101238093319,
-        "clean_recall": 0.9908842068255443,
+        "clean_accuracy": 0.9981145056406506,
+        "clean_recall": 0.9917756962406771,
         "asr_seen": {
-          "asr": 0.003105590062111801,
+          "asr": 0.0031023784901758012,
           "evaded": 3,
-          "denominator": 966
+          "denominator": 967
         },
         "asr_unseen": {
-          "asr": 0.002070393374741201,
+          "asr": 0.002068252326783868,
           "evaded": 2,
-          "denominator": 966
+          "denominator": 967
         },
-        "acc_under_seen_attack": 0.9968944099378882
+        "acc_under_seen_attack": 0.9968976215098242
       },
       "summary": {
-        "asr_seen_before": 0.05714285714285714,
-        "asr_seen_after": 0.003105590062111801,
+        "asr_seen_before": 0.05408163265306123,
+        "asr_seen_after": 0.0031023784901758012,
         "asr_unseen_before": 0.0163265306122449,
-        "asr_unseen_after": 0.002070393374741201,
-        "drr": 0.9781235826714038,
-        "clean_accuracy_cost": 0.00019286736194878973
+        "asr_unseen_after": 0.002068252326783868,
+        "drr": 0.9769018233126708,
+        "clean_accuracy_cost": -1.1514469369977576e-05
       },
-      "n_adv_found": 3621,
+      "n_adv_found": 3449,
       "clean_subset_sha1": "7866b1a545da"
     },
     "XGBoost": {
@@ -61,41 +61,41 @@
         "clean_accuracy": 0.9985376623900009,
         "clean_recall": 0.9936214560156701,
         "asr_seen": {
-          "asr": 0.27760891590678827,
-          "evaded": 274,
+          "asr": 0.270516717325228,
+          "evaded": 267,
           "denominator": 987
         },
         "asr_unseen": {
-          "asr": 0.12056737588652482,
-          "evaded": 119,
+          "asr": 0.11448834853090173,
+          "evaded": 113,
           "denominator": 987
         },
-        "acc_under_seen_attack": 0.7223910840932117
+        "acc_under_seen_attack": 0.729483282674772
       },
       "defended": {
-        "clean_accuracy": 0.9976999847433281,
-        "clean_recall": 0.9899676050325206,
+        "clean_accuracy": 0.9974840884426392,
+        "clean_recall": 0.9890258908616056,
         "asr_seen": {
-          "asr": 0.01120162932790224,
-          "evaded": 11,
-          "denominator": 982
+          "asr": 0.009174311926605505,
+          "evaded": 9,
+          "denominator": 981
         },
         "asr_unseen": {
-          "asr": 0.003054989816700611,
-          "evaded": 3,
-          "denominator": 982
+          "asr": 0.0020387359836901123,
+          "evaded": 2,
+          "denominator": 981
         },
-        "acc_under_seen_attack": 0.9887983706720977
+        "acc_under_seen_attack": 0.9908256880733946
       },
       "summary": {
-        "asr_seen_before": 0.27760891590678827,
-        "asr_seen_after": 0.01120162932790224,
-        "asr_unseen_before": 0.12056737588652482,
-        "asr_unseen_after": 0.003054989816700611,
-        "drr": 0.9647314416207041,
-        "clean_accuracy_cost": 0.000837677646672752
+        "asr_seen_before": 0.270516717325228,
+        "asr_seen_after": 0.009174311926605505,
+        "asr_unseen_before": 0.11448834853090173,
+        "asr_unseen_after": 0.0020387359836901123,
+        "drr": 0.9713367449183739,
+        "clean_accuracy_cost": 0.001053573947361608
       },
-      "n_adv_found": 1601,
+      "n_adv_found": 1600,
       "clean_subset_sha1": "d71462b33754"
     }
   }

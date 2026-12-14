@@ -22,12 +22,12 @@
       "recall": 0.9865397654503905
     },
     "RandomForest_hardened_clean": {
-      "accuracy": 0.9968680643313403,
-      "recall": 0.986338866427262
+      "accuracy": 0.996804734749805,
+      "recall": 0.9860626302704603
     },
     "RandomForest_original_k1.5": {
-      "asr": 0.053061224489795916,
-      "evaded": 52,
+      "asr": 0.05204081632653061,
+      "evaded": 51,
       "denominator": 980
     },
     "RandomForest_control_k1.5": {
@@ -36,39 +36,39 @@
       "denominator": 962
     },
     "RandomForest_hardened_k1.5": {
-      "asr": 0.0030959752321981426,
-      "evaded": 3,
-      "denominator": 969
+      "asr": 0.0041797283176593526,
+      "evaded": 4,
+      "denominator": 957
     },
     "RandomForest_original_k5.0": {
-      "asr": 0.22857142857142856,
-      "evaded": 224,
+      "asr": 0.21428571428571427,
+      "evaded": 210,
       "denominator": 980
     },
     "RandomForest_control_k5.0": {
-      "asr": 0.17151767151767153,
-      "evaded": 165,
+      "asr": 0.1704781704781705,
+      "evaded": 164,
       "denominator": 962
     },
     "RandomForest_hardened_k5.0": {
-      "asr": 0.010319917440660475,
-      "evaded": 10,
-      "denominator": 969
+      "asr": 0.0041797283176593526,
+      "evaded": 4,
+      "denominator": 957
     },
     "RandomForest_original_k20.0": {
-      "asr": 0.3979591836734694,
-      "evaded": 390,
+      "asr": 0.37551020408163266,
+      "evaded": 368,
       "denominator": 980
     },
     "RandomForest_control_k20.0": {
-      "asr": 0.18814968814968816,
-      "evaded": 181,
+      "asr": 0.18607068607068608,
+      "evaded": 179,
       "denominator": 962
     },
     "RandomForest_hardened_k20.0": {
-      "asr": 0.013415892672858616,
-      "evaded": 13,
-      "denominator": 969
+      "asr": 0.0041797283176593526,
+      "evaded": 4,
+      "denominator": 957
     },
     "XGBoost_original_clean": {
       "accuracy": 0.9985376623900009,
@@ -79,23 +79,23 @@
       "recall": 0.9884859747369479
     },
     "XGBoost_hardened_clean": {
-      "accuracy": 0.9977777074115761,
-      "recall": 0.9903066221340499
+      "accuracy": 0.9977633143248634,
+      "recall": 0.9902438411893222
     },
     "XGBoost_original_k1.5": {
-      "asr": 0.27760891590678827,
-      "evaded": 274,
+      "asr": 0.2735562310030395,
+      "evaded": 270,
       "denominator": 987
     },
     "XGBoost_control_k1.5": {
-      "asr": 0.08273748723186926,
-      "evaded": 81,
+      "asr": 0.07048008171603677,
+      "evaded": 69,
       "denominator": 979
     },
     "XGBoost_hardened_k1.5": {
-      "asr": 0.007135575942915392,
-      "evaded": 7,
-      "denominator": 981
+      "asr": 0.006128702757916241,
+      "evaded": 6,
+      "denominator": 979
     },
     "XGBoost_original_k5.0": {
       "asr": 0.30192502532928067,
@@ -108,9 +108,9 @@
       "denominator": 979
     },
     "XGBoost_hardened_k5.0": {
-      "asr": 0.012232415902140673,
-      "evaded": 12,
-      "denominator": 981
+      "asr": 0.009193054136874362,
+      "evaded": 9,
+      "denominator": 979
     },
     "XGBoost_original_k20.0": {
       "asr": 0.3080040526849038,
@@ -123,9 +123,9 @@
       "denominator": 979
     },
     "XGBoost_hardened_k20.0": {
-      "asr": 0.013251783893985729,
-      "evaded": 13,
-      "denominator": 981
+      "asr": 0.009193054136874362,
+      "evaded": 9,
+      "denominator": 979
     }
   }
 }

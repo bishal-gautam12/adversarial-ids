@@ -1,7 +1,10 @@
 """
 run_attacks.py — white-box attack driver.
 
-Run from the repo root:   python experiments/run_attacks.py
+Run from the repo root:
+    python experiments/run_attacks.py                         # CICIDS2017
+    python experiments/run_attacks.py --dataset unsw_nb15
+    python experiments/run_attacks.py --dataset unsw_nb15 --smoke DIR   # tiny, writes under DIR
 
 Stages, each gated on the one before:
   0  load and self-check
@@ -9,11 +12,13 @@ Stages, each gated on the one before:
   2  sanity: unperturbed real data satisfies every constraint  (must be 1.0)
   3  the naive-vs-consistent comparison on a slice
   4  full run across FGSM / PGD / JSMA, both modes
-  5  write results/cicids2017/attack_summary.json
+  5  write results/<dataset>/attack_summary.json (refused if it exists,
+     unless --force)
 
 Set SLICE to None in stage 4 to use every test attack flow.
 """
 import _bootstrap  # noqa: F401  (repo root on sys.path + cwd)
+import argparse
 import json
 import os
 import time
@@ -22,21 +27,34 @@ import numpy as np
 import joblib
 import torch
 
-from src.schema import Schema, INEQUALITIES
+from src.schema import Schema
 from src import constraints as C
 from src import attacks as A
 from src.models_neural import MLP
 
+ap = argparse.ArgumentParser(description="White-box attacks on the MLP.")
+ap.add_argument("--dataset", default="cicids2017", choices=["cicids2017", "unsw_nb15"])
+ap.add_argument("--smoke", metavar="DIR", help="tiny settings to test the code path; writes only under DIR")
+ap.add_argument("--force", action="store_true", help="overwrite an existing attack_summary.json")
+args = ap.parse_args()
+
 # ---------------------------------------------------------------------------
-R      = "results/cicids2017"
+R      = f"results/{args.dataset}"
 SLICE  = 5000          # rows for the quick pass; None = all attack flows
 EPS    = 1          # L-inf budget in scaled space
 STEPS  = 40
 SEED   = 42
 K_VALUES = [1.5, 2.0, 5.0, 20.0]   # relative perturbation budgets
 # -----------------------------------------------------------
-# 
+#
 # ----------------
+OUT = f"{R}/attack_summary.json"
+if args.smoke:
+    SLICE, STEPS, K_VALUES = 60, 5, [1.5]
+    os.makedirs(args.smoke, exist_ok=True)
+    OUT = os.path.join(args.smoke, "attack_summary.json")
+if os.path.exists(OUT) and not args.force:
+    raise SystemExit(f"{OUT} already exists; pass --force to overwrite it.")
 
 np.random.seed(SEED)
 torch.manual_seed(SEED)
@@ -64,18 +82,26 @@ net  = MLP(arch["in_dim"], arch["n_classes"], tuple(arch["hidden"]), arch["dropo
 net.load_state_dict(torch.load(f"{R}/models/MLP.pt", map_location=dev))
 mlp  = A.TorchModel(net, dev)
 
+print(f"  dataset    : {args.dataset}")
 print(f"  features   : {len(names)}   dtype on disk: float32 -> float64 here")
 print(f"  test rows  : {len(X):,}   attacks: {(y==1).sum():,}")
 print(f"  tiers      : A={len(s.tier_a)}  B={len(s.tier_b)}  C={len(s.tier_c)}")
-print(f"  inequality : {len(INEQUALITIES)} rules")
+print(f"  inequality : {len(s.inequalities)} rules")
 print(f"  device     : {dev}")
 
 # bounds must be the rebuilt version, not the one with the inverted ICMP range
-j = s.idx["ICMP Code"]
-assert B.lo[j] <= B.hi[j], (
-    f"bounds.joblib is STALE (ICMP Code lo={B.lo[j]} > hi={B.hi[j]}). "
-    "Rebuild it before running anything.")
+if "ICMP Code" in s.idx:
+    j = s.idx["ICMP Code"]
+    assert B.lo[j] <= B.hi[j], (
+        f"bounds.joblib is STALE (ICMP Code lo={B.lo[j]} > hi={B.hi[j]}). "
+        "Rebuild it before running anything.")
+assert (B.lo <= B.hi).all(), "bounds.joblib has lo > hi somewhere; rebuild it."
 print("  bounds     : OK")
+
+# Flow IAT Min <= Mean <= Max is a CICIDS2017 cross-check; UNSW-NB15 has no
+# such features (its rules are all in s.inequalities and validate()).
+IAT = ("Flow IAT Min", "Flow IAT Mean", "Flow IAT Max", "Total Fwd Packet", "Total Bwd packets")
+HAS_IAT = all(f in s.idx for f in IAT)
 
 
 # ==================== 1. is the PGD loop correct? ==========================
@@ -97,7 +123,7 @@ print("=" * 70)
 raw_all = space.to_raw(X)
 col = {n: raw_all[:, k] for n, k in s.idx.items()}
 worst = 1.0
-for label, feats, pred in INEQUALITIES:
+for label, feats, pred in s.inequalities:
     if set(feats) <= set(s.idx):
         r = float(np.asarray(pred(col)).mean())
         worst = min(worst, r)
@@ -146,11 +172,14 @@ def run_one(attack_name, mode, x0, y0, f0, n0, thr, k=None, **kw):
     else:
         raise ValueError(attack_name)
 
-    r = A.evaluate_attack(mlp, adv, x0, y0, s, B, space, f0, n0, thr)
-    d = A.evaluate_with_defense(mlp, adv, x0, y0, s, B, space)
+    r = A.evaluate_attack(mlp, adv, x0, y0, s, B, space, f0, n0, thr, budget=budget)
+    # The defended ASR counts every valid SANITIZED flow: the defender's
+    # repair produced it, so the attacker's budget does not limit it. The
+    # flows still inside the budget are counted separately ("in_budget").
+    d = A.evaluate_with_defense(mlp, adv, x0, y0, s, B, space, budget=budget)
 
     r["defended"] = d
-    r["flow_iat_order"] = float(flow_iat_order(adv).mean())
+    r["flow_iat_order"] = float(flow_iat_order(adv).mean()) if HAS_IAT else None
     r["seconds"] = round(time.time() - t0, 1)
     r["raw_evasion"] = float((mlp.predict(adv) != y0).mean())
     r["k"] = k
@@ -168,8 +197,9 @@ def show(attack_name, mode, r):
           f"raw_evade={r['raw_evasion']:.4f}  "
           f"defended_ASR={d['asr']:.4f}  "
           f"sanitizer_moved={d['sanitizer_displacement']:.3g}  "
-          f"iat_order={r['flow_iat_order']:.3f}  "
-          f"[{r['seconds']}s]")
+          + (f"iat_order={r['flow_iat_order']:.3f}  " if HAS_IAT else
+             f"defended_valid={d['valid_fraction']:.4f}  ")
+          + f"[{r['seconds']}s]")
 
 
 # ================= 3. the headline comparison on a slice ===================
@@ -287,19 +317,20 @@ for attack_name in ("FGSM", "PGD", "JSMA"):
 # ============================ 6. persist ===================================
 out = {
     "config": {
+        "dataset": args.dataset,
         "eps": EPS, "steps": STEPS, "seed": SEED,
         "n_samples": int(len(sel)),
         "slice": SLICE,
         "novelty_threshold": thr,
         "tier_a": s.tier_a,
         "tier_b": s.tier_b,
-        "n_inequalities": len(INEQUALITIES),
+        "n_inequalities": len(s.inequalities),
         "pgd_vs_art": chk,
         "k_values": K_VALUES,
         "sample_composition": comp,
+        "smoke": bool(args.smoke),
     },
     "results": results,
 }
-path = f"{R}/attack_summary.json"
-json.dump(out, open(path, "w"), indent=2, default=float)
-print(f"\nwrote {path}")
+json.dump(out, open(OUT, "w"), indent=2, default=float)
+print(f"\nwrote {OUT}")

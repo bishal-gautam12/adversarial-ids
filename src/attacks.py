@@ -91,6 +91,9 @@ class Space:
         return self.scaler.transform(np.asarray(x_raw, dtype=np.float64))
 
 
+BISECT_STEPS = 10   # halvings of the segment; 2^-10 of the step is left unused
+
+
 def make_projector(mode, schema: Schema, bounds: Bounds, space: Space,
                    budget=None):
     """Return f(x_adv_scaled, x_orig_scaled) -> x_scaled, enforcing `mode`.
@@ -98,6 +101,19 @@ def make_projector(mode, schema: Schema, bounds: Bounds, space: Space,
     mode = "naive"      -> Tier A + Tier B written directly
     mode = "consistent" -> Tier A written, Tier B recomputed
     mode = "none"       -> no domain constraints (for ART validation only)
+
+    With a budget, every output is a valid flow AND inside the budget.
+    Clamping first is not enough on its own: the repair that follows can move
+    a feature past its limit (adding packets forces Flow Duration up on
+    CICIDS2017; fewer packets cap the byte total on UNSW-NB15). Rows that end
+    outside are bisected along the segment from the original flow to the
+    clamped candidate, keeping the largest step whose projection stays
+    inside; a row with no such step returns the original flow. Rows that end
+    inside are returned exactly as before this check existed.
+
+    The bisection shrinks every feature's change by the same factor, so it
+    can give up more of the step than a dataset-specific repair would. That
+    only makes the attack weaker, never invalid.
     """
     if mode == "none":
         # Used only by validate_against_art(), where ART itself applies
@@ -106,18 +122,40 @@ def make_projector(mode, schema: Schema, bounds: Bounds, space: Space,
 
     proj = project_naive if mode == "naive" else project_consistent
 
+    def _budgeted(cand, raw_orig):
+        out = proj(cand, raw_orig, schema, bounds)
+        out = budget.clamp(out, raw_orig, bounds)
+        return proj(out, raw_orig, schema, bounds)
+
+    def _bisect(cand, raw_orig):
+        lo = np.zeros(len(cand))            # largest step known to stay inside
+        hi = np.ones(len(cand))             # smallest step known to leave
+        best = raw_orig.copy()              # step 0: the original flow
+        for _ in range(BISECT_STEPS):
+            t = (lo + hi) / 2
+            out = _budgeted(raw_orig + t[:, None] * (cand - raw_orig), raw_orig)
+            ok = budget.within(out, raw_orig, bounds)
+            best[ok] = out[ok]
+            lo = np.where(ok, t, lo)
+            hi = np.where(ok, hi, t)
+        return best
+
     def _project(x_adv_scaled, x_orig_scaled):
         raw_adv = space.to_raw(x_adv_scaled)
         raw_orig = space.to_raw(x_orig_scaled)
+        if budget is None:
+            return space.to_scaled(proj(raw_adv, raw_orig, schema, bounds))
+        # One original row may serve a batch of queries (black-box attacks).
+        raw_orig = np.broadcast_to(raw_orig, raw_adv.shape)
         # Relative budget FIRST: cap each mutable feature to a multiple of its
         # own original value, before the constraint machinery runs. Applying
         # it afterwards would let repair_inequalities re-inflate the vector.
-        if budget is not None:
-            raw_adv = budget.clamp(raw_adv, raw_orig, bounds)
-        raw_out = proj(raw_adv, raw_orig, schema, bounds)
-        if budget is not None:
-            raw_out = budget.clamp(raw_out, raw_orig, bounds)
-            raw_out = proj(raw_out, raw_orig, schema, bounds)
+        cand = budget.clamp(raw_adv, raw_orig, bounds)
+        raw_out = _budgeted(cand, raw_orig)
+        out_of_budget = ~budget.within(raw_out, raw_orig, bounds)
+        if out_of_budget.any():
+            raw_out[out_of_budget] = _bisect(cand[out_of_budget],
+                                             raw_orig[out_of_budget])
         return space.to_scaled(raw_out)
 
     return _project
@@ -454,17 +492,20 @@ def attack_success_rate(model, x_adv_scaled, x_orig_scaled, y,
 
 
 def evaluate_attack(model, x_adv_scaled, x_orig_scaled, y, schema, bounds,
-                    space, fam=None, novelty=None, novelty_threshold=None):
+                    space, fam=None, novelty=None, novelty_threshold=None,
+                    budget=None):
     """Full accounting for one attack run.
 
     Returns overall ASR, per-family ASR, and the memorised/novel split. The
     last one matters: 72% of test flows have a near-duplicate in training, so
     a low ASR could reflect memorisation rather than genuine robustness.
     Reporting both halves separates those explanations.
+
+    budget: the attack's RelativeBudget; a sample outside it is not valid.
     """
     raw_adv = space.to_raw(x_adv_scaled)
     raw_orig = space.to_raw(x_orig_scaled)
-    valid, vreport = validate(raw_adv, raw_orig, schema, bounds)
+    valid, vreport = validate(raw_adv, raw_orig, schema, bounds, budget=budget)
 
     res = {
         "overall": attack_success_rate(model, x_adv_scaled, x_orig_scaled,
@@ -497,12 +538,18 @@ def evaluate_attack(model, x_adv_scaled, x_orig_scaled, y, schema, bounds,
 
 
 def evaluate_with_defense(model, x_adv_scaled, x_orig_scaled, y,
-                          schema, bounds, space, squeeze_bits=None):
+                          schema, bounds, space, squeeze_bits=None,
+                          budget=None):
     """ASR after the defender applies input sanitization.
 
     Expected result — this is the headline:
       naive attack      ASR collapses (inconsistent features are repaired)
       consistent attack ASR essentially unchanged (already a fixed point)
+
+    budget: the attack's RelativeBudget. The sanitizer's repair can move a
+    flow outside it, so with a budget the result also counts only sanitized
+    flows still inside ("in_budget"). "asr" stays the measure of the defence:
+    the model sees the sanitized flow wherever the repair put it.
     """
     raw_adv = space.to_raw(x_adv_scaled)
     raw_orig = space.to_raw(x_orig_scaled)
@@ -519,6 +566,10 @@ def evaluate_with_defense(model, x_adv_scaled, x_orig_scaled, y,
     r = attack_success_rate(model, x_san, x_orig_scaled, y, valid)
     r["sanitizer_displacement"] = moved
     r["valid_fraction"] = float(valid.mean())
+    if budget is not None:
+        inb = valid & budget.within(raw_san, raw_orig, bounds)
+        r["in_budget"] = attack_success_rate(model, x_san, x_orig_scaled, y, inb)
+        r["in_budget"]["valid_and_in_budget_fraction"] = float(inb.mean())
     return r
 
 

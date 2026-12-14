@@ -31,9 +31,16 @@ from __future__ import annotations
 import numpy as np
 
 from .schema import (
-    Schema, DERIVED, INEQUALITIES, INTEGER_FEATURES, BINARY_FEATURES,
+    Schema, PROFILES, detect_dataset, UNSW_SRC_BYTES_PER_PACKET,
     MICROSECONDS_PER_SECOND,
 )
+
+
+def _profile(schema: Schema):
+    """The schema's dataset profile (Schema objects pickled before profiles
+    existed, e.g. inside an old bounds.joblib, are given theirs by name)."""
+    p = getattr(schema, "profile", None)
+    return p if p is not None else PROFILES[detect_dataset(schema.names)]
 
 
 # ---------------------------------------------------------------------------
@@ -63,7 +70,7 @@ class Bounds:
         # Integer features: widen to whole numbers, because enforce_types()
         # rounds AFTER clipping. Clipping to 485.9999 then rounding to 486
         # puts the value back outside the bound.
-        for f in INTEGER_FEATURES:
+        for f in _profile(schema).integer:
             j = schema.idx.get(f)
             if j is not None:
                 lo[j] = np.floor(lo[j])
@@ -100,13 +107,43 @@ def recompute_derived(x, schema: Schema):
 
     col = {n: x[:, i] for n, i in schema.idx.items()}
 
-    for target, (inputs, fn) in DERIVED.items():
+    for target, (inputs, fn) in _profile(schema).derived.items():
         if target not in schema.idx:
             continue
         val = fn(col)
         x[:, schema.idx[target]] = val
         col[target] = x[:, schema.idx[target]]   # visible to later formulas
 
+    return x
+
+
+def recompute_scaled(x, x_orig, schema: Schema):
+    """Apply the ratio rule to the profile's scaled_derived features.
+
+    new = original * ref(new inputs) / ref(original inputs). A flow whose
+    inputs did not change keeps its exact original value. When the reference
+    is 0 for the original flow (e.g. one packet, so no inter-packet gap) the
+    reference value itself is used. CICIDS2017 has no such features, so this
+    returns x unchanged there.
+    """
+    scaled = _profile(schema).scaled_derived
+    x = np.array(x, dtype=np.float64, copy=True)
+    if x.ndim == 1:
+        x = x[None, :]
+    if not scaled:
+        return x
+    xo = np.atleast_2d(np.asarray(x_orig, dtype=np.float64))
+    col = {n: x[:, i] for n, i in schema.idx.items()}
+    col_o = {n: xo[:, i] for n, i in schema.idx.items()}
+    for target, (inputs, ref) in scaled.items():
+        if target not in schema.idx:
+            continue
+        j = schema.idx[target]
+        r_new, r_old = np.asarray(ref(col), np.float64), np.asarray(ref(col_o), np.float64)
+        ratio = np.divide(r_new, r_old, out=np.ones_like(r_new), where=r_old > 0)
+        val = np.where(r_old > 0, xo[:, j] * ratio, r_new)
+        x[:, j] = np.where(r_new == r_old, xo[:, j], val)
+        col[target] = x[:, j]
     return x
 
 
@@ -120,18 +157,20 @@ def enforce_types(x, schema: Schema):
     vectors that no packet capture could ever generate.
     """
     x = np.array(x, dtype=np.float64, copy=True)
-    for f in INTEGER_FEATURES:
+    p = _profile(schema)
+    for f in p.integer:
         if f in schema.idx:
             j = schema.idx[f]
             x[:, j] = np.rint(x[:, j])
-    for f in BINARY_FEATURES:
+    for f in p.binary:
         if f in schema.idx:
             j = schema.idx[f]
             x[:, j] = np.clip(np.rint(x[:, j]), 0, 1)
-    # A flow has at least one forward packet.
-    if "Total Fwd Packet" in schema.idx:
-        j = schema.idx["Total Fwd Packet"]
-        x[:, j] = np.maximum(x[:, j], 1)
+    # A flow has at least one forward (CICIDS2017) / source (UNSW-NB15) packet.
+    for f in p.min_one:
+        if f in schema.idx:
+            j = schema.idx[f]
+            x[:, j] = np.maximum(x[:, j], 1)
     return x
 
 
@@ -150,6 +189,8 @@ def repair_inequalities(x, schema: Schema):
     controls how many bytes they send more directly than they control the
     observed min/max of packet sizes.
     """
+    if _profile(schema).name == "unsw_nb15":
+        return _repair_unsw(x, schema)
     x = np.array(x, dtype=np.float64, copy=True)
     I = schema.idx
 
@@ -311,6 +352,33 @@ def repair_inequalities(x, schema: Schema):
     return x
 
 
+def _repair_unsw(x, schema: Schema):
+    """UNSW-NB15 repair: make the Tier A values a physically possible flow.
+
+    1. at least as many source packets as were lost (sloss <= Spkts)
+    2. source bytes between 28 and 1,504 per packet (clip the BYTE TOTAL,
+       as for CICIDS2017)
+    3. no handshake ACK delay without a SYN-ACK (ackdat = 0 when synack = 0)
+    4. the flow lasts at least its TCP round trip (dur >= synack + ackdat)
+    """
+    x = np.array(x, dtype=np.float64, copy=True)
+    I = schema.idx
+    if {"Spkts", "sloss"} <= set(I):
+        x[:, I["Spkts"]] = np.maximum(x[:, I["Spkts"]], np.ceil(x[:, I["sloss"]] - 1e-6))
+    if {"sbytes", "Spkts"} <= set(I):
+        n = x[:, I["Spkts"]]
+        lo, hi = UNSW_SRC_BYTES_PER_PACKET
+        sb = x[:, I["sbytes"]]
+        x[:, I["sbytes"]] = np.where(n > 0, np.clip(sb, lo * n, hi * n), sb)
+    if {"synack", "ackdat"} <= set(I):
+        a = I["ackdat"]
+        x[:, a] = np.where(x[:, I["synack"]] > 1e-7, x[:, a], 0.0)
+    if {"dur", "synack", "ackdat"} <= set(I):
+        d = I["dur"]
+        x[:, d] = np.maximum(x[:, d], x[:, I["synack"]] + x[:, I["ackdat"]])
+    return x
+
+
 # ---------------------------------------------------------------------------
 # Projections
 # ---------------------------------------------------------------------------
@@ -376,6 +444,7 @@ def project_consistent(x_adv, x_orig, schema: Schema, bounds: Bounds):
     out = enforce_types(out, schema)
     out = repair_inequalities(out, schema)
     out = recompute_derived(out, schema)
+    out = recompute_scaled(out, x_orig, schema)
     return out
 
 
@@ -415,12 +484,15 @@ def sanitize(x, schema: Schema, bounds: Bounds, squeeze_bits=None):
 # Validation
 # ---------------------------------------------------------------------------
 def validate(x, x_orig, schema: Schema, bounds: Bounds,
-             rtol=1e-4, atol=1e-6, verbose=False):
+             rtol=1e-4, atol=1e-6, verbose=False, budget=None):
     """Check that x is a legal perturbation of x_orig. Returns (mask, report).
 
     mask[i] is True if row i satisfies every constraint. The report gives the
     pass rate per check, so a failure tells you WHICH constraint broke rather
     than just that something did.
+
+    budget: a RelativeBudget. When given, every Tier A feature must also be
+    inside it (RelativeBudget.within). Without it the budget is not checked.
 
     Every adversarial sample must pass this before it is counted in an attack
     success rate. Counting invalid samples inflates ASR — that is precisely
@@ -448,7 +520,7 @@ def validate(x, x_orig, schema: Schema, bounds: Bounds,
     #    may widen it so the flow stays physically possible (duration must
     #    cover its own IAT values). A long flow is real; an IAT longer than
     #    its flow is not. The lower bound still applies.
-    EXEMPT_UPPER = {"Flow Duration", "Total Length of Fwd Packet"}
+    EXEMPT_UPPER = _profile(schema).exempt_upper
     acols = schema.cols(schema.tier_a)
     lo_ok = (x[:, acols] >= bounds.lo[acols] - atol)
     hi_ok = (x[:, acols] <= bounds.hi[acols] + atol)
@@ -463,23 +535,33 @@ def validate(x, x_orig, schema: Schema, bounds: Bounds,
     recomp = recompute_derived(x, schema)
     dcols = schema.cols(schema.tier_b)
     cons = np.isclose(x[:, dcols], recomp[:, dcols], rtol=rtol, atol=atol).all(axis=1)
+    #    ... and ratio-rule features consistent with the original flow
+    if _profile(schema).scaled_derived:
+        scl = recompute_scaled(x, x_orig, schema)
+        cons &= np.isclose(x[:, dcols], scl[:, dcols], rtol=rtol, atol=atol).all(axis=1)
     report["derived_consistent"] = float(cons.mean())
     ok &= cons
 
     # 4. integrality
-    icols = schema.cols([f for f in INTEGER_FEATURES if f in schema.idx])
+    icols = schema.cols([f for f in _profile(schema).integer if f in schema.idx])
     integral = np.isclose(x[:, icols], np.rint(x[:, icols]), atol=1e-6).all(axis=1)
     report["integral"] = float(integral.mean())
     ok &= integral
 
     # 5. inequalities
     col = {nm: x[:, i] for nm, i in schema.idx.items()}
-    for label, feats, pred in INEQUALITIES:
+    for label, feats, pred in _profile(schema).inequalities:
         if not set(feats) <= set(schema.idx):
             continue
         holds = np.asarray(pred(col), dtype=bool)
         report[f"ineq:{label}"] = float(holds.mean())
         ok &= holds
+
+    # 6. inside the attacker's relative budget
+    if budget is not None:
+        inb = budget.within(x, x_orig, bounds)
+        report["within_budget"] = float(inb.mean())
+        ok &= inb
 
     report["ALL"] = float(ok.mean())
 
@@ -574,14 +656,16 @@ class RelativeBudget:
         """Pull every Tier A column back inside [orig/k, orig*k]."""
         out = np.array(x_adv, dtype=np.float64, copy=True)
         width = np.maximum(bounds.hi - bounds.lo, 1e-12)
+        unit = _profile(self.schema).budget_unit
 
         for f in self.schema.tier_a:
             j = self.schema.idx[f]
             o = x_orig[:, j]
             # One unit of absolute slack, so a feature sitting at exactly 0
             # is not frozen forever by a multiplicative bound. Plus the
-            # optional range-relative floor, which defaults to 0.
-            slack = 1.0 + self.floor * width[j]
+            # optional range-relative floor, which defaults to 0. The unit is
+            # the profile's (UNSW-NB15: 1 microsecond for durations in seconds).
+            slack = unit.get(f, 1.0) + self.floor * width[j]
             lo = np.minimum(o / self.k, o) - slack
             hi = np.maximum(o * self.k, o) + slack
             # negative originals would invert the interval; order defensively
@@ -589,6 +673,30 @@ class RelativeBudget:
             out[:, j] = np.clip(out[:, j], lo_, hi_)
 
         return out
+
+    def within(self, x_adv, x_orig, bounds: Bounds, rtol=1e-6, atol=1e-9):
+        """Rows whose every Tier A feature is inside the budget.
+
+        A value is inside if clamp() leaves it where it is, so a subclass
+        that narrows clamp() (an increase-only attacker, say) is checked
+        against its own rule. Integer features may sit half a unit outside:
+        clamp() allows one unit of slack and enforce_types() then rounds, so
+        a value at the limit can round 0.5 past it. The tolerance absorbs the
+        scaled/raw round trip.
+
+        Needed because clamping is not the last step of a projection: the
+        repair that follows can move a feature well past its limit (CICIDS2017:
+        adding packets forces Flow Duration up so Flow IAT Mean stays inside
+        the frozen Min/Max; UNSW-NB15: fewer packets cap the byte total).
+        """
+        x_adv = np.atleast_2d(np.asarray(x_adv, dtype=np.float64))
+        x_orig = np.atleast_2d(np.asarray(x_orig, dtype=np.float64))
+        cols = self.schema.cols(self.schema.tier_a)
+        a = x_adv[:, cols]
+        moved = np.abs(self.clamp(x_adv, x_orig, bounds)[:, cols] - a)
+        integer = set(_profile(self.schema).integer)
+        allow = np.array([0.5 if f in integer else 0.0 for f in self.schema.tier_a])
+        return (moved <= allow + atol + rtol * np.abs(a)).all(axis=1)
 
     def report(self, x_adv, x_orig):
         """Realised multiplier per Tier A feature. Put this in the thesis."""
